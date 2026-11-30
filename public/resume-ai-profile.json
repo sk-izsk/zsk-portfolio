@@ -7,9 +7,21 @@
       "city": "Montréal",
       "country": "Canada"
     },
-    "languages": ["English", "Bengali", "Hindi"],
-    "preferredLocation": ["USA (Remote)", "Anywhere in Canada"],
-    "availability": ["Full time", "Remote", "Hybrid", "Onsite"],
+    "languages": [
+      "English",
+      "Bengali",
+      "Hindi"
+    ],
+    "preferredLocation": [
+      "USA (Remote)",
+      "Anywhere in Canada"
+    ],
+    "availability": [
+      "Full time",
+      "Remote",
+      "Hybrid",
+      "Onsite"
+    ],
     "resume": "/Zeeshan-Resume.pdf"
   },
   "summary": {
@@ -377,7 +389,11 @@
         "SSO (OAuth, OIDC, SAML)",
         "Stripe"
       ],
-      "languages": ["JavaScript", "TypeScript", "Python"],
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "Python"
+      ],
       "tools": [
         "Git",
         "Yarn/NPM",
@@ -426,7 +442,12 @@
         "Bun Test",
         "jest-axe"
       ],
-      "learning": ["SASS", "Firebase", "GraphQL", "WebGL"],
+      "learning": [
+        "SASS",
+        "Firebase",
+        "GraphQL",
+        "WebGL"
+      ],
       "support": [
         "Remote desktop support",
         "Phone support",
@@ -464,7 +485,8 @@
         "Built an end-to-end Ask AI portfolio feature with a FastAPI backend integrating LLM inference APIs, Upstash Redis caching with versioned cache keys, IP-based rate limiting at 3 requests per IP per hour, and a structured prompt pipeline enforcing resume-grounded JSON-only answers.",
         "Shipped a React 19, TypeScript, and Vite chat frontend with cold-start handling, typing indicators, source dropdowns, auto-growing input, keyboard shortcuts, and backend error surfacing.",
         "Continued backend and AI engineering practice across Express 5, FastAPI, Socket.IO real-time flows, PostgreSQL, auth patterns, deployment debugging, and LLM integration.",
-        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 19 posts so far."
+        "Maintain an MIT-licensed monorepo of 41 independently released Alfred 6 workflows, with shared TypeScript tooling, native macOS integrations and GitHub Actions CI.",
+        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 20 posts so far."
       ]
     },
     {
@@ -1123,18 +1145,62 @@
       ]
     },
     {
-      "title": "Bitwarden for Alfred",
-      "url": "https://github.com/sk-izsk/z-bitwarden",
+      "title": "z-alfred-workflow: Alfred Workflows",
+      "url": "https://github.com/sk-izsk/z-alfred-workflow",
       "demo": "",
-      "category": "Alfred Workflow",
-      "tags": ["Open Source", "TypeScript", "Node.js", "Alfred 6", "Bitwarden CLI", "Bun"],
-      "publishDate": "2026-11-23",
-      "excerpt": "An open source Alfred workflow for searching Bitwarden, autofilling logins and generating passwords on macOS. Built with TypeScript and the official Bitwarden CLI. Early release, unaudited.",
-      "description": "I wanted the quick Bitwarden access I liked in Raycast inside Alfred. I built an MIT-licensed Alfred 6 workflow for vault search, autofill, password generation, live authentication codes and Bitwarden Send. It supports multiple accounts and uses the official Bitwarden CLI.\n\nAI coding assistants wrote and refactored much of the code, tests and documentation. I directed the work, made the design and storage decisions, and tested it in Alfred with a test account.\n\nSessions use the macOS Keychain, caches are encrypted, and lock checks prevent stale windows from copying or autofilling. This is an early, unaudited release. It does not protect against malware running as the same user while unlocked, secrets in memory or the clipboard, or the CLI’s own storage. Optional Touch ID and PIN unlock are conveniences, disabled by default.\n\nInspired by the MIT-licensed Bitwarden extension for Raycast by jomifepe and contributors, which supplied the keyword icons. Not affiliated with Raycast, Alfred or Bitwarden.",
+      "category": "macOS Productivity",
+      "tags": [
+        "Alfred 6",
+        "TypeScript",
+        "Bun",
+        "JavaScript for Automation",
+        "GitHub Actions"
+      ],
+      "publishDate": "2026-11-30",
+      "excerpt": "An MIT-licensed collection of 41 Alfred 6 workflows for macOS system controls, developer tools and everyday services, built with TypeScript and Bun around shared native UI conventions and independent releases.",
+      "description": "I built and maintain 41 independently released workflows for Alfred 6, bringing macOS controls, developer tools and everyday services into one keyboard-first experience. The MIT-licensed collection includes Bitwarden, GitHub, Notion, audio and display controls, and more.\n\nBuilt with TypeScript and Bun, the workflows share native UI components, navigation and Keychain helpers. GitHub Actions checks affected workflows and publishes each tool independently. I direct, review and test AI-assisted development with Claude Code and Codex.",
       "highlights": [
-        "About 3,900 lines of TypeScript across 29 modules, with zero runtime dependencies",
-        "38 tests across 14 files, mutation checks and live Alfred testing that caught an autofill bug missed by automated tests",
-        "Released as v1.0.0 with a checksum; macOS CI checks lint, formatting, types, tests and workflow packaging"
+        "**Sound**: Choose output and input devices through CoreAudio, with volume and alert sound controls.",
+        "**Displays**: Change resolution, refresh rate, main display, mirroring and Dark Mode through CoreGraphics.",
+        "**Drives**: Browse mounted volumes and opened disk images, check free space and safely eject drives with the blocking app identified.",
+        "**Background Items**: Inspect and control login items, launch agents and daemons, including leftover detection.",
+        "**Bluetooth**: View paired devices, connection controls and battery details.",
+        "**Wi-Fi**: Browse networks, inspect connection status and use native connection controls.",
+        "**System Monitor**: Inspect live CPU, memory, disk, power and network information.",
+        "**Kill Process**: Monitor CPU and memory use, terminate processes and restart apps.",
+        "**Lunar Controls**: Control external display brightness, contrast, volume, inputs and Lunar presets.",
+        "**Camera**: Open a mirrored pre-meeting preview with photo capture and camera switching; build its permission-bearing helper locally with osacompile.",
+        "**Menu Bar**: Search and activate menu items in the current app from the keyboard.",
+        "**Window Navigator**: Search and focus windows across desktops, within the active app or on the current desktop.",
+        "**Launchpad**: Browse an app grid with swipe paging, drag-to-create folders, renaming and deletion.",
+        "**VS Code**: Open projects, manage extensions and themes, and clone repositories across supported editors.",
+        "**GitHub & Git**: Review GitHub activity, pull requests and local repositories.",
+        "**Brew**: Search packages, review upgrades and manage Homebrew services and taps.",
+        "**Dev Servers**: Inspect local development servers and stop or restart them by project.",
+        "**Dev Cache Cleaner**: Inspect developer caches and preview individual or bulk cleanup before running it.",
+        "**Dev Utils**: Run local developer and text transformations with clipboard input.",
+        "**LeetCode**: Search and preview problems, open the daily challenge, pick random problems and view profiles.",
+        "**Mole**: Review disk health, browse storage and preview cleanup or optimization actions.",
+        "**Dev**: Open developer and connectivity tools from a dedicated launcher.",
+        "**Speed Test**: Show live Ookla speed meters and connection details, with image export.",
+        "**Bitwarden**: Search vaults, use TOTP codes, generate passwords and manage Sends, with two-step login.",
+        "**Notion**: Search, preview and create pages and databases, with quick capture for notes and text.",
+        "**Calendar**: Browse months, join upcoming meetings and create macOS Calendar events through EventKit.",
+        "**Splitwise**: Add, search, change and delete expenses with friends and groups.",
+        "**Maps**: Explore routes and places on a live map, with transport modes, stops and open data, Google or HERE providers.",
+        "**Shortcuts**: Search, run and edit Apple Shortcuts with text, URLs or files as input.",
+        "**Translate**: Translate clipboard contents and text in native split panes.",
+        "**Workflow Manager**: Browse installed workflows and the Gallery, check updates and manage configuration.",
+        "**Tag Manager**: Find and manage Finder tags on files, folders and apps.",
+        "**Folder Navigator**: Find folders and browse files with complete Back navigation history.",
+        "**Currency Exchange**: Convert currencies with arithmetic, cross-rates, history and natural-language queries such as “100 euros in cad”.",
+        "**Calculate Anything**: Show native calculation and conversion results using an installed conversion engine.",
+        "**Weather**: Save cities and browse current conditions and detailed forecasts.",
+        "**World Clock**: Browse offline timezones, save favorite locations and view a native analog clock grid.",
+        "**Adhan Time**: View a city-local prayer calendar and a countdown to the next prayer.",
+        "**Emoji Picker**: Search emoji offline with favorites, recents and skin-tone variants.",
+        "**GIF Search**: Search GIFs, save favorites and recents, and switch between list and grid layouts.",
+        "**Swiss**: Find and open standalone tools from one searchable menu, with Back navigation returning to Swiss."
       ]
     }
   ],
@@ -1347,7 +1413,12 @@
       "title": "JavaScript Loops: Stop Using map() for Everything",
       "url": "https://izsk.hashnode.dev/javascript-loops-stop-using-map-for-everything",
       "category": "Frontend Architecture",
-      "tags": ["JavaScript", "Frontend", "WebDevelopment", "Programming"],
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "WebDevelopment",
+        "Programming"
+      ],
       "publishDate": "2026-07-19",
       "excerpt": "Most loop mistakes are not style choices. They're cases where the code is saying one thing and doing another.",
       "description": "A practical guide to choosing the right JavaScript loop based on intent, control flow, return value, async behavior, and readability, with concrete reasons to use `for`, `while`, `for...of`, `forEach`, `map`, `filter`, `reduce`, `find`, `some`, `every`, and `flatMap`.",
@@ -1632,6 +1703,34 @@
         "Separates `useRecyclingState` from state stored by item ID in Zustand, and uses viewability callbacks instead of mount effects for impressions",
         "Applies stable `renderItem`, `React.memo` with stable props, `extraData`, and correctly sized `expo-image` assets to row performance",
         "Keeps FlatList for short or fixed-height lists with `getItemLayout` and `initialNumToRender`, recommends measuring on a mid-range Android release build, and considers old architecture, unrecyclable rows, LegendList, and RecyclerListView"
+      ]
+    },
+    {
+      "title": "Streaming LLM Responses in React: Most Chat UIs Get This Wrong",
+      "url": "https://izsk.hashnode.dev/streaming-llm-responses-in-react-most-chat-uis-get-this-wrong",
+      "category": "AI Engineering",
+      "tags": [
+        "React",
+        "Next.js",
+        "LLMs",
+        "AI Engineering",
+        "Streaming",
+        "SSE",
+        "ReadableStream",
+        "AbortController",
+        "Markdown",
+        "Performance"
+      ],
+      "publishDate": "2026-11-30",
+      "excerpt": "Streaming a chat response means handling wire format, state, rendering, and scroll. Keep them separate to avoid broken text and unnecessary re-renders.",
+      "description": "Post 10 in the series moves the AI Engineering thread from prompt engineering to the UI around model output. This practical guide streams LLM responses from a Next.js route handler into a React chat UI without an SDK, treating wire format, state, rendering, and scroll as separate problems. It covers chunk boundaries, render batching, partial markdown, scroll behavior, cancellation, and errors, plus when to skip streaming or use the Vercel AI SDK.",
+      "highlights": [
+        "Builds a ReadableStream route handler that parses upstream SSE events with a line buffer for chunk boundaries and passes through the upstream abort signal",
+        "Uses an async generator over fetch and TextDecoder stream mode to handle partial multi-byte characters and multiple events arriving in one chunk",
+        "Buffers tokens in a ref and flushes to state every 50 ms, keeping only the in-flight message live and memoizing finished messages",
+        "Repairs partial markdown by closing open code fences, inline code, bold, and dangling links, and delays highlighting until a fence closes",
+        "Keeps scroll pinned within an 80 pixel threshold, uses instant scrolling during streaming, and offers a jump to latest button",
+        "Handles stop with AbortController, preserves partial text on stop and error, adds an idle timeout, prevents double streams, and explains when structured JSON, short answers, or outputs needing review should skip streaming"
       ]
     }
   ],

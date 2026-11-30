@@ -112,7 +112,8 @@
         "A construit de bout en bout une fonctionnalité Ask AI pour le portfolio : un backend FastAPI intégrant des API d'inférence LLM, un cache Upstash Redis avec des clés versionnées, une limite de 3 requêtes par IP et par heure, et un pipeline de prompts structuré qui impose des réponses JSON fondées sur le CV.",
         "A livré une interface de chat en React 19, TypeScript et Vite avec gestion du démarrage à froid, indicateur de saisie, liste déroulante des sources, champ qui s'agrandit, raccourcis clavier et affichage des erreurs du backend.",
         "Pratique continue du backend et de l'ingénierie IA avec Express 5, FastAPI, des flux temps réel Socket.IO, PostgreSQL, des modèles d'authentification, le débogage de déploiements et l'intégration de LLM.",
-        "Publie un blog technique sur izsk.hashnode.dev consacré aux patterns React avancés, à la performance, à l'architecture temps réel et à l'ingénierie IA, avec 19 articles à ce jour."
+        "Développe et maintient un monorepo sous licence MIT de 41 workflows Alfred 6 publiés indépendamment, avec des outils TypeScript partagés, des intégrations natives macOS et une CI GitHub Actions.",
+        "Publie un blog technique sur izsk.hashnode.dev consacré aux patterns React avancés, à la performance, à l'architecture temps réel et à l'ingénierie IA, avec 20 articles à ce jour."
       ]
     },
     {
@@ -453,13 +454,51 @@
     },
     {
       "id": 17,
-      "title": "Bitwarden pour Alfred",
-      "excerpt": "Un workflow Alfred open source pour rechercher dans Bitwarden, remplir les identifiants et générer des mots de passe sur macOS. Développé avec TypeScript et le CLI officiel Bitwarden. Première version sans audit.",
-      "shortDescription": "Je voulais retrouver dans Alfred l’accès rapide à Bitwarden que j’aimais dans Raycast. J’ai créé un workflow Alfred 6 sous licence MIT pour rechercher dans le coffre, remplir les identifiants, générer des mots de passe, consulter les codes d’authentification et utiliser Bitwarden Send. Il prend en charge plusieurs comptes et utilise le CLI officiel Bitwarden.\n\nDes assistants IA ont écrit et remanié une grande partie du code, des tests et de la documentation. J’ai dirigé le travail, pris les décisions de conception et de stockage, et testé le workflow dans Alfred avec un compte de test.\n\nLes sessions utilisent le trousseau macOS, les caches sont chiffrés et les contrôles de verrouillage bloquent les anciennes fenêtres. Cette première version n’a pas été auditée. Elle ne protège pas contre les logiciels malveillants exécutés sous le même utilisateur pendant le déverrouillage, les secrets en mémoire ou dans le presse-papiers, ni le stockage du CLI. Touch ID et PIN sont des commodités désactivées par défaut.\n\nInspiré de l’extension Bitwarden pour Raycast de jomifepe et des contributeurs, sous licence MIT, qui a fourni les icônes des mots-clés. Aucune affiliation avec Raycast, Alfred ou Bitwarden.",
+      "title": "z-alfred-workflow : workflows pour Alfred",
+      "excerpt": "Une collection sous licence MIT de 41 workflows Alfred 6 pour macOS : commandes système, outils de développement et services quotidiens, avec TypeScript, Bun, des interfaces natives cohérentes et des publications indépendantes.",
+      "shortDescription": "Je développe et maintiens 41 workflows publiés indépendamment pour Alfred 6 : commandes macOS, outils de développement et services du quotidien accessibles au clavier. La collection sous licence MIT comprend Bitwarden, GitHub, Notion, les réglages audio et d’écran, et bien d’autres outils.\n\nDéveloppés avec TypeScript et Bun, les workflows partagent des composants natifs, la navigation et l’accès au trousseau. GitHub Actions vérifie les workflows concernés et publie chaque outil séparément. Je dirige, relis et teste le développement assisté par Claude Code et Codex.",
       "highlights": [
-        "Environ 3 900 lignes de TypeScript dans 29 modules, sans dépendance à l’exécution",
-        "38 tests dans 14 fichiers, vérifications par mutation et tests réels dans Alfred ayant révélé un bug de remplissage",
-        "Version 1.0.0 avec somme de contrôle ; CI macOS pour lint, formatage, types, tests et paquet du workflow"
+        "**Sound**: Choisir les périphériques de sortie et d’entrée via CoreAudio, avec réglages du volume et des alertes sonores.",
+        "**Displays**: Modifier la résolution, la fréquence, l’écran principal, la recopie et le mode sombre via CoreGraphics.",
+        "**Drives**: Parcourir les volumes et images disque montés, consulter l’espace libre et éjecter les disques en identifiant l’app qui bloque.",
+        "**Background Items**: Examiner et contrôler les éléments de connexion, agents et démons de lancement, et détecter les restes d’apps.",
+        "**Bluetooth**: Afficher les appareils jumelés, les commandes de connexion et les niveaux de batterie.",
+        "**Wi-Fi**: Parcourir les réseaux, consulter la connexion et utiliser les commandes natives de connexion.",
+        "**System Monitor**: Consulter en direct le CPU, la mémoire, les disques, l’alimentation et le réseau.",
+        "**Kill Process**: Surveiller le CPU et la mémoire, arrêter des processus et redémarrer des apps.",
+        "**Lunar Controls**: Contrôler la luminosité, le contraste, le volume, les entrées et les préréglages Lunar des écrans externes.",
+        "**Camera**: Ouvrir un aperçu miroir avant une réunion, prendre une photo et changer de caméra ; compiler localement l’app auxiliaire avec osacompile pour ses autorisations.",
+        "**Menu Bar**: Rechercher et activer au clavier les éléments de menu de l’app courante.",
+        "**Window Navigator**: Rechercher et activer les fenêtres sur tous les bureaux, dans l’app active ou sur le bureau courant.",
+        "**Launchpad**: Parcourir une grille d’apps avec pages par balayage, création de dossiers par glisser-déposer, renommage et suppression.",
+        "**VS Code**: Ouvrir des projets, gérer les extensions et thèmes, et cloner des dépôts dans les éditeurs pris en charge.",
+        "**GitHub & Git**: Consulter l’activité GitHub, les pull requests et les dépôts locaux.",
+        "**Brew**: Rechercher des paquets, examiner les mises à jour et gérer les services et taps Homebrew.",
+        "**Dev Servers**: Examiner les serveurs de développement locaux et les arrêter ou redémarrer par projet.",
+        "**Dev Cache Cleaner**: Examiner les caches de développement et prévisualiser leur nettoyage individuel ou groupé avant exécution.",
+        "**Dev Utils**: Exécuter des transformations de texte et des utilitaires de développement locaux à partir du presse-papiers.",
+        "**LeetCode**: Rechercher et prévisualiser des problèmes, ouvrir le défi quotidien, choisir un problème aléatoire et consulter les profils.",
+        "**Mole**: Examiner l’état des disques, parcourir le stockage et prévisualiser les actions de nettoyage ou d’optimisation.",
+        "**Dev**: Ouvrir les outils de développement et de connectivité depuis un lanceur dédié.",
+        "**Speed Test**: Afficher les mesures Ookla en direct et les détails de connexion, avec export en image.",
+        "**Bitwarden**: Rechercher dans les coffres, consulter les codes TOTP, générer des mots de passe et gérer les Sends, avec connexion en deux étapes.",
+        "**Notion**: Rechercher, prévisualiser et créer des pages et bases de données, avec saisie rapide de notes et de texte.",
+        "**Calendar**: Parcourir les mois, rejoindre les réunions à venir et créer des événements Calendrier macOS via EventKit.",
+        "**Splitwise**: Ajouter, rechercher, modifier et supprimer des dépenses entre amis et groupes.",
+        "**Maps**: Explorer les itinéraires et lieux sur une carte interactive, avec modes de transport, étapes et données ouvertes, Google ou HERE.",
+        "**Shortcuts**: Rechercher, exécuter et modifier des raccourcis Apple avec du texte, des URL ou des fichiers en entrée.",
+        "**Translate**: Traduire le texte et le contenu du presse-papiers dans des panneaux natifs côte à côte.",
+        "**Workflow Manager**: Parcourir les workflows installés et la Gallery, consulter les mises à jour et gérer la configuration.",
+        "**Tag Manager**: Rechercher et gérer les tags Finder sur les fichiers, dossiers et apps.",
+        "**Folder Navigator**: Trouver des dossiers et parcourir les fichiers avec un historique complet de navigation Retour.",
+        "**Currency Exchange**: Convertir des devises avec calculs, taux croisés, historique et requêtes en langage naturel comme « 100 euros in cad ».",
+        "**Calculate Anything**: Afficher les résultats de calcul et de conversion dans une interface native via un moteur de conversion installé.",
+        "**Weather**: Enregistrer des villes et consulter les conditions actuelles et les prévisions détaillées.",
+        "**World Clock**: Parcourir les fuseaux horaires hors ligne, enregistrer des lieux favoris et afficher une grille native d’horloges analogiques.",
+        "**Adhan Time**: Consulter le calendrier des prières d’une ville et le compte à rebours avant la prochaine prière.",
+        "**Emoji Picker**: Rechercher des emoji hors ligne avec favoris, éléments récents et variantes de couleur de peau.",
+        "**GIF Search**: Rechercher des GIF, conserver les favoris et éléments récents, et choisir une disposition en liste ou en grille.",
+        "**Swiss**: Rechercher et ouvrir les outils autonomes depuis un menu unique, avec navigation Retour vers Swiss."
       ]
     }
   ],
@@ -693,6 +732,20 @@
         "Distingue `useRecyclingState` de l'état Zustand indexé par identifiant et utilise les callbacks de visibilité plutôt que les effets au montage pour les impressions",
         "Applique un `renderItem` stable, `React.memo` avec des props stables, `extraData` et des images `expo-image` bien dimensionnées aux performances des lignes",
         "Garde FlatList pour les listes courtes ou à hauteur fixe avec `getItemLayout` et `initialNumToRender`, conseille des mesures sur un Android milieu de gamme en build de production et examine LegendList et RecyclerListView"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Diffuser les réponses LLM dans React : les erreurs de la plupart des interfaces de chat",
+      "excerpt": "Diffuser une réponse de chat demande de gérer le format du flux, l'état, le rendu et le défilement séparément pour éviter le texte cassé et les re-rendus inutiles.",
+      "shortDescription": "Le dixième article de la série fait passer le fil sur l'ingénierie IA du prompt engineering à l'interface autour des réponses du modèle. Ce guide pratique diffuse les réponses LLM depuis un route handler Next.js vers un chat React sans SDK, en séparant le format du flux, l'état, le rendu et le défilement. Il couvre les frontières entre chunks, le regroupement des mises à jour, le markdown partiel, le défilement, l'annulation et les erreurs, puis précise quand éviter le streaming ou utiliser le Vercel AI SDK.",
+      "highlights": [
+        "Construit un route handler ReadableStream qui analyse les événements SSE en amont avec un tampon de lignes pour les chunks incomplets et transmet le signal d'annulation",
+        "Utilise un générateur asynchrone autour de fetch et le mode stream de TextDecoder pour gérer les caractères multioctets partiels et plusieurs événements reçus dans un même chunk",
+        "Accumule les tokens dans une ref et met l'état à jour toutes les 50 ms, en limitant le rendu actif au message en cours et en mémoïsant les messages terminés",
+        "Répare le markdown partiel en fermant les blocs de code, le code en ligne, le gras et les liens incomplets, et attend la fermeture du bloc avant la coloration syntaxique",
+        "Maintient le défilement en bas avec un seuil de 80 pixels, défile instantanément pendant le flux et propose un bouton pour rejoindre le dernier message",
+        "Gère l'arrêt avec AbortController, conserve le texte partiel en cas d'arrêt ou d'erreur, ajoute un délai d'inactivité, empêche les flux simultanés et explique quand éviter le streaming pour du JSON structuré, des réponses courtes ou des sorties à vérifier"
       ]
     }
   ]

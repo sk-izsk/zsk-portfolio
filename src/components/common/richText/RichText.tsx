@@ -26,13 +26,13 @@ interface CodeBlockSegment {
 type Segment = TextSegment | CodeSegment | CodeBlockSegment
 
 const codeFencePattern = /```(?:[\w-]+)?\n?([\s\S]*?)```/g
-const inlineCodePattern = /`([^`]+)`/g
+const inlinePattern = /`([^`]+)`|\*\*([^*\n]+)\*\*/g
 
 const renderInline = (text: string, keyPrefix: string) => {
   const nodes: React.ReactNode[] = []
   let lastIndex = 0
 
-  for (const match of text.matchAll(inlineCodePattern)) {
+  for (const match of text.matchAll(inlinePattern)) {
     const matchIndex = match.index ?? 0
     const before = text.slice(lastIndex, matchIndex)
 
@@ -41,9 +41,13 @@ const renderInline = (text: string, keyPrefix: string) => {
     }
 
     nodes.push(
-      <code key={`${keyPrefix}-code-${matchIndex}`} className={styles.code}>
-        {match[1]}
-      </code>,
+      match[1] !== undefined ? (
+        <code key={`${keyPrefix}-code-${matchIndex}`} className={styles.code}>
+          {match[1]}
+        </code>
+      ) : (
+        <strong key={`${keyPrefix}-strong-${matchIndex}`}>{match[2]}</strong>
+      ),
     )
 
     lastIndex = matchIndex + match[0].length
