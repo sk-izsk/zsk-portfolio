@@ -622,11 +622,11 @@
     },
     {
       "id": 17,
-      "url": "https://github.com/sk-izsk/z-bitwarden",
+      "url": "https://github.com/sk-izsk/z-alfred-workflow",
       "projectTypes": ["misc", "open-source"],
-      "category": "Alfred Workflow",
-      "tags": ["Open Source", "TypeScript", "Node.js", "Alfred 6", "Bitwarden CLI", "Bun"],
-      "publishDate": "2026-11-23"
+      "category": "macOS Productivity",
+      "tags": ["Alfred 6", "TypeScript", "Bun", "JavaScript for Automation", "GitHub Actions"],
+      "publishDate": "2026-11-30"
     }
   ],
   "blogBase": [
@@ -988,6 +988,25 @@
         "New Architecture"
       ],
       "publishDate": "2026-11-09"
+    },
+    {
+      "id": 20,
+      "url": "https://izsk.hashnode.dev/streaming-llm-responses-in-react-most-chat-uis-get-this-wrong",
+      "blogTypes": ["frontend", "backend", "architecture"],
+      "category": "AI Engineering",
+      "tags": [
+        "React",
+        "Next.js",
+        "LLMs",
+        "AI Engineering",
+        "Streaming",
+        "SSE",
+        "ReadableStream",
+        "AbortController",
+        "Markdown",
+        "Performance"
+      ],
+      "publishDate": "2026-11-30"
     }
   ],
   "experienceBase": [
