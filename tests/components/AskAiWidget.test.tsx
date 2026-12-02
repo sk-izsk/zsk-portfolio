@@ -9,13 +9,19 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@services/api', () => ({
   queryKeys: { askAiUsage: () => ['ask-ai-usage'] },
   askAiUsageApi: vi.fn(),
-  askAiHealthApi: vi.fn().mockResolvedValue(undefined),
-  askAiApi: vi.fn().mockResolvedValue({
-    answer: 'He has built several React applications.',
-    sources: [],
-    cached: false,
-    remaining: 2,
-    reset_in_seconds: 0,
+}))
+
+vi.mock('@services/askAiStream', () => ({
+  askAiStreamApi: vi.fn().mockImplementation(async function* () {
+    yield {
+      type: 'complete',
+      answer: 'He has built several React applications.',
+      sources: [],
+      blocked: false,
+      cached: false,
+      remaining: 2,
+      reset_in_seconds: 0,
+    }
   }),
 }))
 

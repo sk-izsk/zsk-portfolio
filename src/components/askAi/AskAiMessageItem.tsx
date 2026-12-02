@@ -15,14 +15,18 @@ const SHOW_MORE = 'Show more'
 
 interface AskAiMessageItemProps {
   item: ChatMessage
+  streaming?: boolean
 }
 
-export const AskAiMessageItem: React.FC<AskAiMessageItemProps> = ({ item }) => {
+export const AskAiMessageItem = React.memo(function AskAiMessageItem({
+  item,
+  streaming = false,
+}: AskAiMessageItemProps) {
   const { t } = useTranslation()
   const isUser = item.role === 'user'
   const providerLabel = isUser ? null : formatAskAiProvider(item.provider, item.cached)
   const [expanded, setExpanded] = useState(false)
-  const isCollapsible = item.text.length > COLLAPSE_AFTER
+  const isCollapsible = !streaming && item.text.length > COLLAPSE_AFTER
   const showPlainPreview = isUser && isCollapsible && !expanded
   const visibleText =
     isCollapsible && !expanded ? `${item.text.slice(0, COLLAPSE_AFTER).trim()}...` : item.text
@@ -38,13 +42,22 @@ export const AskAiMessageItem: React.FC<AskAiMessageItemProps> = ({ item }) => {
           {providerLabel ? <span className={styles.providerMeta}>{providerLabel}</span> : null}
           <CopyButton className={styles.copyButton} text={item.text} label={t('askAi.copy')} />
         </div>
-        <div className={cn('messageText', isUser ? 'userText' : 'assistantText')}>
+        <div
+          className={cn('messageText', isUser ? 'userText' : 'assistantText', {
+            streamingText: streaming,
+          })}
+        >
           {showPlainPreview ? (
             <span className={styles.plainMessagePreview}>{visibleText}</span>
           ) : (
-            <AskAiMarkdown>{visibleText}</AskAiMarkdown>
+            <AskAiMarkdown streaming={streaming || (isCollapsible && !expanded)}>
+              {visibleText}
+            </AskAiMarkdown>
           )}
         </div>
+        {!isUser && item.incomplete && !streaming ? (
+          <p className={styles.status}>{t('askAi.incomplete')}</p>
+        ) : null}
         {isCollapsible ? (
           <button
             className={styles.expandButton}
@@ -69,4 +82,4 @@ export const AskAiMessageItem: React.FC<AskAiMessageItemProps> = ({ item }) => {
       </div>
     </div>
   )
-}
+})

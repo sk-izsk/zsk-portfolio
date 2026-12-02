@@ -231,7 +231,7 @@ export const quoteApi = async (): Promise<QuoteItem[]> => {
   return response.map(normalizeQuote)
 }
 
-interface AskAiResponse {
+export interface AskAiResponse {
   answer: string
   sources: string[]
   blocked: boolean
@@ -241,17 +241,13 @@ interface AskAiResponse {
   provider?: string
 }
 
-const askAiBaseUrl = import.meta.env.DEV
-  ? import.meta.env.VITE_ASK_AI_API_URL || 'http://127.0.0.1:8000'
-  : '/api/ask-ai'
-
-export const askAiHealthApi = async (): Promise<void> => {
-  await ky
-    .get(`${askAiBaseUrl}/health`, {
-      timeout: 60000,
-    })
-    .json<{ status: string }>()
-}
+// Usage and streaming take the same direct path so both see the same visitor IP.
+export const askAiDirectBaseUrl = (
+  import.meta.env.VITE_ASK_AI_STREAM_URL ||
+  (import.meta.env.DEV
+    ? import.meta.env.VITE_ASK_AI_API_URL || 'http://127.0.0.1:8000'
+    : 'https://zsk-ai-resume-api.onrender.com')
+).replace(/\/$/, '')
 
 export interface AskAiUsage {
   remaining: number
@@ -259,22 +255,9 @@ export interface AskAiUsage {
   allowed: boolean
 }
 
-// Reads the visitor's remaining requests without using one. Allows for a cold start like the health check.
+// Reads the visitor's remaining requests without using one, allowing time for a cold start.
 export const askAiUsageApi = async (): Promise<AskAiUsage> =>
-  ky.get(`${askAiBaseUrl}/usage`, { timeout: 60000 }).json<AskAiUsage>()
-
-export const askAiApi = async (message: string): Promise<AskAiResponse> => {
-  const response = await ky.post(`${askAiBaseUrl}/chat`, {
-    json: { message },
-    timeout: 30000,
-  })
-  const payload = await response.json<AskAiResponse>()
-
-  return {
-    ...payload,
-    provider: response.headers.get('X-LLM-Provider') || undefined,
-  }
-}
+  ky.get(`${askAiDirectBaseUrl}/usage`, { timeout: 60000 }).json<AskAiUsage>()
 
 export const queryKeys = {
   portfolioData: (language: AppLanguage) => ['portfolio-data', language] as const,

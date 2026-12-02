@@ -10,6 +10,7 @@ export type ChatMessage =
       text: string
       sources: string[]
       cached: boolean
+      incomplete?: boolean
       provider?: string
     }
 

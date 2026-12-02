@@ -16,21 +16,6 @@ const spin = keyframes({
   to: { transform: 'rotate(360deg)' },
 })
 
-const floatLoader = keyframes({
-  '0%': {
-    transform: 'translate(-8px, 0) rotate(0deg)',
-  },
-  '35%': {
-    transform: 'translate(8px, -7px) rotate(130deg)',
-  },
-  '70%': {
-    transform: 'translate(5px, 7px) rotate(260deg)',
-  },
-  '100%': {
-    transform: 'translate(-8px, 0) rotate(360deg)',
-  },
-})
-
 export const shell = style({
   width: '100%',
   height: '100%',
@@ -140,56 +125,6 @@ export const chatPanel = style({
   borderRadius: '8px',
   background: vars.color.background[100],
   overflow: 'hidden',
-})
-
-export const healthOverlay = style({
-  position: 'absolute',
-  inset: 0,
-  zIndex: 2,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: '24px',
-  background: `color-mix(in srgb, ${vars.color.background[100]} 95%, transparent)`,
-  backdropFilter: 'blur(7px)',
-})
-
-export const healthBox = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '16px',
-  color: vars.color.text[900],
-  border: `1px solid color-mix(in srgb, ${vars.color.skin} 33%, transparent)`,
-  borderRadius: '16px',
-  background: vars.color.background[900],
-  padding: '18px 22px',
-  fontSize: '16px',
-  lineHeight: 1.45,
-  fontWeight: 800,
-  boxShadow: `0 18px 44px color-mix(in srgb, ${vars.color.skin} 13%, transparent)`,
-  '@media': {
-    '(max-width: 767px)': {
-      alignItems: 'flex-start',
-      fontSize: '15px',
-    },
-  },
-})
-
-export const healthIconTrack = style({
-  flex: '0 0 44px',
-  width: '44px',
-  height: '44px',
-  borderRadius: '999px',
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  background: `color-mix(in srgb, ${vars.color.skin} 9%, transparent)`,
-  color: vars.color.skin,
-})
-
-export const healthIcon = style({
-  color: vars.color.skin,
-  animation: `${floatLoader} 1.4s ease-in-out infinite`,
 })
 
 export const messages = style({
@@ -716,5 +651,20 @@ export const status = style({
     '&:empty': {
       padding: 0,
     },
+  },
+})
+
+const caretBlink = keyframes({ to: { opacity: 0 } })
+
+export const streamingText = style({
+  '::after': {
+    content: '""',
+    display: 'inline-block',
+    width: '0.5ch',
+    height: '1em',
+    marginLeft: '2px',
+    background: 'currentColor',
+    verticalAlign: 'text-bottom',
+    animation: `${caretBlink} 1s steps(2, start) infinite`,
   },
 })

@@ -2,7 +2,7 @@ import type { AskAiSubmitHandler } from '@app-types/askAi'
 import { AskAiComposerTextarea } from '@components/askAi/AskAiComposerTextarea'
 import * as styles from '@components/askAi/askAi.css'
 import { useTranslation } from '@localization/localize'
-import { Loader2, Send } from 'lucide-react'
+import { Send, Square } from 'lucide-react'
 import React from 'react'
 
 interface AskAiComposerProps {
@@ -11,6 +11,7 @@ interface AskAiComposerProps {
   disabled: boolean
   onMessageChange: (value: string) => void
   onSubmit: AskAiSubmitHandler
+  onCancel: () => void
 }
 
 export const AskAiComposer: React.FC<AskAiComposerProps> = ({
@@ -19,6 +20,7 @@ export const AskAiComposer: React.FC<AskAiComposerProps> = ({
   disabled,
   onMessageChange,
   onSubmit,
+  onCancel,
 }) => {
   const { t } = useTranslation()
   const submitCurrentMessage = () => {
@@ -46,11 +48,12 @@ export const AskAiComposer: React.FC<AskAiComposerProps> = ({
       />
       <button
         className={styles.sendButton}
-        type="submit"
-        disabled={disabled || isSending || !message.trim()}
-        aria-label={t('askAi.send')}
+        type={isSending ? 'button' : 'submit'}
+        onClick={isSending ? onCancel : undefined}
+        disabled={!isSending && (disabled || !message.trim())}
+        aria-label={t(isSending ? 'askAi.stop' : 'askAi.send')}
       >
-        {isSending ? <Loader2 size={19} aria-hidden /> : <Send size={19} aria-hidden />}
+        {isSending ? <Square size={19} aria-hidden /> : <Send size={19} aria-hidden />}
       </button>
     </form>
   )

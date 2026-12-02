@@ -1,98 +1,162 @@
 import type { ChatMessage } from '@app-types/askAi'
-import { askAiApi, askAiHealthApi, queryKeys, type AskAiUsage } from '@services/api'
+import { queryKeys, type AskAiUsage } from '@services/api'
+import { askAiStreamApi } from '@services/askAiStream'
 import { useQueryClient } from '@tanstack/react-query'
-import {
-  formatResetTime,
-  HEALTH_OVERLAY_DELAY_MS,
-  readAskAiError,
-  toAskAiMessageId,
-} from '@utils/askAi'
-import { useState } from 'react'
+import { formatResetTime, readAskAiError, toAskAiMessageId } from '@utils/askAi'
+import { useEffect, useRef, useState } from 'react'
 
 interface AskAiChatCopy {
   error: string
   offline: string
   rateLimited: string
+  connecting: string
+  stopped: string
+  timeout: string
+  complete: string
   resetLabel: (time: string) => string
-}
-
-const checkHealthWithDelayedOverlay = async (setVisible: (value: boolean) => void) => {
-  const timer = window.setTimeout(() => setVisible(true), HEALTH_OVERLAY_DELAY_MS)
-
-  try {
-    await askAiHealthApi()
-  } finally {
-    window.clearTimeout(timer)
-    setVisible(false)
-  }
 }
 
 export const useAskAiChat = (copy: AskAiChatCopy) => {
   const [message, setMessage] = useState('')
   const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [activeMessage, setActiveMessage] = useState<ChatMessage | null>(null)
   const [isSending, setIsSending] = useState(false)
-  const [isCheckingHealth, setIsCheckingHealth] = useState(false)
+  const [status, setStatus] = useState('')
+  const [retryPrompt, setRetryPrompt] = useState<string | null>(null)
+  const requestRef = useRef<AbortController | null>(null)
   const queryClient = useQueryClient()
-  // The remaining count lives in the usage query's cache, so the panel shows it after a reload too.
+
+  useEffect(
+    () => () => {
+      requestRef.current?.abort()
+      requestRef.current = null
+    },
+    [],
+  )
+
   const saveUsage = (remaining: number, resetInSeconds: number) =>
     queryClient.setQueryData<AskAiUsage>(queryKeys.askAiUsage(), {
       remaining,
       reset_in_seconds: resetInSeconds,
       allowed: remaining > 0,
     })
-  const [status, setStatus] = useState('')
 
-  const submitMessage = async (rawMessage: string) => {
+  const send = async (rawMessage: string, retry = false) => {
     const text = rawMessage.trim()
-    if (!text || isSending) {
+    // A ref closes the double-submit gap before React commits the loading state.
+    if (!text || requestRef.current) {
       return
     }
-
-    setMessage('')
-    setStatus('')
-    setIsSending(true)
-
-    setMessages((current) => [...current, { id: toAskAiMessageId(), role: 'user', text }])
-
-    try {
-      await checkHealthWithDelayedOverlay(setIsCheckingHealth)
-      const response = await askAiApi(text)
-      saveUsage(response.remaining, response.reset_in_seconds)
-      setMessages((current) => [
-        ...current,
-        {
-          id: toAskAiMessageId(),
-          role: 'assistant',
-          text: response.answer,
-          sources: response.sources,
-          cached: response.cached,
-          provider: response.provider,
-        },
-      ])
-    } catch (requestError) {
-      const askAiError = readAskAiError(requestError, copy.error, copy.rateLimited, copy.offline)
-
-      if (typeof askAiError.remaining === 'number') {
-        saveUsage(askAiError.remaining, askAiError.resetInSeconds ?? 0)
+    const controller = new AbortController()
+    requestRef.current = controller
+    const current = () => requestRef.current === controller
+    const id = toAskAiMessageId()
+    let buffer = ''
+    let flushed = ''
+    let finished = false
+    let sawText = false
+    const partial = (): ChatMessage => ({
+      id,
+      role: 'assistant',
+      text: buffer,
+      sources: [],
+      cached: false,
+      incomplete: true,
+    })
+    const flush = () => {
+      if (current() && buffer && buffer !== flushed) {
+        flushed = buffer
+        setActiveMessage(partial())
       }
-
-      setStatus(
-        askAiError.resetInSeconds
-          ? `${askAiError.message} ${copy.resetLabel(formatResetTime(askAiError.resetInSeconds))}.`
-          : askAiError.message,
-      )
+    }
+    setMessage('')
+    setStatus(copy.connecting)
+    setRetryPrompt(null)
+    setIsSending(true)
+    setActiveMessage(null)
+    if (!retry) {
+      setMessages((items) => [...items, { id: toAskAiMessageId(), role: 'user', text }])
+    }
+    const timer = setInterval(flush, 50)
+    try {
+      for await (const event of askAiStreamApi(text, controller.signal)) {
+        if (!current()) {
+          return
+        }
+        if (event.type === 'delta') {
+          buffer += event.text
+          if (!sawText) {
+            sawText = true
+            setStatus('')
+          }
+        } else if (event.type === 'complete') {
+          finished = true
+          saveUsage(event.remaining, event.reset_in_seconds)
+          setMessages((items) => [
+            ...items,
+            {
+              id,
+              role: 'assistant',
+              text: event.answer,
+              sources: event.sources,
+              cached: event.cached,
+              provider: event.provider,
+            },
+          ])
+          setStatus(copy.complete)
+        } else if (event.type === 'error') {
+          saveUsage(event.remaining, event.reset_in_seconds)
+          throw new Error(event.code)
+        }
+      }
+      if (!finished) {
+        throw new Error('Stream ended without completion')
+      }
+    } catch (error) {
+      if (!current()) {
+        return
+      }
+      if (buffer) {
+        setMessages((items) => [...items, partial()])
+      }
+      setRetryPrompt(text)
+      if (controller.signal.aborted) {
+        setStatus(copy.stopped)
+      } else if (error instanceof DOMException && error.name === 'TimeoutError') {
+        setStatus(copy.timeout)
+      } else {
+        const detail = readAskAiError(error, copy.error, copy.rateLimited, copy.offline)
+        if (typeof detail.remaining === 'number') {
+          saveUsage(detail.remaining, detail.resetInSeconds ?? 0)
+        }
+        setStatus(
+          detail.resetInSeconds
+            ? `${detail.message} ${copy.resetLabel(formatResetTime(detail.resetInSeconds))}.`
+            : detail.message,
+        )
+      }
+      // Disconnects can prevent delivery of the server's settled usage event.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.askAiUsage() })
     } finally {
-      setIsSending(false)
+      clearInterval(timer)
+      if (current()) {
+        setActiveMessage(null)
+        setIsSending(false)
+        requestRef.current = null
+      }
     }
   }
 
   return {
     message,
     messages,
+    activeMessage,
     isSending,
-    isCheckingHealth,
     status,
+    retryPrompt,
     setMessage,
-    submitMessage,
+    submitMessage: (text: string) => send(text),
+    retry: () => (retryPrompt ? send(retryPrompt, true) : Promise.resolve()),
+    cancel: () => requestRef.current?.abort(),
   }
 }
