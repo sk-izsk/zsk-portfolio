@@ -26,6 +26,10 @@ export const AskAiContent: React.FC<AskAiContentProps> = ({ onClose }) => {
   const resetInSeconds = usage.data?.reset_in_seconds ?? 0
   const chat = useAskAiChat({
     error: t('askAi.error'),
+    connecting: t('askAi.connecting'),
+    stopped: t('askAi.stopped'),
+    timeout: t('askAi.timeout'),
+    complete: t('askAi.complete'),
     offline: t('askAi.offline'),
     rateLimited: t('askAi.rateLimited'),
     resetLabel: (time) => t('askAi.resetsIn', { time }),
@@ -35,6 +39,7 @@ export const AskAiContent: React.FC<AskAiContentProps> = ({ onClose }) => {
     <div className={styles.shell}>
       <AskAiHero
         remaining={usage.data?.remaining}
+        rateLimitEnabled={usage.data?.rate_limit_enabled}
         resetInSeconds={resetInSeconds}
         isLoading={usage.isLoading}
       >
@@ -53,7 +58,10 @@ export const AskAiContent: React.FC<AskAiContentProps> = ({ onClose }) => {
         messages={chat.messages}
         status={chat.status}
         isSending={chat.isSending}
-        isCheckingHealth={chat.isCheckingHealth}
+        activeMessage={chat.activeMessage}
+        canRetry={chat.retryPrompt !== null}
+        onRetry={chat.retry}
+        onCancel={chat.cancel}
         isCheckingUsage={usage.isLoading}
         isLimitReached={usage.data?.allowed === false}
         resetInSeconds={resetInSeconds}

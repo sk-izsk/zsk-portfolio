@@ -102,3 +102,26 @@ bun start
 ```
 
 _Code metrics formulated logically by Shaikh Zeeshan Murshed._
+
+## Ask AI streaming
+
+Deploy the backend `/chat/stream` endpoint before deploying this frontend. Production
+streaming and usage requests go directly to `https://zsk-ai-resume-api.onrender.com`,
+because the existing Netlify rewrite buffers SSE. Override this base URL with
+`VITE_ASK_AI_STREAM_URL`. Local development sends same-origin requests to
+`/api/ask-ai`; Vite proxies them to `VITE_ASK_AI_STREAM_URL`,
+`VITE_ASK_AI_API_URL`, or `http://127.0.0.1:8000`. This works with HTTP or HTTPS
+Portless origins without browser CORS overrides. Run the backend on port 8000,
+then `bun start` and open the URL printed by Portless. The header shows Unlimited
+when the backend reports `rate_limit_enabled: false`, and Usage unavailable if
+the usage check fails.
+
+Configure the backend `ALLOWED_ORIGINS` for the frontend origin. Keep model keys on
+the backend. Stop preserves partial output; retry resends the original question
+without duplicating its user message. Completed messages retain sources and cache
+metadata. The frontend uses only the streaming `/chat/stream` endpoint.
+
+Streaming improves time to first visible text; it does not reduce the tokens needed
+for a completed answer. Cached suggestions can appear instantly, so use a newly
+worded question to observe incremental output. Stop can save remaining generation
+when the cancellation reaches the provider.

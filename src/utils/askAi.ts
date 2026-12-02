@@ -7,8 +7,6 @@ interface AskAiErrorDetail {
   reset_in_seconds?: number
 }
 
-export const HEALTH_OVERLAY_DELAY_MS = 1200
-
 export const toAskAiMessageId = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`
 
 export const formatResetTime = (seconds: number) => {

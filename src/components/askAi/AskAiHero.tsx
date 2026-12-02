@@ -7,12 +7,14 @@ import React from 'react'
 
 interface AskAiHeroProps extends PropsWithChildren {
   remaining: number | undefined
+  rateLimitEnabled?: boolean
   resetInSeconds: number
   isLoading: boolean
 }
 
 export const AskAiHero: React.FC<AskAiHeroProps> = ({
   remaining,
+  rateLimitEnabled,
   resetInSeconds,
   isLoading,
   children,
@@ -26,19 +28,27 @@ export const AskAiHero: React.FC<AskAiHeroProps> = ({
         {t('askAi.heroEyebrow')}
       </span>
       <span className={styles.meter} aria-live="polite">
-        {t('askAi.remaining')}
-        <strong className={styles.meterValue}>
-          {isLoading ? (
-            <Loader2
-              className={styles.meterSpinner}
-              size={13}
-              aria-label={t('askAi.checkingUsage')}
-            />
-          ) : (
-            (remaining ?? '–')
-          )}
-        </strong>
-        {remaining === 0 && resetInSeconds > 0 ? (
+        {rateLimitEnabled === false ? (
+          t('askAi.unlimited')
+        ) : remaining === undefined && !isLoading ? (
+          t('askAi.usageUnavailable')
+        ) : (
+          <>
+            {t('askAi.remaining')}
+            <strong className={styles.meterValue}>
+              {isLoading ? (
+                <Loader2
+                  className={styles.meterSpinner}
+                  size={13}
+                  aria-label={t('askAi.checkingUsage')}
+                />
+              ) : (
+                remaining
+              )}
+            </strong>
+          </>
+        )}
+        {rateLimitEnabled !== false && remaining === 0 && resetInSeconds > 0 ? (
           <span className={styles.meterReset}>
             · {t('askAi.resetsIn', { time: formatResetTime(resetInSeconds) })}
           </span>

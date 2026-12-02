@@ -7,7 +7,7 @@ const copy = ['Something went wrong', 'Hourly limit reached', 'You look offline'
 // Real ky requests against a fake fetch, so the test breaks if ky changes how errors carry their body.
 const failWith = async (fetch: typeof globalThis.fetch) => {
   try {
-    await ky.post('https://api.test/chat', { fetch, retry: 0, json: { message: 'hi' } })
+    await ky.post('https://api.test/chat/stream', { fetch, retry: 0, json: { message: 'hi' } })
   } catch (error) {
     return readAskAiError(error, ...copy)
   }
