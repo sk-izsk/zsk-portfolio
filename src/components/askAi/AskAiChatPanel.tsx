@@ -7,6 +7,7 @@ import { AskAiTypingMessage } from '@components/askAi/AskAiTypingMessage'
 import * as styles from '@components/askAi/askAi.css'
 import { useTranslation } from '@localization/localize'
 import { formatResetTime, getAskAiSuggestions } from '@utils/askAi'
+import { RotateCcw } from 'lucide-react'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 
 interface AskAiChatPanelProps {
@@ -73,11 +74,16 @@ export const AskAiChatPanel: React.FC<AskAiChatPanelProps> = ({
     }
   }
 
+  const submitMessage: AskAiSubmitHandler = (text) => {
+    jumpToLatest()
+    return onSubmit(text)
+  }
+
   return (
     <div className={styles.chatPanel}>
       <div ref={containerRef} onScroll={onScroll} className={styles.messages} aria-busy={isSending}>
         {messages.length === 0 ? (
-          <AskAiEmptyState prompts={prompts} disabled={isLimitReached} onSubmit={onSubmit} />
+          <AskAiEmptyState prompts={prompts} disabled={isLimitReached} onSubmit={submitMessage} />
         ) : (
           <>
             {messages.map((item) => (
@@ -85,11 +91,30 @@ export const AskAiChatPanel: React.FC<AskAiChatPanelProps> = ({
             ))}
             {activeMessage ? <AskAiMessageItem item={activeMessage} streaming /> : null}
             {isSending && !activeMessage ? <AskAiTypingMessage /> : null}
+            {canRetry && !isSending ? (
+              <div className={styles.retryNotice}>
+                <p className={styles.retryMessage} role="status">
+                  {status}
+                </p>
+                <button
+                  type="button"
+                  className={styles.retryButton}
+                  disabled={isLimitReached}
+                  onClick={() => {
+                    jumpToLatest()
+                    void onRetry()
+                  }}
+                >
+                  <RotateCcw size={14} aria-hidden />
+                  {t('askAi.retry')}
+                </button>
+              </div>
+            ) : null}
             {activeSuggestions.length ? (
               <AskAiSuggestionCards
                 prompts={activeSuggestions}
                 disabled={isLimitReached}
-                onSubmit={onSubmit}
+                onSubmit={submitMessage}
               />
             ) : null}
           </>
@@ -101,22 +126,12 @@ export const AskAiChatPanel: React.FC<AskAiChatPanelProps> = ({
           {t('askAi.jumpToLatest')}
         </button>
       ) : null}
-      {canRetry && !isSending ? (
-        <button
-          type="button"
-          className={styles.expandButton}
-          disabled={isLimitReached}
-          onClick={() => void onRetry()}
-        >
-          {t('askAi.retry')}
-        </button>
-      ) : null}
       <AskAiComposer
         message={message}
         isSending={isSending}
         disabled={isLimitReached}
         onMessageChange={onMessageChange}
-        onSubmit={onSubmit}
+        onSubmit={submitMessage}
         onCancel={onCancel}
       />
       {isLimitReached ? (
@@ -128,7 +143,9 @@ export const AskAiChatPanel: React.FC<AskAiChatPanelProps> = ({
         </p>
       ) : (
         <div className={styles.status} role="status">
-          {status || (isCheckingUsage ? t('askAi.checkingUsage') : '')}
+          {canRetry && !isSending
+            ? ''
+            : status || (isCheckingUsage ? t('askAi.checkingUsage') : '')}
         </div>
       )}
     </div>

@@ -21,6 +21,8 @@ export const askAiFr = {
   userName: 'Vous',
   emptyTitle: 'Commencez par une question',
   emptyBody: 'Essayez un exemple ci-dessous ou posez une question sur mon profil technique.',
+  unlimited: 'Illimité',
+  usageUnavailable: 'Quota indisponible',
   remaining: 'Requetes restantes',
   resetsIn: 'Reinitialisation dans {{time}}',
   localMode: 'Le mode local peut etre illimite',

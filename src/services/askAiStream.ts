@@ -5,7 +5,13 @@ export type AskAiStreamEvent =
   | { type: 'start' }
   | { type: 'delta'; text: string }
   | ({ type: 'complete' } & AskAiResponse)
-  | { type: 'error'; code: string; remaining: number; reset_in_seconds: number }
+  | {
+      type: 'error'
+      code: string
+      remaining: number
+      reset_in_seconds: number
+      rate_limit_enabled?: boolean
+    }
 
 const parseEvent = (data: string): AskAiStreamEvent => {
   const value: unknown = JSON.parse(data)
@@ -19,6 +25,9 @@ const parseEvent = (data: string): AskAiStreamEvent => {
     return { type: 'delta', text: value.text }
   }
   const record = value as Record<string, unknown>
+  if (record.rate_limit_enabled !== undefined && typeof record.rate_limit_enabled !== 'boolean') {
+    throw new Error('Invalid stream limit mode')
+  }
   if (
     typeof record.remaining !== 'number' ||
     !Number.isFinite(record.remaining) ||
@@ -33,6 +42,7 @@ const parseEvent = (data: string): AskAiStreamEvent => {
       code: record.code,
       remaining: record.remaining,
       reset_in_seconds: record.reset_in_seconds,
+      rate_limit_enabled: record.rate_limit_enabled,
     }
   }
   if (

@@ -21,6 +21,8 @@ export const askAiEn = {
   userName: 'You',
   emptyTitle: 'Start with a question',
   emptyBody: 'Try one of the prompts below or ask directly about my technical background.',
+  unlimited: 'Unlimited',
+  usageUnavailable: 'Usage unavailable',
   remaining: 'Requests left',
   resetsIn: 'Resets in {{time}}',
   localMode: 'Local dev may be unlimited',

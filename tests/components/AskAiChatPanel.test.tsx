@@ -57,6 +57,43 @@ describe('streaming panel', () => {
     expect(scroller.scrollTop).toBe(2400)
   })
 
+  it('follows a new question even if the visitor was reading earlier messages', () => {
+    const { container, rerender } = render(
+      <AskAiChatPanel {...props} isSending={false} message="Next question" />,
+      {
+        wrapper: AllProviders,
+      },
+    )
+    const scroller = container.querySelector('[aria-busy]') as HTMLDivElement
+    Object.defineProperties(scroller, {
+      scrollHeight: { value: 2000 },
+      clientHeight: { value: 300 },
+    })
+    scroller.scrollTop = 200
+    fireEvent.scroll(scroller)
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    rerender(<AskAiChatPanel {...props} isSending />)
+    expect(scroller.scrollTop).toBe(2000)
+    expect(screen.queryByRole('button', { name: 'Jump to latest' })).not.toBeInTheDocument()
+  })
+
+  it('keeps Retry and the failure message inside the conversation', () => {
+    const { container } = render(
+      <AskAiChatPanel
+        {...props}
+        isSending={false}
+        activeMessage={null}
+        canRetry
+        status="Connection failed"
+      />,
+      { wrapper: AllProviders },
+    )
+    const scroller = container.querySelector('[aria-busy]') as HTMLDivElement
+    expect(scroller).toContainElement(screen.getByRole('button', { name: 'Retry' }))
+    expect(scroller).toContainElement(screen.getByText('Connection failed'))
+    expect(screen.getAllByText('Connection failed')).toHaveLength(1)
+  })
+
   it('keeps Stop available even if the visitor has reached their limit', () => {
     render(<AskAiChatPanel {...props} isLimitReached />, { wrapper: AllProviders })
     const stop = screen.getByRole('button', { name: 'Stop' })

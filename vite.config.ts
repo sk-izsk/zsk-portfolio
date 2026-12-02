@@ -4,11 +4,12 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { exec } from 'node:child_process'
 import path from 'node:path'
 import { getRandomQuoteBatch } from './server/random-quote.js'
-import type { ViteDevServer } from 'vite'
+import { loadEnv, type ViteDevServer } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
 const rootDir = import.meta.dirname
+const localApiEnv = loadEnv('development', rootDir, 'VITE_ASK_AI_')
 
 const openUrl = (url: string) => {
   const quotedUrl = JSON.stringify(url)
@@ -95,6 +96,16 @@ export default defineConfig({
   },
   server: {
     port: 2222,
+    proxy: {
+      '/api/ask-ai': {
+        target:
+          localApiEnv.VITE_ASK_AI_STREAM_URL ||
+          localApiEnv.VITE_ASK_AI_API_URL ||
+          'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: (url) => url.replace(/^\/api\/ask-ai/, ''),
+      },
+    },
   },
   build: {
     rolldownOptions: {

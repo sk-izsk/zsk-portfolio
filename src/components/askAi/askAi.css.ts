@@ -135,6 +135,7 @@ export const messages = style({
   gap: '18px',
   padding: '22px',
   overflowY: 'auto',
+  overscrollBehaviorY: 'contain',
   '@media': {
     '(max-width: 767px)': {
       padding: '16px',
@@ -667,4 +668,38 @@ export const streamingText = style({
     verticalAlign: 'text-bottom',
     animation: `${caretBlink} 1s steps(2, start) infinite`,
   },
+})
+
+export const retryNotice = style({
+  display: 'flex',
+  alignItems: 'center',
+  flexWrap: 'wrap',
+  gap: '10px',
+  marginLeft: '40px',
+  padding: '12px',
+  borderRadius: '8px',
+  background: vars.color.background[900],
+  color: vars.color.text[700],
+})
+export const retryMessage = style({
+  margin: 0,
+  flex: '1 1 180px',
+  fontSize: '12px',
+  lineHeight: 1.6,
+})
+export const retryButton = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+  border: `1px solid ${vars.color.skin}`,
+  borderRadius: '6px',
+  padding: '6px 10px',
+  background: 'transparent',
+  color: vars.color.skin,
+  font: 'inherit',
+  fontSize: '12px',
+  fontWeight: 700,
+  cursor: 'pointer',
+  ':disabled': { opacity: 0.5, cursor: 'not-allowed' },
+  ':focus-visible': { outline: `2px solid ${vars.color.skin}`, outlineOffset: '2px' },
 })

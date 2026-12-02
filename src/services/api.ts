@@ -238,18 +238,20 @@ export interface AskAiResponse {
   remaining: number
   reset_in_seconds: number
   cached: boolean
+  rate_limit_enabled?: boolean
   provider?: string
 }
 
-// Usage and streaming take the same direct path so both see the same visitor IP.
-export const askAiDirectBaseUrl = (
-  import.meta.env.VITE_ASK_AI_STREAM_URL ||
-  (import.meta.env.DEV
-    ? import.meta.env.VITE_ASK_AI_API_URL || 'http://127.0.0.1:8000'
-    : 'https://zsk-ai-resume-api.onrender.com')
-).replace(/\/$/, '')
+// Vite streams through a same-origin dev proxy; production bypasses Netlify's buffering rewrite.
+export const askAiDirectBaseUrl = import.meta.env.DEV
+  ? '/api/ask-ai'
+  : (import.meta.env.VITE_ASK_AI_STREAM_URL || 'https://zsk-ai-resume-api.onrender.com').replace(
+      /\/$/,
+      '',
+    )
 
 export interface AskAiUsage {
+  rate_limit_enabled?: boolean
   remaining: number
   reset_in_seconds: number
   allowed: boolean

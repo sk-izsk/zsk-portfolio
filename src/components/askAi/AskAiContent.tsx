@@ -39,6 +39,7 @@ export const AskAiContent: React.FC<AskAiContentProps> = ({ onClose }) => {
     <div className={styles.shell}>
       <AskAiHero
         remaining={usage.data?.remaining}
+        rateLimitEnabled={usage.data?.rate_limit_enabled}
         resetInSeconds={resetInSeconds}
         isLoading={usage.isLoading}
       >

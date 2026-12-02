@@ -52,6 +52,24 @@ describe('streaming chat lifecycle', () => {
     expect(client.getQueryData(['ask-ai-usage'])).toMatchObject({ remaining: 2 })
   })
 
+  it('preserves unlimited mode from usage when a legacy completion has no limit flag', async () => {
+    vi.mocked(askAiStreamApi).mockImplementation(async function* () {
+      yield reply
+    })
+    const { result, client } = setup()
+    client.setQueryData(['ask-ai-usage'], {
+      remaining: 0,
+      reset_in_seconds: 0,
+      allowed: true,
+      rate_limit_enabled: false,
+    })
+    await act(() => result.current.submitMessage('React?'))
+    expect(client.getQueryData(['ask-ai-usage'])).toMatchObject({
+      allowed: true,
+      rate_limit_enabled: false,
+    })
+  })
+
   it('keeps partial text on Stop, and retries the original question without duplicating it', async () => {
     vi.mocked(askAiStreamApi)
       .mockImplementationOnce(async function* (_message, signal) {

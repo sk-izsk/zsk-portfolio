@@ -34,12 +34,13 @@ export const useAskAiChat = (copy: AskAiChatCopy) => {
     [],
   )
 
-  const saveUsage = (remaining: number, resetInSeconds: number) =>
-    queryClient.setQueryData<AskAiUsage>(queryKeys.askAiUsage(), {
+  const saveUsage = (remaining: number, resetInSeconds: number, enabled?: boolean) =>
+    queryClient.setQueryData<AskAiUsage>(queryKeys.askAiUsage(), (previous) => ({
       remaining,
       reset_in_seconds: resetInSeconds,
-      allowed: remaining > 0,
-    })
+      rate_limit_enabled: enabled ?? previous?.rate_limit_enabled,
+      allowed: (enabled ?? previous?.rate_limit_enabled) === false || remaining > 0,
+    }))
 
   const send = async (rawMessage: string, retry = false) => {
     const text = rawMessage.trim()
@@ -91,7 +92,7 @@ export const useAskAiChat = (copy: AskAiChatCopy) => {
           }
         } else if (event.type === 'complete') {
           finished = true
-          saveUsage(event.remaining, event.reset_in_seconds)
+          saveUsage(event.remaining, event.reset_in_seconds, event.rate_limit_enabled)
           setMessages((items) => [
             ...items,
             {
@@ -105,7 +106,7 @@ export const useAskAiChat = (copy: AskAiChatCopy) => {
           ])
           setStatus(copy.complete)
         } else if (event.type === 'error') {
-          saveUsage(event.remaining, event.reset_in_seconds)
+          saveUsage(event.remaining, event.reset_in_seconds, event.rate_limit_enabled)
           throw new Error(event.code)
         }
       }
