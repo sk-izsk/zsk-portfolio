@@ -119,7 +119,7 @@ the usage check fails.
 Configure the backend `ALLOWED_ORIGINS` for the frontend origin. Keep model keys on
 the backend. Stop preserves partial output; retry resends the original question
 without duplicating its user message. Completed messages retain sources and cache
-metadata. The old JSON `/chat` route remains available on the backend.
+metadata. The frontend uses only the streaming `/chat/stream` endpoint.
 
 Streaming improves time to first visible text; it does not reduce the tokens needed
 for a completed answer. Cached suggestions can appear instantly, so use a newly

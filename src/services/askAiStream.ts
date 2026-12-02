@@ -1,10 +1,21 @@
-import { askAiDirectBaseUrl, type AskAiResponse } from '@services/api'
+import { askAiDirectBaseUrl } from '@services/api'
 import ky from 'ky'
+
+interface AskAiCompletion {
+  answer: string
+  sources: string[]
+  blocked: boolean
+  remaining: number
+  reset_in_seconds: number
+  cached: boolean
+  rate_limit_enabled?: boolean
+  provider?: string
+}
 
 export type AskAiStreamEvent =
   | { type: 'start' }
   | { type: 'delta'; text: string }
-  | ({ type: 'complete' } & AskAiResponse)
+  | ({ type: 'complete' } & AskAiCompletion)
   | {
       type: 'error'
       code: string

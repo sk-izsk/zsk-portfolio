@@ -231,17 +231,6 @@ export const quoteApi = async (): Promise<QuoteItem[]> => {
   return response.map(normalizeQuote)
 }
 
-export interface AskAiResponse {
-  answer: string
-  sources: string[]
-  blocked: boolean
-  remaining: number
-  reset_in_seconds: number
-  cached: boolean
-  rate_limit_enabled?: boolean
-  provider?: string
-}
-
 // Vite streams through a same-origin dev proxy; production bypasses Netlify's buffering rewrite.
 export const askAiDirectBaseUrl = import.meta.env.DEV
   ? '/api/ask-ai'
