@@ -7,21 +7,9 @@
       "city": "Montréal",
       "country": "Canada"
     },
-    "languages": [
-      "English",
-      "Bengali",
-      "Hindi"
-    ],
-    "preferredLocation": [
-      "USA (Remote)",
-      "Anywhere in Canada"
-    ],
-    "availability": [
-      "Full time",
-      "Remote",
-      "Hybrid",
-      "Onsite"
-    ],
+    "languages": ["English", "Bengali", "Hindi"],
+    "preferredLocation": ["USA (Remote)", "Anywhere in Canada"],
+    "availability": ["Full time", "Remote", "Hybrid", "Onsite"],
     "resume": "/Zeeshan-Resume.pdf"
   },
   "summary": {
@@ -389,11 +377,7 @@
         "SSO (OAuth, OIDC, SAML)",
         "Stripe"
       ],
-      "languages": [
-        "JavaScript",
-        "TypeScript",
-        "Python"
-      ],
+      "languages": ["JavaScript", "TypeScript", "Python"],
       "tools": [
         "Git",
         "Yarn/NPM",
@@ -442,12 +426,7 @@
         "Bun Test",
         "jest-axe"
       ],
-      "learning": [
-        "SASS",
-        "Firebase",
-        "GraphQL",
-        "WebGL"
-      ],
+      "learning": ["SASS", "Firebase", "GraphQL", "WebGL"],
       "support": [
         "Remote desktop support",
         "Phone support",
@@ -486,7 +465,7 @@
         "Shipped a React 19, TypeScript, and Vite chat frontend with cold-start handling, typing indicators, source dropdowns, auto-growing input, keyboard shortcuts, and backend error surfacing.",
         "Continued backend and AI engineering practice across Express 5, FastAPI, Socket.IO real-time flows, PostgreSQL, auth patterns, deployment debugging, and LLM integration.",
         "Maintain an MIT-licensed monorepo of 41 independently released Alfred 6 workflows, with shared TypeScript tooling, native macOS integrations and GitHub Actions CI.",
-        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 20 posts so far."
+        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 21 posts so far."
       ]
     },
     {
@@ -1149,13 +1128,7 @@
       "url": "https://github.com/sk-izsk/z-alfred-workflow",
       "demo": "",
       "category": "macOS Productivity",
-      "tags": [
-        "Alfred 6",
-        "TypeScript",
-        "Bun",
-        "JavaScript for Automation",
-        "GitHub Actions"
-      ],
+      "tags": ["Alfred 6", "TypeScript", "Bun", "JavaScript for Automation", "GitHub Actions"],
       "publishDate": "2026-11-30",
       "excerpt": "An MIT-licensed collection of 41 Alfred 6 workflows for macOS system controls, developer tools and everyday services, built with TypeScript and Bun around shared native UI conventions and independent releases.",
       "description": "I built and maintain 41 independently released workflows for Alfred 6, bringing macOS controls, developer tools and everyday services into one keyboard-first experience. The MIT-licensed collection includes Bitwarden, GitHub, Notion, audio and display controls, and more.\n\nBuilt with TypeScript and Bun, the workflows share native UI components, navigation and Keychain helpers. GitHub Actions checks affected workflows and publishes each tool independently. I direct, review and test AI-assisted development with Claude Code and Codex.",
@@ -1413,12 +1386,7 @@
       "title": "JavaScript Loops: Stop Using map() for Everything",
       "url": "https://izsk.hashnode.dev/javascript-loops-stop-using-map-for-everything",
       "category": "Frontend Architecture",
-      "tags": [
-        "JavaScript",
-        "Frontend",
-        "WebDevelopment",
-        "Programming"
-      ],
+      "tags": ["JavaScript", "Frontend", "WebDevelopment", "Programming"],
       "publishDate": "2026-07-19",
       "excerpt": "Most loop mistakes are not style choices. They're cases where the code is saying one thing and doing another.",
       "description": "A practical guide to choosing the right JavaScript loop based on intent, control flow, return value, async behavior, and readability, with concrete reasons to use `for`, `while`, `for...of`, `forEach`, `map`, `filter`, `reduce`, `find`, `some`, `every`, and `flatMap`.",
@@ -1731,6 +1699,33 @@
         "Repairs partial markdown by closing open code fences, inline code, bold, and dangling links, and delays highlighting until a fence closes",
         "Keeps scroll pinned within an 80 pixel threshold, uses instant scrolling during streaming, and offers a jump to latest button",
         "Handles stop with AbortController, preserves partial text on stop and error, adds an idle timeout, prevents double streams, and explains when structured JSON, short answers, or outputs needing review should skip streaming"
+      ]
+    },
+    {
+      "title": "Stop Using OFFSET for Infinite Scroll",
+      "url": "https://izsk.hashnode.dev/stop-using-offset-for-infinite-scroll",
+      "category": "Full-Stack Performance",
+      "tags": [
+        "PostgreSQL",
+        "Node.js",
+        "React",
+        "Pagination",
+        "Infinite Scroll",
+        "Keyset Pagination",
+        "TanStack Query",
+        "Zod",
+        "Performance"
+      ],
+      "publishDate": "2026-12-14",
+      "excerpt": "An infinite feed asks what comes next. OFFSET can duplicate or skip rows mid-scroll before query performance even becomes a problem.",
+      "description": "Post 10 in the series builds on the virtualization article by explaining how to fetch the data behind a long list. It treats OFFSET pagination as a correctness problem first and a performance problem second, then builds a cursor-based feed from PostgreSQL through a Node API to React. It covers query plans, cursor validation, bounded client caches, ordering edge cases, and when numbered pages make OFFSET the better fit.",
+      "highlights": [
+        "Explains offset drift: inserts and deletes between requests can duplicate or skip rows as users scroll",
+        "Reads EXPLAIN ANALYZE at depth, where OFFSET scans 500,020 index rows to return 20, and shows why an expanded OR predicate can remain a slow Filter",
+        "Uses a (created_at, id) row comparison with a matching composite index for keyset pagination",
+        "Builds opaque cursors validated with Zod and fetches limit + 1 rows to determine whether another page exists",
+        "Connects the Node API to useInfiniteQuery with maxPages and bidirectional cursors",
+        "Covers JavaScript Date truncating microseconds, nullable sort keys, mixed sort directions, and when numbered pages justify OFFSET"
       ]
     }
   ],

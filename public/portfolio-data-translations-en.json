@@ -113,7 +113,7 @@
         "Shipped a React 19, TypeScript, and Vite chat frontend with cold-start handling, typing indicators, source dropdowns, auto-growing input, keyboard shortcuts, and backend error surfacing.",
         "Continued backend and AI engineering practice across Express 5, FastAPI, Socket.IO real-time flows, PostgreSQL, auth patterns, deployment debugging, and LLM integration.",
         "Maintain an MIT-licensed monorepo of 41 independently released Alfred 6 workflows, with shared TypeScript tooling, native macOS integrations and GitHub Actions CI.",
-        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 20 posts so far."
+        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 21 posts so far."
       ]
     },
     {
@@ -746,6 +746,20 @@
         "Repairs partial markdown by closing open code fences, inline code, bold, and dangling links, and delays highlighting until a fence closes",
         "Keeps scroll pinned within an 80 pixel threshold, uses instant scrolling during streaming, and offers a jump to latest button",
         "Handles stop with AbortController, preserves partial text on stop and error, adds an idle timeout, prevents double streams, and explains when structured JSON, short answers, or outputs needing review should skip streaming"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Stop Using OFFSET for Infinite Scroll",
+      "excerpt": "An infinite feed asks what comes next. OFFSET can duplicate or skip rows mid-scroll before query performance even becomes a problem.",
+      "shortDescription": "Post 10 in the series builds on the virtualization article by explaining how to fetch the data behind a long list. It treats OFFSET pagination as a correctness problem first and a performance problem second, then builds a cursor-based feed from PostgreSQL through a Node API to React. It covers query plans, cursor validation, bounded client caches, ordering edge cases, and when numbered pages make OFFSET the better fit.",
+      "highlights": [
+        "Explains offset drift: inserts and deletes between requests can duplicate or skip rows as users scroll",
+        "Reads EXPLAIN ANALYZE at depth, where OFFSET scans 500,020 index rows to return 20, and shows why an expanded OR predicate can remain a slow Filter",
+        "Uses a (created_at, id) row comparison with a matching composite index for keyset pagination",
+        "Builds opaque cursors validated with Zod and fetches limit + 1 rows to determine whether another page exists",
+        "Connects the Node API to useInfiniteQuery with maxPages and bidirectional cursors",
+        "Covers JavaScript Date truncating microseconds, nullable sort keys, mixed sort directions, and when numbered pages justify OFFSET"
       ]
     }
   ]

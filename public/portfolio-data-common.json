@@ -1007,6 +1007,24 @@
         "Performance"
       ],
       "publishDate": "2026-11-30"
+    },
+    {
+      "id": 21,
+      "url": "https://izsk.hashnode.dev/stop-using-offset-for-infinite-scroll",
+      "blogTypes": ["frontend", "backend", "architecture"],
+      "category": "Full-Stack Performance",
+      "tags": [
+        "PostgreSQL",
+        "Node.js",
+        "React",
+        "Pagination",
+        "Infinite Scroll",
+        "Keyset Pagination",
+        "TanStack Query",
+        "Zod",
+        "Performance"
+      ],
+      "publishDate": "2026-12-14"
     }
   ],
   "experienceBase": [
