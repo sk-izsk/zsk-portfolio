@@ -113,7 +113,7 @@
         "A livré une interface de chat en React 19, TypeScript et Vite avec gestion du démarrage à froid, indicateur de saisie, liste déroulante des sources, champ qui s'agrandit, raccourcis clavier et affichage des erreurs du backend.",
         "Pratique continue du backend et de l'ingénierie IA avec Express 5, FastAPI, des flux temps réel Socket.IO, PostgreSQL, des modèles d'authentification, le débogage de déploiements et l'intégration de LLM.",
         "Développe et maintient un monorepo sous licence MIT de 41 workflows Alfred 6 publiés indépendamment, avec des outils TypeScript partagés, des intégrations natives macOS et une CI GitHub Actions.",
-        "Publie un blog technique sur izsk.hashnode.dev consacré aux patterns React avancés, à la performance, à l'architecture temps réel et à l'ingénierie IA, avec 20 articles à ce jour."
+        "Publie un blog technique sur izsk.hashnode.dev consacré aux patterns React avancés, à la performance, à l'architecture temps réel et à l'ingénierie IA, avec 21 articles à ce jour."
       ]
     },
     {
@@ -746,6 +746,20 @@
         "Répare le markdown partiel en fermant les blocs de code, le code en ligne, le gras et les liens incomplets, et attend la fermeture du bloc avant la coloration syntaxique",
         "Maintient le défilement en bas avec un seuil de 80 pixels, défile instantanément pendant le flux et propose un bouton pour rejoindre le dernier message",
         "Gère l'arrêt avec AbortController, conserve le texte partiel en cas d'arrêt ou d'erreur, ajoute un délai d'inactivité, empêche les flux simultanés et explique quand éviter le streaming pour du JSON structuré, des réponses courtes ou des sorties à vérifier"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Arrêtez d'utiliser OFFSET pour le défilement infini",
+      "excerpt": "Un feed infini demande ce qui vient ensuite. OFFSET peut dupliquer ou sauter des lignes pendant le défilement avant même que les performances deviennent un problème.",
+      "shortDescription": "Le dixième article de la série prolonge celui sur la virtualisation en expliquant comment récupérer les données derrière une longue liste. Il présente la pagination OFFSET comme un problème de justesse avant un problème de performance, puis construit un feed à curseurs de PostgreSQL à React en passant par une API Node. Il couvre les plans de requête, la validation des curseurs, les limites du cache client, les pièges du tri et les cas où des pages numérotées rendent OFFSET préférable.",
+      "highlights": [
+        "Explique la dérive des offsets : les insertions et suppressions entre deux requêtes peuvent dupliquer ou sauter des lignes pendant le défilement",
+        "Analyse EXPLAIN ANALYZE en profondeur, où OFFSET parcourt 500 020 entrées d'index pour renvoyer 20 lignes, et montre pourquoi un prédicat OR développé peut rester un Filter lent",
+        "Utilise une comparaison de lignes (created_at, id) avec un index composite adapté pour la pagination par clé",
+        "Construit des curseurs opaques validés avec Zod et récupère limit + 1 lignes pour détecter une page suivante",
+        "Relie l'API Node à useInfiniteQuery avec maxPages et des curseurs bidirectionnels",
+        "Couvre la troncature des microsecondes par JavaScript Date, les clés de tri nullables, les sens de tri mixtes et les cas où les pages numérotées justifient OFFSET"
       ]
     }
   ]
