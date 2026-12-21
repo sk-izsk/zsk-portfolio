@@ -113,7 +113,7 @@
         "Shipped a React 19, TypeScript, and Vite chat frontend with cold-start handling, typing indicators, source dropdowns, auto-growing input, keyboard shortcuts, and backend error surfacing.",
         "Continued backend and AI engineering practice across Express 5, FastAPI, Socket.IO real-time flows, PostgreSQL, auth patterns, deployment debugging, and LLM integration.",
         "Maintain an MIT-licensed monorepo of 41 independently released Alfred 6 workflows, with shared TypeScript tooling, native macOS integrations and GitHub Actions CI.",
-        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 21 posts so far."
+        "Publish a technical blog at izsk.hashnode.dev on advanced React patterns, performance, real-time architecture, and AI engineering, with 22 posts so far."
       ]
     },
     {
@@ -760,6 +760,21 @@
         "Builds opaque cursors validated with Zod and fetches limit + 1 rows to determine whether another page exists",
         "Connects the Node API to useInfiniteQuery with maxPages and bidirectional cursors",
         "Covers JavaScript Date truncating microseconds, nullable sort keys, mixed sort directions, and when numbered pages justify OFFSET"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Your MCP Server Should Not Be Able to Delete Anything",
+      "excerpt": "Enforce an AI agent's write permissions in server code and at the database. Prompts and tool descriptions cannot enforce them.",
+      "shortDescription": "Post 22 follows the articles on streaming LLM responses and RAG. It puts a thin MCP server in front of a separate agent API and shows how to limit write access at both layers. It also covers the risks that remain once deletion is blocked, including stale writes, overwrites, and generated content that fails validation.",
+      "highlights": [
+        "Explains why a raw SQL tool with a “never delete” description still exposes destructive operations",
+        "Defines narrow MCP tools with strict input schemas using the TypeScript SDK v2",
+        "Uses hashed, scoped agent tokens that expire and can be revoked",
+        "Omits delete routes from the agent API and withholds delete privileges from its database role",
+        "Uses version checks to reject stale writes and keeps revision history to recover overwritten content",
+        "Rejects invented timestamps and repeated sentences with server-side validation",
+        "Tests the advertised tool list through a real MCP client"
       ]
     }
   ]

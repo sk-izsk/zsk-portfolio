@@ -113,7 +113,7 @@
         "A livré une interface de chat en React 19, TypeScript et Vite avec gestion du démarrage à froid, indicateur de saisie, liste déroulante des sources, champ qui s'agrandit, raccourcis clavier et affichage des erreurs du backend.",
         "Pratique continue du backend et de l'ingénierie IA avec Express 5, FastAPI, des flux temps réel Socket.IO, PostgreSQL, des modèles d'authentification, le débogage de déploiements et l'intégration de LLM.",
         "Développe et maintient un monorepo sous licence MIT de 41 workflows Alfred 6 publiés indépendamment, avec des outils TypeScript partagés, des intégrations natives macOS et une CI GitHub Actions.",
-        "Publie un blog technique sur izsk.hashnode.dev consacré aux patterns React avancés, à la performance, à l'architecture temps réel et à l'ingénierie IA, avec 21 articles à ce jour."
+        "Publie un blog technique sur izsk.hashnode.dev consacré aux patterns React avancés, à la performance, à l'architecture temps réel et à l'ingénierie IA, avec 22 articles à ce jour."
       ]
     },
     {
@@ -760,6 +760,21 @@
         "Construit des curseurs opaques validés avec Zod et récupère limit + 1 lignes pour détecter une page suivante",
         "Relie l'API Node à useInfiniteQuery avec maxPages et des curseurs bidirectionnels",
         "Couvre la troncature des microsecondes par JavaScript Date, les clés de tri nullables, les sens de tri mixtes et les cas où les pages numérotées justifient OFFSET"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Votre serveur MCP ne devrait rien pouvoir supprimer",
+      "excerpt": "Faites appliquer les droits d'écriture d'un agent IA par le serveur et la base de données. Les prompts et les descriptions d'outils ne peuvent pas les faire respecter.",
+      "shortDescription": "Le 22e article fait suite à ceux sur la diffusion des réponses LLM et le RAG. Il place un serveur MCP léger devant une API dédiée aux agents et montre comment limiter les droits d'écriture à ces deux niveaux. Il examine aussi les risques qui subsistent après avoir bloqué la suppression, comme les mises à jour obsolètes, l'écrasement de données et le contenu généré qui échoue à la validation.",
+      "highlights": [
+        "Explique pourquoi un outil SQL brut dont la description interdit la suppression expose quand même des opérations destructrices",
+        "Définit des outils MCP ciblés aux schémas d'entrée stricts avec le SDK TypeScript v2",
+        "Utilise des jetons d'agent hachés, à portée limitée, qui expirent et peuvent être révoqués",
+        "Omet les routes de suppression de l'API dédiée aux agents et retire ce droit à son rôle dans la base de données",
+        "Vérifie les versions pour rejeter les mises à jour obsolètes et conserve un historique pour restaurer le contenu écrasé",
+        "Rejette les horodatages inventés et les phrases répétées grâce à une validation côté serveur",
+        "Vérifie la liste des outils annoncés avec un véritable client MCP"
       ]
     }
   ]
