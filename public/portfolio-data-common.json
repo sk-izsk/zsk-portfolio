@@ -1025,6 +1025,22 @@
         "Performance"
       ],
       "publishDate": "2026-12-14"
+    },
+    {
+      "id": 22,
+      "url": "https://izsk.hashnode.dev/your-mcp-server-should-not-be-able-to-delete-anything",
+      "blogTypes": ["backend", "architecture"],
+      "category": "AI Engineering",
+      "tags": [
+        "MCP",
+        "TypeScript",
+        "AI Agents",
+        "AI Engineering",
+        "Security",
+        "PostgreSQL",
+        "Testing"
+      ],
+      "publishDate": "2026-12-21"
     }
   ],
   "experienceBase": [
