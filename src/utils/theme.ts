@@ -198,7 +198,7 @@ const linen: FabricColours = {
 }
 
 // Every colour set, in the order the theme panel shows them. The first of each look is what new
-// visitors get, or its dark one when their device is set to dark.
+// visitors get.
 export const themes = {
   pink: createPaper(pink),
   marigold: createPaper({
