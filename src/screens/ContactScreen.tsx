@@ -1,33 +1,21 @@
-import React from 'react'
-import { Canedly } from '@components/canedly/Canedly'
-import { contactBookMeeting } from '@components/contact/contact.css'
-import { ContactFormSection } from '@components/contact/ContactFormSection'
-import { ContactSocialsSection } from '@components/contact/ContactSocialsSection'
+import { ContactForm } from '@components/contact/ContactForm'
+import { ContactLinks } from '@components/contact/ContactLinks'
 import { Screen } from '@components/Screen'
-import { useAnalytics } from '@hooks/useAnalytics'
 import { useTranslation } from '@localization/localize'
-import { usePortfolioError, usePortfolioLoading } from '@stores/portfolioStore'
+import React from 'react'
 
 const ContactScreen: React.FC = () => {
-  const loading = usePortfolioLoading()
-  const error = usePortfolioError()
   const { t } = useTranslation()
-  useAnalytics()
 
   return (
     <Screen
-      sectionId="contact"
-      isLoading={loading}
-      isError={Boolean(error)}
       title={t('contact.title')}
+      seoTitle={t('contact.seoTitle')}
       description={t('contact.seoDescription')}
-      canonical="/contact"
+      path="/contact"
     >
-      <ContactSocialsSection />
-      <div className={contactBookMeeting}>
-        <Canedly />
-      </div>
-      <ContactFormSection />
+      <ContactLinks />
+      <ContactForm />
     </Screen>
   )
 }

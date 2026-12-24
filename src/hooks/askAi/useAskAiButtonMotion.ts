@@ -1,6 +1,6 @@
 import { messages } from '@components/askAi/askAi.css'
 import { useGenie } from '@hooks/useGenie'
-import { canAnimate } from '@utils/motion'
+import { canAnimate } from '@utils/media'
 import { useCallback, useState, type RefObject } from 'react'
 
 const MESSAGES_SELECTOR = `.${messages}`

@@ -1,9 +1,24 @@
 import type { ChatMessage } from '@app-types/askAi'
 import { queryKeys, type AskAiUsage } from '@services/api'
-import { askAiStreamApi } from '@services/askAiStream'
+import { askAiStreamApi, type AskAiStreamEvent } from '@services/askAiStream'
 import { useQueryClient } from '@tanstack/react-query'
 import { formatResetTime, readAskAiError, toAskAiMessageId } from '@utils/askAi'
+import { canAnimate } from '@utils/media'
 import { useEffect, useRef, useState } from 'react'
+
+const TICK_MS = 40
+
+// Models send text in large pieces, or all at once. This shows it word by word, faster when there
+// is more to catch up on.
+const getNextLength = (text: string, shown: number) => {
+  if (!canAnimate()) {
+    return text.length
+  }
+
+  const end = text.indexOf(' ', shown + Math.max(3, Math.ceil((text.length - shown) / 30)))
+
+  return end < 0 ? text.length : end
+}
 
 interface AskAiChatCopy {
   error: string
@@ -53,21 +68,21 @@ export const useAskAiChat = (copy: AskAiChatCopy) => {
     const current = () => requestRef.current === controller
     const id = toAskAiMessageId()
     let buffer = ''
-    let flushed = ''
-    let finished = false
+    let shown = 0
+    let completed: Extract<AskAiStreamEvent, { type: 'complete' }> | undefined
     let sawText = false
-    const partial = (): ChatMessage => ({
+    const partial = (text = buffer): ChatMessage => ({
       id,
       role: 'assistant',
-      text: buffer,
+      text,
       sources: [],
       cached: false,
       incomplete: true,
     })
-    const flush = () => {
-      if (current() && buffer && buffer !== flushed) {
-        flushed = buffer
-        setActiveMessage(partial())
+    const showMore = () => {
+      if (current() && shown < buffer.length) {
+        shown = getNextLength(buffer, shown)
+        setActiveMessage(partial(buffer.slice(0, shown)))
       }
     }
     setMessage('')
@@ -78,7 +93,7 @@ export const useAskAiChat = (copy: AskAiChatCopy) => {
     if (!retry) {
       setMessages((items) => [...items, { id: toAskAiMessageId(), role: 'user', text }])
     }
-    const timer = setInterval(flush, 50)
+    const timer = setInterval(showMore, TICK_MS)
     try {
       for await (const event of askAiStreamApi(text, controller.signal)) {
         if (!current()) {
@@ -91,28 +106,32 @@ export const useAskAiChat = (copy: AskAiChatCopy) => {
             setStatus('')
           }
         } else if (event.type === 'complete') {
-          finished = true
-          saveUsage(event.remaining, event.reset_in_seconds, event.rate_limit_enabled)
-          setMessages((items) => [
-            ...items,
-            {
-              id,
-              role: 'assistant',
-              text: event.answer,
-              sources: event.sources,
-              cached: event.cached,
-              provider: event.provider,
-            },
-          ])
-          setStatus(copy.complete)
+          completed = event
+          break
         } else if (event.type === 'error') {
           saveUsage(event.remaining, event.reset_in_seconds, event.rate_limit_enabled)
           throw new Error(event.code)
         }
       }
-      if (!finished) {
+      if (!completed) {
         throw new Error('Stream ended without completion')
       }
+      const { answer, sources, cached, provider } = completed
+      buffer = answer
+      setStatus('')
+      saveUsage(completed.remaining, completed.reset_in_seconds, completed.rate_limit_enabled)
+      // Stop shows the rest at once, because the whole answer is already here.
+      while (canAnimate() && shown < buffer.length && !controller.signal.aborted) {
+        await new Promise((resolve) => setTimeout(resolve, TICK_MS))
+      }
+      if (!current()) {
+        return
+      }
+      setMessages((items) => [
+        ...items,
+        { id, role: 'assistant', text: answer, sources, cached, provider },
+      ])
+      setStatus(copy.complete)
     } catch (error) {
       if (!current()) {
         return

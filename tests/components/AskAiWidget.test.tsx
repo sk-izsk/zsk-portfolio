@@ -6,8 +6,8 @@ import userEvent from '@testing-library/user-event'
 import { AllProviders } from '@tests/helpers/AllProviders'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('@services/api', () => ({
-  queryKeys: { askAiUsage: () => ['ask-ai-usage'] },
+vi.mock('@services/api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@services/api')>()),
   askAiUsageApi: vi.fn(),
 }))
 
@@ -36,7 +36,7 @@ afterEach(() => vi.restoreAllMocks())
 
 describe('AskAiWidget', () => {
   beforeEach(() => {
-    useAskAiWidgetStore.setState({ isOpen: false, hasOpened: false })
+    useAskAiWidgetStore.setState({ isOpen: false, hasOpened: false, isButtonHidden: false })
     vi.mocked(askAiUsageApi).mockReset().mockResolvedValue({
       remaining: 3,
       reset_in_seconds: 0,
@@ -112,39 +112,11 @@ describe('AskAiWidget', () => {
     expect(within(panel).queryByText('Requests left')).not.toBeInTheDocument()
   })
 
-  it('keeps wheel events inside the chat at boundaries and over the header', async () => {
-    const user = userEvent.setup()
+  it('hides its button while the page needs the space', () => {
+    useAskAiWidgetStore.setState({ isButtonHidden: true })
     renderWidget()
-    const panel = await openChat(user)
-    const pageWheel = vi.fn()
-    window.addEventListener('wheel', pageWheel)
-    try {
-      const event = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 120 })
-      panel.querySelector('header')!.dispatchEvent(event)
-      expect(pageWheel).not.toHaveBeenCalled()
-      expect(event.defaultPrevented).toBe(true)
-      const scroller = panel.querySelector('[aria-busy]') as HTMLDivElement
-      const original = window.getComputedStyle.bind(window)
-      vi.spyOn(window, 'getComputedStyle').mockImplementation((element) =>
-        element === scroller ? ({ overflowY: 'auto' } as CSSStyleDeclaration) : original(element),
-      )
-      Object.defineProperties(scroller, {
-        scrollHeight: { value: 1000 },
-        clientHeight: { value: 200 },
-      })
-      scroller.scrollTop = 300
-      const inner = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 120 })
-      scroller.dispatchEvent(inner)
-      expect(inner.defaultPrevented).toBe(false)
-      expect(pageWheel).not.toHaveBeenCalled()
-      scroller.scrollTop = 800
-      const bottom = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 120 })
-      scroller.dispatchEvent(bottom)
-      expect(bottom.defaultPrevented).toBe(true)
-      expect(pageWheel).not.toHaveBeenCalled()
-    } finally {
-      window.removeEventListener('wheel', pageWheel)
-    }
+
+    expect(document.querySelector('[data-hidden]')).toBeInTheDocument()
   })
 
   it('opens from the button and closes with Escape', async () => {

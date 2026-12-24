@@ -1,115 +1,38 @@
 {
   "personalInfo": {
     "name": "Shaikh Zeeshan Murshed",
-    "title": "Ingenieur Frontend Senior",
-    "greeting": "Bonjour, je m'appelle",
-    "profession": "Je suis Ingenieur Frontend Senior",
-    "bio": "Ingénieur frontend senior avec plus de 7 ans d'expérience dans la création de produits React et TypeScript pour des SaaS d'entreprise. Chez SwiftConnect, a construit des SDK partagés, une bibliothèque de composants, des micro-frontends single-spa avec SSO et des workflows d'ingénierie assistés par l'IA. Auparavant, deux ans de support technique à distance pour des clients de télécoms au Royaume-Uni et au Canada. Aujourd'hui tourné vers des postes seniors en frontend, full-stack et ingénierie IA. Ouvert au télétravail, ou à un mode hybride à Toronto ou Vancouver.",
-    "bioSegments": [
-      {
-        "text": "Ingénieur frontend senior",
-        "mark": "underline"
-      },
-      {
-        "text": " avec plus de 7 ans d'expérience dans la création de produits ",
-        "mark": "none"
-      },
-      {
-        "text": "React et TypeScript",
-        "mark": "highlight"
-      },
-      {
-        "text": " pour des SaaS d'entreprise. Chez SwiftConnect, a construit des SDK partagés, une bibliothèque de composants, des ",
-        "mark": "none"
-      },
-      {
-        "text": "micro-frontends single-spa avec SSO",
-        "mark": "highlight"
-      },
-      {
-        "text": " et des ",
-        "mark": "none"
-      },
-      {
-        "text": "workflows d'ingénierie assistés par l'IA",
-        "mark": "highlight"
-      },
-      {
-        "text": ". Auparavant, deux ans de support technique à distance pour des clients de télécoms au Royaume-Uni et au Canada. Aujourd'hui tourné vers des postes seniors en frontend, full-stack et ingénierie IA. Ouvert au télétravail, ou à un mode hybride à Toronto ou Vancouver.",
-        "mark": "none"
-      }
-    ],
+    "title": "Ingénieur frontend senior",
+    "profession": "Je suis ingénieur frontend senior",
+    "bio": "Ingénieur frontend senior avec plus de 7 ans d'expérience dans la création de produits React et TypeScript pour des SaaS d'entreprise. Chez SwiftConnect, a construit des SDK partagés, une bibliothèque de composants, des micro-frontends single-spa avec SSO et des workflows d'ingénierie assistés par l'IA. Auparavant, deux ans de support technique à distance pour des clients de télécoms au Royaume-Uni et au Canada. Aujourd'hui tourné vers des postes seniors en frontend, full-stack et ingénierie IA. Ouvert au télétravail pour des équipes au Canada, aux États-Unis ou ailleurs, ou à déménager dans n’importe quelle ville canadienne.",
     "detailedBio": "Ingénieur frontend senior avec plus de 7 ans d'expérience dans la création de produits React et TypeScript pour des SaaS d'entreprise, chez SwiftConnect à Montréal de novembre 2020 à mars 2026. A construit les SDK Node.js et React utilisés par l'équipe front-end et par des clients tiers, une bibliothèque de composants documentée dans Storybook et accessible au niveau WCAG AA, ainsi que des micro-frontends single-spa pour l'authentification partagée (dont le SSO Google, Microsoft et Okta) et le paiement Stripe. Plus de 3 ans d'expérience avec Next.js, dont une plateforme de réservation client migrée du Pages Router vers l'App Router. A créé des serveurs MCP sur mesure pour la documentation des SDK et les vérifications Figma, mis en place une première revue de code par Copilot et écrit des skills IA sur mesure. A assuré le rôle de product owner pendant quelques sprints, instauré un kickoff design, backend et frontend que les product owners suivants ont conservé, et encadré 5 ou 6 stagiaires et juniors. Auparavant, a travaillé en support technique à distance de février 2017 à juin 2019 pour les clients de quatre fournisseurs de télécoms et d'Internet au Royaume-Uni et au Canada, parmi les trois meilleurs agents chaque mois. Fait aujourd'hui de l'IA appliquée et du full-stack, avec des points forts en React, TypeScript, architecture de composants, micro-frontends, création de SDK, intégration de LLM et livraison full-stack.",
-    "detailedBioSegments": [
-      {
-        "text": "Ingénieur frontend senior",
-        "mark": "highlight"
-      },
-      {
-        "text": " avec plus de 7 ans d'expérience dans la création de produits React et TypeScript pour des SaaS d'entreprise, chez SwiftConnect à Montréal de novembre 2020 à mars 2026. A construit les ",
-        "mark": "none"
-      },
-      {
-        "text": "SDK Node.js et React",
-        "mark": "highlight"
-      },
-      {
-        "text": " utilisés par l'équipe front-end et par des clients tiers, une bibliothèque de composants documentée dans Storybook et accessible au niveau WCAG AA, ainsi que des ",
-        "mark": "none"
-      },
-      {
-        "text": "micro-frontends single-spa",
-        "mark": "highlight"
-      },
-      {
-        "text": " pour l'authentification partagée (dont le SSO Google, Microsoft et Okta) et le paiement Stripe. ",
-        "mark": "none"
-      },
-      {
-        "text": "Plus de 3 ans d'expérience avec Next.js",
-        "mark": "highlight"
-      },
-      {
-        "text": ", dont une plateforme de réservation client migrée du Pages Router vers l'App Router. A créé des ",
-        "mark": "none"
-      },
-      {
-        "text": "serveurs MCP sur mesure",
-        "mark": "highlight"
-      },
-      {
-        "text": " pour la documentation des SDK et les vérifications Figma, mis en place une première revue de code par Copilot et écrit des skills IA sur mesure. A assuré le rôle de product owner pendant quelques sprints, instauré un kickoff design, backend et frontend que les product owners suivants ont conservé, et encadré 5 ou 6 stagiaires et juniors. Auparavant, a travaillé en support technique à distance de février 2017 à juin 2019 pour les clients de quatre fournisseurs de télécoms et d'Internet au Royaume-Uni et au Canada, parmi les trois meilleurs agents chaque mois. Fait aujourd'hui de l'IA appliquée et du full-stack, avec des points forts en React, TypeScript, architecture de composants, micro-frontends, création de SDK, ",
-        "mark": "none"
-      },
-      {
-        "text": "intégration de LLM",
-        "mark": "highlight"
-      },
-      {
-        "text": " et livraison full-stack.",
-        "mark": "none"
-      }
-    ]
+    "intro": "Je suis ingénieur frontend senior à Montréal. Je crée des produits en React et TypeScript depuis plus de sept ans, dont plus de cinq chez SwiftConnect."
   },
   "education": [
     {
-      "id": 1,
-      "degree": "Developpement Web Full Stack",
-      "description": "Bootcamp intensif de developpement web full stack couvrant les fondamentaux du front-end et du back-end. Acquisition de competences sur React, Redux, Node et Express. Projet realise en equipe de quatre pour construire un site de livraison de repas."
+      "id": 2,
+      "degree": "Maîtrise en génie électrique et informatique",
+      "description": "Études de nombreux sujets d'ingénierie, notamment la communication numérique, le traitement du signal, les applications temps réel, la robotique et la nanotechnologie. Côté informatique: architecture des ordinateurs, applications microprocesseurs, logiciels dirigés par les modèles et vérification formelle matérielle."
     },
     {
-      "id": 2,
-      "degree": "Master en genie electrique et informatique",
-      "description": "Etudes de nombreux sujets d'ingenierie, notamment la communication numerique, le traitement du signal, les applications temps reel, la robotique et la nanotechnologie. Cote informatique: architecture des ordinateurs, applications microprocesseurs, logiciels diriges par les modeles et verification formelle materielle."
+      "id": 1,
+      "degree": "Formation intensive en développement web full-stack",
+      "description": "Bootcamp intensif de développement web full stack couvrant les fondamentaux du front-end et du back-end. Acquisition de compétences sur React, Redux, Node et Express. Projet réalisé en équipe de quatre pour construire un site de livraison de repas."
     }
   ],
   "experience": [
     {
       "id": 5,
+      "company": "Plateformes de données IA et projets personnels",
+      "position": "IA appliquée et ingénierie full-stack",
+      "summary": [
+        "J’évalue et je note les réponses de modèles de langage, pour que les équipes aient de meilleures données d’entraînement.",
+        "Je publie chaque lundi un article technique sur React et l’ingénierie IA.",
+        "J’ai créé le clavardage IA de ce site avec React, FastAPI et Redis."
+      ],
       "description": "Évaluation de l'IA et qualité des données sur des plateformes de données IA, projets concrets d'ingénierie full-stack et IA, et rédaction technique régulière.",
       "highlights": [
         "Évalue et relit des réponses de LLM sur des plateformes de données IA, en notant l'exactitude et la qualité du raisonnement pour fournir aux équipes modèles des données d'entraînement et d'évaluation plus propres.",
-        "A construit de bout en bout une fonctionnalité Ask AI pour le portfolio : un backend FastAPI intégrant des API d'inférence LLM, un cache Upstash Redis avec des clés versionnées, une limite de 3 requêtes par IP et par heure, et un pipeline de prompts structuré qui impose des réponses JSON fondées sur le CV.",
+        "A construit de bout en bout une fonctionnalité Ask AI pour le portfolio : un backend FastAPI intégrant des API d'inférence LLM, un cache Upstash Redis avec des clés versionnées, une limite de 3 requêtes par IP et par heure, et un pipeline de prompts structuré qui impose des réponses JSON fondées sur le CV.",
         "A livré une interface de chat en React 19, TypeScript et Vite avec gestion du démarrage à froid, indicateur de saisie, liste déroulante des sources, champ qui s'agrandit, raccourcis clavier et affichage des erreurs du backend.",
         "Pratique continue du backend et de l'ingénierie IA avec Express 5, FastAPI, des flux temps réel Socket.IO, PostgreSQL, des modèles d'authentification, le débogage de déploiements et l'intégration de LLM.",
         "Développe et maintient un monorepo sous licence MIT de 41 workflows Alfred 6 publiés indépendamment, avec des outils TypeScript partagés, des intégrations natives macOS et une CI GitHub Actions.",
@@ -118,13 +41,23 @@
     },
     {
       "id": 1,
+      "company": "SwiftConnect",
+      "position": "Ingénieur logiciel",
+      "summary": [
+        "J’ai créé l’application web principale, qui gère qui peut ouvrir quelles portes.",
+        "J’ai remplacé le code d’API copié dans chaque projet par un seul SDK Node.js, avec un SDK React par-dessus.",
+        "J’ai réuni trois copies de la même interface dans une seule bibliothèque accessible, ce qui a réduit le code en double d’environ deux tiers, selon mon estimation.",
+        "J’ai mis en place des micro-frontends pour la connexion et le paiement partagés, et j’y ai travaillé plus de trois ans.",
+        "J’étais responsable des normes de revue de code et de CI, et je tenais le registre des décisions d’architecture.",
+        "J’ai accompagné cinq ou six stagiaires et juniors, et plusieurs ont livré des fonctionnalités de façon autonome."
+      ],
       "description": "Ingénieur logiciel chez SwiftConnect à Montréal, QC (novembre 2020 à mars 2026), sur un SaaS d'entreprise de gestion des accès et de la sécurité avec React, TypeScript, Next.js, React Native, Node.js, Ant Design, Styled Components, Redux Toolkit, Zustand et TanStack Query. A construit des SDK partagés, une bibliothèque de composants, des micro-frontends single-spa, des outils de support internes, l'observabilité et des workflows d'ingénierie assistés par l'IA.",
       "highlights": [
         "A construit le client web principal de contrôle d'accès en React et TypeScript, avec Redux Toolkit et TanStack Query pour gérer des données d'autorisation complexes, afin que l'interface reste stable pendant de nombreuses mutations sur plusieurs zones produit.",
         "A remplacé le code d'API copié-collé dans chaque projet par un SDK Node.js versionné et un SDK React par-dessus, publiés depuis un monorepo (pnpm workspaces, puis Bun workspaces) vers un registre npm privé, avec versionnage sémantique et changelog. Presque toute l'équipe front-end les a adoptés, et les clients tiers s'intégraient via les mêmes SDK.",
         "A créé de zéro une bibliothèque de composants documentée dans Storybook, dans son propre dépôt avec une configuration Webpack autonome, en fusionnant les copies de la même interface de trois projets et en réduisant le code d'interface dupliqué d'environ deux tiers (estimation). Une quatrième application, migrée d'Angular 1.6 vers React, l'a utilisée dès le premier jour.",
         "A intégré l'accessibilité WCAG AA dans la bibliothèque de composants (navigation au clavier, gestion du focus et contraste des couleurs), testée avec l'addon a11y de Storybook, jest-axe et des vérifications au lecteur d'écran, d'abord dans un hook pre-commit Husky puis en CI.",
-        "A mis en place de zéro des micro-frontends single-spa et travaillé avec pendant plus de 3 ans : une application d'authentification partagée et une application de paiement partagée vers lesquelles les autres applications web redirigent, déployées indépendamment.",
+        "A mis en place de zéro des micro-frontends single-spa et travaillé avec pendant plus de 3 ans : une application d'authentification partagée et une application de paiement partagée vers lesquelles les autres applications web redirigent, déployées indépendamment.",
         "A intégré la connexion SSO avec Google, Microsoft et Okta (OAuth, OIDC, SAML) dans l'application d'authentification partagée, et construit le paiement des réservations sur Stripe, stylisé comme le produit, les données de carte restant chez Stripe.",
         "A créé de zéro en Next.js une plateforme client de réservation de salles de réunion. Lancée sur le Pages Router puis migrée vers l'App Router, elle tourne en production avec de vrais clients depuis plus de 3 ans, avec des API routes, des server actions et un middleware.",
         "A remplacé une déconnexion forcée quotidienne par des jetons d'accès de 15 minutes renouvelés à partir d'un jeton de session lors de l'activité ou du focus de l'utilisateur, conçus avec une preuve de concept et les retours de l'équipe, pour que les clients restent connectés plus longtemps sans affaiblir la sécurité.",
@@ -145,16 +78,26 @@
     },
     {
       "id": 2,
-      "description": "A travaille en collaboration dans une equipe de 4 personnes pour developper des applications web avec React, Material-UI pour le frontend, et Express, Node, MongoDB, Cloudinary Image uploader et authentification JWT pour le backend.",
+      "company": "Hatchways",
+      "position": "Développeur web full-stack, stage coopératif",
+      "summary": [
+        "J’ai créé une application web dans une équipe de quatre, avec React, Express et MongoDB."
+      ],
+      "description": "A travaillé en collaboration dans une équipe de 4 personnes pour développer des applications web avec React, Material-UI pour le frontend, et Express, Node, MongoDB, Cloudinary Image uploader et authentification JWT pour le backend.",
       "highlights": [
-        "Developpement frontend avec React et Material-UI, focus sur composants modulaires et design responsive.",
-        "Creation et integration d'API REST avec Node.js, Express et MongoDB, incluant authentification et upload de fichiers.",
-        "Mise en place de l'authentification JWT et de flux utilisateurs securises.",
-        "Participation aux sprints agiles, revues de code et resolution collaborative de problemes."
+        "Développement frontend avec React et Material-UI, focus sur composants modulaires et design responsive.",
+        "Création et intégration d'API REST avec Node.js, Express et MongoDB, incluant authentification et upload de fichiers.",
+        "Mise en place de l'authentification JWT et de flux utilisateurs sécurisés.",
+        "Participation aux sprints agiles, revues de code et résolution collaborative de problèmes."
       ]
     },
     {
       "id": 3,
+      "company": "Guiker",
+      "position": "Développeur logiciel junior",
+      "summary": [
+        "J’ai créé la signature de bail en ligne et la messagerie, ce qui a réduit la signature d’une semaine au maximum à un ou deux jours."
+      ],
       "description": "Développeur logiciel junior chez Guiker à Montréal, développant des fonctionnalités iOS et Android avec React Native (Expo), TypeScript et Jest, et participant à la réécriture du produit web en React et TypeScript, avec un peu de routage et de middleware Node.js et Express. Utilisait GitLab pour les dépôts et la CI/CD.",
       "highlights": [
         "A réduit la signature des baux d'une semaine de visites d'agents à 1 à 2 jours en construisant le parcours de bail en ligne et un chat intégré entre propriétaires et locataires, ce qui a aussi aidé le support à intégrer les clients plus vite.",
@@ -166,297 +109,121 @@
     },
     {
       "id": 4,
+      "company": "Fusion BPO Services",
+      "position": "Spécialiste du soutien technique",
+      "summary": [
+        "J’ai aidé par téléphone des clients de télécoms au Royaume-Uni et au Canada, et j’étais parmi les trois meilleurs agents chaque mois."
+      ],
       "description": "Support technique à distance et ventes entrantes pour les clients de quatre fournisseurs de télécoms et d'Internet au Royaume-Uni et au Canada, par téléphone et bureau à distance. À temps partiel jusqu'en juin 2018, puis à temps plein jusqu'en juin 2019.",
       "highlights": [
         "Classé parmi les trois meilleurs agents chaque mois pendant toute la période, avec la prime mensuelle correspondante.",
         "A assisté les clients de quatre fournisseurs de télécoms et d'Internet au Royaume-Uni et au Canada par téléphone et bureau à distance, avec de nombreux appels et plusieurs tickets par jour, pour des clients allant du débutant à l'utilisateur expérimenté.",
-        "A résolu des problèmes Windows et Mac : erreurs système, installations corrompues, conflits de pilotes et plantages d'applications.",
+        "A résolu des problèmes Windows et Mac : erreurs système, installations corrompues, conflits de pilotes et plantages d'applications.",
         "A guidé les clients par téléphone dans la configuration de routeurs, la redirection de ports et le dépannage de réseaux domestiques, en étapes accessibles à une personne non technique.",
-        "A résolu des problèmes d'e-mail chez différents fournisseurs et clients de messagerie : configuration de comptes, échecs d'envoi et de réception, récupération d'accès et synchronisation sur ordinateur et mobile.",
-        "A géré chaque dossier du début à la fin : recueil des symptômes, reproduction du problème à distance, application du correctif, confirmation avec le client et documentation du résultat avant clôture.",
+        "A résolu des problèmes d'e-mail chez différents fournisseurs et clients de messagerie : configuration de comptes, échecs d'envoi et de réception, récupération d'accès et synchronisation sur ordinateur et mobile.",
+        "A géré chaque dossier du début à la fin : recueil des symptômes, reproduction du problème à distance, application du correctif, confirmation avec le client et documentation du résultat avant clôture.",
         "A passé environ les six premiers mois sur des appels de vente entrants, à qualifier les besoins des clients et vendre des forfaits de support, environ 8 à 9 ventes par mois (estimation)."
       ]
     }
   ],
   "services": [
     {
-      "id": 4,
-      "title": "Solutions Full Stack",
-      "description": "Développement d'applications de bout en bout combinant technologies frontend et backend. Spécialisé dans les stacks de type MERN, Next.js et les backends FastAPI, avec des pratiques de déploiement modernes."
+      "id": 1,
+      "title": "Frontend",
+      "description": "Des applications web, des bibliothèques de composants et des systèmes de design rapides et accessibles à tous."
     },
     {
       "id": 2,
-      "title": "Developpement Frontend",
-      "description": "Création d'applications frontend modernes, responsives et évolutives avec React, Next.js, React Native et TypeScript. Accent sur l'architecture à base de composants, l'accessibilité (WCAG AA), les micro-frontends avec single-spa et l'optimisation des performances."
+      "title": "Full-stack",
+      "description": "Des SDK, des API et des fonctions en temps réel, de la base de données à l’écran."
     },
     {
       "id": 3,
-      "title": "Developpement Backend",
-      "description": "Creation d'API robustes et d'applications serveur utilisant Node.js, Express et bases de donnees modernes. Experience dans la construction d'architectures backend scalables."
-    },
-    {
-      "id": 1,
-      "title": "Appui Product Owner",
-      "description": "Transformer les besoins métier en tâches qu'une équipe peut prendre en charge, et aligner design, backend et frontend avant de construire. Expérience comme product owner par intérim pendant quelques sprints et mise en place d'un kickoff où le contrat d'API est convenu en amont."
-    },
-    {
-      "id": 5,
-      "title": "Developpement Mobile",
-      "description": "Développement d'applications mobiles multiplateformes avec React Native et Expo, y compris les notifications push et les workers en arrière-plan. Création d'applications performantes pour iOS et Android."
-    },
-    {
-      "id": 6,
-      "title": "Developpement de bibliotheques NPM",
-      "description": "Création et maintenance de bibliothèques NPM privées et publiques. Spécialisé dans les SDK versionnés, la publication depuis un monorepo vers des registres privés et les bibliothèques de composants réutilisables avec Storybook."
-    },
-    {
-      "id": 7,
-      "title": "Conseil technique",
-      "description": "Conseils techniques sur les décisions d'architecture, les RFC, les revues de code et les bonnes pratiques. Aide aux équipes pour améliorer la qualité du code, les standards de CI et les processus de développement."
-    },
-    {
-      "id": 8,
-      "title": "Projets en Freelance",
-      "description": "Services de freelance flexibles pour projets court et long terme. Disponible pour travail contractuel, missions basees sur projet et taches techniques specialisees en frontend, backend et full-stack."
-    },
-    {
-      "id": 9,
-      "title": "Support Technique",
-      "description": "Support technique à distance et dépannage d'applications et d'ordinateurs, fondé sur deux ans de support par téléphone et bureau à distance pour des clients de télécoms et sur la création d'outils de support internes. Expérience dans le diagnostic de problèmes Windows et macOS, de routeurs et d'e-mail, et dans le suivi des tickets du premier contact à la résolution confirmée."
-    },
-    {
-      "id": 10,
-      "title": "Redaction de blogs techniques",
-      "description": "Redaction d'articles techniques qui transforment les details d'implementation en contenus clairs et utiles. Adapte aux blogs d'ingenierie, explications produit, notes de migration, analyses d'architecture et documentation orientee developpeurs avec vrai contexte de code."
+      "title": "Ingénierie IA",
+      "description": "Du clavardage, des outils qui aident les équipes à utiliser l’IA, et la vérification de ce que disent les modèles."
     }
+  ],
+  "projectKinds": [
+    { "id": "work", "name": "Au travail" },
+    { "id": "frontend", "name": "Frontend" },
+    { "id": "full-stack", "name": "Full-stack" },
+    { "id": "app", "name": "Applications et outils" },
+    { "id": "ai", "name": "IA" },
+    { "id": "library", "name": "Bibliothèques" }
+  ],
+  "blogKinds": [
+    { "id": "frontend", "name": "Frontend" },
+    { "id": "performance", "name": "Performance" },
+    { "id": "backend", "name": "Backend" },
+    { "id": "ai", "name": "IA" }
   ],
   "projects": [
     {
-      "id": 1,
-      "title": "Z-Graph : plateforme interactive de visualisation mathematique",
-      "excerpt": "Un produit interactif de visualisation mathematique concu pour explorer equations, courbes, champs, fractales et surfaces en 2D comme en 3D, avec edition de formules en direct et retour visuel immediat.",
-      "shortDescription": "Z-Graph est une application React et TypeScript orientee rendu graphique, construite pour explorer le comportement mathematique de maniere visuelle au lieu de traiter les equations comme du texte statique. Elle regroupe graphes cartesiens, fonctions trigonometriques et logarithmiques, courbes implicites, visuels de calcul, systemes polaires et parametriques, champs de vecteurs et de pentes, expressions de type Fourier, visuels du plan complexe, fractales, surfaces parametriques et surfaces implicites 3D dans une interface coherente. J'ai structure le produit autour de definitions de categories reutilisables, de parametres configurables et de calculs delegues a des workers pour garder l'application extensible et reactive.",
+      "id": 18,
+      "title": "Gestion des accès : Qui peut ouvrir quelles portes",
+      "excerpt": "L’application web principale du produit d’accès de SwiftConnect, où les clients décident qui peut ouvrir quelles portes. J’en ai créé le cœur en React et TypeScript.",
       "highlights": [
-        "Prend en charge de nombreux modes de graphes, de l'algebre et du calcul aux fractales et surfaces 3D",
-        "Edition de formules en direct, presets, controles de parametres, animation, plein ecran et export PNG pour explorer les equations comme des systemes interactifs",
-        "Architecture basee sur categories reutilisables et calcul delegue a des workers pour garder rendu et maintenabilite sous controle"
+        "L’écran reste stable pendant l’enregistrement de nombreux changements d’accès",
+        "Les très longs tableaux restent rapides, car seules les lignes visibles sont dessinées",
+        "Les données du serveur et l’état de l’écran sont séparés, avec TanStack Query et Redux Toolkit"
       ]
     },
     {
-      "id": 2,
-      "title": "ZTable : application mobile de reference en chimie",
-      "excerpt": "Une application de chimie orientee production avec Expo et React Native qui combine tableau periodique, fiches detaillees localisees, visualisation atomique, references d'ions et outils pedagogiques dans une architecture plus propre et modulaire.",
-      "shortDescription": "ZTable est une application mobile de reference et d'apprentissage en chimie construite avec Expo, React Native, TypeScript, Expo Router, Zustand et NativeWind. La codebase a ete largement refactorisee pour deplacer les grands ecrans TSX et la logique metier de chimie vers des modules par fonctionnalite, avec des routes fines dans `app/`, la logique domaine dans `features/chemistry`, les composants reutilisables dans `components/` et les traductions structurees dans `i18n/`. Le resultat est une application plus lisible, evolutive et maintenable sans changer le comportement public autour du tableau periodique, des profils d'elements, de la visualisation atomique, des references d'ions, des feuilles d'exercices et des outils de chimie.",
+      "id": 19,
+      "title": "Baux en ligne : Signés en quelques jours",
+      "excerpt": "Chez Guiker, la signature d’un bail pouvait prendre jusqu’à une semaine de visites d’agents. J’ai créé le parcours de bail en ligne et une messagerie pour les propriétaires et les locataires, et la signature est passée à un ou deux jours.",
       "highlights": [
-        "Refactorisation par fonctionnalite des grands composants d'ecran, de la logique de chimie et des fichiers de locale",
-        "Tableau periodique, details d'elements, visualisation atomique, references d'ions et outils pedagogiques separent mieux UI reutilisable et logique domaine",
-        "Typecheck, lint, formatage et tests Bun axes chimie ont ete remis dans un etat stable sans regression fonctionnelle"
+        "Un formulaire de bail de neuf pages à remplir en ligne",
+        "Propriétaires et locataires se parlent dans l’application",
+        "J’ai corrigé les rendus inutiles du formulaire, causés par React Context"
       ]
     },
     {
-      "id": 3,
-      "title": "Whisper Chat : application de messagerie temps reel cross-platform",
-      "excerpt": "Une plateforme de messagerie temps reel full-stack avec mobile Expo, web React et backend Express + Socket.IO, construite pour montrer un vrai comportement de chat en production plutot qu'une demo tutorial simplifiee.",
-      "shortDescription": "Whisper Chat est un systeme de messagerie full-stack en TypeScript compose de trois parties coordonnees : un client mobile avec Expo et React Native, un client web avec React et Vite, et une API backend avec Express, Socket.IO, MongoDB et Mongoose. Le projet utilise Clerk pour l'authentification sur web, mobile et backend, TanStack Query pour le server state, Zustand pour le state temps reel transitoire, et des modules socket refactorises pour la connexion, les evenements, les mises a jour de cache, les unread markers, les indicateurs de saisie et la presence en ligne. L'objectif etait de construire une architecture reelle : REST et websockets auth, envoi optimiste, comportement coherent entre plateformes et limites de responsabilite claires entre les etats.",
+      "id": 20,
+      "title": "Bibliothèque UI : Une bibliothèque au lieu de trois copies",
+      "excerpt": "Trois applications web de SwiftConnect gardaient chacune leur copie des mêmes boutons, formulaires et fenêtres. J’ai créé une seule bibliothèque de composants, donc une correction s’applique partout en même temps.",
       "highlights": [
-        "Backend partage avec API REST authentifiees et connexions websocket authentifiees pour clients web et mobile",
-        "Fonctionnalites temps reel : creation de chats one-to-one, envoi optimiste, typing indicators, presence en ligne, unread state et mise a jour des apercus de conversation",
-        "Separation claire entre TanStack Query et Zustand pour que server state et state temps reel restent maintenables a mesure que l'application grandit"
+        "Chaque composant est visible et vérifié dans Storybook avant d’arriver dans une application",
+        "Conforme à WCAG AA, avec des tests automatisés et des vérifications au lecteur d’écran",
+        "Environ deux tiers de code d’interface en double en moins, selon mon estimation",
+        "Une quatrième application l’a utilisée dès le premier jour"
       ]
     },
     {
-      "id": 4,
-      "title": "zsk-react-error : Error Boundary & Reporter pour React",
-      "excerpt": "Un package Error Boundary et reporter pour React, oriente TypeScript, avec gestion avancee de l'etat d'erreur, logique de reset et integration analytics. Concu pour une gestion d'erreurs evolutive et robuste en production.",
-      "shortDescription": "Un package Error Boundary et reporter robuste pour React, prenant en charge l'etat d'erreur global et local, des hooks composables, le reset imperatif et une UI de fallback flexible. S'integre facilement avec Zustand et les outils analytics pour une visibilite complete des erreurs.",
+      "id": 21,
+      "title": "SDK partagés : Le code d’API écrit une seule fois",
+      "excerpt": "Le code d’API était copié dans chaque projet de SwiftConnect. Je l’ai remplacé par un seul SDK Node.js versionné, avec un SDK React par-dessus.",
       "highlights": [
-        "Gestion globale et locale de l'etat d'erreur avec hooks composables",
-        "Isolation par cle et support du reset imperatif",
-        "UI de fallback personnalisable et integration reporting",
-        "Optimise pour la performance et la gestion d'erreurs a grande echelle",
-        "Integration facile avec Zustand et outils analytics"
+        "Presque toute l’équipe frontend les a adoptés",
+        "Des clients externes ont utilisé les mêmes SDK",
+        "Publiés dans un registre privé, avec versions et journal des changements"
       ]
     },
     {
-      "id": 5,
-      "title": "Smart AI: Plateforme SaaS IA Full-Stack",
-      "excerpt": "Une plateforme SaaS complete democratisant l'acces aux capacites d'IA. Fournit des fonctionnalites de generation d'articles, de creation/edition d'images, d'analyse de CV et d'interaction communautaire — avec distinction de tiers freemium appliquee a la limite de l'API.",
-      "shortDescription": "Application SaaS full-stack propulsee par l'IA integrant de multiples services d'IA (Gemini, ClipDrop) et traitement medias (Cloudinary) avec controle d'acces base sur le forfait. Dispose de tableaux de bord utilisateurs, historique des creations et flux communautaire.",
+      "id": 22,
+      "title": "Réservation de salles : Réservées et payées en ligne",
+      "excerpt": "Une plateforme de SwiftConnect où les clients réservent des salles de réunion. Je l’ai commencée de zéro en Next.js, et elle a servi en production à de vrais clients pendant plus de trois ans.",
       "highlights": [
-        "Architecture full-stack avec backend Express et frontend React",
-        "Services IA integres : Google Gemini (texte), ClipDrop (images), Cloudinary (stockage)",
-        "Controle d'acces base sur le forfait applique cote serveur avec authentification Clerk",
-        "Historique des creations utilisateur, flux communautaire et systeme de like/publication",
-        "Suivi d'usage et limitation de taux pour les utilisateurs du tiers gratuit",
-        "MikroORM pour les operations de base de donnees type-safe avec PostgreSQL",
-        "Routes API completes pour la generation d'IA et la gestion des utilisateurs"
+        "Chaque page est rendue selon son besoin : statique quand c’est possible, sur le serveur quand le référencement ou les données comptent",
+        "Passée du Pages Router à l’App Router",
+        "Les paiements passent par une page Stripe partagée, donc les données de carte restent chez Stripe"
       ]
     },
     {
-      "id": 6,
-      "title": "Auto Pause & Media Control : Extension Chrome",
-      "excerpt": "Une extension Chrome sans dependance qui met automatiquement en pause les medias lors du changement d'onglet et offre un controle precis de la molette pour le volume, la vitesse de lecture et le defilement — sans librairie, uniquement des API navigateur natives.",
-      "shortDescription": "Une extension Chrome legere et respectueuse de la vie privee, construite en JavaScript vanilla pur et l'API Chrome Extensions. Elle met intelligemment en pause l'audio/video lors du changement d'onglet et reprend a la position exacte au retour, avec des raccourcis molette pour le volume, la vitesse et le defilement.",
+      "id": 23,
+      "title": "Soutien mobile : Une application pour l’équipe de soutien",
+      "excerpt": "L’équipe de soutien de SwiftConnect devait être devant un ordinateur pour voir qu’un système client était en panne. J’ai créé une application React Native qui l’avertit sur le téléphone de l’entreprise.",
       "highlights": [
-        "Mise en pause automatique : suspend les medias lors du changement d'onglet et reprend precisement au retour",
-        "Defilement de precision via Shift+Alt+Molette avec adaptation trackpad",
-        "Controle du volume avec geste Alt+Molette au survol",
-        "Vitesse de lecture dynamique (0,25x–4,0x) via Ctrl+Alt+Molette",
-        "Interface popup Glassmorphism avec bascules par fonctionnalite et interrupteur principal",
-        "Zero donnee collectee — JavaScript local pur sans dependance externe"
-      ]
-    },
-    {
-      "id": 7,
-      "title": "zsk-portfolio : Ce portfolio (sur-architecture par choix)",
-      "excerpt": "Le site que vous regardez en ce moment. Construit comme un exercice delibere d'architecture senior avec React 19, Vanilla Extract, Zustand, un systeme de design CSS a zero cout runtime, et un assistant IA de CV base sur FastAPI, Groq et une limitation de taux Redis.",
-      "shortDescription": "Un portfolio de developpeur entierement interactif concu pour mettre en valeur autant les decisions d'architecture que le soin apporte a l'interface. Utilise une couche de donnees JSON headless, un CSS-in-JS type-safe compile a build-time, des patterns de composants composes, le support PWA offline, un moteur de clic audio synthetique, une persistance d'etat sure a l'hydration, et une experience Ask AI. La fonctionnalite IA connecte le frontend React a un backend FastAPI separe qui lit un profil CV JSON structure, appelle Groq avec un prompt strict, priorise l'experience professionnelle avant les preuves issues de projets, met en cache les questions repetees avec Upstash Redis, et supporte une limitation de taux par IP en production.",
-      "highlights": [
-        "Ajout d'un assistant Ask AI de portfolio avec UI de chat React, backend FastAPI, integration Groq Llama, regles de prompt strictes et reponses JSON-only",
-        "Mise en place du cache Upstash Redis et d'une limitation de taux par IP, avec bypass local en developpement et controles en production",
-        "Reduction de l'usage tokens LLM en compactant le profil CV avant chaque requete Groq et en versionnant les cles Redis quand le comportement du prompt change",
-        "CSS zero-runtime via Vanilla Extract — les styles sont en TypeScript, compiles en fichiers .css statiques",
-        "15+ themes de couleurs interchangeables bases sur un systeme createThemeContract type",
-        "Integration du compilateur React 19 — memorisation automatique, sans useMemo/useCallback manuels",
-        "Couche de donnees JSON headless dans /public — totalement decouplée de l'UI, reutilisable dans n'importe quel futur projet",
-        "Sons de clic synthetiques via Web Audio API (aucun fichier .mp3, aucune requete reseau)",
-        "Compatible PWA via vite-plugin-pwa avec mise en cache par service worker",
-        "Accessibilite clavier : T (theme), M (mute), Cmd+D (telecharger le CV)",
-        "Packages NPM personnalises : zsk-react-error et zsk-react-i18n utilises en production"
-      ]
-    },
-    {
-      "id": 8,
-      "title": "zsk-use-sound : Hook React pour sons fichier + generes",
-      "excerpt": "Un hook React oriente TypeScript, inspire de use-sound, qui prend en charge a la fois la lecture de fichiers audio via Howler et des clics generes dans le navigateur via une API unique. Ideal pour ajouter du feedback sonore sans imposer des assets audio embarques.",
-      "shortDescription": "zsk-use-sound reunit deux strategies audio dans un seul hook ergonomique : un mode fichier pour mp3/wav via Howler, et un mode genere qui synthetise des profils de clic integres dans le navigateur quand aucun fichier n'est fourni.",
-      "highlights": [
-        "Moteur audio double mode : lecture de fichiers (Howler) et presets de clic Web Audio generes",
-        "API TypeScript-first avec types exportes pour options, lecture et controles",
-        "Profils generes integres (click, soft-click, tick) avec reglage volume et vitesse",
-        "Compatibilite mute global via soundEnabled et override ponctuel via forceSoundEnabled",
-        "Retour en tuple inspire de use-sound avec stop, pause, duree et metadonnees du mode runtime"
-      ]
-    },
-    {
-      "id": 9,
-      "title": "zsk-jd : Skill IA de personnalisation de CV",
-      "excerpt": "Un skill Claude qui effectue une analyse d'écart ATS et adapte un CV court et naturel à n'importe quelle offre d'emploi, à partir d'un CV maître et d'une banque d'impact d'histoires réelles, avec un scan obligatoire des pièges, une vérification des écarts et des modes distincts pour les CV de support technique et orientés produit.",
-      "shortDescription": "Un skill Claude structuré qui automatise la personnalisation de CV de bout en bout : analyse de l'offre, scan des pièges pour IA, score d'écart de compétences, vérification des écarts avec une banque d'impact d'histoires réelles, et sortie LaTeX compilable avec lettres de motivation en option. Conçu avec des règles d'écriture ATS strictes et des garde-fous de véracité : chaque fait doit venir du CV maître, de la banque ou de la réponse de l'utilisateur.",
-      "highlights": [
-        "Analyse pondérée des écarts de compétences (compétences techniques 60 %, séniorité 25 %, adéquation au domaine 15 %), avec une chance comparée à l'habitude de l'utilisateur plutôt qu'une probabilité chiffrée",
-        "Recherche dans l'offre des instructions cachées destinées aux outils d'IA et s'arrête jusqu'à confirmation de l'utilisateur, pour qu'un piège ne puisse jamais influencer le CV",
-        "Ne pose des questions de vérification que sur les compétences que le CV maître et la banque d'impact ne couvrent pas déjà, et un simple oui ne suffit jamais à ajouter une compétence au CV",
-        "Construit un résumé d'une phrase et des puces orientées résultats à partir des histoires de la banque, avec des lignes « Ne pas revendiquer », des mentions d'estimation et aucun chiffre ni titre inventé",
-        "Modes distincts pour le support technique (--TS) et l'angle produit (--PM), chacun avec sa propre banque et ses règles de titre",
-        "Génère des lettres de motivation LaTeX compilables en 3 longueurs (120, 200 et 350 mots maximum) plus un mode lettre seule, avec un ton formel ou décontracté",
-        "Le mode patch ne produit que les blocs LaTeX modifiés pour des diffs propres en gestion de versions",
-        "Règles d'écriture strictes : mots typiques de l'IA interdits, pas de tirets cadratins, pas de débuts de puces répétés, pas d'ouvertures de résumé robotiques",
-        "Écrit pour Claude. D'autres outils LLM peuvent lire le skill mais n'ont pas été testés"
-      ]
-    },
-    {
-      "id": 10,
-      "title": "Coin Gate : tableau de bord crypto en direct",
-      "excerpt": "Un tableau de bord crypto au style production construit avec Next.js 16, React 19 et TypeScript. Il combine donnees marche server-rendered depuis CoinGecko et mises a jour websocket en direct pour les prix, trades, graphiques OHLC, recherche et conversion dans une interface responsive.",
-      "shortDescription": "Coin Gate est un tableau de bord crypto construit avec Next.js App Router, Tailwind CSS, shadcn/ui, les primitives Base UI et lightweight-charts. Il comprend une page d'accueil avec vues de marche mises en avant, une liste paginee des coins, et des pages detail dynamiques avec prix en direct, trades recents, graphiques OHLC et outils de conversion. J'ai combine server components, client components, route handlers et abonnements websocket pour charger d'abord un snapshot stable du marche, puis ajouter le flux live sans perdre en reactivite.",
-      "highlights": [
-        "Dashboard d'accueil avec vue mise en avant d'un coin, actifs tendance et top categories",
-        "Liste paginee des coins plus pages detail dynamiques avec prix live, trades, graphiques OHLC et conversion",
-        "Couche de donnees CoinGecko partagee qui gere REST, flux websocket, differences demo/pro et fallback sur l'historique OHLC"
-      ]
-    },
-    {
-      "id": 14,
-      "title": "zperiod : application web interactive d'apprentissage de la chimie",
-      "excerpt": "Une console de chimie moderne en React avec tableau periodique recherchable, profils d'elements, visualisation atomique 3D, calcul de masse molaire, equilibrage d'equations, references d'ions, table de solubilite et generation de fiches PDF.",
-      "shortDescription": "zperiod est une application web d'apprentissage de la chimie construite avec React 19, TypeScript, Vite, Bun, TanStack Router, Zustand, Tailwind CSS, vanilla-extract, React Three Fiber, Drei, Three.js, Framer Motion, Vitest, Testing Library, Web Workers et zsk-react-i18n. Elle combine un tableau periodique de 118 elements avec recherche et filtres par categorie, des profils d'elements detailles, une visualisation atomique sensible aux isotopes, le parsing de masses molaires, l'equilibrage d'equations, des references d'ions courants, une table de solubilite et la generation de fiches d'exercices imprimables. L'implementation separe la logique pure de chimie de l'UI React, charge les ecrans par route, deplace l'equilibrage hors du main thread et utilise plusieurs optimisations raisonnables sans presenter l'app comme totalement optimisee.",
-      "highlights": [
-        "Tableau periodique interactif avec recherche, filtrage par categorie, profils d'elements detailles, donnees d'ions courants et contenu localise anglais/francais",
-        "Outils de chimie : calcul de masse molaire, equilibrage d'equations avec fractions exactes dans un Web Worker, table de solubilite et generation de fiches PDF",
-        "Modele atomique 3D base sur React Three Fiber, Drei, Three.js, helpers de couches memorises et lazy loading pour garder les fonctions lourdes hors du chemin de demarrage"
-      ]
-    },
-    {
-      "id": 11,
-      "title": "Z Gym : SPA fitness au rendu premium",
-      "excerpt": "Une SPA fitness construite avec React, TypeScript, Vite, Tailwind CSS, Radix UI et Motion. Je l'ai pensee comme un vrai systeme frontend, avec sections guidees par le scroll, primitives UI reutilisables, contenu type, et gestion de themes au lieu d'un simple habillage visuel.",
-      "shortDescription": "Z Gym est une experience de marque fitness premium construite comme une application single-page organisee par sections. Elle utilise React, TypeScript, Vite, Tailwind CSS, les primitives Radix UI et Motion pour narration guidee par le scroll, layout responsive, et themes dark/light soignes. Pour moi, ce projet montre qu'il ne s'agit pas seulement d'obtenir un site moderne visuellement. Il est aussi structure pour rester evolutif, reutilisable et maintenable, avec composants de section isoles, hooks reutilisables, variantes d'animation partagees, imports directs, et couche de contenu typee centralisee qui aide a garder un haut niveau de qualite de code.",
-      "highlights": [
-        "Experience single-page guidee par le scroll avec architecture par sections responsive et rythme visuel premium",
-        "Primitives UI reutilisables, variantes d'animation partagees, et composants de section isoles au lieu de blocs jetables",
-        "Contenu type centralise, support des themes, et interactions accessibles penses pour maintenance autant que presentation"
-      ]
-    },
-    {
-      "id": 12,
-      "title": "WC26 : application macOS open source pour suivre la Coupe du Monde 2026",
-      "excerpt": "Une petite application macOS open source dans la barre de menus, construite avec SwiftUI pour suivre les matchs, classements et scores en direct sans rouvrir un site en boucle ni payer pour une app saisonniere.",
-      "shortDescription": "WC26 est un side project natif macOS pragmatique que j'ai construit comme premiere vraie application Swift et SwiftUI. J'y suis arrive avec mon bagage d'ingenieur frontend/full-stack senior en React et TypeScript, en utilisant le projet pour apprendre la structure d'une app native tout en livrant un outil reellement utile pour moi pendant la saison du tournoi. L'application tourne dans la barre de menus via MenuBarExtra, recupere les donnees depuis l'API open source `worldcup2026` de Reza Rahiminia, normalise les payloads bruts de matchs en modeles plus propres pour l'UI, garde les matchs en direct en haut, preserve l'affichage du temps additionnel comme 90'+8', et ajoute favoris, match live epingle, notifications, controle du rafraichissement, lancement au demarrage, et persistance locale des preferences. Le scope reste volontairement petit, open source, et distribue sans signature parce que je ne voulais pas payer les frais Apple Developer pour un projet fun.",
-      "highlights": [
-        "Application utilitaire native SwiftUI en barre de menus avec calendrier, classements, fiches equipes, favoris, et scores live en un clic",
-        "Ajout d'un AppViewModel central, d'une couche de normalisation des matchs, et d'un tri live-first pour transformer des donnees API brutes en meilleure experience produit",
-        "Amelioration du parsing des timers et du systeme de notifications pour gerer proprement temps additionnel, coup d'envoi, buts, et fin de match",
-        "Preferences locales pour match epingle, intervalle de rafraichissement, transparence, favoris, et comportement des notifications",
-        "Projet open source qui credite explicitement le fournisseur de l'API `worldcup2026` et assume honnetement les compromis d'une distribution non signee"
-      ]
-    },
-    {
-      "id": 13,
-      "title": "Portfolio Ask AI",
-      "excerpt": "Une fonctionnalite Ask AI de portfolio de bout en bout avec React 19, FastAPI, inference LLM, cache Redis, limitation par IP et reponses structurees fondees sur le CV.",
-      "shortDescription": "Fonctionnalite Ask AI de bout en bout pour izsk.dev avec backend FastAPI, inference LLM, cache Upstash Redis, limitation par IP et pipeline de prompt structure. Le frontend React 19 gere le reveil cold-start, les reponses typees, les dropdowns de sources, l'input auto-grandissant, les raccourcis clavier et l'affichage des erreurs backend.",
-      "highlights": [
-        "Construction d'un backend FastAPI integrant APIs d'inference LLM, controles de prompt structures, sortie JSON-only et regles de reponse fondees sur le CV",
-        "Utilisation d'Upstash Redis pour le cache des questions repetees, les cles de cache versionnees et la limitation de taux en production a 3 requetes par IP par heure",
-        "Livraison d'un frontend de chat React 19, TypeScript et Vite avec reveil cold-start, reponses typees, dropdowns de sources, input auto-grandissant et raccourcis clavier",
-        "Affichage des erreurs backend et fournisseur dans le frontend pour donner des etats utiles au lieu d'un echec generique"
-      ]
-    },
-    {
-      "id": 15,
-      "title": "Tubewise : des playlists YouTube transformées en cours",
-      "excerpt": "Transforme n'importe quelle vidéo ou playlist YouTube en cours structuré que l'on termine vraiment : notes écrites par IA, exercices, quiz et parcours quotidien dessiné comme des stations de métro.",
-      "shortDescription": "Tubewise transforme une vidéo ou une playlist YouTube en cours. Chaque vidéo devient une leçon avec des notes horodatées, des exercices faciles/moyens/difficiles (de vrais problèmes LeetCode/GFG pour les cours d'algorithmique) et un quiz, et une mauvaise réponse ramène la vidéo au moment qui l'explique. Les notes sont écrites par un agent de code IA à partir de la transcription de chaque vidéo via un serveur MCP personnalisé, puis vérifiées côté serveur avant d'être enregistrées. Projet solo, conçu, développé et déployé de bout en bout sur des offres gratuites.",
-      "highlights": [
-        "Bibliothèque en ligne de 4 cours et 206 leçons, dont 171 avec des notes écrites par IA ; environ 7 000 lignes de TypeScript, 32 fichiers de routes API et un serveur MCP personnalisé avec 8 outils",
-        "YouTube bloque le téléchargement des sous-titres depuis les serveurs cloud (5 requêtes sur 5 ont échoué depuis Vercel, alors que la même vidéo a renvoyé 675 lignes de sous-titres depuis une connexion domestique) : le site stocke les métadonnées et mon Mac télécharge les transcriptions puis les envoie via une API d'agent à jetons restreints",
-        "Contrôle qualité côté serveur pour les notes IA après une première exécution qui a produit 37 leçons à partir d'un seul modèle : les horodatages doivent correspondre à de vraies lignes de transcription, les options de quiz ne peuvent pas être copiées du résumé, les phrases ne peuvent pas se répéter d'une leçon à l'autre, et l'option la plus longue ne peut généralement pas être la bonne réponse",
-        "Authentification sans bibliothèque dédiée : mots de passe argon2id avec verrouillage, jetons d'accès JWT de 15 minutes dans des cookies httpOnly, jetons de rafraîchissement hachés et renouvelés à chaque usage, et la réutilisation d'un ancien jeton révoque toutes les sessions ; vérifiée par 13 scénarios scriptés",
-        "Accès en écriture sécurisé pour l'IA en production : jetons d'agent personnels (affichés une seule fois, stockés hachés, révocables) et API d'agent restreinte sans route de suppression, avec le même contrôle qualité sur les enregistrements des agents",
-        "Migration de SQLite vers Postgres en réécrivant environ 54 appels synchrones en asynchrone, avec 5 migrations versionnées et une copie de chaque ligne sous son identifiant d'origine",
-        "Sauvegardes toutes les 15 minutes (14 jours conservés), copies nocturnes hors site, un miroir en lecture seule vers lequel l'interface peut basculer et une corbeille de 7 jours pour les cours supprimés",
-        "Fonctionne entièrement sur des offres gratuites (Vercel Hobby, Neon gratuit) ; la seule fonction payante, un tuteur IA, est optionnelle et plafonnée",
-        "Architecture : Next.js 16 (App Router) sur Vercel, Postgres sur Neon via drizzle-orm et node-postgres, React 19, antd 6 et TanStack Query ; un serveur MCP personnalisé sur mon Mac (stdio) permet à Claude Code, Claude Desktop et Codex de lire les leçons, envoyer les transcriptions et enregistrer les notes via l'API d'agent (9 des 32 fichiers de routes API)",
-        "Lecture publique, écriture privée : tout le monde peut consulter, chaque écriture est réservée au propriétaire côté serveur, l'interface masque les contrôles qui échoueraient et les détails d'erreur internes n'atteignent jamais le navigateur",
-        "Les leçons sont organisées en parcours quotidien (30 à 120 min/jour) dessiné comme des stations de métro ; les vidéos avec chapitres sont découpées par chapitre et les playlists sont vérifiées chaque jour pour détecter de nouvelles vidéos",
-        "Prochaines étapes : filtrer chaque requête par identifiant utilisateur pour plusieurs propriétaires, proposer une option cloud pour récupérer les transcriptions et activer le tuteur IA (Claude Haiku avec cache de prompt et plafonds quotidiens) sur le site une fois l'usage justifié"
-      ]
-    },
-    {
-      "id": 16,
-      "title": "Free My TV Enhanced : écran d'accueil Google TV sans publicité",
-      "excerpt": "Fork open source de Free My TV qui ajoute des dossiers, un panneau TV Status, des suggestions personnalisées et un mode performance à un écran d'accueil Google TV sans publicité. Créé en pilotant un assistant de code IA, et utilisé tous les jours sur deux Google TV à la maison.",
-      "shortDescription": "Free My TV Enhanced est un fork de Free My TV par simbasjungles (github.com/simbasjungles/free-my-tv), un remplaçant sans publicité de l'écran d'accueil Google TV. Je ne l'ai pas créé à partir de zéro : j'ai ajouté des dossiers, un panneau TV Status, des suggestions basées sur TMDB et un mode performance par-dessus l'original, avec sa propre numérotation (version 1.0.0, basée sur Free My TV 1.5). Je suis le seul mainteneur : j'ai défini les fonctionnalités, pris les décisions de conception et tout testé sur mes propres téléviseurs, tandis que l'implémentation a été faite en vibe coding avec un assistant de code IA. Il est utilisé tous les jours sur deux Google TV Hisense chez moi.",
-      "highlights": [
-        "Pourquoi : l'écran d'accueil Google TV d'origine est rempli de publicités et de contenus sponsorisés et lent sur les téléviseurs d'entrée de gamme ; Free My TV le remplace par un écran propre, de style Apple TV, et je voulais plus de contrôle par-dessus",
-        "Dossiers dans Toutes les apps (style Apple TV, aperçu 2x2) avec Sélection multiple pour déplacer plusieurs apps à la fois, ainsi que des raccourcis de tiroir et des boutons du haut personnalisables",
-        "TV Status : un panneau en verre affichant mémoire, stockage, CPU, durée de fonctionnement et réseau, avec des actions (libérer la mémoire, vider les caches, redémarrer l'écran d'accueil, redémarrer le téléviseur) et un interrupteur de mode performance ; il s'ouvre par-dessus n'importe quelle app par un double appui sur un bouton de télécommande au choix",
-        "Suggestions personnalisées issues des recommandations TMDB (« Votre goût ») avec retour Love it / Not for me, badges de durée ou de saisons, note et année, et rangées Continuer à regarder et genres sous l'étagère d'apps",
-        "Mode performance (panneaux plats, sans ombres floues) pour les téléviseurs modestes, et copie des réglages entre téléviseurs via ADB grâce à un content provider réservé au shell adb",
-        "Java pur avec le seul SDK Android (sans Gradle ni bibliothèque tierce, minSdk 26, targetSdk 33) : l'interface est dessinée à la main sur un seul Canvas, avec des shaders AGSL pour l'effet verre sous Android 13+, et compilée par un script Bash (javac, d8, aapt2, apksigner)",
-        "Mesurer avant d'optimiser : les temps d'image et la mémoire relevés sur de vrais téléviseurs ont montré que la lenteur venait de la charge CPU d'autres services système et non du dessin, ce qui a orienté le mode performance et TV Status",
-        "Correction d'un bug d'état dans les menus : un mode se propageait d'un menu à l'autre, si bien que « Ajouter au dossier » rangeait silencieusement les apps dans le mauvais dossier ; j'ai trouvé la cause et testé le correctif sur le téléviseur",
-        "Stratégie de fork propre : chaque modification d'un fichier d'origine est marquée [custom] pour que les mises à jour amont fusionnent sans perdre les fonctionnalités, et la vérification de mise à jour signale aussi quand le projet d'origine a une version plus récente",
-        "Secrets hors du dépôt public : un dépôt privé contient la vraie version, le fork public est publié sans clés ni fichiers de signature, et un hook git pre-push refuse tout envoi qui les inclurait",
-        "Crédit : basé sur Free My TV de simbasjungles ; les nouveautés par rapport à l'original sont listées dans ENHANCED.md dans le dépôt"
+        "Notifications quand quelque chose échoue",
+        "L’équipe lit le problème et répond dans l’application",
+        "Le traitement des longues listes se fait en arrière-plan"
       ]
     },
     {
       "id": 17,
-      "title": "z-alfred-workflow : workflows pour Alfred",
-      "excerpt": "Une collection sous licence MIT de 41 workflows Alfred 6 pour macOS : commandes système, outils de développement et services quotidiens, avec TypeScript, Bun, des interfaces natives cohérentes et des publications indépendantes.",
-      "shortDescription": "Je développe et maintiens 41 workflows publiés indépendamment pour Alfred 6 : commandes macOS, outils de développement et services du quotidien accessibles au clavier. La collection sous licence MIT comprend Bitwarden, GitHub, Notion, les réglages audio et d’écran, et bien d’autres outils.\n\nDéveloppés avec TypeScript et Bun, les workflows partagent des composants natifs, la navigation et l’accès au trousseau. GitHub Actions vérifie les workflows concernés et publie chaque outil séparément. Je dirige, relis et teste le développement assisté par Claude Code et Codex.",
+      "title": "z-alfred-workflow : workflows pour Alfred",
+      "excerpt": "Une collection sous licence MIT de 41 workflows Alfred 6 pour macOS : commandes système, outils de développement et services quotidiens, avec TypeScript, Bun, des interfaces natives cohérentes et des publications indépendantes.",
+      "shortDescription": "Je développe et maintiens 41 workflows publiés indépendamment pour Alfred 6 : commandes macOS, outils de développement et services du quotidien accessibles au clavier. La collection sous licence MIT comprend Bitwarden, GitHub, Notion, les réglages audio et d’écran, et bien d’autres outils.\n\nDéveloppés avec TypeScript et Bun, les workflows partagent des composants natifs, la navigation et l’accès au trousseau. GitHub Actions vérifie les workflows concernés et publie chaque outil séparément. Je dirige, relis et teste le développement assisté par Claude Code et Codex.",
       "highlights": [
         "**Sound**: Choisir les périphériques de sortie et d’entrée via CoreAudio, avec réglages du volume et des alertes sonores.",
         "**Displays**: Modifier la résolution, la fréquence, l’écran principal, la recopie et le mode sombre via CoreGraphics.",
@@ -467,7 +234,7 @@
         "**System Monitor**: Consulter en direct le CPU, la mémoire, les disques, l’alimentation et le réseau.",
         "**Kill Process**: Surveiller le CPU et la mémoire, arrêter des processus et redémarrer des apps.",
         "**Lunar Controls**: Contrôler la luminosité, le contraste, le volume, les entrées et les préréglages Lunar des écrans externes.",
-        "**Camera**: Ouvrir un aperçu miroir avant une réunion, prendre une photo et changer de caméra ; compiler localement l’app auxiliaire avec osacompile pour ses autorisations.",
+        "**Camera**: Ouvrir un aperçu miroir avant une réunion, prendre une photo et changer de caméra ; compiler localement l’app auxiliaire avec osacompile pour ses autorisations.",
         "**Menu Bar**: Rechercher et activer au clavier les éléments de menu de l’app courante.",
         "**Window Navigator**: Rechercher et activer les fenêtres sur tous les bureaux, dans l’app active ou sur le bureau courant.",
         "**Launchpad**: Parcourir une grille d’apps avec pages par balayage, création de dossiers par glisser-déposer, renommage et suppression.",
@@ -491,7 +258,7 @@
         "**Workflow Manager**: Parcourir les workflows installés et la Gallery, consulter les mises à jour et gérer la configuration.",
         "**Tag Manager**: Rechercher et gérer les tags Finder sur les fichiers, dossiers et apps.",
         "**Folder Navigator**: Trouver des dossiers et parcourir les fichiers avec un historique complet de navigation Retour.",
-        "**Currency Exchange**: Convertir des devises avec calculs, taux croisés, historique et requêtes en langage naturel comme « 100 euros in cad ».",
+        "**Currency Exchange**: Convertir des devises avec calculs, taux croisés, historique et requêtes en langage naturel comme « 100 euros in cad ».",
         "**Calculate Anything**: Afficher les résultats de calcul et de conversion dans une interface native via un moteur de conversion installé.",
         "**Weather**: Enregistrer des villes et consulter les conditions actuelles et les prévisions détaillées.",
         "**World Clock**: Parcourir les fuseaux horaires hors ligne, enregistrer des lieux favoris et afficher une grille native d’horloges analogiques.",
@@ -500,268 +267,236 @@
         "**GIF Search**: Rechercher des GIF, conserver les favoris et éléments récents, et choisir une disposition en liste ou en grille.",
         "**Swiss**: Rechercher et ouvrir les outils autonomes depuis un menu unique, avec navigation Retour vers Swiss."
       ]
-    }
-  ],
-  "blog": [
-    {
-      "id": 1,
-      "title": "J'ai remplace Axios par Ky et Dependabot a enfin arrete de hurler",
-      "excerpt": "Un retour personnel sur Fetch, Axios, et pourquoi Ky est devenu discrètement mon client HTTP par défaut dans React.",
-      "shortDescription": "Une comparaison concrète de Fetch, Axios et Ky à travers le poids bundle, les retries, les timeouts, l'ergonomie TypeScript et le coût sécurité des dépendances inutiles.",
-      "highlights": [
-        "Compare Fetch, Axios et Ky à partir d'un usage réel avec React et TanStack Query",
-        "Explique les incidents de sécurité Axios et le risque supply chain comme facteur de décision",
-        "Montre pourquoi Ky est devenu la couche réseau par défaut sur des projets React modernes"
-      ]
     },
     {
-      "id": 2,
-      "title": "Context vs Redux Toolkit vs Zustand : choisir le bon outil de state pour le bon besoin",
-      "excerpt": "Vous n'avez pas besoin du state manager le plus puissant. Vous avez besoin du bon outil.",
-      "shortDescription": "Une comparaison orientée production entre React Context, Redux Toolkit et Zustand, centrée sur les re-renders, le boilerplate, l'échelle d'équipe et les compromis qui comptent encore plusieurs mois après le lancement.",
+      "id": 16,
+      "title": "Free My TV Enhanced : écran d'accueil Google TV sans publicité",
+      "excerpt": "Fork open source de Free My TV qui ajoute des dossiers, un panneau TV Status, des suggestions personnalisées et un mode performance à un écran d'accueil Google TV sans publicité. Créé en pilotant un assistant de code IA, et utilisé tous les jours sur deux Google TV à la maison.",
+      "shortDescription": "Free My TV Enhanced est un fork de Free My TV par simbasjungles (github.com/simbasjungles/free-my-tv), un remplaçant sans publicité de l'écran d'accueil Google TV. Je ne l'ai pas créé à partir de zéro : j'ai ajouté des dossiers, un panneau TV Status, des suggestions basées sur TMDB et un mode performance par-dessus l'original, avec sa propre numérotation (version 1.0.0, basée sur Free My TV 1.5). Je suis le seul mainteneur : j'ai défini les fonctionnalités, pris les décisions de conception et tout testé sur mes propres téléviseurs, tandis que l'implémentation a été faite en vibe coding avec un assistant de code IA. Il est utilisé tous les jours sur deux Google TV Hisense chez moi.",
       "highlights": [
-        "Cartographie les forces et limites de Context, Redux Toolkit et Zustand",
-        "Explique le piège des re-renders de Context et pourquoi les stores à sélecteurs tiennent mieux à l'échelle",
-        "Montre quand un Zustand scoped combiné à Context devient le bon pattern hybride"
-      ]
-    },
-    {
-      "id": 3,
-      "title": "React Query vs SWR vs le hook `use` : pourquoi votre data fetching part dans la mauvaise direction",
-      "excerpt": "Vous savez déjà récupérer des données. Ce qui manque, c'est tout ce qui se passe ensuite.",
-      "shortDescription": "Une comparaison orientée production entre fetch brut, SWR, le hook `use` de React 19 et TanStack Query, centrée sur le cache, les mutations, les race conditions et le fait que le data fetching côté client est surtout un problème de synchronisation d'état.",
-      "highlights": [
-        "Explique où fetch brut et Axios montrent leurs limites dès que le cache, la déduplication et la donnée obsolète entrent en jeu",
-        "Montre pourquoi le hook `use` de React 19 est pertinent dans les server components mais limité comme stratégie de data fetching côté client",
-        "Compare SWR et TanStack Query à travers les mutations, les mises à jour optimistes, les DevTools, les requêtes infinies et les compromis réels en production"
-      ]
-    },
-    {
-      "id": 4,
-      "title": "Vous utilisez probablement mal la memoization React (moi aussi, avant)",
-      "excerpt": "La memoization est un outil de performance, pas un reflexe de code. La plupart du temps, la version la plus simple est la meilleure.",
-      "shortDescription": "Un guide pratique sur `useMemo`, `useCallback` et `React.memo`, centré sur les cas ou ils résolvent un vrai probleme de performance, ceux ou ils ajoutent seulement du bruit, et la maniere dont React 19 change les compromis.",
-      "highlights": [
-        "Explique quand `useMemo`, `useCallback` et `React.memo` evitent vraiment du travail utile",
-        "Detaille les pieges d'egalite de reference qui rendent la memoization manuelle inefficace",
-        "Montre comment React 19, `useDeferredValue` et `useTransition` deplacent la discussion performance au-dela de la memoization systematique"
-      ]
-    },
-    {
-      "id": 5,
-      "title": "React Compound Components : le pattern qui rend enfin les API de composants vraiment bonnes",
-      "excerpt": "Un article d'architecture React sur la raison pour laquelle les composants charges en props se degradent a l'echelle, et sur la facon dont les compound components permettent des API plus propres et plus maintenables.",
-      "shortDescription": "Une analyse pratique du pattern compound components en React, centree sur les limites des API monolithiques basees sur les props, la maniere dont la composition via Context redonne le controle du layout sans perdre l'etat partage, et les bonnes decisions de design a prendre en TypeScript pour des design systems et bibliotheques de composants reelles.",
-      "highlights": [
-        "Construit Tabs et Accordion from scratch avec partage d'etat via Context",
-        "Explique les API controlled vs uncontrolled, les sous-composants namespaced en TypeScript, et pourquoi Context est preferable a `React.Children.map` ici",
-        "Couvre usages reels, erreurs frequentes et alternatives plus legeres comme render props, config objects et named slots"
-      ]
-    },
-    {
-      "id": 6,
-      "title": "React Virtualization : des tableaux rapides avec des milliers de lignes",
-      "excerpt": "Une analyse pratique et tranchee de la virtualisation des listes et tableaux React, pensee pour les devs qui gerent de gros volumes de donnees et veulent savoir s'il faut vraiment ajouter cette complexite.",
-      "shortDescription": "Cet article traite d'abord la virtualisation comme un probleme de DOM, puis seulement comme un detail d'implementation React. Il commence par une demarche basee sur DevTools pour verifier que le rendu est bien le vrai goulot d'etranglement avant d'ajouter une librairie, puis detaille le fonctionnement du windowing, les cas ou c'est le bon choix, ceux ou c'est excessif, et les implementations avec TanStack Virtual, react-window, react-virtuoso, TanStack Table, et TanStack Query. Il couvre aussi les strategies pour les hauteurs variables, l'infinite scroll, les sticky headers, les limites d'accessibilite, et les erreurs CSS ou de gestion d'etat qui rendent souvent les tables virtualisees fragiles.",
-      "highlights": [
-        "Explique la virtualisation a partir des mecanismes reels : recyclage du DOM, calcul de scroll, overscan, et limites du navigateur avant celles de React",
-        "Montre quand la virtualisation est le bon choix et quand il vaut mieux rester sur pagination, filtrage cote serveur, ou listes append-only",
-        "Donne des implementations concretes avec TanStack Virtual, react-window, react-virtuoso, TanStack Table, et `useInfiniteQuery`",
-        "Couvre les lignes a hauteur variable, les sticky headers, la perte de position au refetch, et d'autres pieges observes sur de vraies tables",
-        "Se termine sur le meme principe que le reste de la serie : mesurer d'abord, puis n'ajouter de la complexite que si les preuves le justifient"
-      ]
-    },
-    {
-      "id": 7,
-      "title": "Concurrent Rendering en React : ce que c'est vraiment, et quand ca masque juste un vrai probleme",
-      "excerpt": "Le concurrent rendering n'est pas du multithreading. C'est surtout une facon pour React de replanifier le rendu afin que les mises a jour urgentes restent fluides.",
-      "shortDescription": "Une analyse technique du modele de concurrent rendering de React, centree sur ce que Fiber rend reellement possible, sur la difference entre mises a jour urgentes et non urgentes, sur les cas ou `startTransition`, `useTransition` et `useDeferredValue` aident vraiment, et sur les cas ou ils cachent seulement un probleme de performance plus fondamental.",
-      "highlights": [
-        "Explique pourquoi le concurrent rendering reste single-threaded et ce que Fiber rend vraiment interruptible",
-        "Detaille `startTransition`, `useTransition` et `useDeferredValue` avec des cas UI reels et un tableau de decision clair",
-        "Montre comment concurrent rendering et Suspense s'articulent dans des parcours data-heavy comme une navigation vers une fiche produit",
-        "Se termine par un cadre de diagnostic pratique pour mesurer le vrai goulot d'etranglement avant d'utiliser une API concurrente"
-      ]
-    },
-    {
-      "id": 8,
-      "title": "Reconciliation et keys en React : ce qui se passe vraiment quand votre composant se re-render",
-      "excerpt": "Les keys ne corrigent pas magiquement les bugs de liste. Elles indiquent a React quelle identite d'enfant doit survivre au prochain diff.",
-      "shortDescription": "Une analyse approfondie de la reconciliation React, centree sur la facon dont l'heuristique de diff associe vraiment les elements, sur la difference entre update et remount, sur les raisons pour lesquelles des keys instables corrompent les listes stateful, et sur ce que Fiber rend possible en reutilisation selective.",
-      "highlights": [
-        "Explique les deux regles centrales du diff React : un changement de type detruit le sous-arbre, et des siblings de meme type sont apparies via la key",
-        "Montre pas a pas pourquoi retirer un element d'une liste stateful casse avec un diff positionnel, et pourquoi les index comme key produisent le meme resultat",
-        "Clarifie precisement la difference entre re-render et remount, y compris ce qui preserve l'etat et ce qui le reinitialise",
-        "Relie la reconciliation aux internals de Fiber, aux arbres current et work-in-progress, et a un usage concret de DevTools pour diagnostiquer les remounts inattendus"
-      ]
-    },
-    {
-      "id": 9,
-      "title": "Boucles JavaScript : arretez d'utiliser map() pour tout",
-      "excerpt": "La plupart des erreurs de boucle ne sont pas des preferences de style. Ce sont des cas ou le code dit une chose et en fait une autre.",
-      "shortDescription": "Un guide pratique pour choisir la bonne boucle JavaScript selon l'intention, le controle du flux, la valeur de retour, le comportement async et la lisibilite, avec des raisons concretes d'utiliser `for`, `while`, `for...of`, `forEach`, `map`, `filter`, `reduce`, `find`, `some`, `every` et `flatMap`.",
-      "highlights": [
-        "Separe les boucles imperatives des methodes fonctionnelles de tableau pour rendre le premier choix immediat",
-        "Explique les vrais compromis de `for`, `for...of`, `forEach`, `map`, `filter` et `reduce` au lieu de les traiter comme de simples preferences de style",
-        "Pointe des erreurs frequentes en production comme `forEach` avec `async`/`await`, `map` pour les effets de bord, et `filter` la ou `some` ou `find` devraient court-circuiter"
-      ]
-    },
-    {
-      "id": 10,
-      "title": "Deboguer des apps React comme un dev senior",
-      "excerpt": "Le debogage senior commence avant le premier `console.log`. La vraie difference, c'est de formuler une hypothese avant de toucher a quoi que ce soit.",
-      "shortDescription": "Un guide pratique et tranche pour deboguer des applications React de maniere systematique plutot qu'au hasard. Construit autour d'une taxonomie en quatre categories de bugs, il couvre React DevTools, le Profiler, les patterns de bugs `useEffect`, le diagnostic des re-renders, le debogage du state et du reseau, les memory leaks, l'observabilite en production, et une checklist en six etapes pour formuler puis verifier une hypothese.",
-      "highlights": [
-        "Commence par une taxonomie en quatre categories : mauvais state, mauvaise logique de rendu, mauvais effet, ou mauvaise entree externe",
-        "Montre comment utiliser React DevTools, le Profiler, why-did-you-render, et les outils navigateur pour valider rapidement une hypothese de debogage",
-        "Couvre les classes de bugs React les plus frequentes, dont les dependances d'effet instables, les stale closures, les tempetes de re-render, la confusion de cache, et les memory leaks",
-        "Ajoute un volet de debogage production avec source maps dans Vite, Sentry avec error boundaries React, feature flags, et breadcrumbs `console` structures"
-      ]
-    },
-    {
-      "id": 11,
-      "title": "Performance web au-dela de Lighthouse : ce qui change vraiment l'experience",
-      "excerpt": "Un bon score Lighthouse et une experience rapide pour de vrais utilisateurs sont lies, mais ce n'est pas la meme chose.",
-      "shortDescription": "Une analyse technique de la performance web moderne qui separe les scores de labo de la realite terrain, explique les Core Web Vitals par leur mecanisme, et se concentre sur les changements qui ameliorent reellement ce que les utilisateurs ressentent selon l'appareil, le reseau et la duree complete de session.",
-      "highlights": [
-        "Explique la difference entre les donnees labo de Lighthouse et les donnees terrain de CrUX, avec le role concret de chaque source dans un vrai workflow performance",
-        "Detaille LCP, CLS et INP a partir des causes racines, du diagnostic dans DevTools, et des mecanismes navigateur derriere chaque metrique",
-        "Couvre des corrections concretes sur les bundles, images, polices, scripts tiers, longues taches et la congestion du main thread",
-        "Se termine par une stack pragmatique : Lighthouse CI, web-vitals, CrUX, WebPageTest et Sentry Performance, avec quand ajouter chaque outil"
-      ]
-    },
-    {
-      "id": 12,
-      "title": "Le prompt engineering, c'est surtout du bon sens structure",
-      "excerpt": "Quand un LLM repond de facon incoherente, le probleme vient le plus souvent du prompt, pas du modele.",
-      "shortDescription": "Un guide pratique, pense pour les developpeurs, pour ecrire des prompts LLM fiables en production autour de six blocs : role, tache, contraintes, format de sortie, exemples et fallback.",
-      "highlights": [
-        "Montre pourquoi des prompts vagues produisent des sorties plausibles mais impossibles a parser de facon fiable",
-        "Detaille une structure de prompt reusable en six parties avec des exemples Python bases sur Groq et Llama 3.3",
-        "Couvre la sortie JSON structuree, les defenses contre la prompt injection, les tests de prompt et les pannes frequentes en production"
-      ]
-    },
-    {
-      "id": 13,
-      "title": "TypeScript Patterns That Actually Make Your Frontend Code Better",
-      "excerpt": "TypeScript est surtout utile quand il empeche les etats UI impossibles, pas quand il ajoute de la ceremonie autour de JavaScript.",
-      "shortDescription": "Un guide React tranche sur les usages de TypeScript qui changent vraiment le code frontend : discriminated unions au lieu d'un empilement de booleens, narrowing avec `in`, `instanceof` et des predicates custom, generics pratiques pour hooks et composants reutilisables, utility types pour modeler les donnees cote UI, et les erreurs qui rendent TypeScript plus bruyant qu'utile.",
-      "highlights": [
-        "Montre comment les discriminated unions modelisent les etats UI exclusifs mieux que des booleens loading, error et empty eparpilles",
-        "Couvre le narrowing avec `in`, `instanceof` et des predicates custom pour un control flow React plus lisible",
-        "Applique les generics aux hooks, wrappers API et composants reutilisables sans transformer chaque prop en casse-tete de types",
-        "Utilise `Partial`, `Pick`, `Omit` et `Exclude` dans des cas frontend concrets comme formulaires, previews, patches et variantes de composants",
-        "Pointe l'abus de `as`, le sur-typage et les reponses API sous-typees comme les habitudes qui annulent discretement la valeur de TypeScript"
-      ]
-    },
-    {
-      "id": 14,
-      "title": "RAG Is Not Magic. It's a Search Problem.",
-      "excerpt": "Retrieval-Augmented Generation fonctionne mieux quand on le traite comme un systeme de recherche, pas comme une astuce LLM.",
-      "shortDescription": "Une analyse en langage clair du fonctionnement de Retrieval-Augmented Generation de bout en bout, avec l'idee centrale que le RAG est d'abord un probleme de recherche et que le LLM n'est que la derniere partie du pipeline.",
-      "highlights": [
-        "Explique pourquoi le RAG existe, ou les knowledge cutoffs des LLM comptent, et pourquoi le fine-tuning n'est pas le bon choix par defaut pour mettre a jour des connaissances",
-        "Parcourt le chunking par paragraphes avec overlap, les embeddings, la recherche vectorielle, la similarite cosinus, les index ANN et une boucle de retrieval complete en Node.js",
-        "Couvre les pannes frequentes : mauvais chunking, lost-in-the-middle, decalage entre requete et document, et index stale",
-        "Compare RAG et fine-tuning avec un cadre de decision direct, puis presente hybrid search, re-ranking, metadata filtering et parent-child chunking"
+        "Pourquoi : l'écran d'accueil Google TV d'origine est rempli de publicités et de contenus sponsorisés et lent sur les téléviseurs d'entrée de gamme ; Free My TV le remplace par un écran propre, de style Apple TV, et je voulais plus de contrôle par-dessus",
+        "Dossiers dans Toutes les apps (style Apple TV, aperçu 2x2) avec Sélection multiple pour déplacer plusieurs apps à la fois, ainsi que des raccourcis de tiroir et des boutons du haut personnalisables",
+        "TV Status : un panneau en verre affichant mémoire, stockage, CPU, durée de fonctionnement et réseau, avec des actions (libérer la mémoire, vider les caches, redémarrer l'écran d'accueil, redémarrer le téléviseur) et un interrupteur de mode performance ; il s'ouvre par-dessus n'importe quelle app par un double appui sur un bouton de télécommande au choix",
+        "Suggestions personnalisées issues des recommandations TMDB (« Votre goût ») avec retour Love it / Not for me, badges de durée ou de saisons, note et année, et rangées Continuer à regarder et genres sous l'étagère d'apps",
+        "Mode performance (panneaux plats, sans ombres floues) pour les téléviseurs modestes, et copie des réglages entre téléviseurs via ADB grâce à un content provider réservé au shell adb",
+        "Java pur avec le seul SDK Android (sans Gradle ni bibliothèque tierce, minSdk 26, targetSdk 33) : l'interface est dessinée à la main sur un seul Canvas, avec des shaders AGSL pour l'effet verre sous Android 13+, et compilée par un script Bash (javac, d8, aapt2, apksigner)",
+        "Mesurer avant d'optimiser : les temps d'image et la mémoire relevés sur de vrais téléviseurs ont montré que la lenteur venait de la charge CPU d'autres services système et non du dessin, ce qui a orienté le mode performance et TV Status",
+        "Correction d'un bug d'état dans les menus : un mode se propageait d'un menu à l'autre, si bien que « Ajouter au dossier » rangeait silencieusement les apps dans le mauvais dossier ; j'ai trouvé la cause et testé le correctif sur le téléviseur",
+        "Stratégie de fork propre : chaque modification d'un fichier d'origine est marquée [custom] pour que les mises à jour amont fusionnent sans perdre les fonctionnalités, et la vérification de mise à jour signale aussi quand le projet d'origine a une version plus récente",
+        "Secrets hors du dépôt public : un dépôt privé contient la vraie version, le fork public est publié sans clés ni fichiers de signature, et un hook git pre-push refuse tout envoi qui les inclurait",
+        "Crédit : basé sur Free My TV de simbasjungles ; les nouveautés par rapport à l'original sont listées dans ENHANCED.md dans le dépôt"
       ]
     },
     {
       "id": 15,
-      "title": "Code Splitting in React : route-level vs component-level, et ce qui compte vraiment",
-      "excerpt": "Le code splitting est un outil de performance chirurgical, pas un reflexe a appliquer a chaque composant.",
-      "shortDescription": "Un article pratique de performance React qui defend le route-level splitting comme base pour les apps multi-routes, tandis que le component-level splitting ne se justifie que lorsqu'un composant est lourd, conditionnel, et pas necessaire dans chaque session utilisateur. Il couvre la generation des chunks, des exemples React Router et TanStack Router, les dependances lourdes type Monaco Editor, le chargement below-the-fold, les modales conditionnelles, les pieges de waterfall, le layout shift, les strategies de preload, les hints Vite et Webpack, et la mesure avec analyzers, waterfalls reseau, LCP et INP.",
+      "title": "Tubewise : des playlists YouTube transformées en cours",
+      "excerpt": "Transforme n'importe quelle vidéo ou playlist YouTube en cours structuré que l'on termine vraiment : notes écrites par IA, exercices, quiz et parcours quotidien dessiné comme des stations de métro.",
+      "shortDescription": "Tubewise transforme une vidéo ou une playlist YouTube en cours. Chaque vidéo devient une leçon avec des notes horodatées, des exercices faciles/moyens/difficiles (de vrais problèmes LeetCode/GFG pour les cours d'algorithmique) et un quiz, et une mauvaise réponse ramène la vidéo au moment qui l'explique. Les notes sont écrites par un agent de code IA à partir de la transcription de chaque vidéo via un serveur MCP personnalisé, puis vérifiées côté serveur avant d'être enregistrées. Projet solo, conçu, développé et déployé de bout en bout sur des offres gratuites.",
       "highlights": [
-        "Explique pourquoi les chunks generes par le bundler et la taille brute du bundle sont utiles, mais insuffisants comme metriques de performance seules",
-        "Montre le route-level splitting avec React Router et TanStack Router comme base par defaut pour les apps React multi-routes",
-        "Definit les cas limites ou le component-level splitting vaut le cout : librairies tierces lourdes, contenu below-the-fold et modales conditionnelles",
-        "Pointe les echecs du splitting agressif comme les waterfalls, le layout shift et les chunks trop nombreux",
-        "Relie la strategie avec preload au hover, prefetch via Intersection Observer, hints Vite et Webpack, et mesure par field data"
+        "Bibliothèque en ligne de 4 cours et 206 leçons, dont 171 avec des notes écrites par IA ; environ 7 000 lignes de TypeScript, 32 fichiers de routes API et un serveur MCP personnalisé avec 8 outils",
+        "YouTube bloque le téléchargement des sous-titres depuis les serveurs cloud (5 requêtes sur 5 ont échoué depuis Vercel, alors que la même vidéo a renvoyé 675 lignes de sous-titres depuis une connexion domestique) : le site stocke les métadonnées et mon Mac télécharge les transcriptions puis les envoie via une API d'agent à jetons restreints",
+        "Contrôle qualité côté serveur pour les notes IA après une première exécution qui a produit 37 leçons à partir d'un seul modèle : les horodatages doivent correspondre à de vraies lignes de transcription, les options de quiz ne peuvent pas être copiées du résumé, les phrases ne peuvent pas se répéter d'une leçon à l'autre, et l'option la plus longue ne peut généralement pas être la bonne réponse",
+        "Authentification sans bibliothèque dédiée : mots de passe argon2id avec verrouillage, jetons d'accès JWT de 15 minutes dans des cookies httpOnly, jetons de rafraîchissement hachés et renouvelés à chaque usage, et la réutilisation d'un ancien jeton révoque toutes les sessions ; vérifiée par 13 scénarios scriptés",
+        "Accès en écriture sécurisé pour l'IA en production : jetons d'agent personnels (affichés une seule fois, stockés hachés, révocables) et API d'agent restreinte sans route de suppression, avec le même contrôle qualité sur les enregistrements des agents",
+        "Migration de SQLite vers Postgres en réécrivant environ 54 appels synchrones en asynchrone, avec 5 migrations versionnées et une copie de chaque ligne sous son identifiant d'origine",
+        "Sauvegardes toutes les 15 minutes (14 jours conservés), copies nocturnes hors site, un miroir en lecture seule vers lequel l'interface peut basculer et une corbeille de 7 jours pour les cours supprimés",
+        "Fonctionne entièrement sur des offres gratuites (Vercel Hobby, Neon gratuit) ; la seule fonction payante, un tuteur IA, est optionnelle et plafonnée",
+        "Architecture : Next.js 16 (App Router) sur Vercel, Postgres sur Neon via drizzle-orm et node-postgres, React 19, antd 6 et TanStack Query ; un serveur MCP personnalisé sur mon Mac (stdio) permet à Claude Code, Claude Desktop et Codex de lire les leçons, envoyer les transcriptions et enregistrer les notes via l'API d'agent (9 des 32 fichiers de routes API)",
+        "Lecture publique, écriture privée : tout le monde peut consulter, chaque écriture est réservée au propriétaire côté serveur, l'interface masque les contrôles qui échoueraient et les détails d'erreur internes n'atteignent jamais le navigateur",
+        "Les leçons sont organisées en parcours quotidien (30 à 120 min/jour) dessiné comme des stations de métro ; les vidéos avec chapitres sont découpées par chapitre et les playlists sont vérifiées chaque jour pour détecter de nouvelles vidéos",
+        "Prochaines étapes : filtrer chaque requête par identifiant utilisateur pour plusieurs propriétaires, proposer une option cloud pour récupérer les transcriptions et activer le tuteur IA (Claude Haiku avec cache de prompt et plafonds quotidiens) sur le site une fois l'usage justifié"
       ]
     },
     {
-      "id": 16,
-      "title": "SSE, WebSockets ou webhooks : arrêtez de choisir WebSockets d'abord",
-      "excerpt": "La plupart des fonctionnalités temps réel dans le navigateur reçoivent surtout des mises à jour du serveur. Commencez par SSE et réservez WebSockets aux vrais échanges bidirectionnels.",
-      "shortDescription": "Un guide pratique pour choisir le transport temps réel selon qui communique et à quelle fréquence. Il distingue les canaux navigateur-serveur des webhooks entre serveurs, explique la livraison et la reprise des flux SSE, les coûts opérationnels de WebSockets et la réception sécurisée des webhooks. Un parcours de confirmation de paiement combine webhooks et SSE, tandis qu'une section expose les cas où SSE n'est pas le bon premier choix. L'article prolonge la réflexion sur les connexions et la latence de Web Performance Beyond Lighthouse et celle sur les flux LLM de Prompt Engineering.",
+      "id": 13,
+      "title": "Portfolio Ask AI",
+      "excerpt": "Une fonctionnalité Ask AI de portfolio de bout en bout avec React 19, FastAPI, inférence LLM, cache Redis, limitation par IP et réponses structurées fondées sur le CV.",
+      "shortDescription": "Fonctionnalité Ask AI de bout en bout pour izsk.dev avec backend FastAPI, inférence LLM, cache Upstash Redis, limitation par IP et pipeline de prompt structuré. Le frontend React 19 gère le réveil cold-start, les réponses typées, les dropdowns de sources, l'input auto-grandissant, les raccourcis clavier et l'affichage des erreurs backend.",
       "highlights": [
-        "Explique le format `text/event-stream`, les identifiants d'événement et la reprise via `Last-Event-ID`, les commentaires de heartbeat, le buffering nginx et la limite de six connexions en HTTP/1.1",
-        "Montre quand `EventSource` suffit et quand POST ou `Authorization` imposent un lecteur de flux basé sur fetch",
-        "Couvre l'authentification WebSocket par ticket à usage unique, les heartbeats ping/pong, le backoff exponentiel avec jitter et la diffusion via Redis pub/sub",
-        "Décrit un récepteur de webhook signé avec vérification HMAC sur le corps brut, `timingSafeEqual`, contrôle d'horodatage, insertion idempotente par identifiant d'événement et passage en file d'attente",
-        "S'appuie sur la confirmation de paiement et sur les exemples d'Anthropic, Stripe, GitHub, Discord et Slack pour guider le choix, avec un point sur WebTransport après Safari 26.4",
-        "Utilise les événements du flux pour invalider TanStack Query plutôt que pour créer une seconde couche de données, et précise quand SSE n'est pas adapté"
+        "Construction d'un backend FastAPI intégrant APIs d'inférence LLM, contrôles de prompt structurés, sortie JSON-only et règles de réponse fondées sur le CV",
+        "Utilisation d'Upstash Redis pour le cache des questions répétées, les clés de cache versionnées et la limitation de taux en production à 3 requêtes par IP par heure",
+        "Livraison d'un frontend de chat React 19, TypeScript et Vite avec réveil cold-start, réponses typées, dropdowns de sources, input auto-grandissant et raccourcis clavier",
+        "Affichage des erreurs backend et fournisseur dans le frontend pour donner des états utiles au lieu d'un échec générique"
       ]
     },
     {
-      "id": 17,
-      "title": "État serveur et état temps réel : arrêtez de tout mettre dans un seul store",
-      "excerpt": "Les applications de chat cassent quand l'état serveur et l'état temps réel transitoire partagent un même store. Séparez TanStack Query et Zustand avec un seul module socket entre les deux.",
-      "shortDescription": "Un plaidoyer pour séparer l'état serveur de l'état temps réel dans les applications de chat. Il applique un test de tri simple, montre deux mauvais schémas courants et place un unique module socket hors de React entre TanStack Query et Zustand. Il couvre la déduplication des messages, l'envoi optimiste, les indicateurs de saisie et de présence, la reconnexion, le partage de la logique entre clients web Vite et mobile Expo, et le contrôle des rendus avec des sélecteurs. Il se termine sur les cas où ne pas séparer et sur les alternatives, et rejoint Prompt Engineering et React Memoization autour de la propriété de l'état et des re-rendus inutiles.",
+      "id": 12,
+      "title": "WC26 : application macOS open source pour suivre la Coupe du Monde 2026",
+      "excerpt": "Une petite application macOS open source dans la barre de menus, construite avec SwiftUI pour suivre les matchs, classements et scores en direct sans rouvrir un site en boucle ni payer pour une app saisonnière.",
+      "shortDescription": "WC26 est un side project natif macOS pragmatique que j'ai construit comme première vraie application Swift et SwiftUI. J'y suis arrivé avec mon bagage d'ingénieur frontend/full-stack senior en React et TypeScript, en utilisant le projet pour apprendre la structure d'une app native tout en livrant un outil réellement utile pour moi pendant la saison du tournoi. L'application tourne dans la barre de menus via MenuBarExtra, récupère les données depuis l'API open source `worldcup2026` de Reza Rahiminia, normalise les payloads bruts de matchs en modèles plus propres pour l'UI, garde les matchs en direct en haut, préserve l'affichage du temps additionnel comme 90'+8', et ajoute favoris, match live épinglé, notifications, contrôle du rafraîchissement, lancement au démarrage, et persistance locale des préférences. Le scope reste volontairement petit, open source, et distribué sans signature parce que je ne voulais pas payer les frais Apple Developer pour un projet fun.",
       "highlights": [
-        "Introduit le test de tri : le serveur connaîtrait-il encore cette donnée après le départ de tous les clients, et un refetch pourrait-il la retrouver",
-        "Montre deux mauvais schémas : tout dans un seul store Zustand, et des événements socket qui écrivent dans le cache Query depuis les composants",
-        "Construit un module socket unique hors de React qui appelle `setQueryData` quand l'événement porte l'entité complète et `invalidateQueries` quand il ne fait que signaler un changement",
-        "Déduplique les messages dans `upsertMessage` par id ou `clientId` pour que la réponse HTTP et l'écho socket convergent, avec envoi optimiste via `cancelQueries`, un `clientId` temporaire et un statut d'échec plutôt qu'un rollback",
-        "Garde les indicateurs de saisie avec minuteurs auto-expirants, la présence et les repères `lastSeen` dans Zustand, et gère la reconnexion en réinitialisant l'état transitoire, en invalidant l'état serveur et en vérifiant `socket.recovered`",
-        "Partage la logique entre un client web Vite et un client mobile Expo avec `AppState` et `focusManager` comme seul code natif, utilise des sélecteurs Zustand et `React.memo` contre les re-rendus du chat entier, et couvre quand ne pas séparer ainsi que les alternatives Redux Toolkit et Jotai"
+        "Application utilitaire native SwiftUI en barre de menus avec calendrier, classements, fiches équipes, favoris, et scores live en un clic",
+        "Ajout d'un AppViewModel central, d'une couche de normalisation des matchs, et d'un tri live-first pour transformer des données API brutes en meilleure expérience produit",
+        "Amélioration du parsing des timers et du système de notifications pour gérer proprement temps additionnel, coup d'envoi, buts, et fin de match",
+        "Préférences locales pour match épinglé, intervalle de rafraîchissement, transparence, favoris, et comportement des notifications",
+        "Projet open source qui crédite explicitement le fournisseur de l'API `worldcup2026` et assume honnêtement les compromis d'une distribution non signée"
       ]
     },
     {
-      "id": 18,
-      "title": "Monorepo ou polyrepo pour les petites équipes : pourquoi je choisis le monorepo",
-      "excerpt": "Pour une équipe de moins d'environ 15 ingénieurs, les mises à jour manuelles et les versions divergentes coûtent cher.",
-      "shortDescription": "Un plaidoyer pour commencer avec un monorepo en petite équipe, nourri par le travail sur un SDK et une bibliothèque de composants chez SwiftConnect. Un champ de devise manquant passe entre deux dépôts qui utilisent des versions différentes de `@acme/types`. L'article montre ensuite un workspace pnpm avec des configurations TypeScript et ESLint partagées, des tâches Turborepo, une CI GitLab, un package UI testé, Changesets pour les packages distribués à l'extérieur et CODEOWNERS. Il précise aussi quand des dépôts séparés conviennent mieux.",
+      "id": 1,
+      "title": "Z-Graph : plateforme interactive de visualisation mathématique",
+      "excerpt": "Un produit interactif de visualisation mathématique conçu pour explorer équations, courbes, champs, fractales et surfaces en 2D comme en 3D, avec édition de formules en direct et retour visuel immédiat.",
+      "shortDescription": "Z-Graph est une application React et TypeScript orientée rendu graphique, construite pour explorer le comportement mathématique de manière visuelle au lieu de traiter les équations comme du texte statique. Elle regroupe graphes cartésiens, fonctions trigonométriques et logarithmiques, courbes implicites, visuels de calcul, systèmes polaires et paramétriques, champs de vecteurs et de pentes, expressions de type Fourier, visuels du plan complexe, fractales, surfaces paramétriques et surfaces implicites 3D dans une interface cohérente. J'ai structuré le produit autour de définitions de catégories réutilisables, de paramètres configurables et de calculs délégués à des workers pour garder l'application extensible et réactive.",
       "highlights": [
-        "Montre comment `@acme/types` 1.4.2 face à 1.3.9 peut masquer un champ de devise manquant entre dépôts, alors qu'un build de workspace détecte l'écart",
-        "Configure `apps/` et `packages/` avec des dépendances `workspace:*`, un tsconfig de base, une configuration ESLint flat et les dépendances `^build` et sorties de cache de Turborepo",
-        "Limite une tâche CI GitLab aux packages modifiés et valide un package UI avec Storybook et Vitest avant que les apps importent ses composants",
-        "Réserve Changesets aux packages utilisés hors du dépôt, comme un SDK, et utilise CODEOWNERS pour clarifier les responsabilités",
-        "Présente les cas où le polyrepo gagne, dont les rythmes de publication distincts, l'isolation de sécurité et l'open source, ainsi que les erreurs de configuration : dépendances des apps à la racine, cycles entre packages, packages prématurés, packageManager non épinglé et sorties de cache manquantes"
+        "Prend en charge de nombreux modes de graphes, de l'algèbre et du calcul aux fractales et surfaces 3D",
+        "Édition de formules en direct, presets, contrôles de paramètres, animation, plein écran et export PNG pour explorer les équations comme des systèmes interactifs",
+        "Architecture basée sur catégories réutilisables et calcul délégué à des workers pour garder rendu et maintenabilité sous contrôle"
       ]
     },
     {
-      "id": 19,
-      "title": "FlashList vs FlatList : arrêtez d'utiliser FlatList pour les vrais feeds",
-      "excerpt": "Pour un long feed React Native, recycler les lignes est souvent un meilleur point de départ que les remonter à chaque défilement.",
-      "shortDescription": "Le dixième article de la série performance explique pourquoi le windowing de FlatList coûte cher dans les vrais feeds et comment FlashList v2 réutilise les cellules montées. Il couvre la disposition synchrone avec la New Architecture, les pièges de migration et de recyclage, les performances de chaque ligne et les cas où FlatList ou une autre bibliothèque reste préférable. Il relie le recyclage mobile aux articles sur la virtualisation web, la mémoïsation, la réconciliation et les clés, et la mesure des performances.",
+      "id": 2,
+      "title": "ZTable : application mobile de référence en chimie",
+      "excerpt": "Une application de chimie orientée production avec Expo et React Native qui combine tableau périodique, fiches détaillées localisées, visualisation atomique, références d'ions et outils pédagogiques dans une architecture plus propre et modulaire.",
+      "shortDescription": "ZTable est une application mobile de référence et d'apprentissage en chimie construite avec Expo, React Native, TypeScript, Expo Router, Zustand et NativeWind. La codebase a été largement refactorisée pour déplacer les grands écrans TSX et la logique métier de chimie vers des modules par fonctionnalité, avec des routes fines dans `app/`, la logique domaine dans `features/chemistry`, les composants réutilisables dans `components/` et les traductions structurées dans `i18n/`. Le résultat est une application plus lisible, évolutive et maintenable sans changer le comportement public autour du tableau périodique, des profils d'éléments, de la visualisation atomique, des références d'ions, des feuilles d'exercices et des outils de chimie.",
       "highlights": [
-        "Explique le windowing de VirtualizedList et pourquoi `windowSize` et `maxToRenderPerBatch` échangent des cellules vides contre plus de mémoire et de travail de rendu sans supprimer le coût des remontages",
-        "Montre comment FlashList v2 recycle les cellules, abandonne `estimatedItemSize` grâce à la disposition synchrone de la New Architecture et utilise `getItemType` et une prop masonry pour les feeds mixtes",
-        "Détaille la migration vers v2 : retirer les anciennes props, tester les builds de production et éviter que l'état local ou les clés des enfants gardent l'identité de la mauvaise ligne",
-        "Distingue `useRecyclingState` de l'état Zustand indexé par identifiant et utilise les callbacks de visibilité plutôt que les effets au montage pour les impressions",
-        "Applique un `renderItem` stable, `React.memo` avec des props stables, `extraData` et des images `expo-image` bien dimensionnées aux performances des lignes",
-        "Garde FlatList pour les listes courtes ou à hauteur fixe avec `getItemLayout` et `initialNumToRender`, conseille des mesures sur un Android milieu de gamme en build de production et examine LegendList et RecyclerListView"
+        "Refactorisation par fonctionnalité des grands composants d'écran, de la logique de chimie et des fichiers de locale",
+        "Tableau périodique, détails d'éléments, visualisation atomique, références d'ions et outils pédagogiques séparent mieux UI réutilisable et logique domaine",
+        "Typecheck, lint, formatage et tests Bun axés chimie ont été remis dans un état stable sans régression fonctionnelle"
       ]
     },
     {
-      "id": 20,
-      "title": "Diffuser les réponses LLM dans React : les erreurs de la plupart des interfaces de chat",
-      "excerpt": "Diffuser une réponse de chat demande de gérer le format du flux, l'état, le rendu et le défilement séparément pour éviter le texte cassé et les re-rendus inutiles.",
-      "shortDescription": "Le dixième article de la série fait passer le fil sur l'ingénierie IA du prompt engineering à l'interface autour des réponses du modèle. Ce guide pratique diffuse les réponses LLM depuis un route handler Next.js vers un chat React sans SDK, en séparant le format du flux, l'état, le rendu et le défilement. Il couvre les frontières entre chunks, le regroupement des mises à jour, le markdown partiel, le défilement, l'annulation et les erreurs, puis précise quand éviter le streaming ou utiliser le Vercel AI SDK.",
+      "id": 3,
+      "title": "Whisper Chat : application de messagerie temps réel cross-platform",
+      "excerpt": "Une plateforme de messagerie temps réel full-stack avec mobile Expo, web React et backend Express + Socket.IO, construite pour montrer un vrai comportement de chat en production plutôt qu'une démo de tutoriel simplifiée.",
+      "shortDescription": "Whisper Chat est un système de messagerie full-stack en TypeScript composé de trois parties coordonnées : un client mobile avec Expo et React Native, un client web avec React et Vite, et une API backend avec Express, Socket.IO, MongoDB et Mongoose. Le projet utilise Clerk pour l'authentification sur web, mobile et backend, TanStack Query pour le server state, Zustand pour le state temps réel transitoire, et des modules socket refactorisés pour la connexion, les événements, les mises à jour de cache, les unread markers, les indicateurs de saisie et la présence en ligne. L'objectif était de construire une architecture réelle : REST et websockets auth, envoi optimiste, comportement cohérent entre plateformes et limites de responsabilité claires entre les états.",
       "highlights": [
-        "Construit un route handler ReadableStream qui analyse les événements SSE en amont avec un tampon de lignes pour les chunks incomplets et transmet le signal d'annulation",
-        "Utilise un générateur asynchrone autour de fetch et le mode stream de TextDecoder pour gérer les caractères multioctets partiels et plusieurs événements reçus dans un même chunk",
-        "Accumule les tokens dans une ref et met l'état à jour toutes les 50 ms, en limitant le rendu actif au message en cours et en mémoïsant les messages terminés",
-        "Répare le markdown partiel en fermant les blocs de code, le code en ligne, le gras et les liens incomplets, et attend la fermeture du bloc avant la coloration syntaxique",
-        "Maintient le défilement en bas avec un seuil de 80 pixels, défile instantanément pendant le flux et propose un bouton pour rejoindre le dernier message",
-        "Gère l'arrêt avec AbortController, conserve le texte partiel en cas d'arrêt ou d'erreur, ajoute un délai d'inactivité, empêche les flux simultanés et explique quand éviter le streaming pour du JSON structuré, des réponses courtes ou des sorties à vérifier"
+        "Backend partagé avec API REST authentifiée et connexions websocket authentifiées pour clients web et mobile",
+        "Fonctionnalités temps réel : création de chats one-to-one, envoi optimiste, typing indicators, présence en ligne, unread state et mise à jour des aperçus de conversation",
+        "Séparation claire entre TanStack Query et Zustand pour que server state et state temps réel restent maintenables à mesure que l'application grandit"
       ]
     },
     {
-      "id": 21,
-      "title": "Arrêtez d'utiliser OFFSET pour le défilement infini",
-      "excerpt": "Un feed infini demande ce qui vient ensuite. OFFSET peut dupliquer ou sauter des lignes pendant le défilement avant même que les performances deviennent un problème.",
-      "shortDescription": "Le dixième article de la série prolonge celui sur la virtualisation en expliquant comment récupérer les données derrière une longue liste. Il présente la pagination OFFSET comme un problème de justesse avant un problème de performance, puis construit un feed à curseurs de PostgreSQL à React en passant par une API Node. Il couvre les plans de requête, la validation des curseurs, les limites du cache client, les pièges du tri et les cas où des pages numérotées rendent OFFSET préférable.",
+      "id": 11,
+      "title": "Z Gym : SPA fitness au rendu premium",
+      "excerpt": "Une SPA fitness construite avec React, TypeScript, Vite, Tailwind CSS, Radix UI et Motion. Je l'ai pensée comme un vrai système frontend, avec sections guidées par le scroll, primitives UI réutilisables, contenu typé, et gestion de thèmes au lieu d'un simple habillage visuel.",
+      "shortDescription": "Z Gym est une expérience de marque fitness premium construite comme une application single-page organisée par sections. Elle utilise React, TypeScript, Vite, Tailwind CSS, les primitives Radix UI et Motion pour narration guidée par le scroll, layout responsive, et thèmes dark/light soignés. Pour moi, ce projet montre qu'il ne s'agit pas seulement d'obtenir un site moderne visuellement. Il est aussi structuré pour rester évolutif, réutilisable et maintenable, avec composants de section isolés, hooks réutilisables, variantes d'animation partagées, imports directs, et couche de contenu typée centralisée qui aide à garder un haut niveau de qualité de code.",
       "highlights": [
-        "Explique la dérive des offsets : les insertions et suppressions entre deux requêtes peuvent dupliquer ou sauter des lignes pendant le défilement",
-        "Analyse EXPLAIN ANALYZE en profondeur, où OFFSET parcourt 500 020 entrées d'index pour renvoyer 20 lignes, et montre pourquoi un prédicat OR développé peut rester un Filter lent",
-        "Utilise une comparaison de lignes (created_at, id) avec un index composite adapté pour la pagination par clé",
-        "Construit des curseurs opaques validés avec Zod et récupère limit + 1 lignes pour détecter une page suivante",
-        "Relie l'API Node à useInfiniteQuery avec maxPages et des curseurs bidirectionnels",
-        "Couvre la troncature des microsecondes par JavaScript Date, les clés de tri nullables, les sens de tri mixtes et les cas où les pages numérotées justifient OFFSET"
+        "Expérience single-page guidée par le scroll avec architecture par sections responsive et rythme visuel premium",
+        "Primitives UI réutilisables, variantes d'animation partagées, et composants de section isolés au lieu de blocs jetables",
+        "Contenu typé centralisé, support des thèmes, et interactions accessibles pensés pour maintenance autant que présentation"
       ]
     },
+    {
+      "id": 14,
+      "title": "zperiod : application web interactive d'apprentissage de la chimie",
+      "excerpt": "Une console de chimie moderne en React avec tableau périodique recherchable, profils d'éléments, visualisation atomique 3D, calcul de masse molaire, équilibrage d'équations, références d'ions, table de solubilité et génération de fiches PDF.",
+      "shortDescription": "zperiod est une application web d'apprentissage de la chimie construite avec React 19, TypeScript, Vite, Bun, TanStack Router, Zustand, Tailwind CSS, vanilla-extract, React Three Fiber, Drei, Three.js, Framer Motion, Vitest, Testing Library, Web Workers et zsk-react-i18n. Elle combine un tableau périodique de 118 éléments avec recherche et filtres par catégorie, des profils d'éléments détaillés, une visualisation atomique sensible aux isotopes, le parsing de masses molaires, l'équilibrage d'équations, des références d'ions courants, une table de solubilité et la génération de fiches d'exercices imprimables. L'implémentation sépare la logique pure de chimie de l'UI React, charge les écrans par route, déplace l'équilibrage hors du main thread et utilise plusieurs optimisations raisonnables sans présenter l'app comme totalement optimisée.",
+      "highlights": [
+        "Tableau périodique interactif avec recherche, filtrage par catégorie, profils d'éléments détaillés, données d'ions courants et contenu localisé anglais/français",
+        "Outils de chimie : calcul de masse molaire, équilibrage d'équations avec fractions exactes dans un Web Worker, table de solubilité et génération de fiches PDF",
+        "Modèle atomique 3D basé sur React Three Fiber, Drei, Three.js, helpers de couches mémorisés et lazy loading pour garder les fonctions lourdes hors du chemin de démarrage"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Coin Gate : tableau de bord crypto en direct",
+      "excerpt": "Un tableau de bord crypto au style production construit avec Next.js 16, React 19 et TypeScript. Il combine données de marché server-rendered depuis CoinGecko et mises à jour websocket en direct pour les prix, trades, graphiques OHLC, recherche et conversion dans une interface responsive.",
+      "shortDescription": "Coin Gate est un tableau de bord crypto construit avec Next.js App Router, Tailwind CSS, shadcn/ui, les primitives Base UI et lightweight-charts. Il comprend une page d'accueil avec vues de marché mises en avant, une liste paginée des coins, et des pages détail dynamiques avec prix en direct, trades récents, graphiques OHLC et outils de conversion. J'ai combiné server components, client components, route handlers et abonnements websocket pour charger d'abord un snapshot stable du marché, puis ajouter le flux live sans perdre en réactivité.",
+      "highlights": [
+        "Dashboard d'accueil avec vue mise en avant d'un coin, actifs tendance et top catégories",
+        "Liste paginée des coins plus pages détail dynamiques avec prix live, trades, graphiques OHLC et conversion",
+        "Couche de données CoinGecko partagée qui gère REST, flux websocket, différences demo/pro et fallback sur l'historique OHLC"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "zsk-jd : Skill IA de personnalisation de CV",
+      "excerpt": "Un skill Claude qui effectue une analyse d'écart ATS et adapte un CV court et naturel à n'importe quelle offre d'emploi, à partir d'un CV maître et d'une banque d'impact d'histoires réelles, avec un scan obligatoire des pièges, une vérification des écarts et des modes distincts pour les CV de support technique et orientés produit.",
+      "shortDescription": "Un skill Claude structuré qui automatise la personnalisation de CV de bout en bout : analyse de l'offre, scan des pièges pour IA, score d'écart de compétences, vérification des écarts avec une banque d'impact d'histoires réelles, et sortie LaTeX compilable avec lettres de motivation en option. Conçu avec des règles d'écriture ATS strictes et des garde-fous de véracité : chaque fait doit venir du CV maître, de la banque ou de la réponse de l'utilisateur.",
+      "highlights": [
+        "Analyse pondérée des écarts de compétences (compétences techniques 60 %, séniorité 25 %, adéquation au domaine 15 %), avec une chance comparée à l'habitude de l'utilisateur plutôt qu'une probabilité chiffrée",
+        "Recherche dans l'offre des instructions cachées destinées aux outils d'IA et s'arrête jusqu'à confirmation de l'utilisateur, pour qu'un piège ne puisse jamais influencer le CV",
+        "Ne pose des questions de vérification que sur les compétences que le CV maître et la banque d'impact ne couvrent pas déjà, et un simple oui ne suffit jamais à ajouter une compétence au CV",
+        "Construit un résumé d'une phrase et des puces orientées résultats à partir des histoires de la banque, avec des lignes « Ne pas revendiquer », des mentions d'estimation et aucun chiffre ni titre inventé",
+        "Modes distincts pour le support technique (--TS) et l'angle produit (--PM), chacun avec sa propre banque et ses règles de titre",
+        "Génère des lettres de motivation LaTeX compilables en 3 longueurs (120, 200 et 350 mots maximum) plus un mode lettre seule, avec un ton formel ou décontracté",
+        "Le mode patch ne produit que les blocs LaTeX modifiés pour des diffs propres en gestion de versions",
+        "Règles d'écriture strictes : mots typiques de l'IA interdits, pas de tirets cadratins, pas de débuts de puces répétés, pas d'ouvertures de résumé robotiques",
+        "Écrit pour Claude. D'autres outils LLM peuvent lire le skill mais n'ont pas été testés"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Auto Pause & Media Control : Extension Chrome",
+      "excerpt": "Une extension Chrome sans dépendance qui met automatiquement en pause les médias lors du changement d'onglet et offre un contrôle précis de la molette pour le volume, la vitesse de lecture et le défilement — sans librairie, uniquement des API navigateur natives.",
+      "shortDescription": "Une extension Chrome légère et respectueuse de la vie privée, construite en JavaScript vanilla pur et l'API Chrome Extensions. Elle met intelligemment en pause l'audio/vidéo lors du changement d'onglet et reprend à la position exacte au retour, avec des raccourcis molette pour le volume, la vitesse et le défilement.",
+      "highlights": [
+        "Mise en pause automatique : suspend les médias lors du changement d'onglet et reprend précisément au retour",
+        "Défilement de précision via Shift+Alt+Molette avec adaptation trackpad",
+        "Contrôle du volume avec geste Alt+Molette au survol",
+        "Vitesse de lecture dynamique (0,25x–4,0x) via Ctrl+Alt+Molette",
+        "Interface popup Glassmorphism avec bascules par fonctionnalité et interrupteur principal",
+        "Zéro donnée collectée — JavaScript local pur sans dépendance externe"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "zsk-portfolio : Ce site",
+      "excerpt": "Le site que vous regardez. Il existe en deux matières, Papier et Tissu, et l’image de la première page est faite de chaque jour de mon historique GitHub depuis 2018.",
+      "shortDescription": "Un portfolio en React 19 et TypeScript, en anglais et en français. Le texte est dans de simples fichiers JSON, les styles sont compilés à la construction du site, et chaque page ne charge que le nécessaire. Les animations sont dessinées par de petits modules indépendants de React, s’arrêtent hors de l’écran et ont une version fixe pour les personnes qui désactivent les animations.",
+      "highlights": [
+        "Deux matières, en clair et en sombre, à partir d’un seul ensemble typé de variables de thème avec Vanilla Extract",
+        "Un portrait de plus de 3 000 points, imprimés ou brodés, qui devient un calendrier puis un parcours au défilement",
+        "Une corde de draps à tirer, avec sa propre physique du tissu, dessinée avec Three.js et chargée seulement dans la page Projets",
+        "Un clavardage IA sur un service FastAPI séparé, avec réponses en continu, cache Redis et limite de questions par visiteur",
+        "Des fenêtres qui sortent du bouton qui les ouvre, découpées en bandes animées par de simples transformations",
+        "React Compiler pour la mémorisation, et un contenu en JSON qui change sans toucher au code",
+        "Mes propres paquets npm, zsk-react-error et zsk-react-i18n, utilisés ici en production"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "zsk-use-sound : Hook React pour sons fichier + générés",
+      "excerpt": "Un hook React orienté TypeScript, inspiré de use-sound, qui prend en charge à la fois la lecture de fichiers audio via Howler et des clics générés dans le navigateur via une API unique. Idéal pour ajouter du feedback sonore sans imposer des assets audio embarqués.",
+      "shortDescription": "zsk-use-sound réunit deux stratégies audio dans un seul hook ergonomique : un mode fichier pour mp3/wav via Howler, et un mode généré qui synthétise des profils de clic intégrés dans le navigateur quand aucun fichier n'est fourni.",
+      "highlights": [
+        "Moteur audio double mode : lecture de fichiers (Howler) et presets de clic Web Audio générés",
+        "API TypeScript-first avec types exportés pour options, lecture et contrôles",
+        "Profils générés intégrés (click, soft-click, tick) avec réglage volume et vitesse",
+        "Compatibilité mute global via soundEnabled et override ponctuel via forceSoundEnabled",
+        "Retour en tuple inspiré de use-sound avec stop, pause, durée et métadonnées du mode runtime"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Smart AI : Plateforme SaaS IA Full-Stack",
+      "excerpt": "Une plateforme SaaS complète démocratisant l'accès aux capacités d'IA. Fournit des fonctionnalités de génération d'articles, de création/édition d'images, d'analyse de CV et d'interaction communautaire — avec distinction de tiers freemium appliquée à la limite de l'API.",
+      "shortDescription": "Application SaaS full-stack propulsée par l'IA intégrant de multiples services d'IA (Gemini, ClipDrop) et traitement médias (Cloudinary) avec contrôle d'accès basé sur le forfait. Dispose de tableaux de bord utilisateurs, historique des créations et flux communautaire.",
+      "highlights": [
+        "Architecture full-stack avec backend Express et frontend React",
+        "Services IA intégrés : Google Gemini (texte), ClipDrop (images), Cloudinary (stockage)",
+        "Contrôle d'accès basé sur le forfait appliqué côté serveur avec authentification Clerk",
+        "Historique des créations utilisateur, flux communautaire et système de like/publication",
+        "Suivi d'usage et limitation de taux pour les utilisateurs du tiers gratuit",
+        "MikroORM pour les opérations de base de données type-safe avec PostgreSQL",
+        "Routes API complètes pour la génération d'IA et la gestion des utilisateurs"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "zsk-react-error : Error Boundary & Reporter pour React",
+      "excerpt": "Un package Error Boundary et reporter pour React, orienté TypeScript, avec gestion avancée de l'état d'erreur, logique de reset et intégration analytics. Conçu pour une gestion d'erreurs évolutive et robuste en production.",
+      "shortDescription": "Un package Error Boundary et reporter robuste pour React, prenant en charge l'état d'erreur global et local, des hooks composables, le reset impératif et une UI de fallback flexible. S'intègre facilement avec Zustand et les outils analytics pour une visibilité complète des erreurs.",
+      "highlights": [
+        "Gestion globale et locale de l'état d'erreur avec hooks composables",
+        "Isolation par clé et support du reset impératif",
+        "UI de fallback personnalisable et intégration reporting",
+        "Optimisé pour la performance et la gestion d'erreurs à grande échelle",
+        "Intégration facile avec Zustand et outils analytics"
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Productify : Gestion de produits full-stack",
+      "excerpt": "Une application de gestion de produits avec un frontend React 19 sur une API REST Express 5 typée, et PostgreSQL derrière.",
+      "highlights": [
+        "Connexion et accès par rôle avec Clerk",
+        "Chacun ne peut modifier que ses produits et ses commentaires",
+        "L’écran se met à jour après un changement sans tout recharger"
+      ]
+    }
+  ],
+  "blog": [
     {
       "id": 22,
       "title": "Votre serveur MCP ne devrait rien pouvoir supprimer",
@@ -776,6 +511,452 @@
         "Rejette les horodatages inventés et les phrases répétées grâce à une validation côté serveur",
         "Vérifie la liste des outils annoncés avec un véritable client MCP"
       ]
+    },
+    {
+      "id": 21,
+      "title": "Arrêtez d'utiliser OFFSET pour le défilement infini",
+      "excerpt": "Un feed infini demande ce qui vient ensuite. OFFSET peut dupliquer ou sauter des lignes pendant le défilement avant même que les performances deviennent un problème.",
+      "shortDescription": "Le dixième article de la série prolonge celui sur la virtualisation en expliquant comment récupérer les données derrière une longue liste. Il présente la pagination OFFSET comme un problème de justesse avant un problème de performance, puis construit un feed à curseurs de PostgreSQL à React en passant par une API Node. Il couvre les plans de requête, la validation des curseurs, les limites du cache client, les pièges du tri et les cas où des pages numérotées rendent OFFSET préférable.",
+      "highlights": [
+        "Explique la dérive des offsets : les insertions et suppressions entre deux requêtes peuvent dupliquer ou sauter des lignes pendant le défilement",
+        "Analyse EXPLAIN ANALYZE en profondeur, où OFFSET parcourt 500 020 entrées d'index pour renvoyer 20 lignes, et montre pourquoi un prédicat OR développé peut rester un Filter lent",
+        "Utilise une comparaison de lignes (created_at, id) avec un index composite adapté pour la pagination par clé",
+        "Construit des curseurs opaques validés avec Zod et récupère limit + 1 lignes pour détecter une page suivante",
+        "Relie l'API Node à useInfiniteQuery avec maxPages et des curseurs bidirectionnels",
+        "Couvre la troncature des microsecondes par JavaScript Date, les clés de tri nullables, les sens de tri mixtes et les cas où les pages numérotées justifient OFFSET"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Diffuser les réponses LLM dans React : les erreurs de la plupart des interfaces de chat",
+      "excerpt": "Diffuser une réponse de chat demande de gérer le format du flux, l'état, le rendu et le défilement séparément pour éviter le texte cassé et les re-rendus inutiles.",
+      "shortDescription": "Le dixième article de la série fait passer le fil sur l'ingénierie IA du prompt engineering à l'interface autour des réponses du modèle. Ce guide pratique diffuse les réponses LLM depuis un route handler Next.js vers un chat React sans SDK, en séparant le format du flux, l'état, le rendu et le défilement. Il couvre les frontières entre chunks, le regroupement des mises à jour, le markdown partiel, le défilement, l'annulation et les erreurs, puis précise quand éviter le streaming ou utiliser le Vercel AI SDK.",
+      "highlights": [
+        "Construit un route handler ReadableStream qui analyse les événements SSE en amont avec un tampon de lignes pour les chunks incomplets et transmet le signal d'annulation",
+        "Utilise un générateur asynchrone autour de fetch et le mode stream de TextDecoder pour gérer les caractères multioctets partiels et plusieurs événements reçus dans un même chunk",
+        "Accumule les tokens dans une ref et met l'état à jour toutes les 50 ms, en limitant le rendu actif au message en cours et en mémoïsant les messages terminés",
+        "Répare le markdown partiel en fermant les blocs de code, le code en ligne, le gras et les liens incomplets, et attend la fermeture du bloc avant la coloration syntaxique",
+        "Maintient le défilement en bas avec un seuil de 80 pixels, défile instantanément pendant le flux et propose un bouton pour rejoindre le dernier message",
+        "Gère l'arrêt avec AbortController, conserve le texte partiel en cas d'arrêt ou d'erreur, ajoute un délai d'inactivité, empêche les flux simultanés et explique quand éviter le streaming pour du JSON structuré, des réponses courtes ou des sorties à vérifier"
+      ]
+    },
+    {
+      "id": 19,
+      "title": "FlashList vs FlatList : arrêtez d'utiliser FlatList pour les vrais feeds",
+      "excerpt": "Pour un long feed React Native, recycler les lignes est souvent un meilleur point de départ que les remonter à chaque défilement.",
+      "shortDescription": "Le dixième article de la série performance explique pourquoi le windowing de FlatList coûte cher dans les vrais feeds et comment FlashList v2 réutilise les cellules montées. Il couvre la disposition synchrone avec la New Architecture, les pièges de migration et de recyclage, les performances de chaque ligne et les cas où FlatList ou une autre bibliothèque reste préférable. Il relie le recyclage mobile aux articles sur la virtualisation web, la mémoïsation, la réconciliation et les clés, et la mesure des performances.",
+      "highlights": [
+        "Explique le windowing de VirtualizedList et pourquoi `windowSize` et `maxToRenderPerBatch` échangent des cellules vides contre plus de mémoire et de travail de rendu sans supprimer le coût des remontages",
+        "Montre comment FlashList v2 recycle les cellules, abandonne `estimatedItemSize` grâce à la disposition synchrone de la New Architecture et utilise `getItemType` et une prop masonry pour les feeds mixtes",
+        "Détaille la migration vers v2 : retirer les anciennes props, tester les builds de production et éviter que l'état local ou les clés des enfants gardent l'identité de la mauvaise ligne",
+        "Distingue `useRecyclingState` de l'état Zustand indexé par identifiant et utilise les callbacks de visibilité plutôt que les effets au montage pour les impressions",
+        "Applique un `renderItem` stable, `React.memo` avec des props stables, `extraData` et des images `expo-image` bien dimensionnées aux performances des lignes",
+        "Garde FlatList pour les listes courtes ou à hauteur fixe avec `getItemLayout` et `initialNumToRender`, conseille des mesures sur un Android milieu de gamme en build de production et examine LegendList et RecyclerListView"
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Monorepo ou polyrepo pour les petites équipes : pourquoi je choisis le monorepo",
+      "excerpt": "Pour une équipe de moins d'environ 15 ingénieurs, les mises à jour manuelles et les versions divergentes coûtent cher.",
+      "shortDescription": "Un plaidoyer pour commencer avec un monorepo en petite équipe, nourri par le travail sur un SDK et une bibliothèque de composants chez SwiftConnect. Un champ de devise manquant passe entre deux dépôts qui utilisent des versions différentes de `@acme/types`. L'article montre ensuite un workspace pnpm avec des configurations TypeScript et ESLint partagées, des tâches Turborepo, une CI GitLab, un package UI testé, Changesets pour les packages distribués à l'extérieur et CODEOWNERS. Il précise aussi quand des dépôts séparés conviennent mieux.",
+      "highlights": [
+        "Montre comment `@acme/types` 1.4.2 face à 1.3.9 peut masquer un champ de devise manquant entre dépôts, alors qu'un build de workspace détecte l'écart",
+        "Configure `apps/` et `packages/` avec des dépendances `workspace:*`, un tsconfig de base, une configuration ESLint flat et les dépendances `^build` et sorties de cache de Turborepo",
+        "Limite une tâche CI GitLab aux packages modifiés et valide un package UI avec Storybook et Vitest avant que les apps importent ses composants",
+        "Réserve Changesets aux packages utilisés hors du dépôt, comme un SDK, et utilise CODEOWNERS pour clarifier les responsabilités",
+        "Présente les cas où le polyrepo gagne, dont les rythmes de publication distincts, l'isolation de sécurité et l'open source, ainsi que les erreurs de configuration : dépendances des apps à la racine, cycles entre packages, packages prématurés, packageManager non épinglé et sorties de cache manquantes"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "État serveur et état temps réel : arrêtez de tout mettre dans un seul store",
+      "excerpt": "Les applications de chat cassent quand l'état serveur et l'état temps réel transitoire partagent un même store. Séparez TanStack Query et Zustand avec un seul module socket entre les deux.",
+      "shortDescription": "Un plaidoyer pour séparer l'état serveur de l'état temps réel dans les applications de chat. Il applique un test de tri simple, montre deux mauvais schémas courants et place un unique module socket hors de React entre TanStack Query et Zustand. Il couvre la déduplication des messages, l'envoi optimiste, les indicateurs de saisie et de présence, la reconnexion, le partage de la logique entre clients web Vite et mobile Expo, et le contrôle des rendus avec des sélecteurs. Il se termine sur les cas où ne pas séparer et sur les alternatives, et rejoint Prompt Engineering et React Memoization autour de la propriété de l'état et des re-rendus inutiles.",
+      "highlights": [
+        "Introduit le test de tri : le serveur connaîtrait-il encore cette donnée après le départ de tous les clients, et un refetch pourrait-il la retrouver",
+        "Montre deux mauvais schémas : tout dans un seul store Zustand, et des événements socket qui écrivent dans le cache Query depuis les composants",
+        "Construit un module socket unique hors de React qui appelle `setQueryData` quand l'événement porte l'entité complète et `invalidateQueries` quand il ne fait que signaler un changement",
+        "Déduplique les messages dans `upsertMessage` par id ou `clientId` pour que la réponse HTTP et l'écho socket convergent, avec envoi optimiste via `cancelQueries`, un `clientId` temporaire et un statut d'échec plutôt qu'un rollback",
+        "Garde les indicateurs de saisie avec minuteurs auto-expirants, la présence et les repères `lastSeen` dans Zustand, et gère la reconnexion en réinitialisant l'état transitoire, en invalidant l'état serveur et en vérifiant `socket.recovered`",
+        "Partage la logique entre un client web Vite et un client mobile Expo avec `AppState` et `focusManager` comme seul code natif, utilise des sélecteurs Zustand et `React.memo` contre les re-rendus du chat entier, et couvre quand ne pas séparer ainsi que les alternatives Redux Toolkit et Jotai"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "SSE, WebSockets ou webhooks : arrêtez de choisir WebSockets d'abord",
+      "excerpt": "La plupart des fonctionnalités temps réel dans le navigateur reçoivent surtout des mises à jour du serveur. Commencez par SSE et réservez WebSockets aux vrais échanges bidirectionnels.",
+      "shortDescription": "Un guide pratique pour choisir le transport temps réel selon qui communique et à quelle fréquence. Il distingue les canaux navigateur-serveur des webhooks entre serveurs, explique la livraison et la reprise des flux SSE, les coûts opérationnels de WebSockets et la réception sécurisée des webhooks. Un parcours de confirmation de paiement combine webhooks et SSE, tandis qu'une section expose les cas où SSE n'est pas le bon premier choix. L'article prolonge la réflexion sur les connexions et la latence de Web Performance Beyond Lighthouse et celle sur les flux LLM de Prompt Engineering.",
+      "highlights": [
+        "Explique le format `text/event-stream`, les identifiants d'événement et la reprise via `Last-Event-ID`, les commentaires de heartbeat, le buffering nginx et la limite de six connexions en HTTP/1.1",
+        "Montre quand `EventSource` suffit et quand POST ou `Authorization` imposent un lecteur de flux basé sur fetch",
+        "Couvre l'authentification WebSocket par ticket à usage unique, les heartbeats ping/pong, le backoff exponentiel avec jitter et la diffusion via Redis pub/sub",
+        "Décrit un récepteur de webhook signé avec vérification HMAC sur le corps brut, `timingSafeEqual`, contrôle d'horodatage, insertion idempotente par identifiant d'événement et passage en file d'attente",
+        "S'appuie sur la confirmation de paiement et sur les exemples d'Anthropic, Stripe, GitHub, Discord et Slack pour guider le choix, avec un point sur WebTransport après Safari 26.4",
+        "Utilise les événements du flux pour invalider TanStack Query plutôt que pour créer une seconde couche de données, et précise quand SSE n'est pas adapté"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Code Splitting in React : route-level vs component-level, et ce qui compte vraiment",
+      "excerpt": "Le code splitting est un outil de performance chirurgical, pas un réflexe à appliquer à chaque composant.",
+      "shortDescription": "Un article pratique de performance React qui défend le route-level splitting comme base pour les apps multi-routes, tandis que le component-level splitting ne se justifie que lorsqu'un composant est lourd, conditionnel, et pas nécessaire dans chaque session utilisateur. Il couvre la génération des chunks, des exemples React Router et TanStack Router, les dépendances lourdes type Monaco Editor, le chargement below-the-fold, les modales conditionnelles, les pièges de waterfall, le layout shift, les stratégies de preload, les hints Vite et Webpack, et la mesure avec analyzers, waterfalls réseau, LCP et INP.",
+      "highlights": [
+        "Explique pourquoi les chunks générés par le bundler et la taille brute du bundle sont utiles, mais insuffisants comme métriques de performance seules",
+        "Montre le route-level splitting avec React Router et TanStack Router comme base par défaut pour les apps React multi-routes",
+        "Définit les cas limites où le component-level splitting vaut le coût : librairies tierces lourdes, contenu below-the-fold et modales conditionnelles",
+        "Pointe les échecs du splitting agressif comme les waterfalls, le layout shift et les chunks trop nombreux",
+        "Relie la stratégie avec preload au hover, prefetch via Intersection Observer, hints Vite et Webpack, et mesure par field data"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "RAG Is Not Magic. It's a Search Problem.",
+      "excerpt": "Retrieval-Augmented Generation fonctionne mieux quand on le traite comme un système de recherche, pas comme une astuce LLM.",
+      "shortDescription": "Une analyse en langage clair du fonctionnement de Retrieval-Augmented Generation de bout en bout, avec l'idée centrale que le RAG est d'abord un problème de recherche et que le LLM n'est que la dernière partie du pipeline.",
+      "highlights": [
+        "Explique pourquoi le RAG existe, où les knowledge cutoffs des LLM comptent, et pourquoi le fine-tuning n'est pas le bon choix par défaut pour mettre à jour des connaissances",
+        "Parcourt le chunking par paragraphes avec overlap, les embeddings, la recherche vectorielle, la similarité cosinus, les index ANN et une boucle de retrieval complète en Node.js",
+        "Couvre les pannes fréquentes : mauvais chunking, lost-in-the-middle, décalage entre requête et document, et index stale",
+        "Compare RAG et fine-tuning avec un cadre de décision direct, puis présente hybrid search, re-ranking, metadata filtering et parent-child chunking"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "TypeScript Patterns That Actually Make Your Frontend Code Better",
+      "excerpt": "TypeScript est surtout utile quand il empêche les états UI impossibles, pas quand il ajoute de la cérémonie autour de JavaScript.",
+      "shortDescription": "Un guide React tranché sur les usages de TypeScript qui changent vraiment le code frontend : discriminated unions au lieu d'un empilement de booléens, narrowing avec `in`, `instanceof` et des predicates custom, generics pratiques pour hooks et composants réutilisables, utility types pour modeler les données côté UI, et les erreurs qui rendent TypeScript plus bruyant qu'utile.",
+      "highlights": [
+        "Montre comment les discriminated unions modélisent les états UI exclusifs mieux que des booléens loading, error et empty éparpillés",
+        "Couvre le narrowing avec `in`, `instanceof` et des predicates custom pour un control flow React plus lisible",
+        "Applique les generics aux hooks, wrappers API et composants réutilisables sans transformer chaque prop en casse-tête de types",
+        "Utilise `Partial`, `Pick`, `Omit` et `Exclude` dans des cas frontend concrets comme formulaires, previews, patches et variantes de composants",
+        "Pointe l'abus de `as`, le sur-typage et les réponses API sous-typées comme les habitudes qui annulent discrètement la valeur de TypeScript"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Le prompt engineering, c'est surtout du bon sens structuré",
+      "excerpt": "Quand un LLM répond de façon incohérente, le problème vient le plus souvent du prompt, pas du modèle.",
+      "shortDescription": "Un guide pratique, pensé pour les développeurs, pour écrire des prompts LLM fiables en production autour de six blocs : rôle, tâche, contraintes, format de sortie, exemples et fallback.",
+      "highlights": [
+        "Montre pourquoi des prompts vagues produisent des sorties plausibles mais impossibles à parser de façon fiable",
+        "Détaille une structure de prompt reusable en six parties avec des exemples Python basés sur Groq et Llama 3.3",
+        "Couvre la sortie JSON structurée, les défenses contre la prompt injection, les tests de prompt et les pannes fréquentes en production"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Performance web au-delà de Lighthouse : ce qui change vraiment l'expérience",
+      "excerpt": "Un bon score Lighthouse et une expérience rapide pour de vrais utilisateurs sont liés, mais ce n'est pas la même chose.",
+      "shortDescription": "Une analyse technique de la performance web moderne qui sépare les scores de labo de la réalité terrain, explique les Core Web Vitals par leur mécanisme, et se concentre sur les changements qui améliorent réellement ce que les utilisateurs ressentent selon l'appareil, le réseau et la durée complète de session.",
+      "highlights": [
+        "Explique la différence entre les données labo de Lighthouse et les données terrain de CrUX, avec le rôle concret de chaque source dans un vrai workflow performance",
+        "Détaille LCP, CLS et INP à partir des causes racines, du diagnostic dans DevTools, et des mécanismes navigateur derrière chaque métrique",
+        "Couvre des corrections concrètes sur les bundles, images, polices, scripts tiers, longues tâches et la congestion du main thread",
+        "Se termine par une stack pragmatique : Lighthouse CI, web-vitals, CrUX, WebPageTest et Sentry Performance, avec quand ajouter chaque outil"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Déboguer des apps React comme un dev senior",
+      "excerpt": "Le débogage senior commence avant le premier `console.log`. La vraie différence, c'est de formuler une hypothèse avant de toucher à quoi que ce soit.",
+      "shortDescription": "Un guide pratique et tranché pour déboguer des applications React de manière systématique plutôt qu'au hasard. Construit autour d'une taxonomie en quatre catégories de bugs, il couvre React DevTools, le Profiler, les patterns de bugs `useEffect`, le diagnostic des re-renders, le débogage du state et du réseau, les memory leaks, l'observabilité en production, et une checklist en six étapes pour formuler puis vérifier une hypothèse.",
+      "highlights": [
+        "Commence par une taxonomie en quatre catégories : mauvais state, mauvaise logique de rendu, mauvais effet, ou mauvaise entrée externe",
+        "Montre comment utiliser React DevTools, le Profiler, why-did-you-render, et les outils navigateur pour valider rapidement une hypothèse de débogage",
+        "Couvre les classes de bugs React les plus fréquentes, dont les dépendances d'effet instables, les stale closures, les tempêtes de re-render, la confusion de cache, et les memory leaks",
+        "Ajoute un volet de débogage production avec source maps dans Vite, Sentry avec error boundaries React, feature flags, et breadcrumbs `console` structurés"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Boucles JavaScript : arrêtez d'utiliser map() pour tout",
+      "excerpt": "La plupart des erreurs de boucle ne sont pas des préférences de style. Ce sont des cas où le code dit une chose et en fait une autre.",
+      "shortDescription": "Un guide pratique pour choisir la bonne boucle JavaScript selon l'intention, le contrôle du flux, la valeur de retour, le comportement async et la lisibilité, avec des raisons concrètes d'utiliser `for`, `while`, `for...of`, `forEach`, `map`, `filter`, `reduce`, `find`, `some`, `every` et `flatMap`.",
+      "highlights": [
+        "Sépare les boucles impératives des méthodes fonctionnelles de tableau pour rendre le premier choix immédiat",
+        "Explique les vrais compromis de `for`, `for...of`, `forEach`, `map`, `filter` et `reduce` au lieu de les traiter comme de simples préférences de style",
+        "Pointe des erreurs fréquentes en production comme `forEach` avec `async`/`await`, `map` pour les effets de bord, et `filter` là où `some` ou `find` devraient court-circuiter"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Réconciliation et keys en React : ce qui se passe vraiment quand votre composant se re-render",
+      "excerpt": "Les keys ne corrigent pas magiquement les bugs de liste. Elles indiquent à React quelle identité d'enfant doit survivre au prochain diff.",
+      "shortDescription": "Une analyse approfondie de la réconciliation React, centrée sur la façon dont l'heuristique de diff associe vraiment les éléments, sur la différence entre update et remount, sur les raisons pour lesquelles des keys instables corrompent les listes stateful, et sur ce que Fiber rend possible en réutilisation sélective.",
+      "highlights": [
+        "Explique les deux règles centrales du diff React : un changement de type détruit le sous-arbre, et des siblings de même type sont appariés via la key",
+        "Montre pas à pas pourquoi retirer un élément d'une liste stateful casse avec un diff positionnel, et pourquoi les index comme key produisent le même résultat",
+        "Clarifie précisément la différence entre re-render et remount, y compris ce qui préserve l'état et ce qui le réinitialise",
+        "Relie la réconciliation aux internals de Fiber, aux arbres current et work-in-progress, et à un usage concret de DevTools pour diagnostiquer les remounts inattendus"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Concurrent Rendering en React : ce que c'est vraiment, et quand ça masque juste un vrai problème",
+      "excerpt": "Le concurrent rendering n'est pas du multithreading. C'est surtout une façon pour React de replanifier le rendu afin que les mises à jour urgentes restent fluides.",
+      "shortDescription": "Une analyse technique du modèle de concurrent rendering de React, centrée sur ce que Fiber rend réellement possible, sur la différence entre mises à jour urgentes et non urgentes, sur les cas où `startTransition`, `useTransition` et `useDeferredValue` aident vraiment, et sur les cas où ils cachent seulement un problème de performance plus fondamental.",
+      "highlights": [
+        "Explique pourquoi le concurrent rendering reste single-threaded et ce que Fiber rend vraiment interruptible",
+        "Détaille `startTransition`, `useTransition` et `useDeferredValue` avec des cas UI réels et un tableau de décision clair",
+        "Montre comment concurrent rendering et Suspense s'articulent dans des parcours data-heavy comme une navigation vers une fiche produit",
+        "Se termine par un cadre de diagnostic pratique pour mesurer le vrai goulot d'étranglement avant d'utiliser une API concurrente"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "React Virtualization : des tableaux rapides avec des milliers de lignes",
+      "excerpt": "Une analyse pratique et tranchée de la virtualisation des listes et tableaux React, pensée pour les devs qui gèrent de gros volumes de données et veulent savoir s'il faut vraiment ajouter cette complexité.",
+      "shortDescription": "Cet article traite d'abord la virtualisation comme un problème de DOM, puis seulement comme un détail d'implémentation React. Il commence par une démarche basée sur DevTools pour vérifier que le rendu est bien le vrai goulot d'étranglement avant d'ajouter une librairie, puis détaille le fonctionnement du windowing, les cas où c'est le bon choix, ceux où c'est excessif, et les implémentations avec TanStack Virtual, react-window, react-virtuoso, TanStack Table, et TanStack Query. Il couvre aussi les stratégies pour les hauteurs variables, l'infinite scroll, les sticky headers, les limites d'accessibilité, et les erreurs CSS ou de gestion d'état qui rendent souvent les tables virtualisées fragiles.",
+      "highlights": [
+        "Explique la virtualisation à partir des mécanismes réels : recyclage du DOM, calcul de scroll, overscan, et limites du navigateur avant celles de React",
+        "Montre quand la virtualisation est le bon choix et quand il vaut mieux rester sur pagination, filtrage côté serveur, ou listes append-only",
+        "Donne des implémentations concrètes avec TanStack Virtual, react-window, react-virtuoso, TanStack Table, et `useInfiniteQuery`",
+        "Couvre les lignes à hauteur variable, les sticky headers, la perte de position au refetch, et d'autres pièges observés sur de vraies tables",
+        "Se termine sur le même principe que le reste de la série : mesurer d'abord, puis n'ajouter de la complexité que si les preuves le justifient"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "React Compound Components : le pattern qui rend enfin les API de composants vraiment bonnes",
+      "excerpt": "Un article d'architecture React sur la raison pour laquelle les composants chargés en props se dégradent à l'échelle, et sur la façon dont les compound components permettent des API plus propres et plus maintenables.",
+      "shortDescription": "Une analyse pratique du pattern compound components en React, centrée sur les limites des API monolithiques basées sur les props, la manière dont la composition via Context redonne le contrôle du layout sans perdre l'état partagé, et les bonnes décisions de design à prendre en TypeScript pour des design systems et bibliothèques de composants réelles.",
+      "highlights": [
+        "Construit Tabs et Accordion from scratch avec partage d'état via Context",
+        "Explique les API controlled vs uncontrolled, les sous-composants namespaced en TypeScript, et pourquoi Context est préférable à `React.Children.map` ici",
+        "Couvre usages réels, erreurs fréquentes et alternatives plus légères comme render props, config objects et named slots"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Vous utilisez probablement mal la memoization React (moi aussi, avant)",
+      "excerpt": "La memoization est un outil de performance, pas un réflexe de code. La plupart du temps, la version la plus simple est la meilleure.",
+      "shortDescription": "Un guide pratique sur `useMemo`, `useCallback` et `React.memo`, centré sur les cas où ils résolvent un vrai problème de performance, ceux où ils ajoutent seulement du bruit, et la manière dont React 19 change les compromis.",
+      "highlights": [
+        "Explique quand `useMemo`, `useCallback` et `React.memo` évitent vraiment du travail utile",
+        "Détaille les pièges d'égalité de référence qui rendent la memoization manuelle inefficace",
+        "Montre comment React 19, `useDeferredValue` et `useTransition` déplacent la discussion performance au-delà de la memoization systématique"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "React Query vs SWR vs le hook `use` : pourquoi votre data fetching part dans la mauvaise direction",
+      "excerpt": "Vous savez déjà récupérer des données. Ce qui manque, c'est tout ce qui se passe ensuite.",
+      "shortDescription": "Une comparaison orientée production entre fetch brut, SWR, le hook `use` de React 19 et TanStack Query, centrée sur le cache, les mutations, les race conditions et le fait que le data fetching côté client est surtout un problème de synchronisation d'état.",
+      "highlights": [
+        "Explique où fetch brut et Axios montrent leurs limites dès que le cache, la déduplication et la donnée obsolète entrent en jeu",
+        "Montre pourquoi le hook `use` de React 19 est pertinent dans les server components mais limité comme stratégie de data fetching côté client",
+        "Compare SWR et TanStack Query à travers les mutations, les mises à jour optimistes, les DevTools, les requêtes infinies et les compromis réels en production"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Context vs Redux Toolkit vs Zustand : choisir le bon outil de state pour le bon besoin",
+      "excerpt": "Vous n'avez pas besoin du state manager le plus puissant. Vous avez besoin du bon outil.",
+      "shortDescription": "Une comparaison orientée production entre React Context, Redux Toolkit et Zustand, centrée sur les re-renders, le boilerplate, l'échelle d'équipe et les compromis qui comptent encore plusieurs mois après le lancement.",
+      "highlights": [
+        "Cartographie les forces et limites de Context, Redux Toolkit et Zustand",
+        "Explique le piège des re-renders de Context et pourquoi les stores à sélecteurs tiennent mieux à l'échelle",
+        "Montre quand un Zustand scoped combiné à Context devient le bon pattern hybride"
+      ]
+    },
+    {
+      "id": 1,
+      "title": "J'ai remplace Axios par Ky et Dependabot a enfin arrêté de hurler",
+      "excerpt": "Un retour personnel sur Fetch, Axios, et pourquoi Ky est devenu discrètement mon client HTTP par défaut dans React.",
+      "shortDescription": "Une comparaison concrète de Fetch, Axios et Ky à travers le poids bundle, les retries, les timeouts, l'ergonomie TypeScript et le coût sécurité des dépendances inutiles.",
+      "highlights": [
+        "Compare Fetch, Axios et Ky à partir d'un usage réel avec React et TanStack Query",
+        "Explique les incidents de sécurité Axios et le risque supply chain comme facteur de décision",
+        "Montre pourquoi Ky est devenu la couche réseau par défaut sur des projets React modernes"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "id": 1,
+      "problem": "Créer un nouveau modèle de courriel",
+      "before": "3 à 4 jours",
+      "now": "Quelques heures ou minutes"
+    },
+    {
+      "id": 2,
+      "problem": "Faire réviser une pull request",
+      "before": "2 à 3 jours",
+      "now": "1 à 1,5 jour, selon mon estimation"
+    },
+    {
+      "id": 3,
+      "problem": "Taille de nos applications web",
+      "before": "Avec Create React App",
+      "now": "Environ la moitié avec Vite, selon mon estimation"
+    },
+    {
+      "id": 4,
+      "problem": "Voir qu’un système client est en panne",
+      "before": "Seulement devant un ordinateur",
+      "now": "Une alerte sur les téléphones du soutien"
+    },
+    {
+      "id": 5,
+      "problem": "Commencer une nouvelle fonction",
+      "before": "Trois équipes, trois visions différentes",
+      "now": "Design, backend et frontend s’entendent d’abord"
+    },
+    {
+      "id": 6,
+      "problem": "Respecter le design",
+      "before": "Écarts trouvés tard, pendant les tests",
+      "now": "Vérifié avec Figma avant la fusion, avec environ un quart de révisions en moins, selon mon estimation"
+    },
+    {
+      "id": 7,
+      "problem": "Comprendre notre API",
+      "before": "Des allers-retours sur la documentation",
+      "now": "Une question dans l’éditeur, grâce à un serveur MCP que j’ai créé"
+    }
+  ],
+  "skills": [
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "React Native",
+        "Expo",
+        "TanStack Query",
+        "Redux Toolkit",
+        "Zustand",
+        "Zod",
+        "GraphQL",
+        "micro-frontends avec single-spa"
+      ]
+    },
+    {
+      "id": "languages",
+      "title": "Langages",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "SQL",
+        "HTML",
+        "CSS",
+        "Java dans un projet personnel"
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Vitesse et mode hors ligne",
+      "items": [
+        "Service Workers",
+        "Web Workers",
+        "virtualisation de listes",
+        "React Profiler",
+        "découpage du code",
+        "Core Web Vitals"
+      ]
+    },
+    {
+      "id": "designSystems",
+      "title": "Systèmes de design",
+      "items": [
+        "Storybook",
+        "accessibilité WCAG AA",
+        "Material UI",
+        "Ant Design",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "NativeWind",
+        "Styled Components",
+        "Figma"
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend et données",
+      "items": [
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "API REST",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Drizzle ORM"
+      ]
+    },
+    {
+      "id": "authAndPayments",
+      "title": "Connexion et paiements",
+      "items": ["OAuth", "OIDC", "SAML", "JWT", "Clerk", "Stripe"]
+    },
+    {
+      "id": "realTime",
+      "title": "Temps réel et alertes",
+      "items": ["Socket.IO", "WebSockets", "Server-Sent Events", "notifications push"]
+    },
+    {
+      "id": "ai",
+      "title": "Ingénierie IA",
+      "items": [
+        "Serveurs MCP",
+        "RAG",
+        "workflows d’agents",
+        "évaluation de LLM",
+        "prompt engineering",
+        "Claude Code",
+        "Codex",
+        "GitHub Copilot",
+        "Gemini",
+        "Groq",
+        "SDK Anthropic"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Tests",
+      "items": [
+        "Jest",
+        "Vitest",
+        "Cypress",
+        "React Testing Library",
+        "jest-axe",
+        "Playwright dans des projets personnels"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build et livraison",
+      "items": [
+        "Vite",
+        "Webpack",
+        "Bun",
+        "monorepos",
+        "paquets npm privés",
+        "Docker",
+        "GitHub Actions",
+        "GitLab CI/CD",
+        "Vercel",
+        "Netlify",
+        "AWS S3 et Lambda"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Surveillance",
+      "items": ["Sentry", "Mixpanel", "Google Analytics"]
+    },
+    {
+      "id": "threeD",
+      "title": "3D et animation",
+      "items": ["Three.js", "React Three Fiber", "Mafs", "Framer Motion"]
+    },
+    {
+      "id": "macTools",
+      "title": "Outils Mac",
+      "items": ["Workflows Alfred", "AppleScript", "JavaScript for Automation", "Trousseau macOS"]
     }
   ]
 }

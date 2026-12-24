@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="620" viewBox="0 0 1520 620" stroke-miterlimit="10">
+  <g fill="currentColor">
+    <rect x="150" y="120" width="760" height="230" rx="60" />
+    <path d="M240 330L220 430L360 340" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="18">
+    <rect x="640" y="300" width="730" height="230" rx="60" />
+  </g>
+  <g fill="var(--cloth)">
+    <circle cx="420" cy="235" r="30" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="895" cy="415" r="30" />
+  </g>
+  <g fill="var(--cloth)">
+    <circle cx="530" cy="235" r="30" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="1005" cy="415" r="30" />
+  </g>
+  <g fill="var(--cloth)">
+    <circle cx="640" cy="235" r="30" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="1115" cy="415" r="30" />
+  </g>
+</svg>

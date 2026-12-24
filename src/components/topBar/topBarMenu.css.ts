@@ -1,87 +1,85 @@
-import { roundButton } from '@components/topBar/topBar.css'
-import { vars } from '@styles/theme.css'
-import { keyframes, style } from '@vanilla-extract/css'
-
-const canAnimate = '(prefers-reduced-motion: no-preference)'
-const curve = 'cubic-bezier(0.22, 1, 0.36, 1)'
-
-const linkRise = keyframes({
-  '0%': { opacity: 0, transform: 'translateX(48px)' },
-  '100%': { opacity: 1, transform: 'translateX(0)' },
-})
-
-const closeTurn = keyframes({
-  '0%': { opacity: 0, transform: 'rotate(-90deg)' },
-  '100%': { opacity: 1, transform: 'rotate(0deg)' },
-})
+import { heading, scaled } from '@styles/heading'
+import { BAR_HEIGHT } from '@styles/layout.css'
+import { inFabric, vars } from '@styles/theme.css'
+import { GUTTER } from '@utils/gutter'
+import { style } from '@vanilla-extract/css'
 
 export const menu = style({
-  width: '100vw',
-  maxWidth: '100vw',
+  position: 'fixed',
+  inset: 0,
+  width: '100%',
+  maxWidth: 'none',
   height: '100dvh',
-  maxHeight: '100dvh',
-  margin: 0,
-  padding: '24px',
-  border: 'none',
-  color: vars.color.text[900],
-  // Solid, because a blur over the whole page would repaint on every frame of the slide.
-  background: vars.color.background[900],
+  maxHeight: 'none',
+  border: 0,
+  padding: `0 ${GUTTER} 28px`,
+  overflowY: 'auto',
+  background: vars.color.ink,
+  color: vars.color.onInk,
   selectors: {
-    '&::backdrop': {
-      background: 'transparent',
+    '&[open]': { display: 'flex', flexDirection: 'column' },
+    // The hem of the cloth, with a line of stitches along it.
+    [inFabric]: {
+      background: vars.color.paper,
+      color: vars.color.text,
+      borderBottom: `14px solid ${vars.color.soft}`,
     },
-    '&[open]': {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '32px',
-    },
+    '&::backdrop': { background: 'transparent' },
   },
 })
 
 export const menuTop = style({
+  flex: 'none',
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'flex-end',
-  gap: '16px',
+  height: BAR_HEIGHT,
 })
 
-export const menuClose = style([
-  roundButton,
-  {
-    '@media': {
-      [canAnimate]: {
-        animation: `${closeTurn} 500ms ${curve} both`,
-      },
-    },
+export const closeButton = style({
+  background: vars.color.onInk,
+  color: vars.color.ink,
+  selectors: {
+    [inFabric]: { background: vars.color.text, color: vars.color.paper },
   },
-])
+})
 
-export const menuLinks = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '8px',
+export const menuNav = style({
+  display: 'grid',
+  alignContent: 'center',
   flex: 1,
-  overflowY: 'auto',
+  gap: 6,
+  padding: '20px 0',
 })
 
 export const menuLink = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '16px',
-  padding: '12px',
-  borderRadius: '16px',
-  fontSize: '24px',
-  lineHeight: '32px',
-  fontWeight: 600,
-  color: vars.color.text[900],
-  '@media': {
-    [canAnimate]: {
-      animation: `${linkRise} 500ms ${curve} both`,
+  ...heading,
+  justifySelf: 'start',
+  padding: '6px 0',
+  fontSize: scaled('clamp(38px, 12vw, 68px)'),
+  textDecoration: 'none',
+  textUnderlineOffset: '0.14em',
+  selectors: {
+    '&[aria-current]': {
+      textDecoration: 'underline',
+      textDecorationColor: vars.color.hot,
+      textDecorationThickness: '0.09em',
+    },
+    [inFabric]: {
+      padding: '10px 0',
+      borderBottom: `4px dashed ${vars.color.soft}`,
     },
   },
 })
 
-export const menuLinkActive = style({
-  color: vars.color.skin,
-  backgroundColor: `color-mix(in srgb, ${vars.color.skin} 12%, transparent)`,
+export const menuControls = style({
+  display: 'grid',
+  gap: 18,
+})
+
+export const menuControl = style({
+  padding: '13px 16px',
+  border: '2px solid currentColor',
+  fontWeight: 800,
+  textAlign: 'center',
+  textDecoration: 'none',
 })

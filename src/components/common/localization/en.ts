@@ -1,25 +1,21 @@
 export const commonEn = {
   skipToContent: 'Skip to content',
-  pageLoadError: 'This section could not load. Please reload the page to try again.',
-  calendly: {
-    cta: 'Book a meeting with me',
+  loading: 'Loading…',
+  pageLoadError: 'This page could not load. Check your connection and reload it.',
+  close: 'Close',
+  links: {
+    email: 'Email',
+    website: 'Website',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    blog: 'Blog',
+    twitter: 'X',
+    telegram: 'Telegram',
+    instagram: 'Instagram',
   },
-  controls: {
-    appearance: 'Appearance',
-    personalize: 'Tune the mood',
-    openAppearance: 'Open appearance controls',
-    lightMode: 'Light mode',
-    darkMode: 'Dark mode',
-    soundOn: 'Sound on',
-    soundOff: 'Sound off',
-    language: 'Language',
-    english: 'English',
-    french: 'Français',
-    themeColors: 'Theme Colors',
-  },
-  modal: {
-    close: 'Close',
-    projectLink: 'Project Link',
-    demoLink: 'Live Demo',
+  filters: {
+    all: 'All',
+    label: 'Show one kind',
+    empty: 'Nothing matches. Try a shorter word.',
   },
 } as const

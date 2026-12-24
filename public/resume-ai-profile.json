@@ -7,14 +7,9 @@
       "city": "Montréal",
       "country": "Canada"
     },
-    "languages": [
-      "English",
-      "Bengali",
-      "Hindi"
-    ],
     "preferredLocation": [
-      "USA (Remote)",
-      "Anywhere in Canada"
+      "Remote for teams in Canada, the USA or worldwide",
+      "Any city in Canada"
     ],
     "availability": [
       "Full time",
@@ -25,12 +20,11 @@
     "resume": "/Zeeshan-Resume.pdf"
   },
   "summary": {
-    "short": "Senior Frontend Engineer with 7+ years building React and TypeScript products for enterprise SaaS. At SwiftConnect, built shared SDKs, a component library, single-spa micro-frontends with SSO, and AI-assisted engineering workflows. Earlier, two years in remote technical support for UK and Canadian telecom customers. Now focused on senior frontend, full-stack, and AI engineering roles. Open to remote, or hybrid in Toronto or Vancouver.",
+    "short": "Senior Frontend Engineer with 7+ years building React and TypeScript products for enterprise SaaS. At SwiftConnect, built shared SDKs, a component library, single-spa micro-frontends with SSO, and AI-assisted engineering workflows. Earlier, two years in remote technical support for UK and Canadian telecom customers. Now focused on senior frontend, full-stack, and AI engineering roles. Open to remote work for teams in Canada, the US or anywhere else, or to moving to any city in Canada.",
     "detailed": "Senior Frontend Engineer with 7+ years building React and TypeScript products for enterprise SaaS, working at SwiftConnect in Montréal from Nov 2020 through March 2026. Built the Node.js and React SDKs used by the front-end team and third-party customers, a Storybook-backed component library with WCAG AA accessibility, and single-spa micro-frontends for shared authentication (including Google, Microsoft and Okta SSO) and Stripe checkout. Has 3+ years of Next.js experience, including a customer-facing booking platform that moved from the Pages Router to the App Router. Built custom MCP servers for SDK docs and Figma checks, set up Copilot first-pass code review, and wrote custom AI skills. Stood in as product owner for a couple of sprints, introduced a design, backend and frontend kickoff that later product owners kept, and mentored 5 or 6 interns and juniors. Earlier, worked in remote technical support from Feb 2017 to Jun 2019 for customers of four UK and Canadian telecom and internet providers, ranking among the monthly top three agents. Now doing applied AI and full-stack work, with strengths across React, TypeScript, component architecture, micro-frontends, SDK authorship, LLM integration, and full-stack delivery."
   },
   "contact": {
     "email": "sk.zeeshan1992@gmail.com",
-    "phone": "NA",
     "social": {
       "website": {
         "label": "izsk.dev",
@@ -65,419 +59,407 @@
   "skills": {
     "technical": [
       {
-        "name": "React",
-        "level": 85,
-        "category": "frontend"
+        "name": "React"
       },
       {
-        "name": "TypeScript",
-        "level": 80,
-        "category": "language"
+        "name": "Next.js"
       },
       {
-        "name": "JavaScript",
-        "level": 85,
-        "category": "language"
+        "name": "React Native"
       },
       {
-        "name": "React Native",
-        "level": 85,
-        "category": "frontend"
+        "name": "Expo"
       },
       {
-        "name": "Redux",
-        "level": 75,
-        "category": "frontend"
+        "name": "TanStack Query"
       },
       {
-        "name": "Vue 2",
-        "level": 35,
-        "category": "frontend"
+        "name": "Redux Toolkit"
       },
       {
-        "name": "Node.js",
-        "level": 75,
-        "category": "backend"
+        "name": "Zustand"
       },
       {
-        "name": "Express",
-        "level": 75,
-        "category": "backend"
+        "name": "Zod"
       },
       {
-        "name": "MongoDB",
-        "level": 75,
-        "category": "backend"
+        "name": "GraphQL"
       },
       {
-        "name": "Next.js",
-        "level": 80,
-        "category": "frontend"
+        "name": "single-spa micro-frontends"
       },
       {
-        "name": "GraphQL",
-        "level": 60,
-        "category": "backend"
+        "name": "TypeScript"
       },
       {
-        "name": "Jest",
-        "level": 60,
-        "category": "testing"
+        "name": "JavaScript"
       },
       {
-        "name": "Cypress",
-        "level": 75,
-        "category": "testing"
+        "name": "Python"
       },
       {
-        "name": "Storybook",
-        "level": 60,
-        "category": "tools"
+        "name": "SQL"
       },
       {
-        "name": "NPM",
-        "level": 60,
-        "category": "tools"
+        "name": "HTML"
       },
       {
-        "name": "Tanstack Query",
-        "level": 80,
-        "category": "frontend"
+        "name": "CSS"
       },
       {
-        "name": "Zustand",
-        "level": 80,
-        "category": "frontend"
+        "name": "Java in a personal project"
       },
       {
-        "name": "Tailwind CSS",
-        "level": 70,
-        "category": "frontend"
+        "name": "Service Workers"
       },
       {
-        "name": "PostgreSQL",
-        "level": 60,
-        "category": "backend"
+        "name": "Web Workers"
       },
       {
-        "name": "MikroORM",
-        "level": 50,
-        "category": "backend"
+        "name": "list virtualization"
       },
       {
-        "name": "DrizzleORM",
-        "level": 50,
-        "category": "backend"
+        "name": "React Profiler"
       },
       {
-        "name": "Vite",
-        "level": 75,
-        "category": "tools"
+        "name": "code splitting"
       },
       {
-        "name": "Vitest",
-        "level": 65,
-        "category": "testing"
+        "name": "Core Web Vitals"
       },
       {
-        "name": "Multer",
-        "level": 65,
-        "category": "backend"
+        "name": "Storybook"
       },
       {
-        "name": "Expo",
-        "level": 80,
-        "category": "frontend"
+        "name": "WCAG AA accessibility"
       },
       {
-        "name": "Socket.IO",
-        "level": 75,
-        "category": "backend"
+        "name": "Material UI"
       },
       {
-        "name": "Three.js",
-        "level": 70,
-        "category": "frontend"
+        "name": "Ant Design"
       },
       {
-        "name": "React Three Fiber",
-        "level": 70,
-        "category": "frontend"
+        "name": "Tailwind CSS"
       },
       {
-        "name": "NativeWind",
-        "level": 70,
-        "category": "frontend"
+        "name": "shadcn/ui"
       },
       {
-        "name": "Bun",
-        "level": 70,
-        "category": "tools"
+        "name": "NativeWind"
       },
       {
-        "name": "FastAPI",
-        "level": 65,
-        "category": "backend"
+        "name": "Styled Components"
       },
       {
-        "name": "Groq API",
-        "level": 70,
-        "category": "backend"
+        "name": "Figma"
       },
       {
-        "name": "LLM Integration",
-        "level": 70,
-        "category": "backend"
+        "name": "Node.js"
       },
       {
-        "name": "Prompt Engineering",
-        "level": 75,
-        "category": "tools"
+        "name": "Express"
       },
       {
-        "name": "Upstash Redis",
-        "level": 65,
-        "category": "backend"
+        "name": "FastAPI"
       },
       {
-        "name": "single-spa",
-        "level": 75,
-        "category": "frontend"
+        "name": "REST APIs"
       },
       {
-        "name": "Service Workers",
-        "level": 65,
-        "category": "frontend"
+        "name": "PostgreSQL"
       },
       {
-        "name": "Web Workers",
-        "level": 70,
-        "category": "frontend"
+        "name": "MongoDB"
       },
       {
-        "name": "Accessibility (WCAG AA)",
-        "level": 70,
-        "category": "frontend"
+        "name": "Redis"
       },
       {
-        "name": "Ant Design",
-        "level": 75,
-        "category": "frontend"
+        "name": "Drizzle ORM"
       },
       {
-        "name": "SSO (OAuth, OIDC, SAML)",
-        "level": 65,
-        "category": "backend"
+        "name": "OAuth"
       },
       {
-        "name": "Stripe",
-        "level": 55,
-        "category": "backend"
+        "name": "OIDC"
       },
       {
-        "name": "Sentry",
-        "level": 70,
-        "category": "tools"
+        "name": "SAML"
       },
       {
-        "name": "Docker",
-        "level": 55,
-        "category": "tools"
+        "name": "JWT"
       },
       {
-        "name": "Webpack",
-        "level": 65,
-        "category": "tools"
+        "name": "Clerk"
       },
       {
-        "name": "MCP Servers",
-        "level": 75,
-        "category": "tools"
+        "name": "Stripe"
       },
       {
-        "name": "AI-Assisted Code Review",
-        "level": 70,
-        "category": "tools"
+        "name": "Socket.IO"
       },
       {
-        "name": "Technical Support",
-        "level": 75,
-        "category": "support"
+        "name": "WebSockets"
       },
       {
-        "name": "Windows & macOS Troubleshooting",
-        "level": 70,
-        "category": "support"
+        "name": "Server-Sent Events"
       },
       {
-        "name": "Router & Home Network Troubleshooting",
-        "level": 65,
-        "category": "support"
+        "name": "push notifications"
       },
       {
-        "name": "Email Setup & Recovery",
-        "level": 70,
-        "category": "support"
+        "name": "MCP servers"
+      },
+      {
+        "name": "RAG"
+      },
+      {
+        "name": "agent workflows"
+      },
+      {
+        "name": "LLM evaluation"
+      },
+      {
+        "name": "prompt engineering"
+      },
+      {
+        "name": "Claude Code"
+      },
+      {
+        "name": "Codex"
+      },
+      {
+        "name": "GitHub Copilot"
+      },
+      {
+        "name": "Gemini"
+      },
+      {
+        "name": "Groq"
+      },
+      {
+        "name": "Anthropic SDK"
+      },
+      {
+        "name": "Jest"
+      },
+      {
+        "name": "Vitest"
+      },
+      {
+        "name": "Cypress"
+      },
+      {
+        "name": "React Testing Library"
+      },
+      {
+        "name": "jest-axe"
+      },
+      {
+        "name": "Playwright in personal projects"
+      },
+      {
+        "name": "Vite"
+      },
+      {
+        "name": "Webpack"
+      },
+      {
+        "name": "Bun"
+      },
+      {
+        "name": "monorepos"
+      },
+      {
+        "name": "private npm packages"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "GitHub Actions"
+      },
+      {
+        "name": "GitLab CI/CD"
+      },
+      {
+        "name": "Vercel"
+      },
+      {
+        "name": "Netlify"
+      },
+      {
+        "name": "AWS S3 and Lambda"
+      },
+      {
+        "name": "Sentry"
+      },
+      {
+        "name": "Mixpanel"
+      },
+      {
+        "name": "Google Analytics"
+      },
+      {
+        "name": "Three.js"
+      },
+      {
+        "name": "React Three Fiber"
+      },
+      {
+        "name": "Mafs"
+      },
+      {
+        "name": "Framer Motion"
+      },
+      {
+        "name": "Alfred workflows"
+      },
+      {
+        "name": "AppleScript"
+      },
+      {
+        "name": "JavaScript for Automation"
+      },
+      {
+        "name": "Keychain"
       }
     ],
     "categories": {
-      "frontend": [
+      "Frontend": [
         "React",
-        "Redux",
         "Next.js",
-        "Vue 2",
-        "Vuex",
-        "Vue-Router",
         "React Native",
-        "Material-UI",
-        "Antd",
-        "Tanstack Query",
-        "Zustand",
-        "i18n",
-        "react-i18n",
-        "Tailwind CSS",
         "Expo",
-        "Expo Router",
-        "NativeWind",
-        "React Hook Form",
+        "TanStack Query",
+        "Redux Toolkit",
+        "Zustand",
         "Zod",
-        "Radix UI",
-        "Framer Motion",
+        "GraphQL",
+        "single-spa micro-frontends"
+      ],
+      "Programming languages": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "SQL",
+        "HTML",
+        "CSS",
+        "Java in a personal project"
+      ],
+      "Speed and offline": [
+        "Service Workers",
+        "Web Workers",
+        "list virtualization",
+        "React Profiler",
+        "code splitting",
+        "Core Web Vitals"
+      ],
+      "Design systems": [
+        "Storybook",
+        "WCAG AA accessibility",
+        "Material UI",
+        "Ant Design",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "NativeWind",
+        "Styled Components",
+        "Figma"
+      ],
+      "Backend and data": [
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "REST APIs",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Drizzle ORM"
+      ],
+      "Sign-in and payments": [
+        "OAuth",
+        "OIDC",
+        "SAML",
+        "JWT",
+        "Clerk",
+        "Stripe"
+      ],
+      "Real time and alerts": [
+        "Socket.IO",
+        "WebSockets",
+        "Server-Sent Events",
+        "push notifications"
+      ],
+      "AI engineering": [
+        "MCP servers",
+        "RAG",
+        "agent workflows",
+        "LLM evaluation",
+        "prompt engineering",
+        "Claude Code",
+        "Codex",
+        "GitHub Copilot",
+        "Gemini",
+        "Groq",
+        "Anthropic SDK"
+      ],
+      "Testing": [
+        "Jest",
+        "Vitest",
+        "Cypress",
+        "React Testing Library",
+        "jest-axe",
+        "Playwright in personal projects"
+      ],
+      "Build and release": [
+        "Vite",
+        "Webpack",
+        "Bun",
+        "monorepos",
+        "private npm packages",
+        "Docker",
+        "GitHub Actions",
+        "GitLab CI/CD",
+        "Vercel",
+        "Netlify",
+        "AWS S3 and Lambda"
+      ],
+      "Monitoring": [
+        "Sentry",
+        "Mixpanel",
+        "Google Analytics"
+      ],
+      "3D and motion": [
         "Three.js",
         "React Three Fiber",
         "Mafs",
-        "Clerk Auth",
-        "Bootstrap",
-        "CSS3",
-        "HTML5",
-        "JSS",
-        "single-spa",
-        "Micro-frontends",
-        "Service Workers",
-        "Web Workers",
-        "WCAG AA Accessibility",
-        "Apollo Client",
-        "urql",
-        "GraphQL Codegen",
-        "Next.js App Router",
-        "Next.js Pages Router"
+        "Framer Motion"
       ],
-      "backend": [
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "PostgreSQL",
-        "MikroORM",
-        "Drizzle ORM",
-        "Clerk Auth",
-        "Socket.IO",
-        "WebSockets",
-        "Mongoose",
-        "JWT",
-        "RESTful API",
-        "GraphQL",
-        "Mocha",
-        "Chai",
-        "Multer",
-        "Google Gemini API",
-        "ClipDrop",
-        "FastAPI",
-        "Groq API",
-        "LLM Integration",
-        "Upstash Redis",
-        "Redis Rate Limiting",
-        "SSO (OAuth, OIDC, SAML)",
-        "Stripe"
-      ],
-      "languages": [
-        "JavaScript",
-        "TypeScript",
-        "Python"
-      ],
-      "tools": [
-        "Git",
-        "Yarn/NPM",
-        "NPM",
-        "VS Code",
-        "Postman",
-        "Figma",
-        "Asana",
-        "Notion",
-        "GitLab CI/CD",
-        "ClickUp",
-        "Cloudinary",
-        "Jira",
-        "Storybook",
-        "Vite",
-        "Bun",
-        "oxlint",
-        "oxfmt",
-        "Vercel",
-        "Render",
-        "Prompt Engineering",
-        "Groq",
-        "Upstash",
-        "GitHub",
-        "GitHub Copilot",
-        "Husky",
-        "Knip",
-        "Docker",
-        "Webpack",
-        "Sentry",
-        "Core Web Vitals",
-        "MCP Servers",
-        "Google Analytics",
-        "Mixpanel"
-      ],
-      "testing": [
-        "Jest",
-        "Enzyme",
-        "React Native Testing Library",
-        "React Testing Library",
-        "Nock",
-        "Mocha",
-        "Chai",
-        "Cypress",
-        "Vitest",
-        "Bun Test",
-        "jest-axe"
-      ],
-      "learning": [
-        "SASS",
-        "Firebase",
-        "GraphQL",
-        "WebGL"
-      ],
-      "support": [
-        "Remote desktop support",
-        "Phone support",
-        "Windows and macOS troubleshooting",
-        "OS recovery",
-        "Driver and software conflicts",
-        "Router setup and port forwarding",
-        "Home network troubleshooting",
-        "Email client setup and recovery",
-        "Ticket handling and case documentation",
-        "Inbound sales (qualifying needs, support packages)"
+      "Mac tools": [
+        "Alfred workflows",
+        "AppleScript",
+        "JavaScript for Automation",
+        "Keychain"
       ]
     }
   },
   "education": [
     {
-      "degree": "Fullstack Web Development",
-      "duration": "April 2019 - May 2019",
-      "description": "Intensive full-stack web development bootcamp that teaches the fundamentals of programming across the front-end and back-end. Gained knowledge about React, Redux, Node, Express. Worked in a team of four members to build a meal delivery website."
+      "degree": "Master’s, Electrical and Computer Engineering",
+      "duration": "Sep 2016 - Dec 2018",
+      "description": "Studied many engineering topics, including digital communication, digital signal processing, real-time applications, robotics, and nanotechnology. Also studied computer science topics, such as computer architecture design, microprocessor applications, model-driven software, and formal hardware verification."
     },
     {
-      "degree": "Master's of Electrical & Computer Engineering",
-      "duration": "Sept 2016 - Dec 2018",
-      "description": "Studied many engineering topics, including digital communication, digital signal processing, real-time applications, robotics, and nanotechnology. Also studied computer science topics, such as computer architecture design, microprocessor applications, model-driven software, and formal hardware verification."
+      "degree": "Full-stack web development bootcamp",
+      "duration": "Apr 2019 - May 2019",
+      "description": "Intensive full-stack web development bootcamp that teaches the fundamentals of programming across the front-end and back-end. Gained knowledge about React, Redux, Node, Express. Worked in a team of four members to build a meal delivery website."
     }
   ],
   "experience": [
     {
-      "company": "AI data platforms and product builds",
-      "position": "Applied AI & Full-Stack Engineering",
+      "company": "AI data platforms and my own builds",
+      "position": "Applied AI and full-stack engineering",
       "duration": "Mar 2026 - Present",
       "description": "AI evaluation and data-quality work on AI data platforms, hands-on full-stack and AI engineering builds, and regular technical writing.",
       "highlights": [
@@ -520,7 +502,7 @@
     },
     {
       "company": "Hatchways",
-      "position": "Fullstack Web Developer (Co-Op)",
+      "position": "Full-stack web developer, co-op",
       "duration": "Oct 2020 - Nov 2020",
       "description": "Worked collaboratively in a team of 4 to develop web applications using React, Material-UI for the frontend, and Express, Node, MongoDB, Cloudinary Image uploader, and JWT authentication for the backend.",
       "highlights": [
@@ -531,9 +513,9 @@
       ]
     },
     {
-      "company": "Guiker Inc",
+      "company": "Guiker",
       "position": "Junior Software Developer",
-      "duration": "July 2019 - June 2020",
+      "duration": "Jul 2019 - Jun 2020",
       "description": "Junior Software Developer at Guiker in Montréal, building iOS and Android features with React Native (Expo), TypeScript and Jest, and contributing to the React and TypeScript rewrite of the web product, with some Node.js and Express routing and middleware. Used GitLab for repos and CI/CD.",
       "highlights": [
         "Cut lease signing from up to a week of agent visits to 1 to 2 days by building the online lease flow and in-app landlord and tenant chat, which also helped support onboard customers faster.",
@@ -561,57 +543,359 @@
   ],
   "services": [
     {
-      "id": 4,
-      "title": "Full Stack Solutions",
-      "description": "End-to-end application development combining frontend and backend technologies. Specializing in MERN-style stacks, Next.js, and FastAPI backends, with modern deployment practices."
+      "id": 1,
+      "title": "Frontend",
+      "description": "Web apps, component libraries and design systems that stay fast and work for everyone."
     },
     {
       "id": 2,
-      "title": "Frontend Development",
-      "description": "Building modern, responsive, and scalable frontend applications using React, Next.js, React Native, and TypeScript. Focus on component-based architecture, accessibility (WCAG AA), micro-frontends with single-spa, and performance optimization."
+      "title": "Full stack",
+      "description": "SDKs, APIs and real-time features, from the database to the screen."
     },
     {
       "id": 3,
-      "title": "Backend Development",
-      "description": "Creating robust APIs and server-side applications using Node.js, Express, and modern databases. Experienced in building scalable backend architectures."
-    },
-    {
-      "id": 1,
-      "title": "Product Ownership Support",
-      "description": "Turning business requirements into work a team can pick up, and aligning design, backend and frontend before building. Experience standing in as product owner for a couple of sprints and introducing a kickoff where the API contract is agreed up front."
-    },
-    {
-      "id": 5,
-      "title": "Mobile Development",
-      "description": "Cross-platform mobile application development using React Native and Expo, including push notifications and background workers. Creating performant mobile apps for both iOS and Android platforms."
-    },
-    {
-      "id": 6,
-      "title": "NPM Library Development",
-      "description": "Creating and maintaining private and public NPM libraries. Specialized in versioned SDKs, monorepo publishing to private registries, and reusable component libraries with Storybook."
-    },
-    {
-      "id": 7,
-      "title": "Technical Consulting",
-      "description": "Providing technical guidance on architecture decisions, RFCs, code reviews, and best practices. Helping teams improve code quality, CI standards, and development processes."
-    },
-    {
-      "id": 8,
-      "title": "Freelance Projects",
-      "description": "Offering flexible freelance services for short-term and long-term projects. Available for contract work, project-based engagements, and specialized technical tasks across frontend, backend, and full-stack domains."
-    },
-    {
-      "id": 9,
-      "title": "Technical Support",
-      "description": "Remote technical support and troubleshooting for software applications and computers, drawn from two years of phone and remote desktop support for telecom customers and from building internal support tooling. Experienced in diagnosing Windows and macOS problems, router and email issues, and handling tickets from first contact to confirmed resolution."
-    },
-    {
-      "id": 10,
-      "title": "Technical Blog Writing",
-      "description": "Writing technical blog posts that turn implementation details into clear, practical articles. Best suited for engineering blogs, product explainers, migration notes, architecture breakdowns, and developer-facing documentation with real code context."
+      "title": "AI engineering",
+      "description": "Chat features, tools that help teams use AI, and checking what models say."
     }
   ],
   "projects": [
+    {
+      "title": "Access management: Who can open which doors",
+      "company": "SwiftConnect",
+      "url": "",
+      "demo": "",
+      "category": "Professional work at SwiftConnect",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Redux Toolkit",
+        "TanStack Query",
+        "Ant Design"
+      ],
+      "publishDate": "",
+      "excerpt": "The main web app of SwiftConnect’s access product, where customers decide which people can open which doors. I built its core in React and TypeScript.",
+      "description": "The main web app of SwiftConnect’s access product, where customers decide which people can open which doors. I built its core in React and TypeScript.",
+      "highlights": [
+        "The screen stays steady while many permission changes save at once",
+        "Very long tables stay quick, because only the rows on screen are drawn",
+        "Server data and screen state are kept apart, with TanStack Query and Redux Toolkit"
+      ]
+    },
+    {
+      "title": "Online leases: Signed in days, not a week",
+      "company": "Guiker",
+      "url": "",
+      "demo": "",
+      "category": "Professional work at Guiker",
+      "tags": [
+        "React",
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Jest"
+      ],
+      "publishDate": "",
+      "excerpt": "Signing a lease at Guiker could take up to a week of agent visits. I built the online lease flow and a chat for landlords and tenants, and signing dropped to one or two days.",
+      "description": "Signing a lease at Guiker could take up to a week of agent visits. I built the online lease flow and a chat for landlords and tenants, and signing dropped to one or two days.",
+      "highlights": [
+        "A nine-page lease form that people fill in online",
+        "Landlords and tenants can talk inside the app",
+        "I fixed the form’s needless redraws, which came from React Context"
+      ]
+    },
+    {
+      "title": "Shared UI library: One library instead of three copies",
+      "company": "SwiftConnect",
+      "url": "",
+      "demo": "",
+      "category": "Professional work at SwiftConnect",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Storybook",
+        "Webpack",
+        "jest-axe"
+      ],
+      "publishDate": "",
+      "excerpt": "Three SwiftConnect web apps each kept their own copy of the same buttons, forms and dialogs. I built one component library from scratch, so a fix lands everywhere at once.",
+      "description": "Three SwiftConnect web apps each kept their own copy of the same buttons, forms and dialogs. I built one component library from scratch, so a fix lands everywhere at once.",
+      "highlights": [
+        "Every component can be seen and checked in Storybook before it reaches an app",
+        "Built to WCAG AA, with automated and screen reader checks",
+        "Cut duplicate UI code by about two thirds, by my estimate",
+        "A fourth app used it from its first day"
+      ]
+    },
+    {
+      "title": "Shared SDKs: API code written once",
+      "company": "SwiftConnect",
+      "url": "",
+      "demo": "",
+      "category": "Professional work at SwiftConnect",
+      "tags": [
+        "Node.js",
+        "React",
+        "TypeScript",
+        "Monorepo",
+        "npm"
+      ],
+      "publishDate": "",
+      "excerpt": "API code was pasted into every SwiftConnect project. I replaced it with one versioned Node.js SDK and a React SDK on top of it.",
+      "description": "API code was pasted into every SwiftConnect project. I replaced it with one versioned Node.js SDK and a React SDK on top of it.",
+      "highlights": [
+        "Almost the whole frontend team adopted them",
+        "Outside customers integrated through the same SDKs",
+        "Published to a private registry with versions and a changelog"
+      ]
+    },
+    {
+      "title": "Room booking: Meeting rooms, booked and paid online",
+      "company": "SwiftConnect",
+      "url": "",
+      "demo": "",
+      "category": "Professional work at SwiftConnect",
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Stripe"
+      ],
+      "publishDate": "",
+      "excerpt": "A SwiftConnect platform where customers book meeting rooms. I started it from scratch in Next.js, and it ran in production with real customers for more than three years.",
+      "description": "A SwiftConnect platform where customers book meeting rooms. I started it from scratch in Next.js, and it ran in production with real customers for more than three years.",
+      "highlights": [
+        "Each page is rendered the way it needs: static where it can be, on the server where search or live data matters",
+        "Moved from the Pages Router to the App Router",
+        "Payments run through a shared Stripe checkout, so card data stays with Stripe"
+      ]
+    },
+    {
+      "title": "Support in your pocket: A phone app for the support team",
+      "company": "SwiftConnect",
+      "url": "",
+      "demo": "",
+      "category": "Professional work at SwiftConnect",
+      "tags": [
+        "React Native",
+        "Expo",
+        "Push notifications",
+        "Testing Library"
+      ],
+      "publishDate": "",
+      "excerpt": "SwiftConnect’s support staff had to sit at a computer to see that a customer’s system had failed. I built a React Native app that alerts them on their company phone.",
+      "description": "SwiftConnect’s support staff had to sit at a computer to see that a customer’s system had failed. I built a React Native app that alerts them on their company phone.",
+      "highlights": [
+        "Push notifications when something fails",
+        "Support can read the failure and reply from the app",
+        "Heavy list work runs in the background, away from the screen"
+      ]
+    },
+    {
+      "title": "z-alfred-workflow: Alfred Workflows",
+      "url": "https://github.com/sk-izsk/z-alfred-workflow",
+      "demo": "",
+      "category": "macOS Productivity",
+      "tags": [
+        "Alfred 6",
+        "TypeScript",
+        "Bun",
+        "JavaScript for Automation",
+        "GitHub Actions"
+      ],
+      "publishDate": "2026-11-30",
+      "excerpt": "An MIT-licensed collection of 41 Alfred 6 workflows for macOS system controls, developer tools and everyday services, built with TypeScript and Bun around shared native UI conventions and independent releases.",
+      "description": "I built and maintain 41 independently released workflows for Alfred 6, bringing macOS controls, developer tools and everyday services into one keyboard-first experience. The MIT-licensed collection includes Bitwarden, GitHub, Notion, audio and display controls, and more.\n\nBuilt with TypeScript and Bun, the workflows share native UI components, navigation and Keychain helpers. GitHub Actions checks affected workflows and publishes each tool independently. I direct, review and test AI-assisted development with Claude Code and Codex.",
+      "highlights": [
+        "**Sound**: Choose output and input devices through CoreAudio, with volume and alert sound controls.",
+        "**Displays**: Change resolution, refresh rate, main display, mirroring and Dark Mode through CoreGraphics.",
+        "**Drives**: Browse mounted volumes and opened disk images, check free space and safely eject drives with the blocking app identified.",
+        "**Background Items**: Inspect and control login items, launch agents and daemons, including leftover detection.",
+        "**Bluetooth**: View paired devices, connection controls and battery details.",
+        "**Wi-Fi**: Browse networks, inspect connection status and use native connection controls.",
+        "**System Monitor**: Inspect live CPU, memory, disk, power and network information.",
+        "**Kill Process**: Monitor CPU and memory use, terminate processes and restart apps.",
+        "**Lunar Controls**: Control external display brightness, contrast, volume, inputs and Lunar presets.",
+        "**Camera**: Open a mirrored pre-meeting preview with photo capture and camera switching; build its permission-bearing helper locally with osacompile.",
+        "**Menu Bar**: Search and activate menu items in the current app from the keyboard.",
+        "**Window Navigator**: Search and focus windows across desktops, within the active app or on the current desktop.",
+        "**Launchpad**: Browse an app grid with swipe paging, drag-to-create folders, renaming and deletion.",
+        "**VS Code**: Open projects, manage extensions and themes, and clone repositories across supported editors.",
+        "**GitHub & Git**: Review GitHub activity, pull requests and local repositories.",
+        "**Brew**: Search packages, review upgrades and manage Homebrew services and taps.",
+        "**Dev Servers**: Inspect local development servers and stop or restart them by project.",
+        "**Dev Cache Cleaner**: Inspect developer caches and preview individual or bulk cleanup before running it.",
+        "**Dev Utils**: Run local developer and text transformations with clipboard input.",
+        "**LeetCode**: Search and preview problems, open the daily challenge, pick random problems and view profiles.",
+        "**Mole**: Review disk health, browse storage and preview cleanup or optimization actions.",
+        "**Dev**: Open developer and connectivity tools from a dedicated launcher.",
+        "**Speed Test**: Show live Ookla speed meters and connection details, with image export.",
+        "**Bitwarden**: Search vaults, use TOTP codes, generate passwords and manage Sends, with two-step login.",
+        "**Notion**: Search, preview and create pages and databases, with quick capture for notes and text.",
+        "**Calendar**: Browse months, join upcoming meetings and create macOS Calendar events through EventKit.",
+        "**Splitwise**: Add, search, change and delete expenses with friends and groups.",
+        "**Maps**: Explore routes and places on a live map, with transport modes, stops and open data, Google or HERE providers.",
+        "**Shortcuts**: Search, run and edit Apple Shortcuts with text, URLs or files as input.",
+        "**Translate**: Translate clipboard contents and text in native split panes.",
+        "**Workflow Manager**: Browse installed workflows and the Gallery, check updates and manage configuration.",
+        "**Tag Manager**: Find and manage Finder tags on files, folders and apps.",
+        "**Folder Navigator**: Find folders and browse files with complete Back navigation history.",
+        "**Currency Exchange**: Convert currencies with arithmetic, cross-rates, history and natural-language queries such as “100 euros in cad”.",
+        "**Calculate Anything**: Show native calculation and conversion results using an installed conversion engine.",
+        "**Weather**: Save cities and browse current conditions and detailed forecasts.",
+        "**World Clock**: Browse offline timezones, save favorite locations and view a native analog clock grid.",
+        "**Adhan Time**: View a city-local prayer calendar and a countdown to the next prayer.",
+        "**Emoji Picker**: Search emoji offline with favorites, recents and skin-tone variants.",
+        "**GIF Search**: Search GIFs, save favorites and recents, and switch between list and grid layouts.",
+        "**Swiss**: Find and open standalone tools from one searchable menu, with Back navigation returning to Swiss."
+      ]
+    },
+    {
+      "title": "Free My TV Enhanced: Ad-Free Google TV Home Screen",
+      "url": "https://github.com/sk-izsk/free-my-tv-enhanced",
+      "demo": "",
+      "category": "Android TV App",
+      "tags": [
+        "Android TV",
+        "Google TV",
+        "Java",
+        "Android",
+        "Launcher",
+        "Open Source",
+        "TMDB API",
+        "ADB",
+        "UI/Canvas",
+        "AGSL",
+        "Fork",
+        "AI-Assisted"
+      ],
+      "publishDate": "2026-11-15",
+      "excerpt": "An open-source fork of Free My TV that adds folders, a TV Status panel, personalized suggestions and a performance mode to an ad-free Google TV home screen. Built by directing an AI coding assistant, and in daily use on two Google TVs at home.",
+      "description": "Free My TV Enhanced is a fork of Free My TV by simbasjungles (github.com/simbasjungles/free-my-tv), an ad-free replacement for the Google TV home screen. I did not start it from zero: I added folders, a TV Status panel, TMDB-based suggestions and a performance mode on top of the original, and it runs as version 1.0.0 with its own numbering, based on Free My TV 1.5. I am the sole maintainer: I defined the features, made the design decisions and tested everything on my own TVs, while the implementation was done by vibe coding with an AI coding assistant. It is in daily use on two Hisense Google TVs in my home.",
+      "highlights": [
+        "Why: the stock Google TV home screen is full of ads and promoted content and is slow on budget TVs; Free My TV replaces it with a clean, Apple TV-style home screen, and I wanted more control on top of it",
+        "Folders in All Apps (Apple TV style, 2x2 preview) with Select several to move many apps at once, plus customizable drawer shortcuts and top buttons",
+        "TV Status: a glass panel showing memory, storage, CPU, uptime and network, with actions (free memory, clear caches, restart the home screen, reboot) and a performance mode switch; it opens over any app with a double press of a remote button you choose",
+        "Personalized suggestions from TMDB recommendations (\"Your taste\") with Love it / Not for me feedback, badges for runtime or seasons, rating and year, and Continue Watching and genre rows under the app shelf",
+        "Performance mode (flat panels, no blurred shadows) for low-end TVs, and a way to copy settings between TVs over ADB through a content provider restricted to the adb shell",
+        "Plain Java with the Android SDK only (no Gradle, no third-party libraries, minSdk 26, targetSdk 33): the UI is drawn by hand on a single Canvas, with AGSL shaders for the glass on Android 13+, built with a Bash script (javac, d8, aapt2, apksigner)",
+        "Measured before optimizing: frame times and memory on real TVs showed the slowness came from CPU load by other system services, not from drawing, which shaped what the performance mode and TV Status do",
+        "Fixed a menu state bug where a mode carried over between menus, so \"Add to folder\" silently filed apps into the wrong folder; I found the cause and tested the fix on the TV",
+        "Clean fork strategy: every change to an original file is marked [custom] so upstream updates merge without losing features, and the update check also reports when the original project has a newer release",
+        "Secrets stay out of the public repo: a private repo holds the real build, the public fork is published without keys or signing files, and a git pre-push hook refuses any push that would include them",
+        "Credit: based on Free My TV by simbasjungles; what is new compared with the original is listed in ENHANCED.md in the repository"
+      ]
+    },
+    {
+      "title": "Tubewise: YouTube Playlists Turned Into Courses",
+      "url": "https://github.com/sk-izsk/yt-playlist-course",
+      "demo": "https://tubewise.vercel.app",
+      "category": "Full Stack",
+      "tags": [
+        "Open Source",
+        "TypeScript",
+        "Next.js 16",
+        "React 19",
+        "antd 6",
+        "TanStack Query",
+        "zustand",
+        "ky",
+        "PostgreSQL",
+        "Neon",
+        "drizzle-orm",
+        "Vercel",
+        "jose",
+        "argon2id",
+        "zod",
+        "Model Context Protocol",
+        "Anthropic SDK",
+        "youtubei.js",
+        "dnd-kit",
+        "GitHub Actions",
+        "launchd",
+        "Bun"
+      ],
+      "publishDate": "2026-11-11",
+      "excerpt": "Turns any YouTube video or playlist into a structured course you actually finish: AI-written notes, practice problems, quizzes and a daily route drawn as metro stops.",
+      "description": "Tubewise turns a YouTube video or playlist into a course. Each video becomes a lesson with timestamped notes, easy/medium/hard practice problems (real LeetCode/GFG problems for DSA courses) and a quiz, and a wrong answer jumps the video to the moment that explains it. Notes are written by an AI coding agent from each video's own transcript through a custom MCP server and checked by server-side code before they are saved. Solo project, designed, built and deployed end to end on free tiers.",
+      "highlights": [
+        "Live library of 4 courses and 206 lessons, 171 with AI-written notes; about 7,000 lines of TypeScript, 32 API route files and a custom MCP server with 8 tools",
+        "YouTube blocks caption downloads from cloud servers (5 of 5 requests failed from Vercel, while the same video returned 675 caption lines from a home connection), so the site stores metadata and my Mac downloads transcripts and uploads them through a token-scoped agent API",
+        "Server-side quality gate for AI notes after an early run produced 37 lessons from one template: timestamps must match real transcript lines, quiz options can't be copied from the summary, sentences can't repeat across lessons, and the longest option can't usually be the right answer",
+        "Authentication without an auth library: argon2id passwords with lockout, 15-minute JWT access tokens in httpOnly cookies, hashed refresh tokens rotated on every use, and reuse of an old token revokes every session; verified with 13 scripted scenarios",
+        "Safe AI write access to production: personal agent tokens (shown once, stored hashed, revocable) and a scoped agent API with no delete routes, with the same quality gate applied to agent saves",
+        "Moved from SQLite to Postgres by rewriting about 54 synchronous call sites as async, adding 5 versioned migrations and copying every row with its original id",
+        "Backups every 15 minutes (14 days kept), nightly off-site dumps, a read-only mirror the UI can switch to, and a 7-day trash for deleted courses",
+        "Runs entirely on free tiers (Vercel Hobby, Neon free); the only paid feature, an AI tutor, is optional and capped",
+        "Architecture: Next.js 16 (App Router) on Vercel, Postgres on Neon via drizzle-orm and node-postgres, React 19, antd 6 and TanStack Query; a custom MCP server on my Mac (stdio) lets Claude Code, Claude Desktop and Codex read lessons, upload transcripts and save notes through the agent API (9 of 32 API route files)",
+        "Public read, private write: anyone can browse, every write is owner-only on the server, the UI hides controls that would fail, and internal error details never reach the browser",
+        "Lessons are laid out as a daily route (30-120 min/day) drawn as metro stops; videos with chapters are split per chapter and playlists are checked daily for new videos",
+        "Next: scope every query by user id for more than one owner, add a cloud option for fetching transcripts, and enable the AI tutor (Claude Haiku with prompt caching and daily caps) on the live site once usage justifies the cost"
+      ]
+    },
+    {
+      "title": "Portfolio Ask AI",
+      "url": "https://github.com/sk-izsk/zsk-ai-resume-api",
+      "demo": "https://izsk.dev",
+      "category": "AI Engineering",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Python",
+        "FastAPI",
+        "LLM Inference APIs",
+        "Groq",
+        "Llama 3.3",
+        "Prompt Engineering",
+        "LLM Integration",
+        "Structured JSON Output",
+        "Upstash Redis",
+        "Rate Limiting",
+        "Caching",
+        "Pydantic",
+        "Render",
+        "CORS",
+        "REST API"
+      ],
+      "publishDate": "2026-08-12",
+      "excerpt": "An end-to-end Ask AI portfolio feature with React 19, FastAPI, LLM inference, Redis caching, IP rate limiting, and structured resume-grounded answers.",
+      "description": "End-to-end Ask AI feature for izsk.dev with a FastAPI backend, LLM inference, Upstash Redis caching, IP rate limiting, and a structured prompt pipeline. The React 19 frontend handles cold-start wakeup, typed responses, source dropdowns, auto-growing input, keyboard shortcuts, and backend error surfacing.",
+      "highlights": [
+        "Built a FastAPI backend integrating LLM inference APIs, structured prompt controls, JSON-only output, and resume-grounded answer rules",
+        "Used Upstash Redis for repeated-question caching, versioned cache keys, and IP-based production rate limiting at 3 requests per IP per hour",
+        "Shipped a React 19, TypeScript, and Vite chat frontend with cold-start wakeup, typed responses, source dropdowns, auto-growing input, and keyboard shortcuts",
+        "Surfaced backend and provider errors in the frontend so users see actionable states instead of generic failures"
+      ]
+    },
+    {
+      "title": "WC26: Open-Source World Cup 2026 macOS Menu Bar App",
+      "url": "https://github.com/sk-izsk/WC26",
+      "demo": "",
+      "category": "macOS App",
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "macOS",
+        "MenuBarExtra",
+        "Native App",
+        "API Integration",
+        "App State",
+        "Notifications",
+        "UserDefaults",
+        "Menu Bar Utility",
+        "Open Source"
+      ],
+      "publishDate": "2026-06-14",
+      "excerpt": "A small open-source macOS menu bar app built in SwiftUI to track World Cup 2026 fixtures, standings, and live scores without repeatedly opening a website or paying for a seasonal score app.",
+      "description": "WC26 is a practical native macOS side project I built as my first real Swift and SwiftUI app. I came into it from a senior frontend and full-stack background in React and TypeScript, using the project as a way to learn native app structure by shipping something genuinely useful for myself during the tournament season. The app runs from the menu bar using MenuBarExtra, fetches match data from the open-source `worldcup2026` API by Reza Rahiminia, normalizes raw match payloads into UI-friendly models, keeps live matches at the top, preserves stoppage-time formatting like 90'+8', and supports favorites, pinned live matches, notifications, refresh controls, start at login, and local preference persistence. It is intentionally small in scope, open source, and distributed unsigned because I did not want to pay the Apple developer fee for a fun side project.",
+      "highlights": [
+        "Built as a native SwiftUI menu bar utility with fixtures, standings, team sheets, favorites, and live scores available in one click",
+        "Added a central AppViewModel, match normalization layer, and live-first ordering so messy API data becomes a cleaner real-time product experience",
+        "Improved timer parsing and notification handling to support meaningful details such as stoppage time, kickoff, goal, and full-time events",
+        "Stored user preferences locally for pinned matches, refresh interval, transparency, favorites, and notification behavior",
+        "Open-source project that credits the `worldcup2026` API provider directly and ships with honest unsigned-distribution tradeoffs"
+      ]
+    },
     {
       "title": "Z-Graph: Interactive Math Visualization Platform",
       "url": "https://github.com/sk-izsk/z-graph",
@@ -713,29 +997,218 @@
       ]
     },
     {
-      "title": "zsk-react-error: React Error Boundary & Reporter",
-      "url": "https://github.com/sk-izsk/zsk-react-error",
-      "demo": "",
-      "category": "Library",
+      "title": "Z Gym: Premium Fitness Brand SPA",
+      "url": "https://github.com/sk-izsk/z-gym",
+      "demo": "https://zed-gym.netlify.app/",
+      "category": "Frontend",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Radix UI",
+        "Motion",
+        "SPA",
+        "Responsive Design",
+        "Dark Mode",
+        "Light Mode",
+        "Accessibility",
+        "Design System"
+      ],
+      "publishDate": "2026-05-11",
+      "excerpt": "A production-style fitness SPA built with React, TypeScript, Vite, Tailwind CSS, Radix UI, and Motion. I treated it like a real frontend system, with scroll-driven sections, reusable UI primitives, typed content, and theme support instead of one-off page styling.",
+      "description": "Z Gym is a premium fitness brand experience built as a section-based single-page app. It uses React, TypeScript, Vite, Tailwind CSS, Radix UI primitives, and Motion for scroll-driven storytelling, responsive layout, and polished dark and light themes. For me, this project is a good example of building more than a modern-looking website. It is also structured to be scalable, reusable, and maintainable, with isolated section components, reusable hooks, shared animation variants, direct imports, and a centralized typed content layer that keeps the codebase held to a high standard.",
+      "highlights": [
+        "Scroll-driven single-page experience with responsive section architecture and premium visual pacing",
+        "Reusable UI primitives, shared animation variants, and isolated section components instead of page-specific one-offs",
+        "Centralized typed content plus theme support and accessible interactions built for maintainability, not only presentation"
+      ]
+    },
+    {
+      "title": "zperiod: Interactive Chemistry Learning Web App",
+      "url": "https://github.com/sk-izsk/zsk-periodic",
+      "demo": "https://zsk-periodic.vercel.app",
+      "category": "Frontend",
       "tags": [
         "React 19",
         "TypeScript",
-        "Error Boundary",
-        "Error Reporting",
+        "Vite",
+        "Bun",
+        "TanStack Router",
         "Zustand",
-        "NPM",
-        "Jest",
-        "Library"
+        "Tailwind CSS",
+        "Vanilla Extract",
+        "Three.js",
+        "React Three Fiber",
+        "Drei",
+        "Framer Motion",
+        "Web Workers",
+        "Vitest",
+        "Testing Library",
+        "PDF Export",
+        "i18n",
+        "Chemistry Tools"
       ],
-      "publishDate": "2026-03-21",
-      "excerpt": "A TypeScript-first React error boundary and reporter package with advanced error state control, reset logic, and analytics integration. Designed for scalable, production-grade error handling in React apps.",
-      "description": "A robust React error boundary and reporter package supporting both global and local error state, composable hooks, imperative resets, and flexible fallback UI. Integrates easily with Zustand and analytics tools for complete error visibility.",
+      "publishDate": "2026-05-08",
+      "excerpt": "A modern React chemistry console with a searchable periodic table, element profiles, 3D atom visualization, molar mass calculation, equation balancing, ion references, solubility lookup, and worksheet PDF generation.",
+      "description": "zperiod is a browser-based chemistry learning app built with React 19, TypeScript, Vite, Bun, TanStack Router, Zustand, Tailwind CSS, vanilla-extract, React Three Fiber, Drei, Three.js, Framer Motion, Vitest, Testing Library, Web Workers, and zsk-react-i18n. It combines a searchable 118-element periodic table with category filters, detailed element profiles, isotope-aware atom visualization, molar mass parsing, equation balancing, common ion references, solubility lookup, and print-ready worksheet generation. The implementation separates pure chemistry logic from React UI, lazy-loads route screens, keeps equation balancing off the main thread, and uses several reasonable optimization techniques without overselling the app as fully optimized.",
       "highlights": [
-        "Global and local error state management with composable hooks",
-        "Keyed error isolation and imperative reset support",
-        "Customizable fallback UI and error reporting integration",
-        "Optimized for performance and scalable error handling",
-        "Easy integration with Zustand and analytics tools"
+        "Interactive periodic table with search, category filtering, detailed element profiles, common ion data, and localized English/French content",
+        "Chemistry tools include molar mass calculation, equation balancing with exact fraction math in a Web Worker, solubility lookup, and worksheet PDF generation",
+        "3D atom model uses React Three Fiber, Drei, Three.js, memoized shell helpers, and lazy loading so heavy visual features stay outside the startup path"
+      ]
+    },
+    {
+      "title": "Coin Gate: Live Crypto Market Dashboard",
+      "url": "https://github.com/sk-izsk/coin-gate",
+      "demo": "https://coin-gate-sand.vercel.app",
+      "category": "Frontend",
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Base UI",
+        "lightweight-charts",
+        "CoinGecko API",
+        "WebSockets",
+        "App Router",
+        "Server Components",
+        "Route Handlers"
+      ],
+      "publishDate": "2026-05-05",
+      "excerpt": "A production-style crypto dashboard built with Next.js 16, React 19, and TypeScript. It combines server-rendered CoinGecko market data with live websocket updates for pricing, trades, OHLC charts, search, and coin conversion in one responsive interface.",
+      "description": "Coin Gate is a crypto market dashboard built with Next.js App Router, Tailwind CSS, shadcn/ui, Base UI primitives, and lightweight-charts. It includes a home dashboard with featured market views, a paginated coins page, and dynamic coin detail screens with live pricing, recent trades, OHLC charting, and conversion tools. I used server components, client components, route handlers, and websocket subscriptions together so the app can load stable market snapshots first, then layer in live updates without losing responsiveness.",
+      "highlights": [
+        "Home dashboard with featured coin overview, trending assets, and top categories",
+        "Paginated coins listing plus dynamic coin pages with live pricing, trades, OHLC charts, and conversion",
+        "Shared CoinGecko data layer handling REST, websocket streams, demo/pro API differences, and OHLC fallback logic"
+      ]
+    },
+    {
+      "title": "zsk-jd: AI-Powered Resume Tailoring Skill",
+      "url": "https://github.com/sk-izsk",
+      "demo": "",
+      "category": "AI Skills",
+      "tags": [
+        "Claude",
+        "LLM",
+        "Prompt Engineering",
+        "ATS Optimization",
+        "Resume Tailoring",
+        "LaTeX",
+        "Job Search Automation",
+        "Skill Gap Analysis",
+        "Cover Letter",
+        "AI Workflow",
+        "Impact Bank",
+        "Gap Check"
+      ],
+      "publishDate": "2026-04-15",
+      "excerpt": "A Claude skill that runs ATS gap analysis and tailors a short, human-sounding resume to any job description from a master resume and an impact bank of real stories, with a mandatory trap scan, a gap check, and separate modes for technical support and product-angle resumes.",
+      "description": "A structured Claude skill that automates resume tailoring end to end: JD parsing, an AI-trap scan, skill gap scoring, a gap check against an impact bank of real stories, and compilable LaTeX output with optional cover letters. Built with strict ATS writing rules and truthfulness guardrails: every fact must come from the master resume, the bank, or the user's own answer.",
+      "highlights": [
+        "Performs weighted skill gap analysis (hard skills 60%, seniority 25%, domain fit 15%) and reports a chance versus the user's usual instead of a numeric probability",
+        "Scans the job posting for hidden instructions aimed at AI tools and stops until the user confirms, so a trap can never shape the resume",
+        "Asks gap-check questions only about skills the master resume and the impact bank do not already answer, and never lets a bare yes put a skill on the resume",
+        "Builds a one-sentence summary and result-first bullets from bank stories, with Do not claim lines, estimate labels, and no invented numbers or titles",
+        "Separate modes for technical support (--TS) and a product angle (--PM), each with its own bank and title rules",
+        "Generates compilable LaTeX cover letters in 3 length modes (120, 200 and 350 words max) plus cover-only, with formal or casual tone flags",
+        "Patch mode outputs only changed LaTeX blocks for clean diffs in version control",
+        "Strict writing rules: banned AI-sounding words, no em dashes, no repeated bullet openers, no robotic summary openers",
+        "Written for Claude. Other LLM tools may read the skill but are untested"
+      ]
+    },
+    {
+      "title": "Auto Pause & Media Control: Chrome Extension",
+      "url": "https://github.com/sk-izsk/zsk-chrome-media-control",
+      "demo": "https://chromewebstore.google.com/detail/auto-pause-volume-control/acelidkmecggioloalgjphjpdjhmgejd",
+      "category": "Browser Extension",
+      "tags": [
+        "Chrome Extension",
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Chrome API",
+        "Manifest V3",
+        "Glassmorphism",
+        "Browser API",
+        "No Dependencies"
+      ],
+      "publishDate": "2026-04-11",
+      "excerpt": "A zero-dependency Chrome extension that automatically pauses media when you switch tabs and gives you precise scroll-wheel control over volume, playback speed, and scrubbing—no library required, just clean browser APIs.",
+      "description": "A lightweight, privacy-first Chrome extension built on pure vanilla JavaScript and the Chrome Extensions API. It intelligently pauses audio/video on tab blur and resumes on return, with scroll-wheel shortcuts for volume, speed, and scrubbing. Includes a Glassmorphism popup UI with individual feature toggles and a master kill-switch.",
+      "highlights": [
+        "Smart Auto-Pause: pauses media on tab switch and resumes precisely on return",
+        "Precision Media Scrubbing via Shift+Alt+Scroll using smooth trackpad scaling",
+        "Master Volume Control with Alt+Scroll hover gesture",
+        "Dynamic Playback Speed (0.25x–4.0x) via Ctrl+Alt+Scroll",
+        "Glassmorphism popup UI with per-feature toggles and a master power switch",
+        "Zero data collected—pure local JavaScript with no external dependencies"
+      ]
+    },
+    {
+      "title": "zsk-portfolio: This site",
+      "url": "https://github.com/sk-izsk/zsk-portfolio",
+      "demo": "https://izsk.dev",
+      "category": "Portfolio",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Vite 8",
+        "Vanilla Extract",
+        "Three.js",
+        "Zustand",
+        "TanStack Query",
+        "Ky",
+        "Bun",
+        "PWA",
+        "i18n",
+        "Canvas",
+        "FastAPI",
+        "LLM Integration",
+        "Upstash Redis",
+        "Rate Limiting",
+        "AI Chat"
+      ],
+      "publishDate": "2026-04-11",
+      "excerpt": "The site you’re looking at. It comes in two materials, Paper and Fabric, and the picture on the first page is made of every day of my GitHub history since 2018.",
+      "description": "A React 19 and TypeScript portfolio in English and French. The text lives in plain JSON files, the styles are compiled when the site is built, and each page only loads what it needs. The animations are drawn by small modules that don’t know about React, stop when they’re off screen and have a still version for people who turn motion off.",
+      "highlights": [
+        "Two materials, light and dark, from one typed set of theme tokens in Vanilla Extract",
+        "A portrait of 3,000+ dots or cross-stitches that rearranges into a calendar and a work history as you scroll",
+        "A line of cloths you can pull, with its own cloth physics, drawn with Three.js and loaded only on the Projects page",
+        "An Ask AI chat on a separate FastAPI service, with streaming answers, Redis caching and a request limit per visitor",
+        "Windows that pour out of the button that opened them, sliced into strips that only use fast transforms",
+        "React Compiler for memoization, and content in JSON that can change without touching the code",
+        "My own npm packages, zsk-react-error and zsk-react-i18n, run in production here"
+      ]
+    },
+    {
+      "title": "zsk-use-sound: React Hook for File + Generated Sound",
+      "url": "https://github.com/sk-izsk/zsk-use-sound",
+      "demo": "",
+      "category": "Library",
+      "tags": [
+        "React Hook",
+        "TypeScript",
+        "Howler",
+        "Web Audio API",
+        "NPM",
+        "Library",
+        "Dual Mode Audio",
+        "Sound Effects"
+      ],
+      "publishDate": "2026-04-11",
+      "excerpt": "A TypeScript-first React hook inspired by use-sound that supports both Howler-powered file playback and browser-generated click sounds through one API. Designed for UI feedback without forcing bundled audio assets.",
+      "description": "zsk-use-sound unifies two sound strategies in one ergonomic hook: file mode for mp3/wav assets via Howler, and generated mode that synthesizes built-in click profiles in the browser when no file is provided. It exposes a familiar tuple API with play controls, mode visibility, and sound-enabled toggling for app-wide mute workflows.",
+      "highlights": [
+        "Dual-mode audio engine: file playback (Howler) and generated Web Audio click presets",
+        "TypeScript-first API with exported option/play/control types for consumer safety",
+        "Built-in generated profiles (click, soft-click, tick) with volume and playback controls",
+        "Supports global mute flow via soundEnabled and per-play override via forceSoundEnabled",
+        "use-sound-inspired tuple return shape with stop, pause, duration, and runtime mode metadata"
       ]
     },
     {
@@ -776,791 +1249,246 @@
       ]
     },
     {
-      "title": "Auto Pause & Media Control: Chrome Extension",
-      "url": "https://github.com/sk-izsk/zsk-chrome-media-control",
-      "demo": "https://chromewebstore.google.com/detail/auto-pause-volume-control/acelidkmecggioloalgjphjpdjhmgejd",
-      "category": "Browser Extension",
-      "tags": [
-        "Chrome Extension",
-        "JavaScript",
-        "CSS",
-        "HTML",
-        "Chrome API",
-        "Manifest V3",
-        "Glassmorphism",
-        "Browser API",
-        "No Dependencies"
-      ],
-      "publishDate": "2026-04-11",
-      "excerpt": "A zero-dependency Chrome extension that automatically pauses media when you switch tabs and gives you precise scroll-wheel control over volume, playback speed, and scrubbing—no library required, just clean browser APIs.",
-      "description": "A lightweight, privacy-first Chrome extension built on pure vanilla JavaScript and the Chrome Extensions API. It intelligently pauses audio/video on tab blur and resumes on return, with scroll-wheel shortcuts for volume, speed, and scrubbing. Includes a Glassmorphism popup UI with individual feature toggles and a master kill-switch.",
-      "highlights": [
-        "Smart Auto-Pause: pauses media on tab switch and resumes precisely on return",
-        "Precision Media Scrubbing via Shift+Alt+Scroll using smooth trackpad scaling",
-        "Master Volume Control with Alt+Scroll hover gesture",
-        "Dynamic Playback Speed (0.25x–4.0x) via Ctrl+Alt+Scroll",
-        "Glassmorphism popup UI with per-feature toggles and a master power switch",
-        "Zero data collected—pure local JavaScript with no external dependencies"
-      ]
-    },
-    {
-      "title": "zsk-portfolio: This Portfolio (over-engineered by design)",
-      "url": "https://github.com/sk-izsk/zsk-portfolio",
-      "demo": "https://izsk.dev",
-      "category": "Portfolio",
-      "tags": [
-        "React 19",
-        "TypeScript",
-        "Vite 8",
-        "Vanilla Extract",
-        "Zustand",
-        "TanStack Query",
-        "Ky",
-        "Bun",
-        "PWA",
-        "Web Audio API",
-        "i18n",
-        "Compound Components",
-        "FastAPI",
-        "Groq",
-        "Llama 3.3",
-        "Prompt Engineering",
-        "LLM Integration",
-        "Upstash Redis",
-        "Rate Limiting",
-        "AI Chat"
-      ],
-      "publishDate": "2026-04-11",
-      "excerpt": "The site you're looking at right now. Built as a deliberate exercise in senior-level architecture using React 19, Vanilla Extract, Zustand, a zero-runtime CSS design system, and a focused AI resume assistant backed by FastAPI, Groq, and Redis rate limiting.",
-      "description": "A fully interactive developer portfolio built to showcase architectural decision-making as much as UI craft. Uses a headless JSON data layer, type-safe CSS-in-JS compiled at build time, compound component patterns, PWA offline support, a synthetic Web Audio click engine, hydration-safe state persistence, and an Ask AI experience. The AI feature connects the React frontend to a separate FastAPI backend that reads a structured resume profile JSON, calls Groq with a strict prompt, prioritizes professional experience before project evidence, caches repeated questions with Upstash Redis, and supports IP-based production rate limiting.",
-      "highlights": [
-        "Added an Ask AI portfolio assistant with React chat UI, FastAPI backend, Groq Llama integration, strict prompt rules, and JSON-only responses",
-        "Implemented Upstash Redis caching and IP-based rate limiting, with local development bypass and production controls",
-        "Reduced LLM token usage by compacting the resume profile before each Groq request and versioning Redis cache keys when prompt behavior changes",
-        "Zero-runtime CSS via Vanilla Extract — styles are TypeScript, compiled to static .css at build time",
-        "15+ hot-swappable color themes built on a typed createThemeContract design system",
-        "React 19 Compiler integration — automatic memoization, no manual useMemo/useCallback",
-        "Headless JSON data layer in /public — fully decoupled from the UI, reusable across any future rebuild",
-        "Synthetic click sounds via Web Audio API (no .mp3 files, no network requests)",
-        "PWA-ready via vite-plugin-pwa with offline service worker caching",
-        "Keyboard accessibility: T (theme), M (mute), Cmd+D (download CV)",
-        "Custom NPM packages: zsk-react-error and zsk-react-i18n used in production"
-      ]
-    },
-    {
-      "title": "zsk-use-sound: React Hook for File + Generated Sound",
-      "url": "https://github.com/sk-izsk/zsk-use-sound",
+      "title": "zsk-react-error: React Error Boundary & Reporter",
+      "url": "https://github.com/sk-izsk/zsk-react-error",
       "demo": "",
       "category": "Library",
       "tags": [
-        "React Hook",
-        "TypeScript",
-        "Howler",
-        "Web Audio API",
-        "NPM",
-        "Library",
-        "Dual Mode Audio",
-        "Sound Effects"
-      ],
-      "publishDate": "2026-04-11",
-      "excerpt": "A TypeScript-first React hook inspired by use-sound that supports both Howler-powered file playback and browser-generated click sounds through one API. Designed for UI feedback without forcing bundled audio assets.",
-      "description": "zsk-use-sound unifies two sound strategies in one ergonomic hook: file mode for mp3/wav assets via Howler, and generated mode that synthesizes built-in click profiles in the browser when no file is provided. It exposes a familiar tuple API with play controls, mode visibility, and sound-enabled toggling for app-wide mute workflows.",
-      "highlights": [
-        "Dual-mode audio engine: file playback (Howler) and generated Web Audio click presets",
-        "TypeScript-first API with exported option/play/control types for consumer safety",
-        "Built-in generated profiles (click, soft-click, tick) with volume and playback controls",
-        "Supports global mute flow via soundEnabled and per-play override via forceSoundEnabled",
-        "use-sound-inspired tuple return shape with stop, pause, duration, and runtime mode metadata"
-      ]
-    },
-    {
-      "title": "zsk-jd: AI-Powered Resume Tailoring Skill",
-      "url": "https://github.com/sk-izsk",
-      "demo": "",
-      "category": "AI Skills",
-      "tags": [
-        "Claude",
-        "LLM",
-        "Prompt Engineering",
-        "ATS Optimization",
-        "Resume Tailoring",
-        "LaTeX",
-        "Job Search Automation",
-        "Skill Gap Analysis",
-        "Cover Letter",
-        "AI Workflow",
-        "Impact Bank",
-        "Gap Check"
-      ],
-      "publishDate": "2026-04-15",
-      "excerpt": "A Claude skill that runs ATS gap analysis and tailors a short, human-sounding resume to any job description from a master resume and an impact bank of real stories, with a mandatory trap scan, a gap check, and separate modes for technical support and product-angle resumes.",
-      "description": "A structured Claude skill that automates resume tailoring end to end: JD parsing, an AI-trap scan, skill gap scoring, a gap check against an impact bank of real stories, and compilable LaTeX output with optional cover letters. Built with strict ATS writing rules and truthfulness guardrails: every fact must come from the master resume, the bank, or the user's own answer.",
-      "highlights": [
-        "Performs weighted skill gap analysis (hard skills 60%, seniority 25%, domain fit 15%) and reports a chance versus the user's usual instead of a numeric probability",
-        "Scans the job posting for hidden instructions aimed at AI tools and stops until the user confirms, so a trap can never shape the resume",
-        "Asks gap-check questions only about skills the master resume and the impact bank do not already answer, and never lets a bare yes put a skill on the resume",
-        "Builds a one-sentence summary and result-first bullets from bank stories, with Do not claim lines, estimate labels, and no invented numbers or titles",
-        "Separate modes for technical support (--TS) and a product angle (--PM), each with its own bank and title rules",
-        "Generates compilable LaTeX cover letters in 3 length modes (120, 200 and 350 words max) plus cover-only, with formal or casual tone flags",
-        "Patch mode outputs only changed LaTeX blocks for clean diffs in version control",
-        "Strict writing rules: banned AI-sounding words, no em dashes, no repeated bullet openers, no robotic summary openers",
-        "Written for Claude. Other LLM tools may read the skill but are untested"
-      ]
-    },
-    {
-      "title": "Coin Gate: Live Crypto Market Dashboard",
-      "url": "https://github.com/sk-izsk/coin-gate",
-      "demo": "https://coin-gate-sand.vercel.app",
-      "category": "Frontend",
-      "tags": [
-        "Next.js 16",
         "React 19",
         "TypeScript",
-        "Tailwind CSS",
-        "shadcn/ui",
-        "Base UI",
-        "lightweight-charts",
-        "CoinGecko API",
-        "WebSockets",
-        "App Router",
-        "Server Components",
-        "Route Handlers"
-      ],
-      "publishDate": "2026-05-05",
-      "excerpt": "A production-style crypto dashboard built with Next.js 16, React 19, and TypeScript. It combines server-rendered CoinGecko market data with live websocket updates for pricing, trades, OHLC charts, search, and coin conversion in one responsive interface.",
-      "description": "Coin Gate is a crypto market dashboard built with Next.js App Router, Tailwind CSS, shadcn/ui, Base UI primitives, and lightweight-charts. It includes a home dashboard with featured market views, a paginated coins page, and dynamic coin detail screens with live pricing, recent trades, OHLC charting, and conversion tools. I used server components, client components, route handlers, and websocket subscriptions together so the app can load stable market snapshots first, then layer in live updates without losing responsiveness.",
-      "highlights": [
-        "Home dashboard with featured coin overview, trending assets, and top categories",
-        "Paginated coins listing plus dynamic coin pages with live pricing, trades, OHLC charts, and conversion",
-        "Shared CoinGecko data layer handling REST, websocket streams, demo/pro API differences, and OHLC fallback logic"
-      ]
-    },
-    {
-      "title": "zperiod: Interactive Chemistry Learning Web App",
-      "url": "https://github.com/sk-izsk/zsk-periodic",
-      "demo": "https://zsk-periodic.vercel.app",
-      "category": "Frontend",
-      "tags": [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Bun",
-        "TanStack Router",
+        "Error Boundary",
+        "Error Reporting",
         "Zustand",
-        "Tailwind CSS",
-        "Vanilla Extract",
-        "Three.js",
-        "React Three Fiber",
-        "Drei",
-        "Framer Motion",
-        "Web Workers",
-        "Vitest",
-        "Testing Library",
-        "PDF Export",
-        "i18n",
-        "Chemistry Tools"
+        "NPM",
+        "Jest",
+        "Library"
       ],
-      "publishDate": "2026-05-08",
-      "excerpt": "A modern React chemistry console with a searchable periodic table, element profiles, 3D atom visualization, molar mass calculation, equation balancing, ion references, solubility lookup, and worksheet PDF generation.",
-      "description": "zperiod is a browser-based chemistry learning app built with React 19, TypeScript, Vite, Bun, TanStack Router, Zustand, Tailwind CSS, vanilla-extract, React Three Fiber, Drei, Three.js, Framer Motion, Vitest, Testing Library, Web Workers, and zsk-react-i18n. It combines a searchable 118-element periodic table with category filters, detailed element profiles, isotope-aware atom visualization, molar mass parsing, equation balancing, common ion references, solubility lookup, and print-ready worksheet generation. The implementation separates pure chemistry logic from React UI, lazy-loads route screens, keeps equation balancing off the main thread, and uses several reasonable optimization techniques without overselling the app as fully optimized.",
+      "publishDate": "2026-03-21",
+      "excerpt": "A TypeScript-first React error boundary and reporter package with advanced error state control, reset logic, and analytics integration. Designed for scalable, production-grade error handling in React apps.",
+      "description": "A robust React error boundary and reporter package supporting both global and local error state, composable hooks, imperative resets, and flexible fallback UI. Integrates easily with Zustand and analytics tools for complete error visibility.",
       "highlights": [
-        "Interactive periodic table with search, category filtering, detailed element profiles, common ion data, and localized English/French content",
-        "Chemistry tools include molar mass calculation, equation balancing with exact fraction math in a Web Worker, solubility lookup, and worksheet PDF generation",
-        "3D atom model uses React Three Fiber, Drei, Three.js, memoized shell helpers, and lazy loading so heavy visual features stay outside the startup path"
+        "Global and local error state management with composable hooks",
+        "Keyed error isolation and imperative reset support",
+        "Customizable fallback UI and error reporting integration",
+        "Optimized for performance and scalable error handling",
+        "Easy integration with Zustand and analytics tools"
       ]
     },
     {
-      "title": "Z Gym: Premium Fitness Brand SPA",
-      "url": "https://github.com/sk-izsk/z-gym",
-      "demo": "https://zed-gym.netlify.app/",
-      "category": "Frontend",
-      "tags": [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "Radix UI",
-        "Motion",
-        "SPA",
-        "Responsive Design",
-        "Dark Mode",
-        "Light Mode",
-        "Accessibility",
-        "Design System"
-      ],
-      "publishDate": "2026-05-11",
-      "excerpt": "A production-style fitness SPA built with React, TypeScript, Vite, Tailwind CSS, Radix UI, and Motion. I treated it like a real frontend system, with scroll-driven sections, reusable UI primitives, typed content, and theme support instead of one-off page styling.",
-      "description": "Z Gym is a premium fitness brand experience built as a section-based single-page app. It uses React, TypeScript, Vite, Tailwind CSS, Radix UI primitives, and Motion for scroll-driven storytelling, responsive layout, and polished dark and light themes. For me, this project is a good example of building more than a modern-looking website. It is also structured to be scalable, reusable, and maintainable, with isolated section components, reusable hooks, shared animation variants, direct imports, and a centralized typed content layer that keeps the codebase held to a high standard.",
-      "highlights": [
-        "Scroll-driven single-page experience with responsive section architecture and premium visual pacing",
-        "Reusable UI primitives, shared animation variants, and isolated section components instead of page-specific one-offs",
-        "Centralized typed content plus theme support and accessible interactions built for maintainability, not only presentation"
-      ]
-    },
-    {
-      "title": "WC26: Open-Source World Cup 2026 macOS Menu Bar App",
-      "url": "https://github.com/sk-izsk/WC26",
+      "title": "Productify: Full-stack product management",
+      "url": "https://github.com/sk-izsk/productify",
       "demo": "",
-      "category": "macOS App",
-      "tags": [
-        "Swift",
-        "SwiftUI",
-        "macOS",
-        "MenuBarExtra",
-        "Native App",
-        "API Integration",
-        "App State",
-        "Notifications",
-        "UserDefaults",
-        "Menu Bar Utility",
-        "Open Source"
-      ],
-      "publishDate": "2026-06-14",
-      "excerpt": "A small open-source macOS menu bar app built in SwiftUI to track World Cup 2026 fixtures, standings, and live scores without repeatedly opening a website or paying for a seasonal score app.",
-      "description": "WC26 is a practical native macOS side project I built as my first real Swift and SwiftUI app. I came into it from a senior frontend and full-stack background in React and TypeScript, using the project as a way to learn native app structure by shipping something genuinely useful for myself during the tournament season. The app runs from the menu bar using MenuBarExtra, fetches match data from the open-source `worldcup2026` API by Reza Rahiminia, normalizes raw match payloads into UI-friendly models, keeps live matches at the top, preserves stoppage-time formatting like 90'+8', and supports favorites, pinned live matches, notifications, refresh controls, start at login, and local preference persistence. It is intentionally small in scope, open source, and distributed unsigned because I did not want to pay the Apple developer fee for a fun side project.",
-      "highlights": [
-        "Built as a native SwiftUI menu bar utility with fixtures, standings, team sheets, favorites, and live scores available in one click",
-        "Added a central AppViewModel, match normalization layer, and live-first ordering so messy API data becomes a cleaner real-time product experience",
-        "Improved timer parsing and notification handling to support meaningful details such as stoppage time, kickoff, goal, and full-time events",
-        "Stored user preferences locally for pinned matches, refresh interval, transparency, favorites, and notification behavior",
-        "Open-source project that credits the `worldcup2026` API provider directly and ships with honest unsigned-distribution tradeoffs"
-      ]
-    },
-    {
-      "title": "Portfolio Ask AI",
-      "url": "https://github.com/sk-izsk/zsk-ai-resume-api",
-      "demo": "https://izsk.dev",
-      "category": "AI Engineering",
-      "tags": [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Python",
-        "FastAPI",
-        "LLM Inference APIs",
-        "Groq",
-        "Llama 3.3",
-        "Prompt Engineering",
-        "LLM Integration",
-        "Structured JSON Output",
-        "Upstash Redis",
-        "Rate Limiting",
-        "Caching",
-        "Pydantic",
-        "Render",
-        "CORS",
-        "REST API"
-      ],
-      "publishDate": "2026-08-12",
-      "excerpt": "An end-to-end Ask AI portfolio feature with React 19, FastAPI, LLM inference, Redis caching, IP rate limiting, and structured resume-grounded answers.",
-      "description": "End-to-end Ask AI feature for izsk.dev with a FastAPI backend, LLM inference, Upstash Redis caching, IP rate limiting, and a structured prompt pipeline. The React 19 frontend handles cold-start wakeup, typed responses, source dropdowns, auto-growing input, keyboard shortcuts, and backend error surfacing.",
-      "highlights": [
-        "Built a FastAPI backend integrating LLM inference APIs, structured prompt controls, JSON-only output, and resume-grounded answer rules",
-        "Used Upstash Redis for repeated-question caching, versioned cache keys, and IP-based production rate limiting at 3 requests per IP per hour",
-        "Shipped a React 19, TypeScript, and Vite chat frontend with cold-start wakeup, typed responses, source dropdowns, auto-growing input, and keyboard shortcuts",
-        "Surfaced backend and provider errors in the frontend so users see actionable states instead of generic failures"
-      ]
-    },
-    {
-      "title": "Tubewise: YouTube Playlists Turned Into Courses",
-      "url": "https://github.com/sk-izsk/yt-playlist-course",
-      "demo": "https://tubewise.vercel.app",
       "category": "Full Stack",
       "tags": [
-        "Open Source",
-        "TypeScript",
-        "Next.js 16",
         "React 19",
-        "antd 6",
-        "TanStack Query",
-        "zustand",
-        "ky",
-        "PostgreSQL",
-        "Neon",
-        "drizzle-orm",
-        "Vercel",
-        "jose",
-        "argon2id",
-        "zod",
-        "Model Context Protocol",
-        "Anthropic SDK",
-        "youtubei.js",
-        "dnd-kit",
-        "GitHub Actions",
-        "launchd",
-        "Bun"
-      ],
-      "publishDate": "2026-11-11",
-      "excerpt": "Turns any YouTube video or playlist into a structured course you actually finish: AI-written notes, practice problems, quizzes and a daily route drawn as metro stops.",
-      "description": "Tubewise turns a YouTube video or playlist into a course. Each video becomes a lesson with timestamped notes, easy/medium/hard practice problems (real LeetCode/GFG problems for DSA courses) and a quiz, and a wrong answer jumps the video to the moment that explains it. Notes are written by an AI coding agent from each video's own transcript through a custom MCP server and checked by server-side code before they are saved. Solo project, designed, built and deployed end to end on free tiers.",
-      "highlights": [
-        "Live library of 4 courses and 206 lessons, 171 with AI-written notes; about 7,000 lines of TypeScript, 32 API route files and a custom MCP server with 8 tools",
-        "YouTube blocks caption downloads from cloud servers (5 of 5 requests failed from Vercel, while the same video returned 675 caption lines from a home connection), so the site stores metadata and my Mac downloads transcripts and uploads them through a token-scoped agent API",
-        "Server-side quality gate for AI notes after an early run produced 37 lessons from one template: timestamps must match real transcript lines, quiz options can't be copied from the summary, sentences can't repeat across lessons, and the longest option can't usually be the right answer",
-        "Authentication without an auth library: argon2id passwords with lockout, 15-minute JWT access tokens in httpOnly cookies, hashed refresh tokens rotated on every use, and reuse of an old token revokes every session; verified with 13 scripted scenarios",
-        "Safe AI write access to production: personal agent tokens (shown once, stored hashed, revocable) and a scoped agent API with no delete routes, with the same quality gate applied to agent saves",
-        "Moved from SQLite to Postgres by rewriting about 54 synchronous call sites as async, adding 5 versioned migrations and copying every row with its original id",
-        "Backups every 15 minutes (14 days kept), nightly off-site dumps, a read-only mirror the UI can switch to, and a 7-day trash for deleted courses",
-        "Runs entirely on free tiers (Vercel Hobby, Neon free); the only paid feature, an AI tutor, is optional and capped",
-        "Architecture: Next.js 16 (App Router) on Vercel, Postgres on Neon via drizzle-orm and node-postgres, React 19, antd 6 and TanStack Query; a custom MCP server on my Mac (stdio) lets Claude Code, Claude Desktop and Codex read lessons, upload transcripts and save notes through the agent API (9 of 32 API route files)",
-        "Public read, private write: anyone can browse, every write is owner-only on the server, the UI hides controls that would fail, and internal error details never reach the browser",
-        "Lessons are laid out as a daily route (30-120 min/day) drawn as metro stops; videos with chapters are split per chapter and playlists are checked daily for new videos",
-        "Next: scope every query by user id for more than one owner, add a cloud option for fetching transcripts, and enable the AI tutor (Claude Haiku with prompt caching and daily caps) on the live site once usage justifies the cost"
-      ]
-    },
-    {
-      "title": "Free My TV Enhanced: Ad-Free Google TV Home Screen",
-      "url": "https://github.com/sk-izsk/free-my-tv-enhanced",
-      "demo": "",
-      "category": "Android TV App",
-      "tags": [
-        "Android TV",
-        "Google TV",
-        "Java",
-        "Android",
-        "Launcher",
-        "Open Source",
-        "TMDB API",
-        "ADB",
-        "UI/Canvas",
-        "AGSL",
-        "Fork",
-        "AI-Assisted"
-      ],
-      "publishDate": "2026-11-15",
-      "excerpt": "An open-source fork of Free My TV that adds folders, a TV Status panel, personalized suggestions and a performance mode to an ad-free Google TV home screen. Built by directing an AI coding assistant, and in daily use on two Google TVs at home.",
-      "description": "Free My TV Enhanced is a fork of Free My TV by simbasjungles (github.com/simbasjungles/free-my-tv), an ad-free replacement for the Google TV home screen. I did not start it from zero: I added folders, a TV Status panel, TMDB-based suggestions and a performance mode on top of the original, and it runs as version 1.0.0 with its own numbering, based on Free My TV 1.5. I am the sole maintainer: I defined the features, made the design decisions and tested everything on my own TVs, while the implementation was done by vibe coding with an AI coding assistant. It is in daily use on two Hisense Google TVs in my home.",
-      "highlights": [
-        "Why: the stock Google TV home screen is full of ads and promoted content and is slow on budget TVs; Free My TV replaces it with a clean, Apple TV-style home screen, and I wanted more control on top of it",
-        "Folders in All Apps (Apple TV style, 2x2 preview) with Select several to move many apps at once, plus customizable drawer shortcuts and top buttons",
-        "TV Status: a glass panel showing memory, storage, CPU, uptime and network, with actions (free memory, clear caches, restart the home screen, reboot) and a performance mode switch; it opens over any app with a double press of a remote button you choose",
-        "Personalized suggestions from TMDB recommendations (\"Your taste\") with Love it / Not for me feedback, badges for runtime or seasons, rating and year, and Continue Watching and genre rows under the app shelf",
-        "Performance mode (flat panels, no blurred shadows) for low-end TVs, and a way to copy settings between TVs over ADB through a content provider restricted to the adb shell",
-        "Plain Java with the Android SDK only (no Gradle, no third-party libraries, minSdk 26, targetSdk 33): the UI is drawn by hand on a single Canvas, with AGSL shaders for the glass on Android 13+, built with a Bash script (javac, d8, aapt2, apksigner)",
-        "Measured before optimizing: frame times and memory on real TVs showed the slowness came from CPU load by other system services, not from drawing, which shaped what the performance mode and TV Status do",
-        "Fixed a menu state bug where a mode carried over between menus, so \"Add to folder\" silently filed apps into the wrong folder; I found the cause and tested the fix on the TV",
-        "Clean fork strategy: every change to an original file is marked [custom] so upstream updates merge without losing features, and the update check also reports when the original project has a newer release",
-        "Secrets stay out of the public repo: a private repo holds the real build, the public fork is published without keys or signing files, and a git pre-push hook refuses any push that would include them",
-        "Credit: based on Free My TV by simbasjungles; what is new compared with the original is listed in ENHANCED.md in the repository"
-      ]
-    },
-    {
-      "title": "z-alfred-workflow: Alfred Workflows",
-      "url": "https://github.com/sk-izsk/z-alfred-workflow",
-      "demo": "",
-      "category": "macOS Productivity",
-      "tags": [
-        "Alfred 6",
         "TypeScript",
-        "Bun",
-        "JavaScript for Automation",
-        "GitHub Actions"
+        "Express 5",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "Clerk",
+        "TanStack Query"
       ],
-      "publishDate": "2026-11-30",
-      "excerpt": "An MIT-licensed collection of 41 Alfred 6 workflows for macOS system controls, developer tools and everyday services, built with TypeScript and Bun around shared native UI conventions and independent releases.",
-      "description": "I built and maintain 41 independently released workflows for Alfred 6, bringing macOS controls, developer tools and everyday services into one keyboard-first experience. The MIT-licensed collection includes Bitwarden, GitHub, Notion, audio and display controls, and more.\n\nBuilt with TypeScript and Bun, the workflows share native UI components, navigation and Keychain helpers. GitHub Actions checks affected workflows and publishes each tool independently. I direct, review and test AI-assisted development with Claude Code and Codex.",
+      "publishDate": "2026-03-14",
+      "excerpt": "A product management app with a React 19 frontend on a typed Express 5 REST API, with PostgreSQL behind it.",
+      "description": "A product management app with a React 19 frontend on a typed Express 5 REST API, with PostgreSQL behind it.",
       "highlights": [
-        "**Sound**: Choose output and input devices through CoreAudio, with volume and alert sound controls.",
-        "**Displays**: Change resolution, refresh rate, main display, mirroring and Dark Mode through CoreGraphics.",
-        "**Drives**: Browse mounted volumes and opened disk images, check free space and safely eject drives with the blocking app identified.",
-        "**Background Items**: Inspect and control login items, launch agents and daemons, including leftover detection.",
-        "**Bluetooth**: View paired devices, connection controls and battery details.",
-        "**Wi-Fi**: Browse networks, inspect connection status and use native connection controls.",
-        "**System Monitor**: Inspect live CPU, memory, disk, power and network information.",
-        "**Kill Process**: Monitor CPU and memory use, terminate processes and restart apps.",
-        "**Lunar Controls**: Control external display brightness, contrast, volume, inputs and Lunar presets.",
-        "**Camera**: Open a mirrored pre-meeting preview with photo capture and camera switching; build its permission-bearing helper locally with osacompile.",
-        "**Menu Bar**: Search and activate menu items in the current app from the keyboard.",
-        "**Window Navigator**: Search and focus windows across desktops, within the active app or on the current desktop.",
-        "**Launchpad**: Browse an app grid with swipe paging, drag-to-create folders, renaming and deletion.",
-        "**VS Code**: Open projects, manage extensions and themes, and clone repositories across supported editors.",
-        "**GitHub & Git**: Review GitHub activity, pull requests and local repositories.",
-        "**Brew**: Search packages, review upgrades and manage Homebrew services and taps.",
-        "**Dev Servers**: Inspect local development servers and stop or restart them by project.",
-        "**Dev Cache Cleaner**: Inspect developer caches and preview individual or bulk cleanup before running it.",
-        "**Dev Utils**: Run local developer and text transformations with clipboard input.",
-        "**LeetCode**: Search and preview problems, open the daily challenge, pick random problems and view profiles.",
-        "**Mole**: Review disk health, browse storage and preview cleanup or optimization actions.",
-        "**Dev**: Open developer and connectivity tools from a dedicated launcher.",
-        "**Speed Test**: Show live Ookla speed meters and connection details, with image export.",
-        "**Bitwarden**: Search vaults, use TOTP codes, generate passwords and manage Sends, with two-step login.",
-        "**Notion**: Search, preview and create pages and databases, with quick capture for notes and text.",
-        "**Calendar**: Browse months, join upcoming meetings and create macOS Calendar events through EventKit.",
-        "**Splitwise**: Add, search, change and delete expenses with friends and groups.",
-        "**Maps**: Explore routes and places on a live map, with transport modes, stops and open data, Google or HERE providers.",
-        "**Shortcuts**: Search, run and edit Apple Shortcuts with text, URLs or files as input.",
-        "**Translate**: Translate clipboard contents and text in native split panes.",
-        "**Workflow Manager**: Browse installed workflows and the Gallery, check updates and manage configuration.",
-        "**Tag Manager**: Find and manage Finder tags on files, folders and apps.",
-        "**Folder Navigator**: Find folders and browse files with complete Back navigation history.",
-        "**Currency Exchange**: Convert currencies with arithmetic, cross-rates, history and natural-language queries such as “100 euros in cad”.",
-        "**Calculate Anything**: Show native calculation and conversion results using an installed conversion engine.",
-        "**Weather**: Save cities and browse current conditions and detailed forecasts.",
-        "**World Clock**: Browse offline timezones, save favorite locations and view a native analog clock grid.",
-        "**Adhan Time**: View a city-local prayer calendar and a countdown to the next prayer.",
-        "**Emoji Picker**: Search emoji offline with favorites, recents and skin-tone variants.",
-        "**GIF Search**: Search GIFs, save favorites and recents, and switch between list and grid layouts.",
-        "**Swiss**: Find and open standalone tools from one searchable menu, with Back navigation returning to Swiss."
+        "Sign-in and role-based access with Clerk",
+        "People can only edit their own products and comments",
+        "The screen updates after a change without reloading everything"
       ]
     }
   ],
   "blog": [
     {
-      "title": "I Ditched Axios for Ky And My Dependabot Finally Stopped Screaming",
-      "url": "https://izsk.hashnode.dev/i-ditched-axios-for-ky-and-my-dependabot-finally-stopped-screaming",
-      "category": "Frontend Architecture",
+      "title": "Your MCP Server Should Not Be Able to Delete Anything",
+      "url": "https://izsk.hashnode.dev/your-mcp-server-should-not-be-able-to-delete-anything",
+      "category": "AI Engineering",
       "tags": [
-        "React",
+        "MCP",
         "TypeScript",
-        "Ky",
-        "Axios",
-        "Fetch API",
-        "TanStack Query",
-        "Dependabot",
+        "AI Agents",
+        "AI Engineering",
         "Security",
-        "Zod"
+        "PostgreSQL",
+        "Testing"
       ],
-      "publishDate": "2026-05-02",
-      "excerpt": "A personal breakdown of Fetch, Axios, and why Ky quietly became my go-to HTTP client in React.",
-      "description": "A practical comparison of Fetch, Axios, and Ky through the lens of bundle weight, retries, timeouts, TypeScript ergonomics, and the security cost of unnecessary dependencies.",
+      "publishDate": "2026-12-21",
+      "excerpt": "Enforce an AI agent's write permissions in server code and at the database. Prompts and tool descriptions cannot enforce them.",
+      "description": "Post 22 follows the articles on streaming LLM responses and RAG. It puts a thin MCP server in front of a separate agent API and shows how to limit write access at both layers. It also covers the risks that remain once deletion is blocked, including stale writes, overwrites, and generated content that fails validation.",
       "highlights": [
-        "Compares Fetch, Axios, and Ky through real React and TanStack Query usage",
-        "Breaks down Axios security incidents and supply-chain risk as a decision factor",
-        "Explains why Ky became the default request layer for modern React projects"
+        "Explains why a raw SQL tool with a “never delete” description still exposes destructive operations",
+        "Defines narrow MCP tools with strict input schemas using the TypeScript SDK v2",
+        "Uses hashed, scoped agent tokens that expire and can be revoked",
+        "Omits delete routes from the agent API and withholds delete privileges from its database role",
+        "Uses version checks to reject stale writes and keeps revision history to recover overwritten content",
+        "Rejects invented timestamps and repeated sentences with server-side validation",
+        "Tests the advertised tool list through a real MCP client"
       ]
     },
     {
-      "title": "Context vs Redux Toolkit vs Zustand: Picking the Right State Tool for the Job",
-      "url": "https://izsk.hashnode.dev/context-vs-redux-toolkit-vs-zustand-picking-the-right-state-tool-for-the-job",
-      "category": "State Management",
+      "title": "Stop Using OFFSET for Infinite Scroll",
+      "url": "https://izsk.hashnode.dev/stop-using-offset-for-infinite-scroll",
+      "category": "Full-Stack Performance",
+      "tags": [
+        "PostgreSQL",
+        "Node.js",
+        "React",
+        "Pagination",
+        "Infinite Scroll",
+        "Keyset Pagination",
+        "TanStack Query",
+        "Zod",
+        "Performance"
+      ],
+      "publishDate": "2026-12-14",
+      "excerpt": "An infinite feed asks what comes next. OFFSET can duplicate or skip rows mid-scroll before query performance even becomes a problem.",
+      "description": "Post 10 in the series builds on the virtualization article by explaining how to fetch the data behind a long list. It treats OFFSET pagination as a correctness problem first and a performance problem second, then builds a cursor-based feed from PostgreSQL through a Node API to React. It covers query plans, cursor validation, bounded client caches, ordering edge cases, and when numbered pages make OFFSET the better fit.",
+      "highlights": [
+        "Explains offset drift: inserts and deletes between requests can duplicate or skip rows as users scroll",
+        "Reads EXPLAIN ANALYZE at depth, where OFFSET scans 500,020 index rows to return 20, and shows why an expanded OR predicate can remain a slow Filter",
+        "Uses a (created_at, id) row comparison with a matching composite index for keyset pagination",
+        "Builds opaque cursors validated with Zod and fetches limit + 1 rows to determine whether another page exists",
+        "Connects the Node API to useInfiniteQuery with maxPages and bidirectional cursors",
+        "Covers JavaScript Date truncating microseconds, nullable sort keys, mixed sort directions, and when numbered pages justify OFFSET"
+      ]
+    },
+    {
+      "title": "Streaming LLM Responses in React: Most Chat UIs Get This Wrong",
+      "url": "https://izsk.hashnode.dev/streaming-llm-responses-in-react-most-chat-uis-get-this-wrong",
+      "category": "AI Engineering",
       "tags": [
         "React",
-        "TypeScript",
-        "React Context",
-        "Redux Toolkit",
-        "Zustand",
-        "State Management",
+        "Next.js",
+        "LLMs",
+        "AI Engineering",
+        "Streaming",
+        "SSE",
+        "ReadableStream",
+        "AbortController",
+        "Markdown",
+        "Performance"
+      ],
+      "publishDate": "2026-11-30",
+      "excerpt": "Streaming a chat response means handling wire format, state, rendering, and scroll. Keep them separate to avoid broken text and unnecessary re-renders.",
+      "description": "Post 10 in the series moves the AI Engineering thread from prompt engineering to the UI around model output. This practical guide streams LLM responses from a Next.js route handler into a React chat UI without an SDK, treating wire format, state, rendering, and scroll as separate problems. It covers chunk boundaries, render batching, partial markdown, scroll behavior, cancellation, and errors, plus when to skip streaming or use the Vercel AI SDK.",
+      "highlights": [
+        "Builds a ReadableStream route handler that parses upstream SSE events with a line buffer for chunk boundaries and passes through the upstream abort signal",
+        "Uses an async generator over fetch and TextDecoder stream mode to handle partial multi-byte characters and multiple events arriving in one chunk",
+        "Buffers tokens in a ref and flushes to state every 50 ms, keeping only the in-flight message live and memoizing finished messages",
+        "Repairs partial markdown by closing open code fences, inline code, bold, and dangling links, and delays highlighting until a fence closes",
+        "Keeps scroll pinned within an 80 pixel threshold, uses instant scrolling during streaming, and offers a jump to latest button",
+        "Handles stop with AbortController, preserves partial text on stop and error, adds an idle timeout, prevents double streams, and explains when structured JSON, short answers, or outputs needing review should skip streaming"
+      ]
+    },
+    {
+      "title": "FlashList vs FlatList: Stop Shipping FlatList for Real Feeds",
+      "url": "https://izsk.hashnode.dev/flashlist-vs-flatlist-stop-shipping-flatlist-for-real-feeds",
+      "category": "Mobile Performance",
+      "tags": [
         "React Native",
-        "Architecture"
-      ],
-      "publishDate": "2026-05-10",
-      "excerpt": "You don't need the most powerful state manager. You need the right one.",
-      "description": "A production-minded comparison of React Context, Redux Toolkit, and Zustand, focused on re-render behavior, boilerplate, team scaling, and the tradeoffs that matter months after launch.",
-      "highlights": [
-        "Maps the strengths and weaknesses of Context, Redux Toolkit, and Zustand",
-        "Explains the Context re-render trap and why selector-based stores feel better at scale",
-        "Shows when scoped Zustand plus Context is the right hybrid pattern"
-      ]
-    },
-    {
-      "title": "React Query vs SWR vs the `use` Hook: Why You're Fetching Data Wrong",
-      "url": "https://izsk.hashnode.dev/react-query-vs-swr-vs-the-use-hook-why-you-re-fetching-data-wrong",
-      "category": "Data Fetching",
-      "tags": [
-        "React",
-        "TypeScript",
-        "React Query",
-        "TanStack Query",
-        "SWR",
-        "React 19",
-        "use Hook",
-        "Suspense",
-        "Data Fetching",
-        "State Synchronization"
-      ],
-      "publishDate": "2026-05-25",
-      "excerpt": "You already know how to fetch data. What you're missing is everything that happens after.",
-      "description": "A production-focused comparison of raw fetch, SWR, React 19's `use` hook, and TanStack Query, centered on caching, mutations, race conditions, and why client-side data fetching is really a state synchronization problem.",
-      "highlights": [
-        "Explains where raw fetch and Axios break down once caching, deduplication, and stale data enter the picture",
-        "Shows why the React 19 `use` hook is powerful in server components but limited as a client-side data fetching strategy",
-        "Compares SWR and TanStack Query through mutations, optimistic updates, DevTools, infinite queries, and real production tradeoffs"
-      ]
-    },
-    {
-      "title": "You're Probably Using React Memoization Wrong (And So Was I)",
-      "url": "https://izsk.hashnode.dev/you-re-probably-using-react-memoization-wrong-and-so-was-i",
-      "category": "Frontend Architecture",
-      "tags": [
-        "React",
-        "React 19",
-        "useMemo",
-        "useCallback",
-        "React.memo",
-        "Memoization",
-        "Performance",
-        "Profiler",
-        "useDeferredValue",
-        "useTransition"
-      ],
-      "publishDate": "2026-05-31",
-      "excerpt": "Memoization is a performance tool, not a coding habit. Most of the time, the simpler version is the better version.",
-      "description": "A practical guide to `useMemo`, `useCallback`, and `React.memo`, focused on when they solve real performance problems, when they add noise, and how React 19 changes the tradeoffs.",
-      "highlights": [
-        "Explains when `useMemo`, `useCallback`, and `React.memo` actually save meaningful work",
-        "Breaks down the reference equality traps that make manual memoization ineffective",
-        "Shows how React 19, `useDeferredValue`, and `useTransition` shift the performance conversation beyond blanket memoization"
-      ]
-    },
-    {
-      "title": "React Compound Components: The Pattern That Makes Component APIs Actually Good",
-      "url": "https://izsk.hashnode.dev/react-compound-components-the-pattern-that-makes-component-apis-actually-good",
-      "category": "Frontend Architecture",
-      "tags": [
-        "React",
-        "TypeScript",
-        "Compound Components",
-        "Context API",
-        "Component API Design",
-        "Design Systems",
-        "Radix UI",
-        "Headless UI",
-        "Ant Design",
-        "Controlled Components",
-        "Uncontrolled Components"
-      ],
-      "publishDate": "2026-06-07",
-      "excerpt": "A long-form React architecture article on why prop-heavy components break down at scale and how compound components produce cleaner, more maintainable APIs.",
-      "description": "A practical deep dive into the compound components pattern in React, covering why monolithic prop-driven APIs become unmaintainable, how Context-based composition gives consumers layout control without losing shared state, and how to design the pattern correctly in TypeScript for real component libraries and design systems.",
-      "highlights": [
-        "Builds Tabs and Accordion compound components from scratch with Context-based state sharing",
-        "Explains controlled vs uncontrolled APIs, namespaced TypeScript sub-components, and why Context beats `React.Children.map` here",
-        "Covers real-world usage, common mistakes, and lighter alternatives such as render props, config objects, and named slots"
-      ]
-    },
-    {
-      "title": "React Virtualization: Fast Tables With Thousands of Rows",
-      "url": "https://izsk.hashnode.dev/your-table-has-10-000-rows-your-browser-has-one-dom-let-s-talk-about-virtualization",
-      "category": "Frontend Performance",
-      "tags": [
-        "React",
-        "TypeScript",
-        "Virtualization",
-        "TanStack Virtual",
-        "react-window",
-        "react-virtuoso",
-        "TanStack Table",
-        "TanStack Query",
-        "Performance",
-        "DOM",
-        "DevTools",
-        "Infinite Scroll"
-      ],
-      "publishDate": "2026-06-14",
-      "excerpt": "A practical, opinionated deep dive into React list and table virtualization focused on large datasets, real bottlenecks, and the tradeoffs behind adding windowing at all.",
-      "description": "This article treats virtualization as a DOM scaling problem first and a React implementation detail second. It starts with a DevTools-based workflow to confirm whether rendering cost is actually the bottleneck before reaching for a library, then walks through how windowing works under the hood, when it is the right call, when it is unnecessary, and how to implement it with TanStack Virtual, react-window, react-virtuoso, TanStack Table, and TanStack Query. It also covers variable row height strategies, infinite scroll, sticky headers, accessibility limitations, and the CSS and state-management mistakes that usually make virtualized tables feel fragile.",
-      "highlights": [
-        "Explains virtualization from first principles: DOM recycling, scroll math, overscan, and why the browser usually fails before React does",
-        "Shows when to use virtualization and when to skip it for simpler options such as pagination, server-side filtering, or append-only lists",
-        "Includes practical implementations with TanStack Virtual, react-window, react-virtuoso, TanStack Table, and `useInfiniteQuery`",
-        "Covers variable-height rows, sticky header setup, refetch scroll-loss issues, and other failure modes that appear in real tables",
-        "Ends with the same rule as the rest of the series: measure first, then add complexity only when the evidence says you need it"
-      ]
-    },
-    {
-      "title": "Concurrent Rendering in React: What It Actually Is, And When It's Just Hiding a Problem",
-      "url": "https://izsk.hashnode.dev/concurrent-rendering-in-react-what-it-actually-is-and-when-it-s-just-hiding-a-problem",
-      "category": "Frontend Performance",
-      "tags": [
-        "React",
-        "React 19",
-        "Concurrent Rendering",
-        "Fiber",
-        "startTransition",
-        "useTransition",
-        "useDeferredValue",
-        "Suspense",
-        "Performance",
-        "Scheduling"
-      ],
-      "publishDate": "2026-06-21",
-      "excerpt": "Concurrent rendering is not multi-threading. It's React's way of rescheduling render work so urgent updates stay responsive.",
-      "description": "A technical deep dive into React's concurrent rendering model, focused on what Fiber actually enables, how urgent and non-urgent updates shape the API surface, when `startTransition`, `useTransition`, and `useDeferredValue` genuinely help, and when they are just masking a slower underlying problem.",
-      "highlights": [
-        "Explains why concurrent rendering stays single-threaded and what Fiber actually makes interruptible",
-        "Breaks down `startTransition`, `useTransition`, and `useDeferredValue` through real UI cases and a clear decision table",
-        "Shows how concurrent rendering and Suspense fit together in data-heavy flows such as product detail navigation",
-        "Ends with a practical diagnosis framework so you measure the real bottleneck before reaching for any concurrent API"
-      ]
-    },
-    {
-      "title": "React Reconciliation and Keys: What's Actually Happening When Your Component Re-Renders",
-      "url": "https://izsk.hashnode.dev/react-reconciliation-and-keys-what-s-actually-happening-when-your-component-re-renders",
-      "category": "Frontend Performance",
-      "tags": [
-        "React",
-        "React 19",
-        "Reconciliation",
-        "Keys",
-        "Fiber",
-        "Component Lifecycle",
-        "State Preservation",
-        "Remounting",
-        "Profiler",
-        "DevTools"
-      ],
-      "publishDate": "2026-06-28",
-      "excerpt": "Keys do not magically fix list bugs. They tell React which child identity should survive the next diff.",
-      "description": "A deep dive into React reconciliation focused on how the diffing heuristic actually matches elements, when a component updates versus remounts, why unstable keys corrupt stateful lists, and how Fiber makes selective reuse possible.",
-      "highlights": [
-        "Explains React's two core diffing rules: type changes tear down subtrees, and same-type siblings are matched by key",
-        "Shows step by step why removing an item from a stateful list breaks under positional diffing and why index keys behave the same way",
-        "Clarifies the exact difference between a re-render and a remount, including what state survives and what resets",
-        "Connects reconciliation to Fiber internals, current versus work-in-progress trees, and practical DevTools debugging for unexpected remounts"
-      ]
-    },
-    {
-      "title": "JavaScript Loops: Stop Using map() for Everything",
-      "url": "https://izsk.hashnode.dev/javascript-loops-stop-using-map-for-everything",
-      "category": "Frontend Architecture",
-      "tags": [
-        "JavaScript",
-        "Frontend",
-        "WebDevelopment",
-        "Programming"
-      ],
-      "publishDate": "2026-07-19",
-      "excerpt": "Most loop mistakes are not style choices. They're cases where the code is saying one thing and doing another.",
-      "description": "A practical guide to choosing the right JavaScript loop based on intent, control flow, return value, async behavior, and readability, with concrete reasons to use `for`, `while`, `for...of`, `forEach`, `map`, `filter`, `reduce`, `find`, `some`, `every`, and `flatMap`.",
-      "highlights": [
-        "Separates imperative loops from functional array methods so the first decision is obvious",
-        "Explains the real tradeoffs behind `for`, `for...of`, `forEach`, `map`, `filter`, and `reduce` instead of treating them as style preferences",
-        "Calls out common production mistakes such as `forEach` with `async`/`await`, `map` for side effects, and `filter` where `some` or `find` should short-circuit"
-      ]
-    },
-    {
-      "title": "Debugging React Apps Like a Senior Dev",
-      "url": "https://izsk.hashnode.dev/debugging-react-apps-like-a-senior-dev",
-      "category": "Frontend Debugging",
-      "tags": [
-        "React",
-        "React DevTools",
-        "Profiler",
-        "useEffect",
-        "Debugging",
+        "FlashList",
+        "FlatList",
+        "VirtualizedList",
+        "Expo",
         "Zustand",
-        "TanStack Query",
-        "Sentry",
-        "Vite",
-        "Memory Leaks",
-        "Chrome DevTools",
-        "why-did-you-render"
+        "React.memo",
+        "Recycling",
+        "Performance",
+        "New Architecture"
       ],
-      "publishDate": "2026-07-26",
-      "excerpt": "Senior debugging starts before the first console.log. The difference is whether you form a hypothesis before touching anything.",
-      "description": "A practical, opinionated guide to debugging React applications systematically instead of randomly. Built around a four-part bug taxonomy, it covers React DevTools, the Profiler, `useEffect` failure patterns, re-render diagnostics, state and network debugging, memory leaks, production observability, and a six-step checklist for forming and testing hypotheses.",
+      "publishDate": "2026-11-09",
+      "excerpt": "For a long React Native feed, recycling rows is usually a better starting point than repeatedly mounting them as you scroll.",
+      "description": "Post 10 in the performance series argues that FlatList's windowing costs make it a poor default for real feeds, while FlashList v2 reuses mounted cells. It explains the New Architecture layout change, migration and recycling traps, row-level performance, and the cases where FlatList or another list library still makes more sense. It connects mobile recycling to the earlier posts on web virtualization, memoization, reconciliation and keys, and measurement.",
       "highlights": [
-        "Opens with a four-category bug taxonomy: wrong state, wrong render logic, wrong effect, or wrong external input",
-        "Shows how to use React DevTools, the Profiler, why-did-you-render, and browser tooling to validate a debugging hypothesis fast",
-        "Covers the highest-frequency React bug classes including unstable effect dependencies, stale closures, render storms, cache confusion, and memory leaks",
-        "Includes practical production debugging guidance for source maps in Vite, Sentry with React error boundaries, feature flags, and structured console breadcrumbs"
+        "Explains VirtualizedList windowing and why `windowSize` and `maxToRenderPerBatch` trade blank cells against memory and render work rather than removing remount costs",
+        "Shows how FlashList v2 recycles cells, drops `estimatedItemSize` through synchronous New Architecture layout, and uses `getItemType` pools and a masonry prop for mixed feeds",
+        "Covers v2 migration checks: remove obsolete props, test release builds, and prevent recycled local state or child keys from carrying the wrong row identity",
+        "Separates `useRecyclingState` from state stored by item ID in Zustand, and uses viewability callbacks instead of mount effects for impressions",
+        "Applies stable `renderItem`, `React.memo` with stable props, `extraData`, and correctly sized `expo-image` assets to row performance",
+        "Keeps FlatList for short or fixed-height lists with `getItemLayout` and `initialNumToRender`, recommends measuring on a mid-range Android release build, and considers old architecture, unrecyclable rows, LegendList, and RecyclerListView"
       ]
     },
     {
-      "title": "Web Performance Beyond Lighthouse: What Actually Moves the Needle",
-      "url": "https://izsk.hashnode.dev/web-performance-beyond-lighthouse-what-actually-moves-the-needle",
-      "category": "Frontend Performance",
+      "title": "Monorepo vs Polyrepo for Small Teams: Why I Pick Monorepo",
+      "url": "https://izsk.hashnode.dev/start-with-a-monorepo-small-teams-lose-weeks-to-polyrepo-overhead",
+      "category": "Project Architecture",
       "tags": [
-        "Web Performance",
-        "Lighthouse",
-        "Core Web Vitals",
-        "CrUX",
-        "INP",
-        "LCP",
-        "CLS",
-        "WebPageTest",
-        "DevTools",
-        "Performance Budgets",
-        "Sentry",
-        "React"
-      ],
-      "publishDate": "2026-08-03",
-      "excerpt": "A high Lighthouse score and a fast real-user experience are related, but they are not the same thing.",
-      "description": "A technical deep dive into modern web performance that separates lab scores from field reality, explains Core Web Vitals by mechanism, and focuses on the changes that materially improve what users actually feel across devices, networks, and full sessions.",
-      "highlights": [
-        "Explains the difference between Lighthouse lab data and CrUX field data, including where each fits in a real performance workflow",
-        "Breaks down LCP, CLS, and INP through root causes, DevTools diagnosis, and the browser mechanics behind each metric",
-        "Covers practical fixes across bundles, images, fonts, third-party scripts, long tasks, and main-thread congestion",
-        "Ends with a pragmatic stack: Lighthouse CI, web-vitals, CrUX, WebPageTest, and Sentry Performance, with guidance on when to add each one"
-      ]
-    },
-    {
-      "title": "Prompt Engineering Is Just Common Sense With Structure",
-      "url": "https://izsk.hashnode.dev/prompt-engineering-is-just-common-sense-with-structure",
-      "category": "AI Engineering",
-      "tags": [
-        "Prompt Engineering",
-        "LLMs",
-        "AI Engineering",
-        "Python",
-        "Groq",
-        "Llama 3.3",
-        "Structured Output",
-        "Prompt Injection",
-        "JSON Schema",
-        "Few-Shot Prompting"
-      ],
-      "publishDate": "2026-08-12",
-      "excerpt": "Inconsistent LLM output is usually a prompt problem, not a model problem.",
-      "description": "A practical, developer-focused guide to writing production-ready LLM prompts with six structural components: role, task, constraints, output format, examples, and fallback.",
-      "highlights": [
-        "Shows why vague prompts produce plausible but parser-breaking output across repeated runs",
-        "Breaks down a reusable six-part prompt structure with Python examples using Groq and Llama 3.3",
-        "Covers structured JSON output, prompt injection defenses, prompt testing, and production failure patterns"
-      ]
-    },
-    {
-      "title": "TypeScript Patterns That Actually Make Your Frontend Code Better",
-      "url": "https://izsk.hashnode.dev/typescript-patterns-that-actually-make-your-frontend-code-better",
-      "category": "Frontend Architecture",
-      "tags": [
+        "Monorepo",
+        "Polyrepo",
+        "pnpm Workspaces",
+        "Turborepo",
         "TypeScript",
-        "React",
-        "Frontend",
-        "Discriminated Unions",
-        "Type Narrowing",
-        "Generics",
-        "Utility Types",
-        "API Types",
-        "Component API Design"
+        "GitLab CI",
+        "Storybook",
+        "Vitest",
+        "Changesets",
+        "CODEOWNERS"
       ],
-      "publishDate": "2026-08-17",
-      "excerpt": "TypeScript is most useful when it prevents impossible UI states, not when it decorates JavaScript with extra ceremony.",
-      "description": "An opinionated React-focused guide to using TypeScript where it changes real frontend outcomes: discriminated unions instead of boolean flag soup, narrowing with `in`, `instanceof`, and custom predicates, practical generics for hooks and reusable components, utility types for frontend data shaping, and the mistakes that make TypeScript feel louder than it needs to be.",
+      "publishDate": "2026-11-02",
+      "excerpt": "For teams under about 15 engineers, manual package bumps and version drift can cost more than a shared repository.",
+      "description": "An opinionated case for starting small teams with a monorepo, informed by SDK and component library work at SwiftConnect. A missing currency field slips through when two repos use different versions of `@acme/types`; the article then builds a pnpm workspace with shared TypeScript and ESLint config, Turborepo tasks, GitLab CI, a tested UI package, Changesets for externally consumed packages, and CODEOWNERS. It also explains when separate repositories make more sense.",
       "highlights": [
-        "Shows how discriminated unions model mutually exclusive UI states better than scattered loading, error, and empty booleans",
-        "Covers type narrowing with `in`, `instanceof`, and custom type predicates for cleaner React control flow",
-        "Applies generics to hooks, API wrappers, and reusable components without turning every prop into a type puzzle",
-        "Uses `Partial`, `Pick`, `Omit`, and `Exclude` for real frontend cases such as forms, previews, patches, and component variants",
-        "Calls out `as` abuse, over-typing, and under-typed API responses as the habits that quietly erase TypeScript's value"
+        "Shows how `@acme/types` 1.4.2 versus 1.3.9 can hide a missing currency field across repo boundaries, while a workspace build catches the mismatch",
+        "Sets up `apps/` and `packages/` with `workspace:*` dependencies, one base tsconfig, one ESLint flat config, and Turborepo's `^build` dependency and cache outputs",
+        "Filters a GitLab CI job to changed packages and gates a shared UI package with Storybook and Vitest before apps import its components",
+        "Uses Changesets only for packages with external consumers, such as an SDK, and CODEOWNERS to keep ownership clear",
+        "Names cases for polyrepo, including separate release cadences, security isolation, and open source packages, plus mistakes such as root app dependencies, circular packages, premature packages, unpinned packageManager, and missing cache outputs"
       ]
     },
     {
-      "title": "RAG Is Not Magic. It's a Search Problem.",
-      "url": "https://izsk.hashnode.dev/rag-is-not-magic-it-s-a-search-problem",
-      "category": "AI Engineering",
+      "title": "Server State vs Real-Time State: Stop Putting Both in One Store",
+      "url": "https://izsk.hashnode.dev/server-state-vs-real-time-state-stop-putting-both-in-one-store",
+      "category": "Real-Time Architecture",
       "tags": [
-        "RAG",
-        "Retrieval-Augmented Generation",
-        "LLMs",
-        "AI Engineering",
-        "Embeddings",
-        "Vector Databases",
-        "Semantic Search",
-        "pgvector",
-        "HNSW",
-        "Hybrid Search",
-        "Re-ranking",
-        "Node.js"
+        "TanStack Query",
+        "Zustand",
+        "WebSockets",
+        "Socket.IO",
+        "State Management",
+        "Optimistic Updates",
+        "React Native",
+        "Expo",
+        "React.memo",
+        "Real-Time"
       ],
-      "publishDate": "2026-08-25",
-      "excerpt": "Retrieval-Augmented Generation works best when you treat it as a search system, not as an LLM trick.",
-      "description": "A plain-language deep dive into how Retrieval-Augmented Generation works end to end, arguing that RAG is fundamentally a search problem and that the LLM is only the last part of the pipeline.",
+      "publishDate": "2026-10-19",
+      "excerpt": "Chat apps break when server state and transient real-time state share one store. Split TanStack Query from Zustand and put one socket module in between.",
+      "description": "An argument for separating server state from real-time state in chat apps. It applies a simple sorting test, shows two common wrong patterns, and places a single socket module outside React between TanStack Query and Zustand. It covers message dedupe, optimistic sending, typing and presence, reconnect handling, sharing the logic across Vite web and Expo mobile clients, and render control with selectors. It closes with when not to split and alternatives, and connects to Prompt Engineering and React Memoization through state ownership and avoiding unnecessary re-renders.",
       "highlights": [
-        "Explains why RAG exists, where LLM knowledge cutoffs matter, and why fine-tuning is the wrong default for most knowledge-update problems",
-        "Walks through paragraph-aware chunking with overlap, embeddings, vector search, cosine similarity, ANN indexes, and a full Node.js retrieval loop",
-        "Covers practical failure modes such as bad chunking, lost-in-the-middle, query-document mismatch, and stale indexes",
-        "Compares RAG and fine-tuning with a direct decision framework, plus hybrid search, re-ranking, metadata filtering, and parent-child chunking patterns"
+        "Introduces the sorting test: would the server still know this after every client left, and could a refetch recover it",
+        "Shows two wrong patterns: everything in one Zustand store, and socket events writing into the Query cache from inside components",
+        "Builds one socket module outside React that calls `setQueryData` when the event carries the full entity and `invalidateQueries` when it only signals change",
+        "Dedupes messages in `upsertMessage` by id or `clientId` so the HTTP response and the socket echo converge, with optimistic sending via `cancelQueries`, a temporary `clientId`, and a failed status instead of rollback",
+        "Keeps typing indicators with self-expiring timers, presence, and `lastSeen` markers in Zustand, and handles reconnects by resetting transient state, invalidating server state, and checking `socket.recovered`",
+        "Shares the logic across a Vite web client and an Expo mobile client with `AppState` and `focusManager` as the only native code, uses Zustand selectors and `React.memo` to stop whole-chat re-renders, and covers when not to split plus Redux Toolkit and Jotai alternatives"
+      ]
+    },
+    {
+      "title": "SSE vs WebSockets vs Webhooks: Stop Reaching for WebSockets First",
+      "url": "https://izsk.hashnode.dev/sse-vs-websockets-vs-webhooks-stop-reaching-for-websockets-first",
+      "category": "Real-Time Architecture",
+      "tags": [
+        "Server-Sent Events",
+        "WebSockets",
+        "Webhooks",
+        "EventSource",
+        "Streaming",
+        "Real-Time",
+        "TanStack Query",
+        "Redis",
+        "Security",
+        "AI Engineering"
+      ],
+      "publishDate": "2026-10-12",
+      "excerpt": "Most real-time browser features only need updates from the server. Start with SSE, then choose WebSockets when two-way traffic actually calls for them.",
+      "description": "An opinionated guide to choosing real-time transport by who talks and how often. It separates browser channels from server-to-server webhooks, explains SSE delivery and reconnection, the operational costs of WebSockets, and secure webhook handling. A payment-confirmation flow stacks webhooks with SSE, while a counterpoint section shows when SSE-first is the wrong call. It connects the connection and latency concerns from Web Performance Beyond Lighthouse with LLM streaming from Prompt Engineering.",
+      "highlights": [
+        "Explains the `text/event-stream` format, event IDs and `Last-Event-ID` resume, heartbeat comments, nginx buffering, and the six-connection HTTP/1.1 limit",
+        "Shows when native `EventSource` is enough and when POST or `Authorization` requires a fetch-based streaming reader",
+        "Covers WebSocket ticket authentication, ping/pong heartbeats, jittered exponential backoff, and Redis pub/sub fan-out",
+        "Walks through a signed webhook receiver with raw-body HMAC verification, `timingSafeEqual`, timestamp checks, idempotent event inserts, and queue handoff",
+        "Uses payment confirmation and industry examples from Anthropic, Stripe, GitHub, Discord, and Slack to frame the choice, including WebTransport after Safari 26.4",
+        "Treats stream events as TanStack Query invalidation signals instead of a second data layer, and identifies cases where SSE-first fails"
       ]
     },
     {
@@ -1595,195 +1523,361 @@
       ]
     },
     {
-      "title": "SSE vs WebSockets vs Webhooks: Stop Reaching for WebSockets First",
-      "url": "https://izsk.hashnode.dev/sse-vs-websockets-vs-webhooks-stop-reaching-for-websockets-first",
-      "category": "Real-Time Architecture",
-      "tags": [
-        "Server-Sent Events",
-        "WebSockets",
-        "Webhooks",
-        "EventSource",
-        "Streaming",
-        "Real-Time",
-        "TanStack Query",
-        "Redis",
-        "Security",
-        "AI Engineering"
-      ],
-      "publishDate": "2026-10-12",
-      "excerpt": "Most real-time browser features only need updates from the server. Start with SSE, then choose WebSockets when two-way traffic actually calls for them.",
-      "description": "An opinionated guide to choosing real-time transport by who talks and how often. It separates browser channels from server-to-server webhooks, explains SSE delivery and reconnection, the operational costs of WebSockets, and secure webhook handling. A payment-confirmation flow stacks webhooks with SSE, while a counterpoint section shows when SSE-first is the wrong call. It connects the connection and latency concerns from Web Performance Beyond Lighthouse with LLM streaming from Prompt Engineering.",
-      "highlights": [
-        "Explains the `text/event-stream` format, event IDs and `Last-Event-ID` resume, heartbeat comments, nginx buffering, and the six-connection HTTP/1.1 limit",
-        "Shows when native `EventSource` is enough and when POST or `Authorization` requires a fetch-based streaming reader",
-        "Covers WebSocket ticket authentication, ping/pong heartbeats, jittered exponential backoff, and Redis pub/sub fan-out",
-        "Walks through a signed webhook receiver with raw-body HMAC verification, `timingSafeEqual`, timestamp checks, idempotent event inserts, and queue handoff",
-        "Uses payment confirmation and industry examples from Anthropic, Stripe, GitHub, Discord, and Slack to frame the choice, including WebTransport after Safari 26.4",
-        "Treats stream events as TanStack Query invalidation signals instead of a second data layer, and identifies cases where SSE-first fails"
-      ]
-    },
-    {
-      "title": "Server State vs Real-Time State: Stop Putting Both in One Store",
-      "url": "https://izsk.hashnode.dev/server-state-vs-real-time-state-stop-putting-both-in-one-store",
-      "category": "Real-Time Architecture",
-      "tags": [
-        "TanStack Query",
-        "Zustand",
-        "WebSockets",
-        "Socket.IO",
-        "State Management",
-        "Optimistic Updates",
-        "React Native",
-        "Expo",
-        "React.memo",
-        "Real-Time"
-      ],
-      "publishDate": "2026-10-19",
-      "excerpt": "Chat apps break when server state and transient real-time state share one store. Split TanStack Query from Zustand and put one socket module in between.",
-      "description": "An argument for separating server state from real-time state in chat apps. It applies a simple sorting test, shows two common wrong patterns, and places a single socket module outside React between TanStack Query and Zustand. It covers message dedupe, optimistic sending, typing and presence, reconnect handling, sharing the logic across Vite web and Expo mobile clients, and render control with selectors. It closes with when not to split and alternatives, and connects to Prompt Engineering and React Memoization through state ownership and avoiding unnecessary re-renders.",
-      "highlights": [
-        "Introduces the sorting test: would the server still know this after every client left, and could a refetch recover it",
-        "Shows two wrong patterns: everything in one Zustand store, and socket events writing into the Query cache from inside components",
-        "Builds one socket module outside React that calls `setQueryData` when the event carries the full entity and `invalidateQueries` when it only signals change",
-        "Dedupes messages in `upsertMessage` by id or `clientId` so the HTTP response and the socket echo converge, with optimistic sending via `cancelQueries`, a temporary `clientId`, and a failed status instead of rollback",
-        "Keeps typing indicators with self-expiring timers, presence, and `lastSeen` markers in Zustand, and handles reconnects by resetting transient state, invalidating server state, and checking `socket.recovered`",
-        "Shares the logic across a Vite web client and an Expo mobile client with `AppState` and `focusManager` as the only native code, uses Zustand selectors and `React.memo` to stop whole-chat re-renders, and covers when not to split plus Redux Toolkit and Jotai alternatives"
-      ]
-    },
-    {
-      "title": "Monorepo vs Polyrepo for Small Teams: Why I Pick Monorepo",
-      "url": "https://izsk.hashnode.dev/start-with-a-monorepo-small-teams-lose-weeks-to-polyrepo-overhead",
-      "category": "Project Architecture",
-      "tags": [
-        "Monorepo",
-        "Polyrepo",
-        "pnpm Workspaces",
-        "Turborepo",
-        "TypeScript",
-        "GitLab CI",
-        "Storybook",
-        "Vitest",
-        "Changesets",
-        "CODEOWNERS"
-      ],
-      "publishDate": "2026-11-02",
-      "excerpt": "For teams under about 15 engineers, manual package bumps and version drift can cost more than a shared repository.",
-      "description": "An opinionated case for starting small teams with a monorepo, informed by SDK and component library work at SwiftConnect. A missing currency field slips through when two repos use different versions of `@acme/types`; the article then builds a pnpm workspace with shared TypeScript and ESLint config, Turborepo tasks, GitLab CI, a tested UI package, Changesets for externally consumed packages, and CODEOWNERS. It also explains when separate repositories make more sense.",
-      "highlights": [
-        "Shows how `@acme/types` 1.4.2 versus 1.3.9 can hide a missing currency field across repo boundaries, while a workspace build catches the mismatch",
-        "Sets up `apps/` and `packages/` with `workspace:*` dependencies, one base tsconfig, one ESLint flat config, and Turborepo's `^build` dependency and cache outputs",
-        "Filters a GitLab CI job to changed packages and gates a shared UI package with Storybook and Vitest before apps import its components",
-        "Uses Changesets only for packages with external consumers, such as an SDK, and CODEOWNERS to keep ownership clear",
-        "Names cases for polyrepo, including separate release cadences, security isolation, and open source packages, plus mistakes such as root app dependencies, circular packages, premature packages, unpinned packageManager, and missing cache outputs"
-      ]
-    },
-    {
-      "title": "FlashList vs FlatList: Stop Shipping FlatList for Real Feeds",
-      "url": "https://izsk.hashnode.dev/flashlist-vs-flatlist-stop-shipping-flatlist-for-real-feeds",
-      "category": "Mobile Performance",
-      "tags": [
-        "React Native",
-        "FlashList",
-        "FlatList",
-        "VirtualizedList",
-        "Expo",
-        "Zustand",
-        "React.memo",
-        "Recycling",
-        "Performance",
-        "New Architecture"
-      ],
-      "publishDate": "2026-11-09",
-      "excerpt": "For a long React Native feed, recycling rows is usually a better starting point than repeatedly mounting them as you scroll.",
-      "description": "Post 10 in the performance series argues that FlatList's windowing costs make it a poor default for real feeds, while FlashList v2 reuses mounted cells. It explains the New Architecture layout change, migration and recycling traps, row-level performance, and the cases where FlatList or another list library still makes more sense. It connects mobile recycling to the earlier posts on web virtualization, memoization, reconciliation and keys, and measurement.",
-      "highlights": [
-        "Explains VirtualizedList windowing and why `windowSize` and `maxToRenderPerBatch` trade blank cells against memory and render work rather than removing remount costs",
-        "Shows how FlashList v2 recycles cells, drops `estimatedItemSize` through synchronous New Architecture layout, and uses `getItemType` pools and a masonry prop for mixed feeds",
-        "Covers v2 migration checks: remove obsolete props, test release builds, and prevent recycled local state or child keys from carrying the wrong row identity",
-        "Separates `useRecyclingState` from state stored by item ID in Zustand, and uses viewability callbacks instead of mount effects for impressions",
-        "Applies stable `renderItem`, `React.memo` with stable props, `extraData`, and correctly sized `expo-image` assets to row performance",
-        "Keeps FlatList for short or fixed-height lists with `getItemLayout` and `initialNumToRender`, recommends measuring on a mid-range Android release build, and considers old architecture, unrecyclable rows, LegendList, and RecyclerListView"
-      ]
-    },
-    {
-      "title": "Streaming LLM Responses in React: Most Chat UIs Get This Wrong",
-      "url": "https://izsk.hashnode.dev/streaming-llm-responses-in-react-most-chat-uis-get-this-wrong",
+      "title": "RAG Is Not Magic. It's a Search Problem.",
+      "url": "https://izsk.hashnode.dev/rag-is-not-magic-it-s-a-search-problem",
       "category": "AI Engineering",
       "tags": [
-        "React",
-        "Next.js",
+        "RAG",
+        "Retrieval-Augmented Generation",
         "LLMs",
         "AI Engineering",
-        "Streaming",
-        "SSE",
-        "ReadableStream",
-        "AbortController",
-        "Markdown",
-        "Performance"
+        "Embeddings",
+        "Vector Databases",
+        "Semantic Search",
+        "pgvector",
+        "HNSW",
+        "Hybrid Search",
+        "Re-ranking",
+        "Node.js"
       ],
-      "publishDate": "2026-11-30",
-      "excerpt": "Streaming a chat response means handling wire format, state, rendering, and scroll. Keep them separate to avoid broken text and unnecessary re-renders.",
-      "description": "Post 10 in the series moves the AI Engineering thread from prompt engineering to the UI around model output. This practical guide streams LLM responses from a Next.js route handler into a React chat UI without an SDK, treating wire format, state, rendering, and scroll as separate problems. It covers chunk boundaries, render batching, partial markdown, scroll behavior, cancellation, and errors, plus when to skip streaming or use the Vercel AI SDK.",
+      "publishDate": "2026-08-25",
+      "excerpt": "Retrieval-Augmented Generation works best when you treat it as a search system, not as an LLM trick.",
+      "description": "A plain-language deep dive into how Retrieval-Augmented Generation works end to end, arguing that RAG is fundamentally a search problem and that the LLM is only the last part of the pipeline.",
       "highlights": [
-        "Builds a ReadableStream route handler that parses upstream SSE events with a line buffer for chunk boundaries and passes through the upstream abort signal",
-        "Uses an async generator over fetch and TextDecoder stream mode to handle partial multi-byte characters and multiple events arriving in one chunk",
-        "Buffers tokens in a ref and flushes to state every 50 ms, keeping only the in-flight message live and memoizing finished messages",
-        "Repairs partial markdown by closing open code fences, inline code, bold, and dangling links, and delays highlighting until a fence closes",
-        "Keeps scroll pinned within an 80 pixel threshold, uses instant scrolling during streaming, and offers a jump to latest button",
-        "Handles stop with AbortController, preserves partial text on stop and error, adds an idle timeout, prevents double streams, and explains when structured JSON, short answers, or outputs needing review should skip streaming"
+        "Explains why RAG exists, where LLM knowledge cutoffs matter, and why fine-tuning is the wrong default for most knowledge-update problems",
+        "Walks through paragraph-aware chunking with overlap, embeddings, vector search, cosine similarity, ANN indexes, and a full Node.js retrieval loop",
+        "Covers practical failure modes such as bad chunking, lost-in-the-middle, query-document mismatch, and stale indexes",
+        "Compares RAG and fine-tuning with a direct decision framework, plus hybrid search, re-ranking, metadata filtering, and parent-child chunking patterns"
       ]
     },
     {
-      "title": "Stop Using OFFSET for Infinite Scroll",
-      "url": "https://izsk.hashnode.dev/stop-using-offset-for-infinite-scroll",
-      "category": "Full-Stack Performance",
+      "title": "TypeScript Patterns That Actually Make Your Frontend Code Better",
+      "url": "https://izsk.hashnode.dev/typescript-patterns-that-actually-make-your-frontend-code-better",
+      "category": "Frontend Architecture",
       "tags": [
-        "PostgreSQL",
-        "Node.js",
+        "TypeScript",
         "React",
-        "Pagination",
-        "Infinite Scroll",
-        "Keyset Pagination",
-        "TanStack Query",
-        "Zod",
-        "Performance"
+        "Frontend",
+        "Discriminated Unions",
+        "Type Narrowing",
+        "Generics",
+        "Utility Types",
+        "API Types",
+        "Component API Design"
       ],
-      "publishDate": "2026-12-14",
-      "excerpt": "An infinite feed asks what comes next. OFFSET can duplicate or skip rows mid-scroll before query performance even becomes a problem.",
-      "description": "Post 10 in the series builds on the virtualization article by explaining how to fetch the data behind a long list. It treats OFFSET pagination as a correctness problem first and a performance problem second, then builds a cursor-based feed from PostgreSQL through a Node API to React. It covers query plans, cursor validation, bounded client caches, ordering edge cases, and when numbered pages make OFFSET the better fit.",
+      "publishDate": "2026-08-17",
+      "excerpt": "TypeScript is most useful when it prevents impossible UI states, not when it decorates JavaScript with extra ceremony.",
+      "description": "An opinionated React-focused guide to using TypeScript where it changes real frontend outcomes: discriminated unions instead of boolean flag soup, narrowing with `in`, `instanceof`, and custom predicates, practical generics for hooks and reusable components, utility types for frontend data shaping, and the mistakes that make TypeScript feel louder than it needs to be.",
       "highlights": [
-        "Explains offset drift: inserts and deletes between requests can duplicate or skip rows as users scroll",
-        "Reads EXPLAIN ANALYZE at depth, where OFFSET scans 500,020 index rows to return 20, and shows why an expanded OR predicate can remain a slow Filter",
-        "Uses a (created_at, id) row comparison with a matching composite index for keyset pagination",
-        "Builds opaque cursors validated with Zod and fetches limit + 1 rows to determine whether another page exists",
-        "Connects the Node API to useInfiniteQuery with maxPages and bidirectional cursors",
-        "Covers JavaScript Date truncating microseconds, nullable sort keys, mixed sort directions, and when numbered pages justify OFFSET"
+        "Shows how discriminated unions model mutually exclusive UI states better than scattered loading, error, and empty booleans",
+        "Covers type narrowing with `in`, `instanceof`, and custom type predicates for cleaner React control flow",
+        "Applies generics to hooks, API wrappers, and reusable components without turning every prop into a type puzzle",
+        "Uses `Partial`, `Pick`, `Omit`, and `Exclude` for real frontend cases such as forms, previews, patches, and component variants",
+        "Calls out `as` abuse, over-typing, and under-typed API responses as the habits that quietly erase TypeScript's value"
       ]
     },
     {
-      "title": "Your MCP Server Should Not Be Able to Delete Anything",
-      "url": "https://izsk.hashnode.dev/your-mcp-server-should-not-be-able-to-delete-anything",
+      "title": "Prompt Engineering Is Just Common Sense With Structure",
+      "url": "https://izsk.hashnode.dev/prompt-engineering-is-just-common-sense-with-structure",
       "category": "AI Engineering",
       "tags": [
-        "MCP",
-        "TypeScript",
-        "AI Agents",
+        "Prompt Engineering",
+        "LLMs",
         "AI Engineering",
-        "Security",
-        "PostgreSQL",
-        "Testing"
+        "Python",
+        "Groq",
+        "Llama 3.3",
+        "Structured Output",
+        "Prompt Injection",
+        "JSON Schema",
+        "Few-Shot Prompting"
       ],
-      "publishDate": "2026-12-21",
-      "excerpt": "Enforce an AI agent's write permissions in server code and at the database. Prompts and tool descriptions cannot enforce them.",
-      "description": "Post 22 follows the articles on streaming LLM responses and RAG. It puts a thin MCP server in front of a separate agent API and shows how to limit write access at both layers. It also covers the risks that remain once deletion is blocked, including stale writes, overwrites, and generated content that fails validation.",
+      "publishDate": "2026-08-12",
+      "excerpt": "Inconsistent LLM output is usually a prompt problem, not a model problem.",
+      "description": "A practical, developer-focused guide to writing production-ready LLM prompts with six structural components: role, task, constraints, output format, examples, and fallback.",
       "highlights": [
-        "Explains why a raw SQL tool with a “never delete” description still exposes destructive operations",
-        "Defines narrow MCP tools with strict input schemas using the TypeScript SDK v2",
-        "Uses hashed, scoped agent tokens that expire and can be revoked",
-        "Omits delete routes from the agent API and withholds delete privileges from its database role",
-        "Uses version checks to reject stale writes and keeps revision history to recover overwritten content",
-        "Rejects invented timestamps and repeated sentences with server-side validation",
-        "Tests the advertised tool list through a real MCP client"
+        "Shows why vague prompts produce plausible but parser-breaking output across repeated runs",
+        "Breaks down a reusable six-part prompt structure with Python examples using Groq and Llama 3.3",
+        "Covers structured JSON output, prompt injection defenses, prompt testing, and production failure patterns"
+      ]
+    },
+    {
+      "title": "Web Performance Beyond Lighthouse: What Actually Moves the Needle",
+      "url": "https://izsk.hashnode.dev/web-performance-beyond-lighthouse-what-actually-moves-the-needle",
+      "category": "Frontend Performance",
+      "tags": [
+        "Web Performance",
+        "Lighthouse",
+        "Core Web Vitals",
+        "CrUX",
+        "INP",
+        "LCP",
+        "CLS",
+        "WebPageTest",
+        "DevTools",
+        "Performance Budgets",
+        "Sentry",
+        "React"
+      ],
+      "publishDate": "2026-08-03",
+      "excerpt": "A high Lighthouse score and a fast real-user experience are related, but they are not the same thing.",
+      "description": "A technical deep dive into modern web performance that separates lab scores from field reality, explains Core Web Vitals by mechanism, and focuses on the changes that materially improve what users actually feel across devices, networks, and full sessions.",
+      "highlights": [
+        "Explains the difference between Lighthouse lab data and CrUX field data, including where each fits in a real performance workflow",
+        "Breaks down LCP, CLS, and INP through root causes, DevTools diagnosis, and the browser mechanics behind each metric",
+        "Covers practical fixes across bundles, images, fonts, third-party scripts, long tasks, and main-thread congestion",
+        "Ends with a pragmatic stack: Lighthouse CI, web-vitals, CrUX, WebPageTest, and Sentry Performance, with guidance on when to add each one"
+      ]
+    },
+    {
+      "title": "Debugging React Apps Like a Senior Dev",
+      "url": "https://izsk.hashnode.dev/debugging-react-apps-like-a-senior-dev",
+      "category": "Frontend Debugging",
+      "tags": [
+        "React",
+        "React DevTools",
+        "Profiler",
+        "useEffect",
+        "Debugging",
+        "Zustand",
+        "TanStack Query",
+        "Sentry",
+        "Vite",
+        "Memory Leaks",
+        "Chrome DevTools",
+        "why-did-you-render"
+      ],
+      "publishDate": "2026-07-26",
+      "excerpt": "Senior debugging starts before the first console.log. The difference is whether you form a hypothesis before touching anything.",
+      "description": "A practical, opinionated guide to debugging React applications systematically instead of randomly. Built around a four-part bug taxonomy, it covers React DevTools, the Profiler, `useEffect` failure patterns, re-render diagnostics, state and network debugging, memory leaks, production observability, and a six-step checklist for forming and testing hypotheses.",
+      "highlights": [
+        "Opens with a four-category bug taxonomy: wrong state, wrong render logic, wrong effect, or wrong external input",
+        "Shows how to use React DevTools, the Profiler, why-did-you-render, and browser tooling to validate a debugging hypothesis fast",
+        "Covers the highest-frequency React bug classes including unstable effect dependencies, stale closures, render storms, cache confusion, and memory leaks",
+        "Includes practical production debugging guidance for source maps in Vite, Sentry with React error boundaries, feature flags, and structured console breadcrumbs"
+      ]
+    },
+    {
+      "title": "JavaScript Loops: Stop Using map() for Everything",
+      "url": "https://izsk.hashnode.dev/javascript-loops-stop-using-map-for-everything",
+      "category": "Frontend Architecture",
+      "tags": [
+        "JavaScript",
+        "Frontend",
+        "WebDevelopment",
+        "Programming"
+      ],
+      "publishDate": "2026-07-19",
+      "excerpt": "Most loop mistakes are not style choices. They're cases where the code is saying one thing and doing another.",
+      "description": "A practical guide to choosing the right JavaScript loop based on intent, control flow, return value, async behavior, and readability, with concrete reasons to use `for`, `while`, `for...of`, `forEach`, `map`, `filter`, `reduce`, `find`, `some`, `every`, and `flatMap`.",
+      "highlights": [
+        "Separates imperative loops from functional array methods so the first decision is obvious",
+        "Explains the real tradeoffs behind `for`, `for...of`, `forEach`, `map`, `filter`, and `reduce` instead of treating them as style preferences",
+        "Calls out common production mistakes such as `forEach` with `async`/`await`, `map` for side effects, and `filter` where `some` or `find` should short-circuit"
+      ]
+    },
+    {
+      "title": "React Reconciliation and Keys: What's Actually Happening When Your Component Re-Renders",
+      "url": "https://izsk.hashnode.dev/react-reconciliation-and-keys-what-s-actually-happening-when-your-component-re-renders",
+      "category": "Frontend Performance",
+      "tags": [
+        "React",
+        "React 19",
+        "Reconciliation",
+        "Keys",
+        "Fiber",
+        "Component Lifecycle",
+        "State Preservation",
+        "Remounting",
+        "Profiler",
+        "DevTools"
+      ],
+      "publishDate": "2026-06-28",
+      "excerpt": "Keys do not magically fix list bugs. They tell React which child identity should survive the next diff.",
+      "description": "A deep dive into React reconciliation focused on how the diffing heuristic actually matches elements, when a component updates versus remounts, why unstable keys corrupt stateful lists, and how Fiber makes selective reuse possible.",
+      "highlights": [
+        "Explains React's two core diffing rules: type changes tear down subtrees, and same-type siblings are matched by key",
+        "Shows step by step why removing an item from a stateful list breaks under positional diffing and why index keys behave the same way",
+        "Clarifies the exact difference between a re-render and a remount, including what state survives and what resets",
+        "Connects reconciliation to Fiber internals, current versus work-in-progress trees, and practical DevTools debugging for unexpected remounts"
+      ]
+    },
+    {
+      "title": "Concurrent Rendering in React: What It Actually Is, And When It's Just Hiding a Problem",
+      "url": "https://izsk.hashnode.dev/concurrent-rendering-in-react-what-it-actually-is-and-when-it-s-just-hiding-a-problem",
+      "category": "Frontend Performance",
+      "tags": [
+        "React",
+        "React 19",
+        "Concurrent Rendering",
+        "Fiber",
+        "startTransition",
+        "useTransition",
+        "useDeferredValue",
+        "Suspense",
+        "Performance",
+        "Scheduling"
+      ],
+      "publishDate": "2026-06-21",
+      "excerpt": "Concurrent rendering is not multi-threading. It's React's way of rescheduling render work so urgent updates stay responsive.",
+      "description": "A technical deep dive into React's concurrent rendering model, focused on what Fiber actually enables, how urgent and non-urgent updates shape the API surface, when `startTransition`, `useTransition`, and `useDeferredValue` genuinely help, and when they are just masking a slower underlying problem.",
+      "highlights": [
+        "Explains why concurrent rendering stays single-threaded and what Fiber actually makes interruptible",
+        "Breaks down `startTransition`, `useTransition`, and `useDeferredValue` through real UI cases and a clear decision table",
+        "Shows how concurrent rendering and Suspense fit together in data-heavy flows such as product detail navigation",
+        "Ends with a practical diagnosis framework so you measure the real bottleneck before reaching for any concurrent API"
+      ]
+    },
+    {
+      "title": "React Virtualization: Fast Tables With Thousands of Rows",
+      "url": "https://izsk.hashnode.dev/your-table-has-10-000-rows-your-browser-has-one-dom-let-s-talk-about-virtualization",
+      "category": "Frontend Performance",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Virtualization",
+        "TanStack Virtual",
+        "react-window",
+        "react-virtuoso",
+        "TanStack Table",
+        "TanStack Query",
+        "Performance",
+        "DOM",
+        "DevTools",
+        "Infinite Scroll"
+      ],
+      "publishDate": "2026-06-14",
+      "excerpt": "A practical, opinionated deep dive into React list and table virtualization focused on large datasets, real bottlenecks, and the tradeoffs behind adding windowing at all.",
+      "description": "This article treats virtualization as a DOM scaling problem first and a React implementation detail second. It starts with a DevTools-based workflow to confirm whether rendering cost is actually the bottleneck before reaching for a library, then walks through how windowing works under the hood, when it is the right call, when it is unnecessary, and how to implement it with TanStack Virtual, react-window, react-virtuoso, TanStack Table, and TanStack Query. It also covers variable row height strategies, infinite scroll, sticky headers, accessibility limitations, and the CSS and state-management mistakes that usually make virtualized tables feel fragile.",
+      "highlights": [
+        "Explains virtualization from first principles: DOM recycling, scroll math, overscan, and why the browser usually fails before React does",
+        "Shows when to use virtualization and when to skip it for simpler options such as pagination, server-side filtering, or append-only lists",
+        "Includes practical implementations with TanStack Virtual, react-window, react-virtuoso, TanStack Table, and `useInfiniteQuery`",
+        "Covers variable-height rows, sticky header setup, refetch scroll-loss issues, and other failure modes that appear in real tables",
+        "Ends with the same rule as the rest of the series: measure first, then add complexity only when the evidence says you need it"
+      ]
+    },
+    {
+      "title": "React Compound Components: The Pattern That Makes Component APIs Actually Good",
+      "url": "https://izsk.hashnode.dev/react-compound-components-the-pattern-that-makes-component-apis-actually-good",
+      "category": "Frontend Architecture",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Compound Components",
+        "Context API",
+        "Component API Design",
+        "Design Systems",
+        "Radix UI",
+        "Headless UI",
+        "Ant Design",
+        "Controlled Components",
+        "Uncontrolled Components"
+      ],
+      "publishDate": "2026-06-07",
+      "excerpt": "A long-form React architecture article on why prop-heavy components break down at scale and how compound components produce cleaner, more maintainable APIs.",
+      "description": "A practical deep dive into the compound components pattern in React, covering why monolithic prop-driven APIs become unmaintainable, how Context-based composition gives consumers layout control without losing shared state, and how to design the pattern correctly in TypeScript for real component libraries and design systems.",
+      "highlights": [
+        "Builds Tabs and Accordion compound components from scratch with Context-based state sharing",
+        "Explains controlled vs uncontrolled APIs, namespaced TypeScript sub-components, and why Context beats `React.Children.map` here",
+        "Covers real-world usage, common mistakes, and lighter alternatives such as render props, config objects, and named slots"
+      ]
+    },
+    {
+      "title": "You're Probably Using React Memoization Wrong (And So Was I)",
+      "url": "https://izsk.hashnode.dev/you-re-probably-using-react-memoization-wrong-and-so-was-i",
+      "category": "Frontend Architecture",
+      "tags": [
+        "React",
+        "React 19",
+        "useMemo",
+        "useCallback",
+        "React.memo",
+        "Memoization",
+        "Performance",
+        "Profiler",
+        "useDeferredValue",
+        "useTransition"
+      ],
+      "publishDate": "2026-05-31",
+      "excerpt": "Memoization is a performance tool, not a coding habit. Most of the time, the simpler version is the better version.",
+      "description": "A practical guide to `useMemo`, `useCallback`, and `React.memo`, focused on when they solve real performance problems, when they add noise, and how React 19 changes the tradeoffs.",
+      "highlights": [
+        "Explains when `useMemo`, `useCallback`, and `React.memo` actually save meaningful work",
+        "Breaks down the reference equality traps that make manual memoization ineffective",
+        "Shows how React 19, `useDeferredValue`, and `useTransition` shift the performance conversation beyond blanket memoization"
+      ]
+    },
+    {
+      "title": "React Query vs SWR vs the `use` Hook: Why You're Fetching Data Wrong",
+      "url": "https://izsk.hashnode.dev/react-query-vs-swr-vs-the-use-hook-why-you-re-fetching-data-wrong",
+      "category": "Data Fetching",
+      "tags": [
+        "React",
+        "TypeScript",
+        "React Query",
+        "TanStack Query",
+        "SWR",
+        "React 19",
+        "use Hook",
+        "Suspense",
+        "Data Fetching",
+        "State Synchronization"
+      ],
+      "publishDate": "2026-05-25",
+      "excerpt": "You already know how to fetch data. What you're missing is everything that happens after.",
+      "description": "A production-focused comparison of raw fetch, SWR, React 19's `use` hook, and TanStack Query, centered on caching, mutations, race conditions, and why client-side data fetching is really a state synchronization problem.",
+      "highlights": [
+        "Explains where raw fetch and Axios break down once caching, deduplication, and stale data enter the picture",
+        "Shows why the React 19 `use` hook is powerful in server components but limited as a client-side data fetching strategy",
+        "Compares SWR and TanStack Query through mutations, optimistic updates, DevTools, infinite queries, and real production tradeoffs"
+      ]
+    },
+    {
+      "title": "Context vs Redux Toolkit vs Zustand: Picking the Right State Tool for the Job",
+      "url": "https://izsk.hashnode.dev/context-vs-redux-toolkit-vs-zustand-picking-the-right-state-tool-for-the-job",
+      "category": "State Management",
+      "tags": [
+        "React",
+        "TypeScript",
+        "React Context",
+        "Redux Toolkit",
+        "Zustand",
+        "State Management",
+        "React Native",
+        "Architecture"
+      ],
+      "publishDate": "2026-05-10",
+      "excerpt": "You don't need the most powerful state manager. You need the right one.",
+      "description": "A production-minded comparison of React Context, Redux Toolkit, and Zustand, focused on re-render behavior, boilerplate, team scaling, and the tradeoffs that matter months after launch.",
+      "highlights": [
+        "Maps the strengths and weaknesses of Context, Redux Toolkit, and Zustand",
+        "Explains the Context re-render trap and why selector-based stores feel better at scale",
+        "Shows when scoped Zustand plus Context is the right hybrid pattern"
+      ]
+    },
+    {
+      "title": "I Ditched Axios for Ky And My Dependabot Finally Stopped Screaming",
+      "url": "https://izsk.hashnode.dev/i-ditched-axios-for-ky-and-my-dependabot-finally-stopped-screaming",
+      "category": "Frontend Architecture",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Ky",
+        "Axios",
+        "Fetch API",
+        "TanStack Query",
+        "Dependabot",
+        "Security",
+        "Zod"
+      ],
+      "publishDate": "2026-05-02",
+      "excerpt": "A personal breakdown of Fetch, Axios, and why Ky quietly became my go-to HTTP client in React.",
+      "description": "A practical comparison of Fetch, Axios, and Ky through the lens of bundle weight, retries, timeouts, TypeScript ergonomics, and the security cost of unnecessary dependencies.",
+      "highlights": [
+        "Compares Fetch, Axios, and Ky through real React and TanStack Query usage",
+        "Breaks down Axios security incidents and supply-chain risk as a decision factor",
+        "Explains why Ky became the default request layer for modern React projects"
       ]
     }
   ],

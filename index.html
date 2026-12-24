@@ -2,69 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Calendly badge widget begin -->
-    <!-- <link
-      href="https://assets.calendly.com/assets/external/widget.css"
-      rel="stylesheet"
-    />
-    <script
-      src="https://assets.calendly.com/assets/external/widget.js"
-      type="text/javascript"
-    ></script>
-    <script style="margin-top: 20px" type="text/javascript">
-      Calendly.initBadgeWidget({
-        url: "https://calendly.com/izsk/60min",
-        text: "Want to book a meeting ?",
-        color: "#ff4c60",
-        textColor: "#ffffff",
-        branding: true,
-      })
-    </script> -->
-    <!-- Calendly badge widget end -->
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://izsk.netlify.app/.netlify/images?url=/images/zee-memoji.png&w=150&q=80"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3a9bb" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <script>
+      // Runs before the first paint, so a visitor who chose another theme or colour never
+      // sees a flash of the default. Keep the keys and names the same as in
+      // src/stores/themeStore.ts and src/hooks/useLanguageSwitch.ts. It is above the stylesheets, because a script waits for those.
+      try {
+        const root = document.documentElement
+
+        const look = localStorage.getItem('portfolio-look') === 'fabric' ? 'fabric' : 'paper'
+        const isDark = matchMedia('(prefers-color-scheme: dark)').matches
+        const start = { paper: isDark ? 'cherry' : 'pink', fabric: isDark ? 'navy' : 'sky' }
+
+        root.dataset.look = look
+        root.dataset.colour = localStorage.getItem(`portfolio-${look}`) || start[look]
+
+        // Someone who read the site in French before gets French on the plain address too.
+        if (location.pathname === '/' && localStorage.getItem('app-language') === 'fr') {
+          location.replace(`/fr${location.search}`)
+        }
+      } catch {
+        // Storage is blocked. The default look applies.
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;800&family=JetBrains+Mono:wght@500&family=Schibsted+Grotesk:wght@500;800;900&display=swap"
       rel="stylesheet"
     />
-    <style>
-      html,
-      body,
-      #root {
-        min-height: 100%;
-        background: var(--boot-bg, #f2f2fc);
-        color: var(--boot-text, #302e4d);
-      }
-
-      body {
-        margin: 0;
-        font-family: 'JetBrains Mono', monospace;
-      }
-    </style>
-    <script>
-      ;(() => {
-        try {
-          var isDarkMode = window.localStorage.getItem('portfolio-dark-mode') === 'true'
-          var root = document.documentElement
-
-          root.style.setProperty('--boot-bg', isDarkMode ? '#151515' : '#f2f2fc')
-          root.style.setProperty('--boot-text', isDarkMode ? '#ffffff' : '#302e4d')
-        } catch (error) {
-          document.documentElement.style.setProperty('--boot-bg', '#f2f2fc')
-          document.documentElement.style.setProperty('--boot-text', '#302e4d')
+    <!-- scripts/build-site.mjs puts the title and the search details of each page here. -->
+    <title>Zeeshan, senior frontend engineer</title>
+    <noscript>
+      <style>
+        /* The titles are drawn by a script. Without one, the real headings show instead. */
+        h1 {
+          position: static !important;
+          width: auto !important;
+          height: auto !important;
+          clip-path: none !important;
         }
-      })()
-    </script>
-    <title>zsk-portfolio</title>
+        canvas {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Netlify finds the contact form here when it builds the site. The real form is in
+         src/components/contact/ContactForm.tsx and must use the same field names. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="name" />
+      <input name="email" />
+      <textarea name="message"></textarea>
+      <input name="website" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

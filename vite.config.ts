@@ -3,7 +3,6 @@ import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { exec } from 'node:child_process'
 import path from 'node:path'
-import { getRandomQuoteBatch } from './server/random-quote.js'
 import { loadEnv, type ViteDevServer } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
@@ -50,32 +49,10 @@ const openBrowserOnStart = () => {
   }
 }
 
-const quoteApiDevRoute = () => ({
-  name: 'quote-api-dev-route',
-  configureServer(server: ViteDevServer) {
-    server.middlewares.use('/api/quote', async (_request, response) => {
-      try {
-        const quotes = await getRandomQuoteBatch()
-
-        response.statusCode = 200
-        response.setHeader('Cache-Control', 'no-store')
-        response.setHeader('Content-Type', 'application/json; charset=utf-8')
-        response.end(JSON.stringify(quotes))
-      } catch (error) {
-        const message = error instanceof Error ? error.message : 'Unknown quote API error'
-
-        response.statusCode = 502
-        response.setHeader('Content-Type', 'application/json; charset=utf-8')
-        response.end(JSON.stringify({ message }))
-      }
-    })
-  },
-})
-
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   define: {
-    __APP_VERSION__: JSON.stringify(new Date().toISOString()),
+    __APP_VERSION__: JSON.stringify(process.env.APP_VERSION ?? new Date().toISOString()),
   },
   resolve: {
     alias: {
@@ -107,22 +84,31 @@ export default defineConfig({
       },
     },
   },
+  // The prebuilt pages are written by a script in Node, which can't load styles from packages.
+  ssr: { noExternal: ['zsk-react-error', 'zsk-react-i18n'] },
   build: {
+    // One file, so a prebuilt page has all of its styles before the scripts arrive.
+    cssCodeSplit: false,
     rolldownOptions: {
-      output: {
-        // Libraries every page needs get their own chunks: the first chunk stays under 500 kB, and
-        // browsers keep these cached across deploys because they rarely change.
-        codeSplitting: {
-          groups: [
-            {
-              name: 'react',
-              test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/,
+      output: isSsrBuild
+        ? {}
+        : {
+            // Libraries every page needs get their own chunks: the first chunk stays under 500 kB, and
+            // browsers keep these cached across deploys because they rarely change.
+            codeSplitting: {
+              groups: [
+                {
+                  name: 'react',
+                  test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/,
+                },
+                { name: 'data', test: /node_modules[\\/](@tanstack|ky)[\\/]/ },
+                {
+                  name: 'i18n',
+                  test: /node_modules[\\/](i18next|react-i18next|zsk-react-i18n)[\\/]/,
+                },
+              ],
             },
-            { name: 'data', test: /node_modules[\\/](@tanstack|ky)[\\/]/ },
-            { name: 'i18n', test: /node_modules[\\/](i18next|react-i18next|zsk-react-i18n)[\\/]/ },
-          ],
-        },
-      },
+          },
     },
   },
   plugins: [
@@ -133,22 +119,37 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: false,
       manifest: {
-        name: 'Portfolio',
-        short_name: 'CV',
-        description: 'Interactive Developer Portfolio',
-        theme_color: '#151515',
-        background_color: '#151515',
+        name: 'Shaikh Zeeshan Murshed',
+        short_name: 'Zeeshan',
+        description: 'Senior frontend engineer in Montréal',
+        theme_color: '#f3a9bb',
+        background_color: '#f3a9bb',
         display: 'standalone',
+        icons: [
+          { src: '/images/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/images/icon-512.png', sizes: '512x512', type: 'image/png' },
+        ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css}'],
+        // Three.js is large and only the projects page needs it.
+        globIgnores: ['**/clothesline-*.js'],
         cleanupOutdatedCaches: true,
-        // Do not serve SPA fallback for direct file navigations (e.g. /Zeeshan-Resume.pdf).
-        navigateFallbackDenylist: [/\/[^/?]+\.[^/]+$/],
+        // Every page has its own HTML, so none of them can stand in for the others.
+        navigateFallback: null,
         runtimeCaching: [
           {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'pages',
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 20 },
+            },
+          },
+          {
             // Keep portfolio JSON fresh for returning users while preserving offline fallback.
-            urlPattern: /\/portfolio-data-(common|translations-(en|fr))\.json$/,
+            urlPattern: /\/portfolio-data-(common|translations-(en|fr))\.json(\?.*)?$/,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'portfolio-data-runtime-v1',
@@ -165,7 +166,6 @@ export default defineConfig({
         ],
       },
     }),
-    quoteApiDevRoute(),
     openBrowserOnStart(),
   ],
   test: {
@@ -180,4 +180,4 @@ export default defineConfig({
       exclude: ['src/**/*.css.ts', 'src/main.tsx', 'src/routes/lazyScreens.ts'],
     },
   },
-})
+}))

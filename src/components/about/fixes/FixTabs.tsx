@@ -1,0 +1,28 @@
+import { chip, chips } from '@components/about/fixes/fixes.css'
+import React from 'react'
+
+interface FixTabsProps<Id extends string> {
+  options: Array<{ id: Id; label: string }>
+  selected: Id
+  onSelect: (id: Id) => void
+}
+
+export const FixTabs = <Id extends string>({
+  options,
+  selected,
+  onSelect,
+}: FixTabsProps<Id>): React.ReactNode => (
+  <div className={chips}>
+    {options.map(({ id, label }) => (
+      <button
+        key={id}
+        className={chip}
+        type="button"
+        aria-pressed={id === selected}
+        onClick={() => onSelect(id)}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+)

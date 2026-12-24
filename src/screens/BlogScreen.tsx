@@ -1,58 +1,26 @@
-import { BlogContainer } from '@components/blog/BlogContainer'
-import { BlogModalContainer } from '@components/blog/BlogModalContainer'
+import { BlogBlocks } from '@components/blog/BlogBlocks'
 import { Screen } from '@components/Screen'
-import { useBlogTagFilteredPosts } from '@hooks/blog/useBlogTagFilteredPosts'
-import { useSelectedBlogTagFilters } from '@hooks/blog/useSelectedBlogTagFilters'
-import type { FilterBlogPostType } from '@hooks/blog/useBlogTypeFilteredPosts'
-import { useAnalytics } from '@hooks/useAnalytics'
-import { useSearchQuery } from '@hooks/useSearchQuery'
+import { useBlogPosts, useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { useBlogPosts, usePortfolioError, usePortfolioLoading } from '@stores/portfolioStore'
-import { filterBySearch } from '@utils/search'
-import React, { useDeferredValue, useState } from 'react'
+import { lead, links } from '@styles/layout.css'
+import React from 'react'
 
 const BlogScreen: React.FC = () => {
   const { t } = useTranslation()
-  const blogPosts = useBlogPosts()
-  const loading = usePortfolioLoading()
-  const error = usePortfolioError()
-  const [modalOpen, setModalOpen] = useState(false)
-  const [selectedPost, setSelectedPost] = useState<FilterBlogPostType | null>(null)
-
-  const [selectedTags] = useSelectedBlogTagFilters()
-  const [searchQuery] = useSearchQuery('blogSearch')
-  const deferredSearchQuery = useDeferredValue(searchQuery)
-  const filteredPosts = filterBySearch(useBlogTagFilteredPosts(selectedTags), deferredSearchQuery)
-  useAnalytics()
+  const posts = useBlogPosts()
+  const blog = useContactInfo()?.social.blog
 
   return (
-    <Screen
-      sectionId="blog"
-      contentProtected
-      isLoading={loading}
-      isError={Boolean(error || !blogPosts)}
-      title={t('blog.title')}
-      description={t('blog.seoDescription')}
-      canonical="/blog"
-      errorMessage={t('blog.error')}
-    >
-      {blogPosts && (
-        <BlogContainer
-          posts={filteredPosts}
-          allPosts={blogPosts}
-          onReadMoreClick={(post) => {
-            setSelectedPost(post)
-            setModalOpen(true)
-          }}
-        />
-      )}
-      {selectedPost && (
-        <BlogModalContainer
-          open={modalOpen}
-          onClose={() => setModalOpen(false)}
-          post={selectedPost}
-        />
-      )}
+    <Screen title={t('blog.title')} description={t('blog.seoDescription')} path="/blog">
+      <p className={lead}>{t('blog.intro')}</p>
+      {blog ? (
+        <p className={links}>
+          <a href={blog.url} target="_blank" rel="noopener">
+            {t('blog.all', { site: blog.label })}
+          </a>
+        </p>
+      ) : null}
+      {posts ? <BlogBlocks posts={posts} /> : null}
     </Screen>
   )
 }

@@ -4,7 +4,14 @@ import { style } from '@vanilla-extract/css'
 export const genieLayer = style({
   position: 'fixed',
   inset: 0,
-  zIndex: 950,
+  // The browser's own popover styles would put it in a small box in the middle.
+  width: '100vw',
+  height: '100dvh',
+  border: 0,
+  margin: 0,
+  padding: 0,
+  background: 'none',
+  overflow: 'hidden',
   pointerEvents: 'none',
 })
 

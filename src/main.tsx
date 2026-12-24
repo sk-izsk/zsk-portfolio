@@ -1,7 +1,10 @@
 import App from '@/App'
+import { getLanguageBase, getLanguageFromPath } from '@routes/paths'
+import { getPortfolioQuery } from '@services/api'
+import { createQueryClient } from '@services/queryClient'
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { applyStoredThemeClass } from '@utils/themeClass'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router'
 import { registerSW } from 'virtual:pwa-register'
 
 const isLocalhost =
@@ -16,10 +19,20 @@ if (import.meta.env.PROD && !isLocalhost) {
   })
 }
 
-applyStoredThemeClass()
-
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const language = getLanguageFromPath(window.location.pathname)
+const queryClient = createQueryClient()
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter basename={getLanguageBase(language)}>
+      <App queryClient={queryClient} />
+    </BrowserRouter>
+  </StrictMode>
 )
+
+if (root.firstElementChild) {
+  // The page is already readable. React may only take over once it has the same data to show.
+  void queryClient.prefetchQuery(getPortfolioQuery(language)).then(() => hydrateRoot(root, app))
+} else {
+  createRoot(root).render(app)
+}

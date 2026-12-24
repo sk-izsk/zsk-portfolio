@@ -1,38 +1,42 @@
-import { StyleSwitcher } from '@components/styleSwitcher/StyleSwitcher'
+import { LanguageLink } from '@components/topBar/LanguageLink'
+import { ThemeMenu } from '@components/topBar/ThemeMenu'
 import * as styles from '@components/topBar/topBar.css'
-import { TopBarCurrentPage } from '@components/topBar/TopBarCurrentPage'
-import { TopBarLogo } from '@components/topBar/TopBarLogo'
 import { TopBarMenu } from '@components/topBar/TopBarMenu'
-import { useNavItems } from '@hooks/useNavItems'
+import { TopBarNav } from '@components/topBar/TopBarNav'
 import { useTranslation } from '@localization/localize'
-import { useNavMenuStore } from '@stores/navMenuStore'
-import { Menu } from 'lucide-react'
-import React from 'react'
+import React, { useRef, useState } from 'react'
+import { Link } from 'react-router'
 
-// The phone and tablet bar, with the current page in the middle and the pages in a menu.
 export const TopBar: React.FC = () => {
   const { t } = useTranslation()
-  const toggleMenu = useNavMenuStore((state) => state.toggle)
-  const { items, activeId, activeLabel } = useNavItems()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   return (
-    <>
-      <header className={styles.bar}>
-        <TopBarLogo />
-        <TopBarCurrentPage label={activeLabel} />
+    <header className={styles.bar}>
+      <Link to="/" className={styles.barItem}>
+        Zeeshan
+      </Link>
+      <div className={styles.wideOnly}>
+        <TopBarNav className={styles.nav} linkClassName={styles.barItem} hasHome={false} />
         <div className={styles.controls}>
-          <StyleSwitcher />
-          <button
-            className={styles.roundButton}
-            type="button"
-            onClick={toggleMenu}
-            aria-label={t('topBar.toggle.open')}
-          >
-            <Menu size={22} />
-          </button>
+          <ThemeMenu />
+          <LanguageLink className={styles.barItem} />
         </div>
-      </header>
-      <TopBarMenu items={items} activeId={activeId} />
-    </>
+      </div>
+      <button
+        ref={menuButtonRef}
+        className={styles.menuButton}
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={isMenuOpen}
+        onClick={() => setIsMenuOpen(true)}
+      >
+        {t('topBar.menu')}
+      </button>
+      {isMenuOpen ? (
+        <TopBarMenu buttonRef={menuButtonRef} onClosed={() => setIsMenuOpen(false)} />
+      ) : null}
+    </header>
   )
 }

@@ -60,7 +60,7 @@ const ensureStorage = (name: 'localStorage' | 'sessionStorage') => {
 ensureStorage('localStorage')
 ensureStorage('sessionStorage')
 
-// jsdom has neither API. Observers never fire and no media query matches, so scroll scenes stay off.
+// jsdom has none of these. Observers never fire and no media query matches, so scroll scenes stay off.
 class IntersectionObserverStub implements IntersectionObserver {
   readonly root = null
   readonly rootMargin = ''
@@ -89,6 +89,7 @@ window.matchMedia = (query: string) =>
   }) as MediaQueryList
 
 window.scrollTo = () => undefined
+Object.defineProperty(document, 'fonts', { value: { load: async () => [] } })
 Element.prototype.scrollIntoView = () => undefined
 
 HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {

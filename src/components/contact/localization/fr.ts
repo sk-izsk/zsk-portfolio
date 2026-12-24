@@ -1,30 +1,24 @@
 export const contactFr = {
-  title: 'Contactez-moi',
+  title: 'Écrivez-moi',
+  seoTitle: 'Contact',
   seoDescription:
-    'Contactez Shaikh Zeeshan Murshed – coordonnées, liens sociaux et formulaire de message pour le joindre directement.',
-
-  socials: {
-    heading: 'Avez-vous des questions ?',
-    subHeading: "N'hesitez pas a me contacter",
-    call: 'Appelez-moi',
-    location: 'Localisation',
-    email: 'Email',
-    website: 'Site web',
-    github: 'GitHub',
-    blog: 'Blog technique',
-    linkedin: 'LinkedIn',
-    twitter: 'Twitter',
-    instagram: 'Instagram',
-    telegram: 'Telegram',
-  },
+    'Contactez Zeeshan, ingénieur frontend senior à Montréal : courriel, appel, LinkedIn, GitHub ou message. Ouvert au télétravail et à déménager partout au Canada.',
+  copy: 'Copier le courriel',
+  copied: 'Courriel copié',
+  copyFailed: 'Échec de la copie',
+  call: 'Réserver un appel',
   form: {
-    heading: 'ENVOYEZ-MOI UN EMAIL',
-    placeholders: {
-      name: 'Nom',
-      email: 'Email',
-      subject: 'Sujet',
-      message: 'Message',
+    title: 'Ou écrivez ici',
+    intro:
+      'Je cherche un poste senior en frontend, full-stack ou ingénierie IA. Je peux travailler à distance pour des équipes au Canada, aux États-Unis ou ailleurs, ou déménager dans n’importe quelle ville canadienne.',
+    name: 'Votre nom',
+    email: 'Votre courriel',
+    message: 'Message',
+    send: 'Envoyer',
+    status: {
+      sending: 'Envoi…',
+      sent: 'Votre message est parti. Je vous répondrai par courriel.',
+      failed: 'Le message n’est pas parti. Écrivez plutôt à {{email}}.',
     },
-    submit: 'Envoyer le message',
   },
 } as const

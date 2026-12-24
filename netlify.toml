@@ -1,10 +1,8 @@
 [build]
-functions = "netlify/functions"
-
-[[redirects]]
-from = "/api/quote"
-to = "/.netlify/functions/quote"
-status = 200
+# Netlify installs new packages over the ones it saved from an earlier build, and that once left
+# estree-walker in the wrong version. A clean install takes a few seconds.
+command = "rm -rf node_modules && bun install --frozen-lockfile && bun run build"
+publish = "dist"
 
 # Netlify signs each proxied request with ASK_AI_PROXY_SIGNATURE (set in the Netlify UI), so the API can
 # trust the visitor IP this proxy forwards. The API checks it with the same value in NETLIFY_PROXY_SECRET.
@@ -15,7 +13,67 @@ status = 200
 force = true
 signed = "ASK_AI_PROXY_SIGNATURE"
 
+# Ask AI is a chat window now. Its old link opens the chat over the home page.
 [[redirects]]
-from = "/*"
-to = "/index.html"
+from = "/ask-ai"
+to = "/?chat"
+status = 301
+
+# Pages from earlier versions of the site. People still have links to them.
+[[redirects]]
+from = "/home"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/services"
+to = "/about"
+status = 301
+
+[[redirects]]
+from = "/portfolio"
+to = "/about"
+status = 301
+
+# There is both a fr.html and a fr folder, so this says which one the French home page is.
+[[redirects]]
+from = "/fr"
+to = "/fr.html"
 status = 200
+
+# The same for Projects, which has a page for each project in its folder.
+[[redirects]]
+from = "/projects"
+to = "/projects.html"
+status = 200
+
+[[redirects]]
+from = "/fr/projects"
+to = "/fr/projects.html"
+status = 200
+
+# Every other address that doesn't exist gets 404.html by itself. This is the same in French.
+[[redirects]]
+from = "/fr/*"
+to = "/fr/404.html"
+status = 404
+
+# The names of these files change whenever their content does.
+[[headers]]
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+# No other site can show this one in a frame and trick visitors into clicking on it.
+Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+# The pages belong in search results, not the data behind them.
+[[headers]]
+for = "/*.json"
+[headers.values]
+X-Robots-Tag = "noindex"

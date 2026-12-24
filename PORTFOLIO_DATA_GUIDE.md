@@ -1,388 +1,141 @@
-# Portfolio Data Structure Guide
+# Portfolio data
 
-This describes the actual data architecture used by this portfolio application.
-
-## Overview
-
-Portfolio data is split across three static JSON files in `/public/`. This separation keeps language-agnostic data (URLs, dates, tags) in one place and translated content (titles, descriptions) in separate files per locale. The files are merged at runtime via `usePortfolioData`.
+How to change what the site says, for people and for AI assistants. Projects, posts, jobs, skills and contact details are in three files:
 
 ```text
 public/
-├── portfolio-data-common.json          # Language-agnostic data
-├── portfolio-data-translations-en.json # English content
-└── portfolio-data-translations-fr.json # French content
+├── portfolio-data-common.json            # Ids, links, dates, tags, kinds and addresses
+├── portfolio-data-translations-en.json   # English texts
+├── portfolio-data-translations-fr.json   # French texts
+└── images/prints/                        # Drawings for the clothesline
 ```
 
-## Data Sections
+`mergePortfolioData` in `src/services/api.ts` puts them together by `id`. The types are in `src/types/portfolio.ts`.
 
-### `personalInfo`
+## Rules for AI assistants
 
-Basic identity fields. Non-translatable values (avatar URL, resume link, location, birthday) live in `common`. Translatable fields (bio, segments, name) live in translation files.
+1. **Edit only the files a task needs.** The table below says which. Don't read or change other code first.
+2. **Always write both languages.** Every text goes in the English and the French file, with the same `id` and in the same order. Write natural Canadian French, not word for word.
+3. **Never make up facts.** No numbers, companies, dates or links that Zeeshan didn't give. Ask when something is missing. Keep an estimate worded as one ("about 40%").
+4. **Keep work private.** A project with a `company` gets no `url` or `demo_link`, and names no customer. The official title at SwiftConnect was Software Engineer.
+5. **Write short, plain sentences** in the first person, without marketing words.
+6. **Never edit generated files:** `public/resume-ai-profile.json`, `src/assets/githubDays.json` and everything in `dist`.
+7. **Keep an `id` for good**, and give a new entry the next free number. Never change a `slug` without adding the old one to `oldSlugs`.
+8. **Change as little as possible.** Don't reformat or reorder the files.
+9. **Finish with `bun run test` and `bun run fmt:check`**, then say which files changed. Don't commit unless asked.
 
-### `contact`
+| Task                           | common | en and fr | Something else                                       |
+| ------------------------------ | ------ | --------- | ---------------------------------------------------- |
+| Add or change a project        | yes    | yes       |                                                      |
+| Add or change a post           | yes    | yes       |                                                      |
+| Hang a project on the line     | yes    |           | Only for a drawing: `public/images/prints/name.svg`  |
+| Add a kind                     | yes    | yes       |                                                      |
+| Change a project's address     | yes    |           |                                                      |
+| Change skills, bio or services |        | yes       |                                                      |
+| Change contact details         | yes    |           |                                                      |
+| Replace the resume             |        |           | `public/Zeeshan-Resume.pdf`, with the same name      |
+| Add a job                      | yes    | yes       | Code, for the chart on Home. See [below](#add-a-job) |
 
-All in `common`. Social links keyed by platform (`github`, `linkedin`, etc.).
+## Add a project
 
-### `skills`
+1. Add an entry to `projectsBase` in the common file:
 
-All in `common`. Contains `technical` (array of `{ name, level, category }`) and `categories` (grouped lists for UI rendering).
+   ```json
+   {
+     "id": 900,
+     "slug": "test-lamp",
+     "print": "letters",
+     "url": "https://github.com/sk-izsk/test-lamp",
+     "kind": "app",
+     "category": "macOS App",
+     "tags": ["Swift", "SwiftUI"],
+     "publishDate": "2026-12-01"
+   }
+   ```
 
-### `education`
+2. Add a text with the same `id` to `projects` in **both** language files. Their order there is the order on the page.
 
-Base duration in `common` (by `id`). Degree name and description in translation files (matched by `id`).
+   ```json
+   {
+     "id": 900,
+     "title": "Test Lamp: A lamp in the menu bar",
+     "excerpt": "One or two sentences on what it does and who it is for.",
+     "shortDescription": "A longer text for the window. Can be left out.",
+     "highlights": ["One thing worth knowing", "Another one"]
+   }
+   ```
 
-### `experience`
+3. Run `bun run test`. It fails when an entry is missing in one of the files, an address is wrong or used twice, a kind doesn't exist, or a drawing is missing.
 
-Base company/position/duration in `common`. Description and highlights array in translation files.
+No code has to change. The block, its window, its page in both languages, the sitemap, the share tags, `llms.txt` and what Ask AI knows are all made from these files.
 
-### `services`
+| Field              | Where  | Meaning                                                                                                                  |
+| ------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `slug`             | common | The end of its address, `/projects/access-management`. Small letters, numbers and `-`                                    |
+| `oldSlugs`         | common | Addresses it had before                                                                                                  |
+| `print`            | common | Hangs it on the clothesline. Left out for projects that don't hang there                                                 |
+| `kind`             | common | The `id` of a kind in `projectKinds`. Decides the filter and the colour                                                  |
+| `company`          | common | Only on professional work, which has the kind `work`                                                                     |
+| `url`, `demo_link` | common | The code and the live version. Both can be left out                                                                      |
+| `about_demo`       | common | A demo on the About page that shows this work: `forms`, `library`, `uploads`, `tables`, `sessions`, `emails` or `errors` |
+| `category`, `tags` | common | Found by the search. The tags show in the window                                                                         |
+| `publishDate`      | common | `2026-12-01`. Shows as the month on personal projects                                                                    |
+| `title`            | texts  | `Name: what it is`. The part before the colon is the name                                                                |
+| `excerpt`          | texts  | Also the description in search results, so the best length is under 160 characters                                       |
+| `highlights`       | texts  | Short points. Markdown works                                                                                             |
 
-Base icon in `common`. Title and description in translation files.
+### Hang it on the clothesline
 
-### `projects`
+Add `"print": "letters"`. The cloth then shows the first letters of the name as a pattern. The line shows professional work first, and otherwise has the order of the page.
 
-Base URL and tags in `common`. Title, excerpt, shortDescription, highlights in translation files.
+For a drawing instead:
 
-## Project Interface
+1. Save it as `public/images/prints/lamp.svg`. `chat.svg` in that folder is a good example to start from.
+2. Set `"print": "lamp"`.
 
-```TypeScript
-interface Project {
-  id: number
-  title: string
-  url?: string // GitHub or source link — drives the 'Project Link' button
-  demo_link?: string // Optional live URL — drives the 'Live Demo' button (only shown if present)
-  excerpt: string
-  shortDescription: string
-  highlights: string[]
-  category: string
-  tags: string[]
-  publishDate: string
-}
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="620" viewBox="0 0 1520 620">
+  <path fill="currentColor" d="M610 110H910L1020 370H500Z" />
+  <rect fill="currentColor" x="742" y="370" width="36" height="210" />
+  <circle fill="var(--cloth)" cx="760" cy="240" r="60" />
+</svg>
 ```
 
-The `demo_link` field is intentionally optional. Only the portfolio project (id 6) has a `demo_link` set to `https://izsk.netlify.app`. Any project without this field will simply not render the Demo button in the modal.
-
-## Updating Data
-
-1. Edit the relevant JSON file(s) in `/public/`.
-2. No code changes needed — React Query and the store automatically pick up the new data on next fetch.
-3. If adding a new project, add the base entry (url, tags, publishDate, demo\_link if applicable) to `common` and the translatable content to both EN and FR files with a matching `id`.
-
-## Adding a New Language
-
-1. Create `portfolio-data-translations-[locale].json` following the same structure as `en.json`.
-2. Register the locale in `src/localization/localize.ts`.
-3. The merge logic in `usePortfolioData` will automatically compose the full data object.
-
-## Overview
-
-The portfolio data is stored in `/public/portfolio-data.json` and can be accessed from any React component using the provided custom hooks and utilities.
-
-## File Structure
-
-```text
-src/
-├── types/portfolio.ts           # TypeScript interfaces
-├── hooks/usePortfolioData.ts    # Custom React hook
-├── components/
-│   ├── PortfolioExample.tsx     # Example usage component
-│   └── PortfolioExample.css     # Styling for example
-public/
-└── portfolio-data.json          # Main data file
-```
-
-## Data Structure
-
-### Main Sections
-
-1. **personalInfo** - Basic personal information, bio, avatar, location
-2. **contact** - Email, phone, social media links
-3. **skills** - Technical skills with progress levels and categories
-4. **education** - Educational background with timeline
-5. **experience** - Work experience with achievements and technologies
-6. **services** - Services offered with descriptions and features
-7. **projects** - Portfolio projects (currently empty as requested)
-8. **testimonials** - Client/colleague testimonials
-9. **blog** - Blog posts with categories and tags
-10. **portfolio** - Photo gallery
-11. **offerings** - Detailed service offerings for frontend/backend
-12. **meta** - Metadata, theme settings, SEO information
-
-## Usage Examples
-
-### Basic Usage
-
-```TSX
-import React from 'react'
-import { usePortfolioData } from '../hooks/usePortfolioData'
-
-export const MyComponent: React.FC = () => {
-  const { loading, data, error } = usePortfolioData()
-
-  if (loading) return <div>Loading...</div>
-  if (error) return <div>Error: {error}</div>
-  if (!data) return <div>No data available</div>
-
-  return (
-    <div>
-      <h1>{data.personalInfo.name}</h1>
-      <p>{data.personalInfo.title}</p>
-    </div>
-  )
-}
-```
-
-### Using Utility Functions
-
-```TSX
-import {
-  usePortfolioData,
-  getCurrentExperience,
-  getSkillsByCategory,
-  getFeaturedBlogPosts,
-} from '../hooks/usePortfolioData'
-
-export const Dashboard: React.FC = () => {
-  const { data } = usePortfolioData()
-
-  if (!data) return null
-
-  const currentJob = getCurrentExperience(data)
-  const frontendSkills = getSkillsByCategory(data, 'frontend')
-  const featuredPosts = getFeaturedBlogPosts(data)
-
-  return (
-    <div>
-      {currentJob && (
-        <section>
-          <h2>Current Position</h2>
-          <h3>
-            {currentJob.position} at {currentJob.company}
-          </h3>
-        </section>
-      )}
-
-      <section>
-        <h2>Frontend Skills</h2>
-        {frontendSkills.map((skill) => (
-          <div key={skill.name}>
-            {skill.name}: {skill.level}%
-          </div>
-        ))}
-      </section>
-
-      <section>
-        <h2>Featured Blog Posts</h2>
-        {featuredPosts.map((post) => (
-          <article key={post.id}>
-            <h3>{post.title}</h3>
-            <p>{post.excerpt}</p>
-          </article>
-        ))}
-      </section>
-    </div>
-  )
-}
-```
-
-### Working with Skills
-
-```TSX
-// Get all skills
-const allSkills = data.skills.technical;
-
-// Filter by category
-const backendSkills = data.skills.technical.filter(skill => skill.category === 'backend');
-
-// Get skill categories
-const skillCategories = data.skills.categories;
-
-// Render skills with progress bars
-{data.skills.technical.map(skill => (
-  <div key={skill.name} className="skill-item">
-    <span>{skill.name}</span>
-    <div className="progress-bar">
-      <div
-        className="progress"
-        style={{
-          width: \`\${skill.level}%\`,
-          backgroundColor: skill.color
-        }}
-      />
-    </div>
-    <span>{skill.level}%</span>
-  </div>
-))}
-```
-
-### Working with Experience
-
-```TSX
-// Get all experience
-const allExperience = data.experience
-
-// Get current job
-const currentJob = data.experience.find((exp) => exp.current)
-
-// Get experience by type
-const fullTimeJobs = data.experience.filter((exp) => exp.type === 'full-time')
-
-// Render experience timeline
-{
-  data.experience.map((exp) => (
-    <div key={exp.id} className="experience-item">
-      <h3>
-        {exp.position} at {exp.company}
-      </h3>
-      <span>{exp.duration}</span>
-      <p>{exp.description}</p>
-      <div className="technologies">
-        {exp.technologies.map((tech) => (
-          <span key={tech} className="tech-tag">
-            {tech}
-          </span>
-        ))}
-      </div>
-    </div>
-  ))
-}
-```
-
-### Working with Services
-
-```TSX
-// Render services grid
-{
-  data.services.map((service) => (
-    <div key={service.id} className="service-card">
-      <i className={service.icon}></i>
-      <h3>{service.title}</h3>
-      <p>{service.description}</p>
-      <ul>
-        {service.features.map((feature, index) => (
-          <li key={index}>{feature}</li>
-        ))}
-      </ul>
-    </div>
-  ))
-}
-```
-
-### Working with Blog Posts
-
-```TSX
-// Get recent posts
-const recentPosts = data.blog.slice(0, 3)
-
-// Get posts by category
-const reactPosts = data.blog.filter((post) => post.category === 'React')
-
-// Get posts with specific tag
-const typescriptPosts = data.blog.filter((post) => post.tags.includes('TypeScript'))
-
-// Render blog grid
-{
-  data.blog.map((post) => (
-    <article key={post.id} className="blog-post">
-      <img src={post.image} alt={post.title} />
-      <h3>{post.title}</h3>
-      <p>{post.excerpt}</p>
-      <span>{post.readTime}</span>
-      <div className="tags">
-        {post.tags.map((tag) => (
-          <span key={tag} className="tag">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </article>
-  ))
-}
-```
-
-## TypeScript Support
-
-The data structure includes comprehensive TypeScript interfaces:
-
-- `PortfolioData` - Main interface for the entire data structure
-- `PersonalInfo` - Personal information section
-- `ContactInfo` - Contact details and social links
-- `Skill` - Individual skill with progress and color
-- `Experience` - Work experience entry
-- `Service` - Service offering
-- `BlogPost` - Blog post entry
-- And many more...
-
-## Customization
-
-### Adding New Data
-
-1. **Skills**: Add to `skills.technical` array with appropriate category
-2. **Experience**: Add to `experience` array with all required fields
-3. **Services**: Add to `services` array with features and technologies
-4. **Blog Posts**: Add to `blog` array with proper metadata
-
-### Theme Colors
-
-Update theme colors in the `meta.theme` section:
-
-```JSON
-{
-  "meta": {
-    "theme": {
-      "primaryColor": "#ec1839",
-      "secondaryColor": "#1854b4",
-      "colorSchemes": [
-        { "name": "Red", "value": "#ec1839" },
-        { "name": "Blue", "value": "#1854b4" }
-      ]
-    }
-  }
-}
-```
-
-### SEO Configuration
-
-Update SEO settings in `meta.seo`:
-
-```JSON
-{
-  "meta": {
-    "seo": {
-      "title": "Your Name - Full Stack Developer",
-      "description": "Your professional description",
-      "keywords": ["React", "TypeScript", "Developer"]
-    }
-  }
-}
-```
-
-## Best Practices
-
-1. **Loading States**: Always handle loading and error states
-2. **Type Safety**: Use TypeScript interfaces for type checking
-3. **Performance**: Use React.memo() for components that render large lists
-4. **Accessibility**: Include proper alt text for images and ARIA labels
-5. **SEO**: Use the meta information for page titles and descriptions
-
-## Integration with External Portfolios
-
-This data structure is designed to work with:
-
-1. **Modern Portfolio Website** (HTML/CSS/JS)
-2. **vCard Portfolio** (HTML/CSS/JS)
-3. **Your React Applications**
-
-The JSON structure can be easily consumed by any JavaScript application, making it a single source of truth for all your portfolio websites.
-
-## File Updates
-
-To update your portfolio data:
-
-1. Edit `/public/portfolio-data.json`
-2. The changes will be automatically reflected in all components using `usePortfolioData()`
-3. No code changes required for data updates
-
-## Example Live Usage
-
-See `src/components/PortfolioExample.tsx` for a complete example of how to use all sections of the portfolio data in a React component.
+- Keep the first line as it is. Firefox needs the width and height.
+- `currentColor` is the ink and `var(--cloth)` the colour of the cloth, so the drawing follows every theme. Use no other colours.
+- Draw thick lines (13 to 34 wide) and a few simple shapes. The cloth moves, so details get lost.
+- No text, photos, logos of other companies, gradients or scripts. The name is printed below the drawing.
+
+### Change its address
+
+Change `slug` and put the old one in `oldSlugs`, for example `"oldSlugs": ["leases"]`. Old links then lead to the new address. Nothing warns you when the old one is forgotten.
+
+## Add a post
+
+The same steps, with `blogBase` in the common file and `blog` in the language files. A post has no `slug` or `print`. Its `url` is the article on Hashnode, and `url` and `publishDate` are required.
+
+## Add a kind
+
+1. Add it to `projectKinds` or `blogKinds` in the common file, with a `colour` from 0 to 5. Those are the six block colours, and each theme has its own. Two kinds may share one.
+2. Add its `name` with the same `id` in **both** language files, in the same order.
+
+`work` has to stay: it decides which projects are listed under "At work". Use an existing kind when one fits.
+
+## Add a job
+
+The About page, the AI profile and `llms.txt` need only data: `experienceBase` in the common file and `experience` in both language files. Months are written as `2026-03`, and a job without `to` is still going on.
+
+The chart on Home names only the longest jobs, and that part is code: `HOME_JOBS` in `src/utils/homeDays.ts`, the names in `src/hooks/home/useHomeScene.ts`, and the sentence `jobs.body` in `src/components/home/localization/`. Leave them alone for a short job.
+
+## Texts in code
+
+Titles, buttons and the descriptions for search engines are in the `localization` folder of each part of the site, for example `src/components/home/localization/en.ts` and `fr.ts`. Change both.
+
+## Generated data
+
+`bun run build` updates these by itself:
+
+- `public/resume-ai-profile.json`, which Ask AI answers from. It is made from the common and English files.
+- The days on Home, from GitHub (`bun run sync:github`).
+
+French text has a non-breaking space before `:`, `?` and `!`, so a line never starts with one of them.

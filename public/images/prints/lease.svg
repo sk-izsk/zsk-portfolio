@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="620" viewBox="0 0 1520 620" stroke-miterlimit="10">
+  <g fill="none" stroke="currentColor" stroke-width="16">
+    <rect x="190" y="90" width="450" height="510" rx="20" />
+  </g>
+  <g fill="currentColor">
+    <rect x="250" y="160" width="330" height="20" />
+    <rect x="250" y="222" width="330" height="20" />
+    <rect x="250" y="284" width="330" height="20" />
+    <rect x="250" y="346" width="210" height="20" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round">
+    <path d="M260 520C300 400 340 420 330 500C325 560 390 440 410 480C425 540 470 440 560 500" />
+  </g>
+  <g fill="currentColor">
+    <rect x="780" y="120" width="560" height="200" rx="60" />
+    <path d="M880 300L850 390L990 310" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round">
+    <rect x="900" y="400" width="440" height="170" rx="56" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round">
+    <path d="M1050 488L1100 530L1195 435" />
+  </g>
+  <g fill="var(--cloth)">
+    <circle cx="960" cy="220" r="28" />
+    <circle cx="1060" cy="220" r="28" />
+    <circle cx="1160" cy="220" r="28" />
+  </g>
+</svg>

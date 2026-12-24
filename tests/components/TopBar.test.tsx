@@ -1,74 +1,44 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
 import { TopBar } from '@components/topBar/TopBar'
-import { usePortfolioStore } from '@stores/portfolioStore'
-import { useNavMenuStore } from '@stores/navMenuStore'
+import { useThemeStore } from '@stores/themeStore'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { AllProviders } from '@tests/helpers/AllProviders'
-import { mockPortfolioData } from '@tests/helpers/mockPortfolioData'
+import { beforeEach, describe, expect, it } from 'vitest'
 
-const renderTopBar = () =>
+const openBar = (path = '/about') =>
   render(
-    <AllProviders>
+    <AllProviders path={path}>
       <TopBar />
     </AllProviders>,
   )
 
 describe('TopBar', () => {
-  beforeEach(() => {
-    usePortfolioStore.getState().reset()
-    useNavMenuStore.setState({ isOpen: false })
+  beforeEach(() => useThemeStore.setState(useThemeStore.getInitialState()))
+
+  it('marks the page in view', () => {
+    openBar()
+
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Blog' })).not.toHaveAttribute('aria-current')
   })
 
-  it('names the current page in the middle of the bar', () => {
-    window.history.pushState({}, '', '/about/')
-    const { container } = renderTopBar()
+  it('has the pages, the themes, their colours and the language in the phone menu', async () => {
+    openBar()
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+    const menu = within(screen.getByRole('dialog'))
 
-    expect(container.querySelector('header')).toHaveTextContent('About')
-    window.history.pushState({}, '', '/')
-  })
+    expect(menu.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects')
+    expect(menu.getByRole('link', { name: 'Français' })).toHaveAttribute('href', '/fr/about')
 
-  it('shows a logo text derived from the personal name when data is loaded', () => {
-    usePortfolioStore.getState().setData(mockPortfolioData)
-    renderTopBar()
+    await userEvent.click(menu.getByRole('button', { name: 'Marigold' }))
+    expect(menu.getByRole('button', { name: 'Marigold' })).toHaveAttribute('aria-pressed', 'true')
+    expect(menu.queryByRole('button', { name: 'Meadow' })).not.toBeInTheDocument()
 
-    // The second word of the name, 'John Doe' -> 'Doe', renders as '<span>D</span>oe'
-    const secondWord = mockPortfolioData.personalInfo.name.split(' ')[1]!.toLowerCase()
-    expect(screen.getByText(secondWord.slice(1))).toBeInTheDocument()
-  })
-
-  it('opens the menu panel from the menu button and closes it again', async () => {
-    const user = userEvent.setup()
-    renderTopBar()
-
-    await user.click(screen.getByRole('button', { name: /open navigation/i }))
-    expect(useNavMenuStore.getState().isOpen).toBe(true)
-
-    await user.click(screen.getByRole('button', { name: /close navigation/i }))
-    expect(useNavMenuStore.getState().isOpen).toBe(false)
-  })
-
-  it('opens the settings panel with its languages, and moves focus in and back out', async () => {
-    const user = userEvent.setup()
-    renderTopBar()
-
-    const trigger = screen.getByRole('button', { name: /open appearance controls/i })
-    await user.click(trigger)
-
-    const english = screen.getByRole('button', { name: 'English' })
-    const panel = english.closest('[data-open]')
-
-    expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    expect(document.activeElement).toBe(panel)
-    expect(english).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    )
-
-    await user.keyboard('{Escape}')
-
-    expect(trigger).toHaveAttribute('aria-expanded', 'false')
-    expect(document.activeElement).toBe(trigger)
+    await userEvent.click(menu.getByRole('button', { name: 'Fabric' }))
+    await userEvent.click(menu.getByRole('button', { name: 'Meadow' }))
+    expect(useThemeStore.getState()).toMatchObject({
+      look: 'fabric',
+      colours: { paper: 'marigold', fabric: 'meadow' },
+    })
   })
 })

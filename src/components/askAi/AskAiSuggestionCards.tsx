@@ -1,28 +1,27 @@
 import type { AskAiSubmitHandler } from '@app-types/askAi'
 import * as styles from '@components/askAi/askAi.css'
-import { useTranslation } from '@localization/localize'
 import React from 'react'
 
 interface AskAiSuggestionCardsProps {
+  label: string
   prompts: string[]
   disabled: boolean
   onSubmit: AskAiSubmitHandler
 }
 
 export const AskAiSuggestionCards: React.FC<AskAiSuggestionCardsProps> = ({
+  label,
   prompts,
   disabled,
   onSubmit,
-}) => {
-  const { t } = useTranslation()
-
-  return (
-    <div className={styles.activeSuggestions} aria-label={t('askAi.suggestions')}>
-      <span className={styles.suggestionLabel}>{t('askAi.suggestions')}</span>
+}) => (
+  <div>
+    <p className={styles.promptsLabel}>{label}</p>
+    <div className={styles.prompts}>
       {prompts.map((prompt) => (
         <button
           key={prompt}
-          className={styles.suggestionChip}
+          className={styles.prompt}
           type="button"
           disabled={disabled}
           onClick={() => void onSubmit(prompt)}
@@ -31,5 +30,5 @@ export const AskAiSuggestionCards: React.FC<AskAiSuggestionCardsProps> = ({
         </button>
       ))}
     </div>
-  )
-}
+  </div>
+)

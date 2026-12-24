@@ -14,13 +14,21 @@ const blogBase = byId(common.blogBase)
 const experienceBase = byId(common.experienceBase)
 const educationBase = byId(common.educationBase)
 
+const monthFormat = new Intl.DateTimeFormat('en', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+const toMonth = (month) => monthFormat.format(new Date(`${month}-01T00:00:00Z`))
+const toDuration = (base) =>
+  base ? `${toMonth(base.from)} - ${base.to ? toMonth(base.to) : 'Present'}` : ''
+
 const aiProfile = {
   identity: {
     name: en.personalInfo.name,
     title: en.personalInfo.title,
     profession: en.personalInfo.profession,
     location: common.personalInfo.location,
-    languages: common.personalInfo.languages,
     preferredLocation: common.personalInfo.preferredLocation,
     availability: common.personalInfo.availability,
     resume: common.personalInfo.resume_link,
@@ -30,34 +38,35 @@ const aiProfile = {
     detailed: en.personalInfo.detailedBio,
   },
   contact: common.contact,
-  skills: common.skills,
+  skills: {
+    technical: en.skills.flatMap((group) => group.items.map((name) => ({ name }))),
+    categories: Object.fromEntries(en.skills.map((group) => [group.title, group.items])),
+  },
   education: en.education.map((item) => ({
     degree: item.degree,
-    duration: educationBase.get(item.id)?.duration ?? '',
+    duration: toDuration(educationBase.get(item.id)),
     description: item.description,
   })),
-  experience: en.experience.map((item) => {
-    const base = experienceBase.get(item.id)
-    return {
-      company: base?.company ?? '',
-      position: base?.position ?? '',
-      duration: base?.duration ?? '',
-      description: item.description,
-      highlights: item.highlights,
-    }
-  }),
+  experience: en.experience.map((item) => ({
+    company: item.company,
+    position: item.position,
+    duration: toDuration(experienceBase.get(item.id)),
+    description: item.description,
+    highlights: item.highlights,
+  })),
   services: en.services,
   projects: en.projects.map((item) => {
     const base = projectBase.get(item.id)
     return {
       title: item.title,
+      company: base?.company,
       url: base?.url ?? '',
       demo: base?.demo_link ?? '',
       category: base?.category ?? '',
       tags: base?.tags ?? [],
       publishDate: base?.publishDate ?? '',
       excerpt: item.excerpt,
-      description: item.shortDescription,
+      description: item.shortDescription ?? item.excerpt,
       highlights: item.highlights,
     }
   }),

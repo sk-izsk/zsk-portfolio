@@ -28,7 +28,7 @@ export const AskAiComposerTextarea: React.FC<AskAiComposerTextareaProps> = ({
       return
     }
 
-    input.style.height = '48px'
+    input.style.height = '50px'
     if (!message) {
       return
     }
@@ -57,6 +57,7 @@ export const AskAiComposerTextarea: React.FC<AskAiComposerTextareaProps> = ({
         maxLength={ASK_AI_MESSAGE_MAX_LENGTH}
         onChange={(event) => onMessageChange(event.currentTarget.value)}
         placeholder={t('askAi.inputPlaceholder')}
+        aria-label={t('askAi.inputPlaceholder')}
       />
       {showCounter ? (
         <span className={styles.characterCount}>

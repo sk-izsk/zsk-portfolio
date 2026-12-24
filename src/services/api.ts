@@ -1,234 +1,105 @@
-import type { PortfolioData } from '@app-types/portfolio'
+import type { Kind, PortfolioData } from '@app-types/portfolio'
 import type { AppLanguage } from '@localization/index'
-import type { QuoteItem } from '@utils/githubHighlights'
+import { queryOptions } from '@tanstack/react-query'
 import ky from 'ky'
 
-declare const __APP_VERSION__: string
+type Item<Key extends 'projects' | 'blog' | 'experience' | 'education'> = PortfolioData[Key][number]
 
-interface PortfolioCommonData {
-  personalInfo: {
-    resume_link: string
-    location: { city: string; country: string }
-    avatar: { primary: string; alt: string }
-    languages: string[]
-    birthday: string
-    availability: string[]
-    preferredLocation?: string[]
-  }
+// What stays the same in every language: links, dates and technology names.
+export interface PortfolioCommonData {
+  personalInfo: Pick<
+    PortfolioData['personalInfo'],
+    'resume_link' | 'location' | 'availability' | 'preferredLocation'
+  >
   contact: PortfolioData['contact']
+  projectKinds: Array<Omit<Kind, 'name'>>
+  blogKinds: Array<Omit<Kind, 'name'>>
+  projectsBase: Array<
+    Pick<
+      Item<'projects'>,
+      | 'id'
+      | 'slug'
+      | 'oldSlugs'
+      | 'print'
+      | 'url'
+      | 'demo_link'
+      | 'about_demo'
+      | 'company'
+      | 'kind'
+      | 'category'
+      | 'tags'
+      | 'publishDate'
+    >
+  >
+  blogBase: Array<Pick<Item<'blog'>, 'id' | 'url' | 'kind' | 'category' | 'tags' | 'publishDate'>>
+  experienceBase: Array<Pick<Item<'experience'>, 'id' | 'from' | 'to'>>
+  educationBase: Array<Pick<Item<'education'>, 'id' | 'from' | 'to'>>
+}
+
+export interface PortfolioTranslations {
+  personalInfo: Omit<PortfolioData['personalInfo'], keyof PortfolioCommonData['personalInfo']>
   skills: PortfolioData['skills']
-  projectsBase: Array<{
-    id: number
-    url: string
-    demo_link?: string
-    projectTypes: PortfolioData['projects'][number]['projectTypes']
-    category: string
-    tags: string[]
-    publishDate: string
-  }>
-  blogBase: Array<{
-    id: number
-    url: string
-    blogTypes: PortfolioData['blog'][number]['blogTypes']
-    category: string
-    tags: string[]
-    publishDate: string
-  }>
-  experienceBase: Array<{
-    id: number
-    company: string
-    position: string
-    duration: string
-  }>
-  educationBase: Array<{
-    id: number
-    duration: string
-  }>
+  services: PortfolioData['services']
+  improvements: PortfolioData['improvements']
+  education: Array<Omit<Item<'education'>, 'from' | 'to'>>
+  experience: Array<Omit<Item<'experience'>, 'from' | 'to'>>
+  projectKinds: Array<Omit<Kind, 'colour'>>
+  blogKinds: Array<Omit<Kind, 'colour'>>
+  projects: Array<
+    Pick<Item<'projects'>, 'id' | 'title' | 'excerpt' | 'shortDescription' | 'highlights'>
+  >
+  blog: Array<Pick<Item<'blog'>, 'id' | 'title' | 'excerpt' | 'shortDescription' | 'highlights'>>
 }
 
-interface PortfolioTranslations {
-  personalInfo: {
-    name: string
-    title: string
-    greeting: string
-    profession: string
-    bio: string
-    bioSegments?: PortfolioData['personalInfo']['bioSegments']
-    detailedBio: string
-    detailedBioSegments?: PortfolioData['personalInfo']['detailedBioSegments']
-  }
-  education: Array<{
-    id: number
-    degree: string
-    description: string
-  }>
-  experience: Array<{
-    id: number
-    description: string
-    highlights: string[]
-  }>
-  services: Array<{
-    id: number
-    title: string
-    description: string
-  }>
-  projects: Array<{
-    id: number
-    title: string
-    excerpt: string
-    shortDescription: string
-    highlights: string[]
-  }>
-  blog: Array<{
-    id: number
-    title: string
-    excerpt: string
-    shortDescription: string
-    highlights: string[]
-  }>
+// Joins each text to its links and dates, in the order of the texts. A text without a base is
+// left out, because it would have nothing to link to.
+const mergeById = <Base extends { id: number | string }, Text extends { id: Base['id'] }>(
+  bases: Base[],
+  texts: Text[],
+): Array<Base & Text> => {
+  const baseById = new Map(bases.map((base) => [base.id, base]))
+
+  return texts.flatMap((text) => {
+    const base = baseById.get(text.id)
+    return base ? [{ ...base, ...text }] : []
+  })
 }
 
-interface RandomProgrammingQuoteResponse {
-  _id?: { $oid?: string }
-  author: string
-  text: string
-}
-
-const normalizeQuote = (response: RandomProgrammingQuoteResponse) => {
-  const quote = {
-    text: response.text?.trim(),
-    author: response.author?.trim(),
-  }
-
-  if (!quote.text || !quote.author) {
-    throw new Error('Quote API returned an invalid quote')
-  }
-
-  return quote
-}
-
-const mergePortfolioData = (
+export const mergePortfolioData = (
   common: PortfolioCommonData,
   translations: PortfolioTranslations,
-): PortfolioData => {
-  const educationMap = new Map(common.educationBase.map((base) => [base.id, base]))
-  const experienceMap = new Map(common.experienceBase.map((base) => [base.id, base]))
-  const projectsMap = new Map(common.projectsBase.map((base) => [base.id, base]))
-  const blogMap = new Map(common.blogBase.map((base) => [base.id, base]))
+): PortfolioData => ({
+  personalInfo: { ...common.personalInfo, ...translations.personalInfo },
+  contact: common.contact,
+  skills: translations.skills,
+  services: translations.services,
+  improvements: translations.improvements,
+  education: mergeById(common.educationBase, translations.education),
+  experience: mergeById(common.experienceBase, translations.experience),
+  projectKinds: mergeById(common.projectKinds, translations.projectKinds),
+  blogKinds: mergeById(common.blogKinds, translations.blogKinds),
+  projects: mergeById(common.projectsBase, translations.projects),
+  blog: mergeById(common.blogBase, translations.blog),
+})
 
-  return {
-    personalInfo: {
-      name: translations.personalInfo.name,
-      title: translations.personalInfo.title,
-      greeting: translations.personalInfo.greeting,
-      profession: translations.personalInfo.profession,
-      bio: translations.personalInfo.bio,
-      bioSegments: translations.personalInfo.bioSegments,
-      detailedBio: translations.personalInfo.detailedBio,
-      detailedBioSegments: translations.personalInfo.detailedBioSegments,
-      ...common.personalInfo,
-    },
-    contact: common.contact,
-    skills: common.skills,
-    education: translations.education.map((trans) => {
-      const base = educationMap.get(trans.id)
-      return {
-        degree: trans.degree,
-        duration: base?.duration || '',
-        description: trans.description,
-      }
-    }),
-    experience: translations.experience.map((trans) => {
-      const base = experienceMap.get(trans.id)
-      return {
-        company: base?.company || '',
-        position: base?.position || '',
-        duration: base?.duration || '',
-        description: trans.description,
-        highlights: trans.highlights,
-      }
-    }),
-    services: translations.services.map((trans) => ({
-      id: trans.id,
-      title: trans.title,
-      description: trans.description,
-    })),
-    projects: translations.projects.map((trans) => {
-      const base = projectsMap.get(trans.id)
-      return {
-        id: trans.id,
-        ...(base?.url ? { url: base.url } : {}),
-        ...(base?.demo_link ? { demo_link: base.demo_link } : {}),
-        projectTypes: base?.projectTypes?.length ? base.projectTypes : ['misc'],
-        title: trans.title,
-        excerpt: trans.excerpt,
-        shortDescription: trans.shortDescription,
-        highlights: trans.highlights,
-        category: base?.category || '',
-        tags: base?.tags || [],
-        publishDate: base?.publishDate || '',
-      }
-    }),
-    blog: translations.blog.map((trans) => {
-      const base = blogMap.get(trans.id)
-      return {
-        id: trans.id,
-        url: base?.url || '',
-        blogTypes: base?.blogTypes?.length ? base.blogTypes : ['architecture'],
-        title: trans.title,
-        excerpt: trans.excerpt,
-        shortDescription: trans.shortDescription,
-        highlights: trans.highlights,
-        category: base?.category || '',
-        tags: base?.tags || [],
-        publishDate: base?.publishDate || '',
-      }
-    }),
-  }
-}
+// The version keeps a cached copy from an earlier release out.
+const getPortfolioFile = (name: string) => `/portfolio-data-${name}.json?v=${__APP_VERSION__}`
 
-/**
- * API client for portfolio data
- */
+export const getPortfolioFiles = (language: AppLanguage) => [
+  getPortfolioFile('common'),
+  getPortfolioFile(`translations-${language}`),
+]
+
 export const portfolioApi = {
   getPortfolioData: async (language: AppLanguage): Promise<PortfolioData> => {
-    const translationPath =
-      language === 'fr'
-        ? 'portfolio-data-translations-fr.json'
-        : 'portfolio-data-translations-en.json'
-
+    const [commonFile, translationsFile] = getPortfolioFiles(language)
     const [common, translations] = await Promise.all([
-      ky
-        .get('portfolio-data-common.json', {
-          searchParams: { v: __APP_VERSION__ },
-          cache: 'no-store',
-        })
-        .json<PortfolioCommonData>(),
-      ky
-        .get(translationPath, {
-          searchParams: { v: __APP_VERSION__ },
-          cache: 'no-store',
-        })
-        .json<PortfolioTranslations>(),
+      ky.get(commonFile).json<PortfolioCommonData>(),
+      ky.get(translationsFile).json<PortfolioTranslations>(),
     ])
 
     return mergePortfolioData(common, translations)
   },
-}
-
-export const quoteApi = async (): Promise<QuoteItem[]> => {
-  const response = await ky
-    .get('/api/quote', {
-      cache: 'no-store',
-      timeout: 4000,
-    })
-    .json<RandomProgrammingQuoteResponse[]>()
-
-  if (!Array.isArray(response) || !response.length) {
-    throw new Error('Quote API returned an invalid quote batch')
-  }
-
-  return response.map(normalizeQuote)
 }
 
 // Vite streams through a same-origin dev proxy; production bypasses Netlify's buffering rewrite.
@@ -250,8 +121,12 @@ export interface AskAiUsage {
 export const askAiUsageApi = async (): Promise<AskAiUsage> =>
   ky.get(`${askAiDirectBaseUrl}/usage`, { timeout: 60000 }).json<AskAiUsage>()
 
+export const getPortfolioQuery = (language: AppLanguage) =>
+  queryOptions({
+    queryKey: ['portfolio-data', language],
+    queryFn: () => portfolioApi.getPortfolioData(language),
+  })
+
 export const queryKeys = {
-  portfolioData: (language: AppLanguage) => ['portfolio-data', language] as const,
-  developerQuotes: () => ['developer-quotes'] as const,
   askAiUsage: () => ['ask-ai-usage'] as const,
 }

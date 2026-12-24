@@ -1,87 +1,92 @@
-import { sidebarQuery } from '@components/sidebar/sidebar.css'
-import { useNavMenuStore } from '@stores/navMenuStore'
-import { canAnimate } from '@utils/motion'
-import { useEffect, useRef, type MouseEvent, type SyntheticEvent } from 'react'
+import { useThemeStore } from '@stores/themeStore'
+import { canAnimate, NARROW_QUERY } from '@utils/media'
+import { growCircleFrom } from '@utils/reveal'
+import type { Look } from '@utils/theme'
+import { useCallback, useEffect, useRef, type RefObject } from 'react'
 
-const SLIDE_KEYFRAMES = [{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }]
-const SLIDE_TIMING = { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+const OPEN_MS = 460
+const CLOSE_MS = 320
 
-const slideIn = (dialog: HTMLDialogElement) => {
-  if (!dialog.open) {
-    dialog.showModal()
+const getKeyframes = (look: Look, button: DOMRect): Keyframe[] => {
+  if (look === 'fabric') {
+    return [
+      { transform: 'translateY(-104%) skewY(-2deg)', easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+      { transform: 'translateY(0) skewY(1.2deg)', offset: 0.72 },
+      { transform: 'none' },
+    ]
   }
 
-  if (!canAnimate()) {
-    return
-  }
-
-  const animation = dialog.animate(SLIDE_KEYFRAMES, SLIDE_TIMING)
-
-  return () => animation.cancel()
+  return growCircleFrom(button)
 }
 
-const slideOut = (dialog: HTMLDialogElement) => {
-  if (!dialog.open) {
-    return
-  }
-
-  if (!canAnimate()) {
-    dialog.close()
-    return
-  }
-
-  // Slides back out the way it came, and only then leaves the page.
-  const animation = dialog.animate(SLIDE_KEYFRAMES, {
-    ...SLIDE_TIMING,
-    direction: 'reverse',
-    fill: 'forwards',
-  })
-  animation.onfinish = () => dialog.close()
-
-  return () => animation.cancel()
-}
-
-export const useTopBarMenuDialog = () => {
-  const isOpen = useNavMenuStore((state) => state.isOpen)
-  const close = useNavMenuStore((state) => state.close)
-  const toggle = useNavMenuStore((state) => state.toggle)
+export const useTopBarMenuDialog = (
+  buttonRef: RefObject<HTMLButtonElement | null>,
+  onClosed: () => void,
+) => {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const isClosing = useRef(false)
+
+  // The look can change while the menu is open, so it is read when the animation starts.
+  const play = useCallback(
+    (options: KeyframeAnimationOptions) => {
+      const button = buttonRef.current?.getBoundingClientRect()
+
+      return button && canAnimate()
+        ? dialogRef.current?.animate(getKeyframes(useThemeStore.getState().look, button), options)
+        : undefined
+    },
+    [buttonRef],
+  )
+
+  const close = useCallback(() => {
+    if (isClosing.current) {
+      return
+    }
+
+    isClosing.current = true
+    const finish = () => {
+      dialogRef.current?.close()
+      onClosed()
+    }
+    const animation = play({
+      duration: CLOSE_MS,
+      easing: 'ease-in',
+      direction: 'reverse',
+      fill: 'forwards',
+    })
+
+    if (animation) {
+      animation.onfinish = finish
+    } else {
+      finish()
+    }
+  }, [onClosed, play])
 
   useEffect(() => {
     const dialog = dialogRef.current
 
-    if (dialog) {
-      return isOpen ? slideIn(dialog) : slideOut(dialog)
-    }
-  }, [isOpen])
+    dialog?.showModal()
+    const animation = play({ duration: OPEN_MS, easing: 'cubic-bezier(0.5, 0, 0.2, 1)' })
 
-  // The menu only exists without the sidebar, so it must not outlive a resize that brings it in.
+    return () => {
+      animation?.cancel()
+      dialog?.close()
+    }
+  }, [play])
+
+  // The menu only exists where the row of links doesn't fit, so it can't outlive a wider window.
   useEffect(() => {
-    const hasSidebar = window.matchMedia(sidebarQuery)
-    const closeWithSidebar = () => {
-      if (hasSidebar.matches) {
+    const narrow = window.matchMedia(NARROW_QUERY)
+    const closeWhenWide = () => {
+      if (!narrow.matches) {
         close()
       }
     }
 
-    hasSidebar.addEventListener('change', closeWithSidebar)
+    narrow.addEventListener('change', closeWhenWide)
 
-    return () => hasSidebar.removeEventListener('change', closeWithSidebar)
+    return () => narrow.removeEventListener('change', closeWhenWide)
   }, [close])
 
-  // The page ignores taps until the slide out ends, so a quick tap to reopen lands here.
-  // Not on a link, where a double tap means going to that page.
-  const handleDialogClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (!isOpen && !(event.target as Element).closest('a')) {
-      toggle()
-    }
-  }
-
-  // Escape would close it on the spot, skipping the slide out.
-  const handleDialogCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
-    event.preventDefault()
-    close()
-  }
-
-  return { dialogRef, close, handleDialogClick, handleDialogCancel }
+  return { dialogRef, close }
 }
