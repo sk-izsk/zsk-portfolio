@@ -103,7 +103,7 @@ export const portfolioApi = {
 }
 
 // Vite streams through a same-origin dev proxy; production bypasses Netlify's buffering rewrite.
-export const askAiDirectBaseUrl = import.meta.env.DEV
+export const apiBaseUrl = import.meta.env.DEV
   ? '/api/ask-ai'
   : (import.meta.env.VITE_ASK_AI_STREAM_URL || 'https://zsk-ai-resume-api.onrender.com').replace(
       /\/$/,
@@ -119,7 +119,7 @@ export interface AskAiUsage {
 
 // Reads the visitor's remaining requests without using one, allowing time for a cold start.
 export const askAiUsageApi = async (): Promise<AskAiUsage> =>
-  ky.get(`${askAiDirectBaseUrl}/usage`, { timeout: 60000 }).json<AskAiUsage>()
+  ky.get(`${apiBaseUrl}/usage`, { timeout: 60000 }).json<AskAiUsage>()
 
 export const getPortfolioQuery = (language: AppLanguage) =>
   queryOptions({

@@ -1,0 +1,64 @@
+import { sendContactMessage } from '@services/contactForm'
+import { useMutation } from '@tanstack/react-query'
+import {
+  CONTACT_FIELDS,
+  type ContactErrors,
+  findContactErrors,
+  readEmailError,
+} from '@utils/contactForm'
+import { type RefObject, useState } from 'react'
+
+export const useContactForm = (formRef: RefObject<HTMLFormElement | null>) => {
+  const [errors, setErrors] = useState<ContactErrors>({})
+
+  const showErrors = (found: ContactErrors) => {
+    setErrors(found)
+    const first = CONTACT_FIELDS.find((field) => found[field])
+
+    if (first) {
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+    }
+
+    return Boolean(first)
+  }
+
+  const { mutate, reset, status } = useMutation({
+    mutationFn: sendContactMessage,
+    onSuccess: () => formRef.current?.reset(),
+    onError: (error) => {
+      const email = readEmailError(error)
+
+      if (email) {
+        reset()
+        showErrors({ email })
+      }
+    },
+  })
+
+  return {
+    errors,
+    status,
+    send: (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault()
+      const form = new FormData(event.currentTarget)
+      const read = (name: string) => String(form.get(name) ?? '').trim()
+      const message = {
+        name: read('name'),
+        email: read('email'),
+        message: read('message'),
+        website: read('website'),
+      }
+
+      reset()
+
+      if (!showErrors(findContactErrors(message))) {
+        mutate(message)
+      }
+    },
+    clearError: (event: React.FormEvent<HTMLFormElement>) => {
+      const { name } = event.target as HTMLInputElement
+
+      setErrors((current) => ({ ...current, [name]: undefined }))
+    },
+  }
+}
