@@ -224,6 +224,23 @@ describe('Contact', () => {
     expect(screen.getByLabelText('Message')).toHaveValue('')
   })
 
+  it('sends nothing while a field is empty, and says which one', async () => {
+    vi.mocked(sendContactMessage).mockClear()
+    open(<ContactScreen />)
+    await userEvent.type(screen.getByLabelText('Your name'), 'Ada')
+    await userEvent.type(screen.getByLabelText('Message'), '   ')
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+
+    expect(sendContactMessage).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Your name')).toBeValid()
+    expect(screen.getByLabelText('Your email')).toHaveAccessibleDescription(/full email address/)
+    expect(screen.getByLabelText('Your email')).toHaveFocus()
+    expect(screen.getByLabelText('Message')).toHaveAccessibleDescription('Please write a message.')
+
+    await userEvent.type(screen.getByLabelText('Your email'), 'a')
+    expect(screen.queryByText(/full email address/)).not.toBeInTheDocument()
+  })
+
   it('keeps the text and offers the email address when sending fails', async () => {
     vi.mocked(sendContactMessage).mockRejectedValue(new Error('offline'))
     open(<ContactScreen />)

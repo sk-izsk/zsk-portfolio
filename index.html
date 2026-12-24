@@ -54,15 +54,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- Netlify finds the contact form here when it builds the site. The real form is in
-         src/components/contact/ContactForm.tsx and must use the same field names. -->
-    <form name="contact" data-netlify="true" netlify-honeypot="website" hidden>
-      <input type="hidden" name="form-name" value="contact" />
-      <input name="name" />
-      <input name="email" />
-      <textarea name="message"></textarea>
-      <input name="website" />
-    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

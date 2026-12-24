@@ -1,3 +1,4 @@
+import { apiBaseUrl } from '@services/api'
 import ky from 'ky'
 
 export interface ContactMessage {
@@ -8,17 +9,7 @@ export interface ContactMessage {
   website: string
 }
 
-/**
- * Sends a message through Netlify Forms. Netlify answers with its own thank-you page. If the
- * form is not set up, the site itself answers instead and looks like a success, so that counts
- * as a failure here.
- */
+/** The API emails the message. The long timeout is for a server that has to wake up first. */
 export const sendContactMessage = async (message: ContactMessage) => {
-  const answer = await ky
-    .post('/', { body: new URLSearchParams({ 'form-name': 'contact', ...message }), retry: 0 })
-    .text()
-
-  if (answer.includes('id="root"')) {
-    throw new Error('Netlify did not take the form')
-  }
+  await ky.post(`${apiBaseUrl}/contact`, { json: message, retry: 0, timeout: 60000 })
 }

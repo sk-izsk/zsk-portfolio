@@ -1,4 +1,4 @@
-import { askAiDirectBaseUrl } from '@services/api'
+import { apiBaseUrl } from '@services/api'
 import ky from 'ky'
 
 interface AskAiCompletion {
@@ -126,7 +126,7 @@ export async function* askAiStreamApi(message: string, signal: AbortSignal) {
     timer = setTimeout(() => timeout.abort(), 30000)
   }
   try {
-    const response = await ky.post(`${askAiDirectBaseUrl}/chat/stream`, {
+    const response = await ky.post(`${apiBaseUrl}/chat/stream`, {
       json: { message },
       signal: AbortSignal.any([signal, timeout.signal]),
       timeout: false,

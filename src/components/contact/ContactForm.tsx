@@ -1,12 +1,12 @@
 import { Button } from '@components/common/button/Button'
 import * as styles from '@components/contact/contact.css'
+import { ContactField } from '@components/contact/ContactField'
+import { useContactForm } from '@hooks/contact/useContactForm'
 import { useIsVisible } from '@hooks/useIsVisible'
 import { useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { sendContactMessage } from '@services/contactForm'
 import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
-import { block, columns, field, visuallyHidden } from '@styles/layout.css'
-import { useMutation } from '@tanstack/react-query'
+import { block, columns, visuallyHidden } from '@styles/layout.css'
 import { cx } from '@utils/cn'
 import React, { useEffect, useRef } from 'react'
 
@@ -22,10 +22,7 @@ export const ContactForm: React.FC = () => {
   const formRef = useRef<HTMLFormElement>(null)
   const isVisible = useIsVisible(formRef)
   const setIsButtonHidden = useAskAiWidgetStore((state) => state.setIsButtonHidden)
-  const { mutate, status } = useMutation({
-    mutationFn: sendContactMessage,
-    onSuccess: () => formRef.current?.reset(),
-  })
+  const { errors, status, send, clearError } = useContactForm(formRef)
 
   // On a phone the Ask AI button would sit on top of the send button.
   useEffect(() => {
@@ -34,39 +31,23 @@ export const ContactForm: React.FC = () => {
     return () => setIsButtonHidden(false)
   }, [isVisible, setIsButtonHidden])
 
-  const send = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const read = (name: string) => String(form.get(name) ?? '')
-
-    mutate({
-      name: read('name'),
-      email: read('email'),
-      message: read('message'),
-      website: read('website'),
-    })
-  }
-
   return (
     <div className={cx(block, columns)}>
       <div>
         <h2>{t('contact.form.title')}</h2>
         <p className={styles.formIntro}>{t('contact.form.intro')}</p>
       </div>
-      {/* The names must match the copy of this form in index.html. */}
-      <form ref={formRef} className={styles.form} name="contact" onSubmit={send}>
-        <label className={styles.label}>
-          {t('contact.form.name')}
-          <input className={field} name="name" autoComplete="name" required />
-        </label>
-        <label className={styles.label}>
-          {t('contact.form.email')}
-          <input className={field} type="email" name="email" autoComplete="email" required />
-        </label>
-        <label className={styles.label}>
-          {t('contact.form.message')}
-          <textarea className={field} name="message" rows={6} required />
-        </label>
+      {/* The browser's own messages are in its language, not in the one of the page. */}
+      <form ref={formRef} className={styles.form} noValidate onSubmit={send} onInput={clearError}>
+        <ContactField name="name" error={errors.name}>
+          {(props) => <input {...props} autoComplete="name" maxLength={100} />}
+        </ContactField>
+        <ContactField name="email" error={errors.email}>
+          {(props) => <input {...props} type="email" autoComplete="email" maxLength={254} />}
+        </ContactField>
+        <ContactField name="message" error={errors.message}>
+          {(props) => <textarea {...props} rows={6} maxLength={5000} />}
+        </ContactField>
         <input
           className={visuallyHidden}
           name="website"

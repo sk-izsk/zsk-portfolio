@@ -20,3 +20,5 @@ export const form = style({
 })
 
 export const label = style({ fontWeight: 800 })
+
+export const error = style({ marginTop: 8, fontWeight: 500 })
