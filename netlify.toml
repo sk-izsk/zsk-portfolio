@@ -1,5 +1,7 @@
 [build]
-command = "bun run build"
+# Netlify installs new packages over the ones it saved from an earlier build, and that once left
+# estree-walker in the wrong version. A clean install takes a few seconds.
+command = "rm -rf node_modules && bun install --frozen-lockfile && bun run build"
 publish = "dist"
 
 # Netlify signs each proxied request with ASK_AI_PROXY_SIGNATURE (set in the Netlify UI), so the API can
