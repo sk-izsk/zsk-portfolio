@@ -1,32 +1,35 @@
 import { localizeConfig } from '@localization/localize'
+import { getPortfolioQuery } from '@services/api'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { portfolioData } from '@tests/helpers/portfolioData'
 import type { PropsWithChildren } from 'react'
-import React from 'react'
-import { BrowserRouter } from 'react-router'
+import React, { useState } from 'react'
+import { MemoryRouter } from 'react-router'
 import { LocalizeProvider } from 'zsk-react-i18n'
 
-export const createTestQueryClient = () =>
-  new QueryClient({
-    defaultOptions: {
-      queries: { retry: false, gcTime: 0 },
-    },
+const createTestQueryClient = () => {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   })
 
-interface WrapperProps extends PropsWithChildren {
-  queryClient?: QueryClient
+  queryClient.setQueryData(getPortfolioQuery('en').queryKey, portfolioData.en)
+  queryClient.setQueryData(getPortfolioQuery('fr').queryKey, portfolioData.fr)
+
+  return queryClient
 }
 
-/**
- * Full providers wrapper: Router + React Query + i18n.
- * Use this for component/screen tests that need all providers.
- */
-export const AllProviders: React.FC<WrapperProps> = ({ children, queryClient }) => {
-  const client = queryClient ?? createTestQueryClient()
+interface AllProvidersProps extends PropsWithChildren {
+  path?: string
+}
+
+// Router, portfolio data and texts, for components and screens that need all of them.
+export const AllProviders: React.FC<AllProvidersProps> = ({ children, path = '/' }) => {
+  const [queryClient] = useState(createTestQueryClient)
 
   return (
-    <QueryClientProvider client={client}>
+    <QueryClientProvider client={queryClient}>
       <LocalizeProvider config={localizeConfig}>
-        <BrowserRouter>{children}</BrowserRouter>
+        <MemoryRouter initialEntries={[path]}>{children}</MemoryRouter>
       </LocalizeProvider>
     </QueryClientProvider>
   )

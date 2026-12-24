@@ -52,6 +52,30 @@ describe('streaming chat lifecycle', () => {
     expect(client.getQueryData(['ask-ai-usage'])).toMatchObject({ remaining: 2 })
   })
 
+  it('shows an answer that arrives in one piece word by word', async () => {
+    const matchMedia = vi
+      .spyOn(window, 'matchMedia')
+      .mockReturnValue({ matches: true } as MediaQueryList)
+    const answer = 'He built the main web app at SwiftConnect with React and TypeScript.'
+    vi.mocked(askAiStreamApi).mockImplementation(async function* () {
+      yield { ...reply, answer }
+    })
+    const { result } = setup()
+    let pending: Promise<void>
+    act(() => {
+      pending = result.current.submitMessage('React?')
+    })
+    await waitFor(() => expect(result.current.activeMessage?.text).toBe('He built'))
+    expect(result.current.messages).toHaveLength(1)
+    await act(async () => {
+      result.current.cancel()
+      await pending
+    })
+    expect(result.current.messages[1]).toMatchObject({ text: answer, sources: reply.sources })
+    expect(result.current.messages[1]).not.toHaveProperty('incomplete')
+    matchMedia.mockRestore()
+  })
+
   it('preserves unlimited mode from usage when a legacy completion has no limit flag', async () => {
     vi.mocked(askAiStreamApi).mockImplementation(async function* () {
       yield reply

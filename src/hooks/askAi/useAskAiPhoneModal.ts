@@ -1,7 +1,6 @@
 import { useMediaQuery } from '@hooks/useMediaQuery'
+import { PHONE_QUERY } from '@utils/media'
 import { useEffect, type RefObject } from 'react'
-
-const PHONE_QUERY = '(max-width: 767px)'
 
 // The chat fills a phone screen, so keyboards and screen readers must not reach what it covers.
 export const useAskAiPhoneModal = (panelRef: RefObject<HTMLElement | null>, isOpen: boolean) => {

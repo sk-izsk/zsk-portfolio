@@ -1,20 +1,16 @@
 import { aboutEn } from '@components/about/localization/en'
+import { askAiEn } from '@components/askAi/localization/en'
+import { blogEn } from '@components/blog/localization/en'
 import { commonEn } from '@components/common/localization/en'
 import { contactEn } from '@components/contact/localization/en'
 import { homeEn } from '@components/home/localization/en'
 import { projectsEn } from '@components/projects/localization/en'
-import { servicesEn } from '@components/services/localization/en'
-import { blogEn } from '@components/blog/localization/en'
-import { sidebarEn } from '@components/sidebar/localization/en'
 import { topBarEn } from '@components/topBar/localization/en'
-import { skillsEn } from '@components/skills/localization/en'
-import { askAiEn } from '@components/askAi/localization/en'
 
 const notFoundEn = {
-  pageTitle: 'Page Not Found',
-  title: 'Oops! Page Not Found',
-  description: 'The page you are looking for does not exist or has been moved.',
-  redirectButton: 'Go Back Home',
+  title: 'Page not found',
+  description: 'This page doesn’t exist, or it has moved.',
+  goHome: 'Go to the home page',
 }
 
 export const en = {
@@ -26,8 +22,5 @@ export const en = {
   home: homeEn,
   notFound: notFoundEn,
   projects: projectsEn,
-  sidebar: sidebarEn,
   topBar: topBarEn,
-  services: servicesEn,
-  skills: skillsEn,
 } as const

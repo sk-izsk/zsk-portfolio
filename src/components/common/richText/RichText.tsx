@@ -1,6 +1,5 @@
 import React from 'react'
 import * as styles from './richText.css'
-import { cx } from '@utils/cn'
 
 interface RichTextProps {
   content: string
@@ -115,7 +114,7 @@ const renderBlockSegments = (content: string) => {
       .map((paragraph) => paragraph.trim())
       .filter(Boolean)
       .map((paragraph, paragraphIndex) => (
-        <p key={`paragraph-${index}-${paragraphIndex}`} className={styles.paragraph}>
+        <p key={`paragraph-${index}-${paragraphIndex}`}>
           {renderInline(paragraph, `paragraph-${index}-${paragraphIndex}`)}
         </p>
       ))
@@ -124,10 +123,8 @@ const renderBlockSegments = (content: string) => {
 
 export const RichText: React.FC<RichTextProps> = ({ content, className, variant = 'block' }) => {
   if (variant === 'inline') {
-    return (
-      <span className={cx(styles.inlineRoot, className)}>{renderInline(content, 'inline')}</span>
-    )
+    return <span className={className}>{renderInline(content, 'inline')}</span>
   }
 
-  return <div className={cx(styles.root, className)}>{renderBlockSegments(content)}</div>
+  return <div className={className}>{renderBlockSegments(content)}</div>
 }

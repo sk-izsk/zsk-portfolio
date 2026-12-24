@@ -1,92 +1,69 @@
-import { useTitle } from 'ahooks'
+import { screen, screenState } from '@components/screen.css'
+import { SeoHead } from '@components/seo/SeoHead'
+import { usePortfolioStatus } from '@hooks/usePortfolioData'
+import { useTranslation } from '@localization/localize'
+import { visuallyHidden } from '@styles/layout.css'
 import type { PropsWithChildren } from 'react'
-import React, { useContext, useLayoutEffect } from 'react'
-import { SeoHead } from '@components/common/SeoHead'
-import { DotPattern } from '@components/common/dotPattern/DotPattern'
-import { StoryContext } from '@components/story/storyContext'
-import { cx } from '@utils/cn'
+import React, { useEffect, useLayoutEffect, useRef } from 'react'
+import { useLocation } from 'react-router'
 
 interface ScreenProps extends PropsWithChildren {
-  sectionId: string
-  sectionClassName?: string
-  containerClassName?: string
-  contentProtected?: boolean
-  isLoading: boolean
-  isError: boolean
-  title?: string
-  pageTitle?: string
-  description?: string
-  canonical?: string
-  loadingMessage?: string
-  errorMessage?: string
-}
-
-// Only a screen on its own owns these. In the story, the story sets them for the page in view.
-const ScreenHead: React.FC<Pick<ScreenProps, 'description' | 'canonical'> & { title?: string }> = ({
-  title,
-  description,
-  canonical,
-}) => {
-  useTitle(title ?? '')
-
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
-
-  return <SeoHead title={title} description={description} canonical={canonical} />
+  title: string
+  // What the browser tab says, when that differs from the title on the page.
+  seoTitle?: string
+  description: string
+  // Without the language. A page without a path stays out of search results.
+  path?: string
+  className?: string
+  // The heading is hidden where the page draws its title on a canvas.
+  headingClassName?: string
 }
 
 export const Screen: React.FC<ScreenProps> = ({
-  sectionId,
-  sectionClassName,
-  containerClassName,
-  contentProtected = false,
-  isLoading,
-  isError,
   title,
-  pageTitle,
+  seoTitle = title,
   description,
-  canonical,
-  loadingMessage = 'Loading...',
-  errorMessage = 'Error loading data',
+  path,
+  className = screen,
+  headingClassName = visuallyHidden,
   children,
 }) => {
-  const isInStory = useContext(StoryContext)
+  const { t } = useTranslation()
+  const status = usePortfolioStatus()
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  // The router gives the first page of a visit this key. There, focus belongs to the browser.
+  const { key, hash } = useLocation()
+  const isFirstPage = useRef(key === 'default')
+  // A link to a part of the page scrolls there itself.
+  const hasTarget = useRef(Boolean(hash))
 
-  const state = isLoading
-    ? {
-        message: loadingMessage,
-        className: 'screen-state screen-state--loading',
-      }
-    : isError
-      ? {
-          message: errorMessage,
-          className: 'screen-state screen-state--error',
-        }
-      : null
+  useLayoutEffect(() => {
+    if (!isFirstPage.current && !hasTarget.current) {
+      window.scrollTo(0, 0)
+    }
+  }, [])
+
+  // Tells screen reader users that the page changed.
+  useEffect(() => {
+    if (!isFirstPage.current) {
+      headingRef.current?.focus({ preventScroll: true })
+    }
+  }, [])
 
   return (
-    <section
-      className={cx(sectionClassName ?? sectionId, 'section', !isInStory && 'active')}
-      id={sectionId}
-    >
-      {isInStory ? null : (
-        <ScreenHead title={pageTitle ?? title} description={description} canonical={canonical} />
+    <section className={className}>
+      <SeoHead title={seoTitle} description={description} path={path} />
+      {/* The visible title is drawn on a canvas, which only people who see it can read. */}
+      <h1 ref={headingRef} className={headingClassName} tabIndex={-1}>
+        {title}
+      </h1>
+      {status === 'success' ? (
+        children
+      ) : (
+        <p className={screenState} role="status">
+          {t(status === 'error' ? 'common.pageLoadError' : 'common.loading')}
+        </p>
       )}
-      {isInStory ? null : <DotPattern />}
-      <div
-        className={cx('container', 'screen-container', containerClassName)}
-        data-content-protected={contentProtected || undefined}
-      >
-        {title && (
-          <div className="row">
-            <div className="section-title padd-15">
-              <h2>{title}</h2>
-            </div>
-          </div>
-        )}
-        {state ? <div className={state.className}>{state.message}</div> : children}
-      </div>
     </section>
   )
 }

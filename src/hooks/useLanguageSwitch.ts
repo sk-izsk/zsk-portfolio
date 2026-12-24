@@ -1,18 +1,28 @@
+import { usePage } from '@hooks/usePage'
+import type { AppLanguage } from '@localization/index'
 import { useTranslation } from '@localization/localize'
-import { trackGaEvent, trackMixpanelEvent } from '@utils/analytics'
+import { getLocalizedPath } from '@routes/paths'
+import { trackGaEvent } from '@utils/analytics'
+import { writeStorage } from '@utils/storage'
 
-type Language = 'en' | 'fr'
+// index.html reads this, to open the site in the language a visitor picked before.
+const LANGUAGE_KEY = 'app-language'
 
 export const useLanguageSwitch = () => {
   const { i18n } = useTranslation()
-  const currentLanguage: Language = i18n.resolvedLanguage === 'fr' ? 'fr' : 'en'
+  const { path } = usePage()
+  const currentLanguage: AppLanguage = i18n.resolvedLanguage === 'fr' ? 'fr' : 'en'
+  const nextLanguage: AppLanguage = currentLanguage === 'fr' ? 'en' : 'fr'
 
-  const changeLanguage = (language: Language) => {
-    const label = language.toUpperCase()
-    trackGaEvent('Language', 'language_switch_click', label)
-    trackMixpanelEvent('language_switch_click', 'Language', label)
-    void i18n.changeLanguage(language)
+  const rememberNextLanguage = () => {
+    trackGaEvent('Language', 'language_switch_click', nextLanguage.toUpperCase())
+    writeStorage(LANGUAGE_KEY, nextLanguage)
   }
 
-  return { currentLanguage, changeLanguage }
+  return {
+    currentLanguage,
+    nextLanguage,
+    nextLanguagePath: getLocalizedPath(path, nextLanguage),
+    rememberNextLanguage,
+  }
 }

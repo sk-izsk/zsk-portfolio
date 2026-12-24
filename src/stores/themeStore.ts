@@ -1,90 +1,52 @@
+import { readStorage, writeStorage } from '@utils/storage'
+import { applyTheme, type ColourName, isColourName, type Look, themes } from '@utils/theme'
 import { create } from 'zustand'
 
-export type ThemeColor = 'color-1' | 'color-2' | 'color-3' | 'color-5' | 'color-7' | 'color-9'
-
-const DEFAULT_THEME_COLOR: ThemeColor = 'color-3'
-const DEFAULT_DARK_MODE = false
-
-const getStorage = (): Storage | null => {
-  if (typeof window === 'undefined') {
-    return null
-  }
-
-  const storage = window.localStorage
-
-  if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') {
-    return null
-  }
-
-  return storage
-}
-
-const isThemeColor = (value: string): value is ThemeColor => {
-  return (
-    value === 'color-1' ||
-    value === 'color-2' ||
-    value === 'color-3' ||
-    value === 'color-5' ||
-    value === 'color-7' ||
-    value === 'color-9'
-  )
-}
-
-const getInitialThemeState = () => {
-  const storage = getStorage()
-
-  if (!storage) {
-    return {
-      isDarkMode: DEFAULT_DARK_MODE,
-      currentColor: DEFAULT_THEME_COLOR,
-    }
-  }
-
-  const storedDarkMode = storage.getItem('portfolio-dark-mode')
-  const storedColor = storage.getItem('portfolio-color-theme')
-
-  return {
-    isDarkMode: storedDarkMode === null ? DEFAULT_DARK_MODE : storedDarkMode === 'true',
-    currentColor: storedColor && isThemeColor(storedColor) ? storedColor : DEFAULT_THEME_COLOR,
-  }
+// index.html reads the same keys before the first paint.
+const LOOK_KEY = 'portfolio-look'
+const COLOUR_KEYS: Record<Look, string> = {
+  paper: 'portfolio-paper',
+  fabric: 'portfolio-fabric',
 }
 
 type ThemeStore = {
-  isDarkMode: boolean
-  currentColor: ThemeColor
-  toggleDarkMode: () => void
-  setDarkMode: (isDarkMode: boolean) => void
-  setCurrentColor: (color: ThemeColor) => void
+  look: Look
+  // Each look keeps its own colour, so switching back and forth loses nothing.
+  colours: Record<Look, ColourName>
+  setColour: (name: ColourName) => void
 }
 
-export const useThemeStore = create<ThemeStore>((set, get) => ({
-  ...getInitialThemeState(),
-  toggleDarkMode: () => {
-    const nextValue = !get().isDarkMode
-    const storage = getStorage()
+export const useThemeStore = create<ThemeStore>((set) => ({
+  look: 'paper',
+  colours: { paper: 'pink', fabric: 'sky' },
+  setColour: (name) => {
+    const { look } = themes[name]
 
-    if (storage) {
-      storage.setItem('portfolio-dark-mode', String(nextValue))
-    }
-
-    set({ isDarkMode: nextValue })
-  },
-  setDarkMode: (isDarkMode) => {
-    const storage = getStorage()
-
-    if (storage) {
-      storage.setItem('portfolio-dark-mode', String(isDarkMode))
-    }
-
-    set({ isDarkMode })
-  },
-  setCurrentColor: (color) => {
-    const storage = getStorage()
-
-    if (storage) {
-      storage.setItem('portfolio-color-theme', color)
-    }
-
-    set({ currentColor: color })
+    writeStorage(LOOK_KEY, look)
+    writeStorage(COLOUR_KEYS[look], name)
+    applyTheme(name)
+    set(({ colours }) => ({ look, colours: { ...colours, [look]: name } }))
   },
 }))
+
+export const selectTheme = ({ look, colours }: ThemeStore) => themes[colours[look]]
+
+const readColour = (look: Look, fallback: ColourName) => {
+  const name = readStorage(COLOUR_KEYS[look])
+
+  return isColourName(name) && themes[name].look === look ? name : fallback
+}
+
+// The pages are built with the default theme. A stored choice has to come after it, so that React
+// first sees what is in the HTML and then switches.
+if (typeof window !== 'undefined') {
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+  const look = readStorage(LOOK_KEY) === 'fabric' ? 'fabric' : 'paper'
+  const colours = {
+    paper: readColour('paper', prefersDark ? 'cherry' : 'pink'),
+    fabric: readColour('fabric', prefersDark ? 'navy' : 'sky'),
+  }
+
+  applyTheme(colours[look])
+  useThemeStore.setState({ look, colours })
+}

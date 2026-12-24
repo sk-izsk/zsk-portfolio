@@ -1,43 +1,18 @@
-import { useNavigate } from 'react-router'
-
-import { Button } from '@components/common/button/Button'
 import { Screen } from '@components/Screen'
 import { useTranslation } from '@localization/localize'
+import { lead, links } from '@styles/layout.css'
 import React from 'react'
-
-import {
-  notFoundBanner,
-  notFoundCode,
-  notFoundContainer,
-  notFoundDescription,
-  notFoundTitle,
-} from './notFound.css'
+import { Link } from 'react-router'
 
 const NotFoundScreen: React.FC = () => {
   const { t } = useTranslation()
-  const navigate = useNavigate()
-
-  const handleRedirect = () => {
-    navigate('/')
-  }
 
   return (
-    <Screen
-      sectionId="not-found"
-      sectionClassName={notFoundContainer}
-      title=""
-      pageTitle={t('notFound.pageTitle')}
-      isLoading={false}
-      isError={false}
-    >
-      <div className={notFoundBanner}>
-        <div className={notFoundCode}>404</div>
-        <h2 className={notFoundTitle}>{t('notFound.title')}</h2>
-        <p className={notFoundDescription}>{t('notFound.description')}</p>
-        <Button variant="primary" size="large" onClick={handleRedirect}>
-          {t('notFound.redirectButton')}
-        </Button>
-      </div>
+    <Screen title={t('notFound.title')} description={t('notFound.description')}>
+      <p className={lead}>{t('notFound.description')}</p>
+      <p className={links}>
+        <Link to="/">{t('notFound.goHome')}</Link>
+      </p>
     </Screen>
   )
 }

@@ -1,22 +1,13 @@
 import { AppWrapper } from '@components/AppWrapper'
 import { AppRoutes } from '@routes/AppRoutes'
-import { scheduleAnalyticsBootstrap } from '@utils/analytics'
-import { useEffect } from 'react'
+import type { QueryClient } from '@tanstack/react-query'
 
-const App = () => {
-  useEffect(() => {
-    return scheduleAnalyticsBootstrap(
-      import.meta.env.VITE_GA_MEASUREMENT_ID,
-      import.meta.env.VITE_MIXPANEL_PROJECT_TOKEN,
-      import.meta.env.DEV,
-    )
-  }, [])
-
-  return (
-    <AppWrapper>
-      <AppRoutes />
-    </AppWrapper>
-  )
-}
+// The router and the data come from outside: main.tsx runs in the browser and entry-server.tsx
+// writes the pages when the site is built.
+const App = ({ queryClient }: { queryClient: QueryClient }) => (
+  <AppWrapper queryClient={queryClient}>
+    <AppRoutes />
+  </AppWrapper>
+)
 
 export default App

@@ -1,172 +1,368 @@
+import { clamp, createFrameLoop, easeInOut, fitCanvas, seededRandom } from '@utils/canvas'
+import { createHomeCloth, darken, getThreadWidth } from '@utils/homeCloth'
+import { dayLevels, lastDay } from '@utils/homeDays'
 import {
-  homeActions,
-  homeBracketEnd,
-  homeBracketStart,
-  homeEyebrow,
-  homeHeadline,
-  homeImg,
-  homeImgImg,
-  homeInfoP,
-  homeQuoteShelf,
-  homeScrollCue,
-  homeShelfQuote,
-  homeTaglineWord,
-} from '@components/home/home.css'
-import { useQuoteRainStore } from '@stores/quoteRainStore'
-import { HOME_SCENE_BEATS } from '@utils/storyFrame'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  type HomeLabel,
+  type HomeLayout,
+  layoutHome,
+  MARK_INKS,
+  MARK_SIZE,
+} from '@utils/homeShapes'
+import { isPhone } from '@utils/media'
+import type { Theme } from '@utils/theme'
 
-gsap.registerPlugin(ScrollTrigger)
+export const HOME_STEPS = 4
 
-const QUOTE_AT = 3.4
-// Lower than QUOTE_AT, so resting right on that point cannot restart the rain over and over.
-const QUOTE_RESET_AT = 3.2
+const LAST_STEP = HOME_STEPS - 1
+const INTRO_MS = 2300
+const FULL_CIRCLE = Math.PI * 2
+// Bigger things on top, so the light marks of the face stay visible: light, extra, ink, hot.
+const PAPER_LAYERS = [1, 3, 0, 2]
+// How far away the eye is. Marks that come closer look bigger.
+const EYE_DISTANCE = 1100
 
-export const getHomeSceneParts = (scene: HTMLElement) => {
-  const find = (className: string) => scene.querySelector(`.${className}`)
-  const bracketStart = find(homeBracketStart)
-  const bracketEnd = find(homeBracketEnd)
-  const headline = find(homeHeadline)
-  const shelf = find(homeQuoteShelf)
+// Until someone scrolls, a few marks break away now and then to show that they move.
+const HINT_DELAY_MS = 4500
+const HINT_EVERY_MS = 5000
+const HINT_MS = 1700
 
-  if (!bracketStart || !bracketEnd || !headline || !shelf || !scene.firstElementChild) {
+interface HomeSceneOptions {
+  canvas: HTMLCanvasElement
+  // The tall element the picture stays pinned in. How far it has scrolled is the progress.
+  track: HTMLElement
+  theme: Theme
+  isCalm: boolean
+  lastWord: string
+  jobNames: Parameters<typeof layoutHome>[0]['jobNames']
+  // The step whose text shows, or null while the marks are on their way.
+  onStep: (step: number | null) => void
+  onLabels: (labels: HomeLabel[]) => void
+  // The day under the pointer, or null.
+  onPoint: (point: { day: number; x: number; y: number } | null) => void
+}
+
+/** Draws every day since 2018 and moves the days from one picture to the next with the scroll. */
+export const createHomeScene = (options: HomeSceneOptions) => {
+  const { canvas, track, isCalm } = options
+  const context = canvas.getContext('2d')
+
+  if (!context) {
     return null
   }
 
-  return {
-    scene,
-    find,
-    bracketStart,
-    bracketEnd,
-    headline,
-    shelf,
-    words: scene.querySelectorAll(`.${homeTaglineWord}`),
-    quote: find(homeShelfQuote),
+  let { theme } = options
+  const { look } = theme
+  const isFabric = look === 'fabric'
+  const count = dayLevels.length
+  let inks = MARK_INKS.map((name) => theme.inks[name])
+  let shadows = inks.map(darken)
+  const xs = new Float32Array(count)
+  const ys = new Float32Array(count)
+  const pointer = { x: 0, y: 0, isOver: false }
+  const lean = { x: 0, y: 0 }
+
+  let width = 0
+  let height = 0
+  let isSmall = false
+  let layout: HomeLayout | undefined
+  let cloth: ReturnType<typeof createHomeCloth> | undefined
+  let shown = 0
+  let bornAt = 0
+  let lastNow = 0
+  let hasScrolled = false
+  let step: number | null | undefined
+  let pointedDay = -1
+
+  const measure = () => {
+    if (!canvas.clientWidth) {
+      return
+    }
+
+    ;({ width, height } = fitCanvas(canvas, context))
+    isSmall = isPhone()
+    layout = layoutHome({
+      ...options,
+      look,
+      isDark: theme.isDark,
+      width,
+      height,
+      isPhone: isSmall,
+    })
+    options.onLabels(layout.labels)
+
+    if (isFabric) {
+      cloth = createHomeCloth({
+        context,
+        width,
+        height,
+        cell: layout.cells[0],
+        origin: layout.origin,
+        inks,
+        isDark: theme.isDark,
+        isPhone: isSmall,
+        isCalm,
+      })
+    }
   }
-}
 
-type HomeSceneParts = NonNullable<ReturnType<typeof getHomeSceneParts>>
+  const getProgress = () => {
+    const box = track.getBoundingClientRect()
+    const start = parseFloat(getComputedStyle(canvas.parentElement ?? canvas).top) || 0
 
-// Large screens: the page is held still while the scene plays out over the scroll.
-export const buildPinnedScene = ({
-  scene,
-  find,
-  headline,
-  shelf,
-  words,
-  quote,
-}: HomeSceneParts) => {
-  const { setPhase } = useQuoteRainStore.getState()
+    return clamp((start - box.top) / Math.max(1, box.height - height)) * LAST_STEP
+  }
 
-  setPhase('waiting')
+  const getHint = (now: number) => {
+    const sinceHint = (now - bornAt - HINT_DELAY_MS) % HINT_EVERY_MS
+    const isHinting = !isCalm && !hasScrolled && sinceHint > 0 && sinceHint < HINT_MS
 
-  const timeline = gsap
-    .timeline({
-      defaults: { ease: 'power2.inOut' },
-      scrollTrigger: {
-        trigger: scene,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.6,
-        invalidateOnRefresh: true,
-        onLeave: () => setPhase('resting'),
-        onEnterBack: () => setPhase('raining'),
-      },
-      onUpdate: () => {
-        // The scrub keeps easing after the scene is left, and must not undo onLeave.
-        if (!timeline.scrollTrigger?.isActive) {
-          return
+    return isHinting ? 0.4 * Math.sin((Math.PI * sinceHint) / HINT_MS) : 0
+  }
+
+  const report = (progress: number, raw: number) => {
+    const nearest = Math.round(shown)
+    const isSettled = progress < 0.01 || raw < 0.25 || raw > 0.8
+    const nextStep = isSettled ? nearest : null
+
+    if (nextStep !== step) {
+      step = nextStep
+      options.onStep(nextStep)
+    }
+  }
+
+  const findPointedDay = () => {
+    const reach = Math.round(shown) === 1 ? 14 : 9
+    let nearest = reach * reach
+    let found = -1
+
+    for (let day = 0; day <= lastDay; day += 1) {
+      const distance = (xs[day] - pointer.x) ** 2 + (ys[day] - pointer.y) ** 2
+
+      if (distance < nearest) {
+        nearest = distance
+        found = day
+      }
+    }
+
+    return found
+  }
+
+  const point = (isResting: boolean) => {
+    const day = pointer.isOver && isResting ? findPointedDay() : -1
+
+    if (day !== pointedDay) {
+      pointedDay = day
+      options.onPoint(day < 0 ? null : { day, x: xs[day], y: ys[day] })
+    }
+
+    if (day >= 0) {
+      context.strokeStyle = theme.inks.hot
+      context.lineWidth = 2.5
+      context.beginPath()
+      context.arc(xs[day], ys[day], 9, 0, FULL_CIRCLE)
+      context.stroke()
+    }
+  }
+
+  const draw = (now: number) => {
+    if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
+      measure()
+    }
+
+    if (!layout) {
+      return true
+    }
+
+    bornAt ||= now
+
+    const steps = clamp((now - (lastNow || now)) / (1000 / 60), 0, 3)
+    // Without motion the finished pictures follow each other directly.
+    const progress = isCalm ? Math.round(getProgress()) : getProgress()
+    const hint = getHint(now)
+    const intro = isCalm ? 1 : clamp((now - bornAt) / INTRO_MS)
+
+    lastNow = now
+    hasScrolled ||= progress > 0.05
+    shown = isCalm ? progress : shown + (progress + hint - shown) * (1 - 0.88 ** steps)
+
+    if (!hint && Math.abs(progress - shown) < 0.0004) {
+      shown = progress
+    }
+
+    const canLean = !isCalm && !isFabric && pointer.isOver
+    lean.x += ((canLean ? pointer.x / width - 0.5 : 0) - lean.x) * (1 - 0.93 ** steps)
+    lean.y += ((canLean ? pointer.y / height - 0.5 : 0) - lean.y) * (1 - 0.93 ** steps)
+
+    const from = Math.min(LAST_STEP - 1, Math.floor(shown))
+    const raw = clamp((shown - from - 0.22) / 0.56)
+    const before = layout.shapes[from]
+    const after = layout.shapes[from + 1]
+    const threads = layout.cells.map(getThreadWidth)
+    const nearestThread = threads[Math.round(shown)]
+    const centerX = isSmall ? width / 2 : width * 0.71
+    const centerY = height * (isSmall ? 0.3 : 0.5)
+    const yaw = lean.x * 0.5
+    const tilt = lean.y * 0.35
+    const over = inks.map(() => new Path2D())
+    const under = inks.map(() => new Path2D())
+    const quiet = new Path2D()
+
+    report(progress, raw)
+    context.clearRect(0, 0, width, height)
+    cloth?.move(now, Math.round(steps))
+    cloth?.drawGround()
+
+    for (let day = 0; day < count; day += 1) {
+      const at = day * MARK_SIZE
+      const travel = easeInOut(clamp(raw * 1.45 - seededRandom(day) * 0.45))
+      // Highest halfway between two pictures.
+      const flight = Math.sin(travel * Math.PI)
+      let x = before[at] + (after[at] - before[at]) * travel - centerX
+      let y = before[at + 1] + (after[at + 1] - before[at + 1]) * travel - centerY
+      let depth =
+        before[at + 2] +
+        (after[at + 2] - before[at + 2]) * travel +
+        flight * (seededRandom(day + 9) - 0.35) * 620
+      let radius = before[at + 3] + (after[at + 3] - before[at + 3]) * travel
+
+      if (intro < 1 && isFabric) {
+        // Sewn row by row.
+        radius *= easeInOut(clamp((intro * 1.12 * count - day) / 260))
+      } else if (intro < 1) {
+        const scatter = 1 - easeInOut(clamp(intro * 1.6 - seededRandom(day + 3) * 0.6))
+        x += (seededRandom(day) - 0.5) * width * 1.4 * scatter
+        y += (seededRandom(day + 5) - 0.5) * height * 1.4 * scatter
+        depth += scatter * (seededRandom(day + 7) * 900 - 200)
+      }
+
+      const turnedDepth = depth - x * yaw * 0.6 - y * tilt * 0.6
+      const zoom = EYE_DISTANCE / (EYE_DISTANCE - Math.min(turnedDepth, 900))
+      let screenX = centerX + (x + depth * yaw) * zoom
+      let screenY = centerY + (y + depth * tilt) * zoom
+
+      if (cloth) {
+        const spot = cloth.getSpot(screenX, screenY)
+        screenX += cloth.slidesX[spot] * (1 - flight)
+        screenY += cloth.slidesY[spot] * (1 - flight)
+      }
+
+      xs[day] = screenX
+      ys[day] = screenY
+      radius *= zoom
+
+      if (radius < 0.15) {
+        continue
+      }
+
+      const ink = travel < 0.5 ? before[at + 4] : after[at + 4]
+
+      if (!cloth) {
+        over[ink].moveTo(screenX + radius, screenY)
+        over[ink].arc(screenX, screenY, radius, 0, FULL_CIRCLE)
+      } else if (radius < nearestThread * 0.6) {
+        // Too small for a cross: a quiet day is one short stitch.
+        if (radius > 0.4) {
+          quiet.rect(screenX - radius, screenY - radius, radius * 2, radius * 2)
         }
+      } else if (flight < 0.001) {
+        cloth.stampStitch(ink, screenX, screenY, radius)
+      } else {
+        // In the air a stitch folds into one loose thread. It opens into a cross when it lands.
+        const spin = flight * (seededRandom(day + 2) - 0.5) * 5
+        const opening = (Math.PI / 4) * (1 - flight)
+        const arm = radius * 1.36 * (1 + flight * 0.8)
 
-        const time = timeline.time()
-
-        if (time >= QUOTE_AT) {
-          setPhase('raining')
-        } else if (time < QUOTE_RESET_AT) {
-          setPhase('waiting')
+        for (const [path, angle] of [
+          [under[ink], spin + opening],
+          [over[ink], spin - opening],
+        ] as const) {
+          const reachX = Math.cos(angle) * arm
+          const reachY = Math.sin(angle) * arm
+          path.moveTo(screenX - reachX, screenY - reachY)
+          path.lineTo(screenX + reachX, screenY + reachY)
         }
-      },
-    })
-    .to(find(homeScrollCue), { autoAlpha: 0, duration: 0.3 }, 0)
-    .to(find(homeImgImg), { autoAlpha: 0, scale: 0.96, duration: 1 }, 0)
-    // Explicit starts, because these also rise in on load, and scrolling during that would
-    // otherwise record a half faded state as where they return to.
-    .fromTo(
-      [find(homeEyebrow), find(homeInfoP), find(homeActions)],
-      { autoAlpha: 1, y: 0 },
-      { autoAlpha: 0, y: -24, stagger: 0.08, duration: 0.7 },
-      0,
-    )
-    .fromTo(
-      headline,
-      { autoAlpha: 1, y: 0 },
-      { autoAlpha: 0, y: -32, duration: 0.7 },
-      HOME_SCENE_BEATS.headlineLeave,
-    )
-    // Waits for the headline to finish fading, so the two never share the screen.
-    .set(shelf, { autoAlpha: 1 }, 2.2)
-    .fromTo(words, { opacity: 0.25 }, { opacity: 1, stagger: { amount: 0.8 }, duration: 0.2 }, 2.3)
-    // Quick, because a slower fade tied to the scroll could leave the rain too faint to see.
-    .fromTo(quote, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, QUOTE_AT)
-    // Fixes the length, so the frame's stops stay in time with these beats.
-    .to({}, { duration: 0.001 }, HOME_SCENE_BEATS.length)
+      }
+    }
 
-  gsap.set(shelf, { autoAlpha: 0 })
+    if (cloth) {
+      context.fillStyle = theme.isDark ? 'rgba(255, 243, 214, 0.4)' : 'rgba(6, 20, 45, 0.5)'
+      context.fill(quiet)
 
-  return () => setPhase('resting')
-}
+      if (raw > 0 && raw < 1) {
+        context.lineCap = 'round'
+        context.lineWidth = threads[from] + (threads[from + 1] - threads[from]) * easeInOut(raw)
+        inks.forEach((ink, index) => {
+          context.strokeStyle = shadows[index]
+          context.stroke(under[index])
+          context.strokeStyle = ink
+          context.stroke(over[index])
+        })
+      }
 
-// Small screens: the page scrolls normally and each part animates as it comes into view.
-export const buildFlowScene = ({
-  find,
-  bracketStart,
-  bracketEnd,
-  shelf,
-  words,
-  quote,
-}: HomeSceneParts) => {
-  const { setPhase } = useQuoteRainStore.getState()
+      context.globalAlpha = 0.45
+      cloth.drawShade()
+      context.globalAlpha = 1
+    } else {
+      for (const ink of PAPER_LAYERS) {
+        context.fillStyle = inks[ink]
+        context.fill(over[ink])
+      }
+    }
 
-  gsap
-    .timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: find(homeImg),
-        start: 'top 80%',
-        end: 'bottom 30%',
-        scrub: 0.6,
-      },
-    })
-    .fromTo(bracketStart, { x: -16, y: -16 }, { x: 16, y: 16 }, 0)
-    .fromTo(bracketEnd, { x: 16, y: 16 }, { x: -16, y: -16 }, 0)
+    const isResting = raw === 0 || raw === 1
+    point(isResting)
 
-  gsap.fromTo(
-    words,
-    { opacity: 0.25 },
-    {
-      opacity: 1,
-      stagger: 0.08,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: shelf,
-        start: 'top 85%',
-        end: 'top 40%',
-        scrub: 0.6,
-      },
+    const isLeaning = Math.abs(lean.x) + Math.abs(lean.y) > 0.001
+    const isWaiting = !hasScrolled && !isCalm
+    const isMoving = shown !== progress || intro < 1
+
+    return isMoving || isLeaning || isWaiting || (isFabric && !isCalm)
+  }
+
+  const loop = createFrameLoop(canvas, draw)
+
+  const movePointer = (event: PointerEvent) => {
+    const box = canvas.getBoundingClientRect()
+    const x = event.clientX - box.left
+    const y = event.clientY - box.top
+
+    if (pointer.isOver && !isCalm) {
+      cloth?.push(x, y, Math.min(9, Math.hypot(x - pointer.x, y - pointer.y) * 0.3))
+    }
+
+    Object.assign(pointer, { x, y, isOver: true })
+    loop.wake()
+  }
+
+  const leave = () => {
+    pointer.isOver = false
+    loop.wake()
+  }
+
+  const resizeObserver = new ResizeObserver(loop.wake)
+
+  canvas.addEventListener('pointermove', movePointer)
+  canvas.addEventListener('pointerleave', leave)
+  canvas.addEventListener('pointercancel', leave)
+  window.addEventListener('scroll', loop.wake, { passive: true })
+  resizeObserver.observe(canvas)
+
+  return {
+    // Another colour repaints the picture where it is, instead of starting it over.
+    paint: (nextTheme: Theme) => {
+      theme = nextTheme
+      inks = MARK_INKS.map((name) => theme.inks[name])
+      shadows = inks.map(darken)
+      measure()
+      loop.wake()
     },
-  )
-
-  setPhase('waiting')
-  ScrollTrigger.create({
-    trigger: quote,
-    start: 'top 80%',
-    end: 'bottom top',
-    onEnter: () => setPhase('raining'),
-    onLeave: () => setPhase('resting'),
-    onEnterBack: () => setPhase('raining'),
-    onLeaveBack: () => setPhase('waiting'),
-  })
-
-  return () => setPhase('resting')
+    destroy: () => {
+      canvas.removeEventListener('pointermove', movePointer)
+      canvas.removeEventListener('pointerleave', leave)
+      canvas.removeEventListener('pointercancel', leave)
+      window.removeEventListener('scroll', loop.wake)
+      resizeObserver.disconnect()
+      loop.stop()
+    },
+  }
 }

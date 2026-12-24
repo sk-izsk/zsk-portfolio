@@ -1,4 +1,8 @@
 import { lazy } from 'react'
 
-export const Story = lazy(() => import('@screens/StoryScreen'))
-export const NotFound = lazy(() => import('@/components/notFoundScreen/NotFoundScreen'))
+export const Home = lazy(() => import('@screens/HomeScreen'))
+export const About = lazy(() => import('@screens/AboutScreen'))
+export const Projects = lazy(() => import('@screens/ProjectScreen'))
+export const Blog = lazy(() => import('@screens/BlogScreen'))
+export const Contact = lazy(() => import('@screens/ContactScreen'))
+export const NotFound = lazy(() => import('@components/notFoundScreen/NotFoundScreen'))

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="620" viewBox="0 0 1520 620" stroke-miterlimit="10">
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L190 170" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="120" y="115" width="140" height="110" rx="18" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L570 170" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="500" y="115" width="140" height="110" rx="18" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L950 170" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="880" y="115" width="140" height="110" rx="18" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L1330 170" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="1260" y="115" width="140" height="110" rx="18" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L190 490" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="120" y="435" width="140" height="110" rx="18" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L570 490" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="500" y="435" width="140" height="110" rx="18" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L950 490" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="880" y="435" width="140" height="110" rx="18" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M760 330L1330 490" />
+  </g>
+  <g fill="var(--cloth)" stroke="currentColor" stroke-width="14">
+    <rect x="1260" y="435" width="140" height="110" rx="18" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="760" cy="330" r="105" />
+  </g>
+</svg>

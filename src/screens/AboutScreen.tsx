@@ -1,37 +1,26 @@
-import React from 'react'
-import { aboutContent } from '@components/about/about.css'
-import { AboutPersonalInfoSection } from '@components/about/AboutPersonalInfoSection'
-import { AboutPersonalIntro } from '@components/about/AboutPersonalIntro'
-import { ActivitiesSection } from '@components/about/ActivitiesSection'
+import { AboutIntro } from '@components/about/AboutIntro'
+import { EducationList } from '@components/about/EducationList'
+import { Fixes } from '@components/about/fixes/Fixes'
+import { ImprovementsTable } from '@components/about/ImprovementsTable'
+import { ServiceList } from '@components/about/ServiceList'
+import { SkillList } from '@components/about/SkillList'
+import { WorkHistory } from '@components/about/WorkHistory'
 import { Screen } from '@components/Screen'
-import { useAnalytics } from '@hooks/useAnalytics'
 import { useTranslation } from '@localization/localize'
-import { usePortfolioError, usePortfolioLoading } from '@stores/portfolioStore'
-import { cx } from '@utils/cn'
+import React from 'react'
 
 const AboutScreen: React.FC = () => {
-  const loading = usePortfolioLoading()
-  const error = usePortfolioError()
   const { t } = useTranslation()
-  useAnalytics()
 
   return (
-    <Screen
-      sectionId="about"
-      contentProtected
-      isLoading={loading}
-      isError={Boolean(error)}
-      title={t('about.title')}
-      description={t('about.seoDescription')}
-      canonical="/about"
-    >
-      <div className="row">
-        <div className={cx(aboutContent, 'padd-15')}>
-          <AboutPersonalIntro />
-          <AboutPersonalInfoSection />
-          <ActivitiesSection />
-        </div>
-      </div>
+    <Screen title={t('about.title')} description={t('about.seoDescription')} path="/about">
+      <AboutIntro />
+      <Fixes />
+      <ImprovementsTable />
+      <WorkHistory />
+      <ServiceList />
+      <SkillList />
+      <EducationList />
     </Screen>
   )
 }

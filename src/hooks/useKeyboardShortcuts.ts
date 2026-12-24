@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
-import { usePortfolioStore } from '@stores/portfolioStore'
+import { usePersonalInfo } from '@hooks/usePortfolioData'
 import { useSoundStore } from '@stores/soundStore'
 import { useThemeStore } from '@stores/themeStore'
 
 export const useKeyboardShortcuts = () => {
+  const resumeLink = usePersonalInfo()?.resume_link
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement
@@ -18,14 +20,14 @@ export const useKeyboardShortcuts = () => {
       }
 
       if (key === 't' && !event.ctrlKey && !event.metaKey) {
-        useThemeStore.getState().toggleDarkMode()
+        const { look, colours, setColour } = useThemeStore.getState()
+        setColour(colours[look === 'paper' ? 'fabric' : 'paper'])
       }
 
       if (key === 'd' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
-        const personalInfo = usePortfolioStore.getState().data?.personalInfo
-        if (personalInfo?.resume_link) {
-          window.open(personalInfo.resume_link, '_blank', 'noopener,noreferrer')
+        if (resumeLink) {
+          window.open(resumeLink, '_blank', 'noopener,noreferrer')
         }
       }
     }
@@ -35,5 +37,5 @@ export const useKeyboardShortcuts = () => {
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [])
+  }, [resumeLink])
 }

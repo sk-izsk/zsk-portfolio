@@ -1,5 +1,5 @@
-import { playGenie } from '@utils/genieLayer'
-import { canAnimate } from '@utils/motion'
+import { getButtonEnd, playGenie } from '@utils/genieLayer'
+import { canAnimate } from '@utils/media'
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 
 // Plays the genie each time `isOpen` changes. `onSettled` runs once the window has finished.
@@ -27,6 +27,12 @@ export const useGenie = (
       return
     }
 
-    return playGenie(panel, trigger, isOpen, () => onSettled?.(isOpen), scrollSelector)
+    return playGenie(
+      panel,
+      getButtonEnd(trigger),
+      isOpen,
+      () => onSettled?.(isOpen),
+      scrollSelector,
+    )
   }, [panelRef, triggerRef, isOpen, scrollSelector, onSettled])
 }

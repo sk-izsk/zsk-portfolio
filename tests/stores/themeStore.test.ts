@@ -1,39 +1,55 @@
-import { beforeEach, describe, expect, it } from 'vitest'
 import { useThemeStore } from '@stores/themeStore'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+const root = document.documentElement
+const start = useThemeStore.getInitialState()
+
+const load = async () => {
+  vi.resetModules()
+  const { look, colours } = (await import('@stores/themeStore')).useThemeStore.getState()
+
+  return colours[look]
+}
 
 describe('themeStore', () => {
   beforeEach(() => {
     localStorage.clear()
-    useThemeStore.setState({ isDarkMode: true, currentColor: 'color-1' })
+    useThemeStore.setState(start)
+  })
+  afterEach(() => vi.restoreAllMocks())
+
+  it('puts a colour and its look on the page and remembers both', async () => {
+    useThemeStore.getState().setColour('meadow')
+
+    expect(useThemeStore.getState().look).toBe('fabric')
+    expect(root).toHaveAttribute('data-look', 'fabric')
+    expect(root).toHaveAttribute('data-colour', 'meadow')
+    expect(await load()).toBe('meadow')
   })
 
-  it('has a valid initial dark mode default', () => {
-    expect(typeof useThemeStore.getState().isDarkMode).toBe('boolean')
+  it('keeps the colour of the look that is not in use', () => {
+    const { setColour } = useThemeStore.getState()
+
+    setColour('marigold')
+    setColour('linen')
+
+    expect(useThemeStore.getState().colours).toEqual({ paper: 'marigold', fabric: 'linen' })
   })
 
-  it('toggleDarkMode flips isDarkMode and persists to localStorage', () => {
-    useThemeStore.setState({ isDarkMode: false })
-    useThemeStore.getState().toggleDarkMode()
+  it('starts dark on a dark device, until someone picks a colour', async () => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
 
-    expect(useThemeStore.getState().isDarkMode).toBe(true)
-    expect(localStorage.getItem('portfolio-dark-mode')).toBe('true')
+    expect(await load()).toBe('cherry')
+    localStorage.setItem('portfolio-paper', 'mint')
+    expect(await load()).toBe('mint')
   })
 
-  it('setDarkMode sets isDarkMode to false and persists', () => {
-    useThemeStore.getState().setDarkMode(false)
+  it.each(['purple', 'sky', 'toString'])(
+    'ignores a stored colour that is not Paper: %s',
+    async (name) => {
+      localStorage.setItem('portfolio-paper', name)
 
-    expect(useThemeStore.getState().isDarkMode).toBe(false)
-    expect(localStorage.getItem('portfolio-dark-mode')).toBe('false')
-  })
-
-  it('setCurrentColor updates the theme color', () => {
-    useThemeStore.getState().setCurrentColor('color-3')
-
-    expect(useThemeStore.getState().currentColor).toBe('color-3')
-  })
-
-  it('setCurrentColor persists color to localStorage', () => {
-    useThemeStore.getState().setCurrentColor('color-7')
-    expect(localStorage.getItem('portfolio-color-theme')).toBe('color-7')
-  })
+      expect(await load()).toBe('pink')
+    },
+  )
 })

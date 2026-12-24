@@ -1,228 +1,70 @@
-import { portfolioApi, queryKeys, quoteApi } from '@services/api'
-import { mockPortfolioData } from '@tests/helpers/mockPortfolioData'
+import { getPortfolioFiles, mergePortfolioData, portfolioApi } from '@services/api'
+import { commonData, portfolioData, translations } from '@tests/helpers/portfolioData'
+import ky from 'ky'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-// Mock the ky HTTP client
-vi.mock('ky', () => ({
-  default: {
-    get: vi.fn(() => ({
-      json: vi.fn(),
-    })),
-  },
-}))
+vi.mock('ky', () => ({ default: { get: vi.fn() } }))
 
-const makeCommonPayload = () => ({
-  personalInfo: {
-    resume_link: mockPortfolioData.personalInfo.resume_link,
-    location: mockPortfolioData.personalInfo.location,
-    avatar: mockPortfolioData.personalInfo.avatar,
-    languages: mockPortfolioData.personalInfo.languages,
-    birthday: mockPortfolioData.personalInfo.birthday,
-    availability: mockPortfolioData.personalInfo.availability,
-    preferredLocation: mockPortfolioData.personalInfo.preferredLocation,
-  },
-  contact: mockPortfolioData.contact,
-  skills: mockPortfolioData.skills,
-  projectsBase: mockPortfolioData.projects.map((project) => ({
-    id: project.id,
-    url: project.url ?? '',
-    demo_link: project.demo_link,
-    projectTypes: project.projectTypes,
-    category: project.category,
-    tags: project.tags,
-    publishDate: project.publishDate,
-  })),
-  blogBase: mockPortfolioData.blog.map((post) => ({
-    id: post.id,
-    url: post.url,
-    blogTypes: post.blogTypes,
-    category: post.category,
-    tags: post.tags,
-    publishDate: post.publishDate,
-  })),
-  experienceBase: mockPortfolioData.experience.map((experience, index) => ({
-    id: index + 1,
-    company: experience.company,
-    position: experience.position,
-    duration: experience.duration,
-  })),
-  educationBase: mockPortfolioData.education.map((education, index) => ({
-    id: index + 1,
-    duration: education.duration,
-  })),
-})
-
-const makeTranslationsPayload = () => ({
-  personalInfo: {
-    name: mockPortfolioData.personalInfo.name,
-    title: mockPortfolioData.personalInfo.title,
-    greeting: mockPortfolioData.personalInfo.greeting,
-    profession: mockPortfolioData.personalInfo.profession,
-    bio: mockPortfolioData.personalInfo.bio,
-    bioSegments: mockPortfolioData.personalInfo.bioSegments,
-    detailedBio: mockPortfolioData.personalInfo.detailedBio,
-    detailedBioSegments: mockPortfolioData.personalInfo.detailedBioSegments,
-  },
-  education: mockPortfolioData.education.map((education, index) => ({
-    id: index + 1,
-    degree: education.degree,
-    description: education.description,
-  })),
-  experience: mockPortfolioData.experience.map((experience, index) => ({
-    id: index + 1,
-    description: experience.description,
-    highlights: experience.highlights,
-  })),
-  services: mockPortfolioData.services.map((service) => ({
-    id: service.id,
-    title: service.title,
-    description: service.description,
-  })),
-  projects: mockPortfolioData.projects.map((project) => ({
-    id: project.id,
-    title: project.title,
-    excerpt: project.excerpt,
-    shortDescription: project.shortDescription,
-    highlights: project.highlights,
-  })),
-  blog: mockPortfolioData.blog.map((post) => ({
-    id: post.id,
-    title: post.title,
-    excerpt: post.excerpt,
-    shortDescription: post.shortDescription,
-    highlights: post.highlights,
-  })),
-})
-
-describe('portfolioApi', () => {
+describe('portfolio data', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('requests common + English translation files by default', async () => {
-    const ky = (await import('ky')).default
-    vi.mocked(ky.get)
-      .mockReturnValueOnce({ json: vi.fn().mockResolvedValue(makeCommonPayload()) } as never)
-      .mockReturnValueOnce({ json: vi.fn().mockResolvedValue(makeTranslationsPayload()) } as never)
-
-    await portfolioApi.getPortfolioData('en')
-
-    expect(ky.get).toHaveBeenCalledWith(
-      'portfolio-data-common.json',
-      expect.objectContaining({
-        cache: 'no-store',
-      }),
+  it.each(['en', 'fr'] as const)('loads and merges the files for %s', async (language) => {
+    vi.mocked(ky.get).mockImplementation(
+      (url) =>
+        ({
+          json: async () => (String(url).includes('common') ? commonData : translations[language]),
+        }) as never,
     )
-    expect(ky.get).toHaveBeenCalledWith(
-      'portfolio-data-translations-en.json',
-      expect.objectContaining({
-        cache: 'no-store',
-      }),
-    )
+
+    expect(await portfolioApi.getPortfolioData(language)).toEqual(portfolioData[language])
+    expect(vi.mocked(ky.get).mock.calls.map(([url]) => url)).toEqual(getPortfolioFiles(language))
   })
 
-  it('requests common + French translation files for fr locale', async () => {
-    const ky = (await import('ky')).default
-    vi.mocked(ky.get)
-      .mockReturnValueOnce({ json: vi.fn().mockResolvedValue(makeCommonPayload()) } as never)
-      .mockReturnValueOnce({ json: vi.fn().mockResolvedValue(makeTranslationsPayload()) } as never)
-
-    await portfolioApi.getPortfolioData('fr')
-
-    expect(ky.get).toHaveBeenCalledWith(
-      'portfolio-data-common.json',
-      expect.objectContaining({
-        cache: 'no-store',
-      }),
-    )
-    expect(ky.get).toHaveBeenCalledWith(
-      'portfolio-data-translations-fr.json',
-      expect.objectContaining({
-        cache: 'no-store',
-      }),
-    )
+  // A page under /fr would look for a relative path in the wrong folder.
+  it('asks for files from the root of the site', () => {
+    getPortfolioFiles('fr').forEach((file) => expect(file).toMatch(/^\/portfolio-data-/))
   })
 
-  it('returns merged portfolio data', async () => {
-    const ky = (await import('ky')).default
-    vi.mocked(ky.get)
-      .mockReturnValueOnce({ json: vi.fn().mockResolvedValue(makeCommonPayload()) } as never)
-      .mockReturnValueOnce({ json: vi.fn().mockResolvedValue(makeTranslationsPayload()) } as never)
+  it('leaves out a text that has no links and dates', () => {
+    const [post] = translations.en.blog
+    const merged = mergePortfolioData(commonData, {
+      ...translations.en,
+      blog: [post, { ...post, id: 9999 }],
+    })
 
-    const result = await portfolioApi.getPortfolioData('en')
-
-    expect(result).toEqual(mockPortfolioData)
-  })
-})
-
-describe('queryKeys', () => {
-  it('returns a stable key tuple for the given language', () => {
-    expect(queryKeys.portfolioData('en')).toEqual(['portfolio-data', 'en'])
-    expect(queryKeys.portfolioData('fr')).toEqual(['portfolio-data', 'fr'])
+    expect(merged.blog.map(({ id }) => id)).toEqual([post.id])
   })
 
-  it('returns a stable key for the live random developer quote', () => {
-    expect(queryKeys.developerQuotes()).toEqual(['developer-quotes'])
-  })
-})
+  it.each(['projects', 'blog', 'experience', 'education'] as const)(
+    'has every entry of %s in both languages',
+    (key) => {
+      const getIds = (items: Array<{ id: number }>) => items.map(({ id }) => id)
 
-describe('quoteApi', () => {
-  beforeEach(() => vi.clearAllMocks())
+      expect(getIds(translations.fr[key])).toEqual(getIds(translations.en[key]))
+      expect(getIds(portfolioData.en[key])).toEqual(getIds(translations.en[key]))
+      expect(getIds(commonData[`${key}Base` as const]).toSorted((a, b) => a - b)).toEqual(
+        getIds(translations.en[key]).toSorted((a, b) => a - b),
+      )
+    },
+  )
 
-  it('requests a batch of developer quotes from the local API and normalizes the payload', async () => {
-    const ky = (await import('ky')).default
-    vi.mocked(ky.get).mockReturnValueOnce({
-      json: vi.fn().mockResolvedValue([
-        {
-          author: 'Linus Torvalds',
-          text: 'Talk is cheap. Show me the code. ',
-        },
-        {
-          author: 'Martin Fowler',
-          text: ' Any fool can write code that a computer can understand. ',
-        },
-      ]),
-    } as never)
+  it.each([
+    ['projectKinds', 'projects'],
+    ['blogKinds', 'blog'],
+  ] as const)('has a name and a colour in %s for all of %s', (kindsKey, itemsKey) => {
+    const kinds = commonData[kindsKey]
+    const ids = kinds.map(({ id }) => id)
 
-    const result = await quoteApi()
-
-    expect(ky.get).toHaveBeenCalledWith(
-      '/api/quote',
-      expect.objectContaining({
-        cache: 'no-store',
-        timeout: 4000,
-      }),
-    )
-    expect(result).toEqual([
-      {
-        text: 'Talk is cheap. Show me the code.',
-        author: 'Linus Torvalds',
-      },
-      {
-        text: 'Any fool can write code that a computer can understand.',
-        author: 'Martin Fowler',
-      },
-    ])
+    expect(translations.en[kindsKey].map(({ id }) => id)).toEqual(ids)
+    expect(translations.fr[kindsKey].map(({ id }) => id)).toEqual(ids)
+    kinds.forEach(({ colour }) => expect([0, 1, 2, 3, 4, 5]).toContain(colour))
+    portfolioData.en[itemsKey].forEach(({ kind }) => expect(ids).toContain(kind))
   })
 
-  it('throws when the local quote API returns an invalid quote batch', async () => {
-    const ky = (await import('ky')).default
-    vi.mocked(ky.get).mockReturnValueOnce({
-      json: vi.fn().mockResolvedValue([]),
-    } as never)
+  it('gives every project an address of its own', () => {
+    const slugs = commonData.projectsBase.flatMap(({ slug, oldSlugs = [] }) => [slug, ...oldSlugs])
 
-    await expect(quoteApi()).rejects.toThrow('Quote API returned an invalid quote batch')
-  })
-
-  it('throws when the local quote API returns an invalid quote item', async () => {
-    const ky = (await import('ky')).default
-    vi.mocked(ky.get).mockReturnValueOnce({
-      json: vi.fn().mockResolvedValue([
-        {
-          author: '   ',
-          text: '   ',
-        },
-      ]),
-    } as never)
-
-    await expect(quoteApi()).rejects.toThrow('Quote API returned an invalid quote')
+    slugs.forEach((slug) => expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/))
+    expect(new Set(slugs).size).toBe(slugs.length)
   })
 })

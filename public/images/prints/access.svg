@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="620" viewBox="0 0 1520 620" stroke-miterlimit="10">
+  <g fill="currentColor">
+    <rect x="140" y="130" width="300" height="420" rx="34" />
+  </g>
+  <g fill="var(--cloth)">
+    <rect x="240" y="160" width="100" height="22" rx="11" />
+    <circle cx="290" cy="300" r="66" />
+    <rect x="190" y="410" width="200" height="26" rx="13" />
+    <rect x="190" y="460" width="130" height="26" rx="13" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="16">
+    <rect x="560" y="120" width="220" height="440" />
+  </g>
+  <g fill="currentColor">
+    <path d="M560 120L680 165L680 600L560 560" />
+  </g>
+  <g fill="var(--cloth)">
+    <circle cx="656" cy="385" r="13" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="16">
+    <rect x="850" y="120" width="220" height="440" />
+  </g>
+  <g fill="currentColor">
+    <path d="M850 120L970 165L970 600L850 560" />
+  </g>
+  <g fill="var(--cloth)">
+    <circle cx="946" cy="385" r="13" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="16">
+    <rect x="1140" y="120" width="220" height="440" />
+  </g>
+  <g fill="currentColor">
+    <rect x="1140" y="120" width="220" height="440" />
+  </g>
+  <g fill="var(--cloth)">
+    <circle cx="1320" cy="345" r="13" />
+  </g>
+</svg>

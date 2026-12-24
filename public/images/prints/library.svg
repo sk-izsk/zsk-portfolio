@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="620" viewBox="0 0 1520 620" stroke-miterlimit="10">
+  <g fill="none" stroke="currentColor" stroke-width="16">
+    <rect x="150" y="130" width="360" height="110" rx="30" />
+    <path d="M510 185C660 185 660 325 820 325" />
+    <rect x="150" y="290" width="360" height="110" rx="30" />
+    <path d="M510 345C660 345 660 325 820 325" />
+    <rect x="150" y="450" width="360" height="110" rx="30" />
+    <path d="M510 505C660 505 660 325 820 325" />
+  </g>
+  <g fill="currentColor">
+    <rect x="820" y="200" width="550" height="250" rx="60" />
+  </g>
+</svg>

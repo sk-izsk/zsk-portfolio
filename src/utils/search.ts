@@ -1,6 +1,8 @@
-interface Searchable {
+export interface Searchable {
   title: string
-  shortDescription: string
+  shortDescription?: string
+  // Set on professional projects.
+  company?: string
   category: string
   tags: string[]
 }
@@ -12,7 +14,7 @@ const haystacks = new WeakMap<Searchable, string>()
 const toHaystack = (item: Searchable) => {
   let haystack = haystacks.get(item)
   if (haystack === undefined) {
-    haystack = [item.title, item.shortDescription, item.category, ...item.tags]
+    haystack = [item.title, item.shortDescription, item.category, item.company, ...item.tags]
       .join(' ')
       .toLowerCase()
     haystacks.set(item, haystack)

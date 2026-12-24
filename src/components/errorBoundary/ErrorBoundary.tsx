@@ -1,13 +1,24 @@
-import {
-  errorButton,
-  errorContainer,
-  errorHeading,
-  errorHint,
-  errorPre,
-} from '@components/errorBoundary/errorBoundary.css'
+import { Button } from '@components/common/button/Button'
+import { errorDetails, errorScreen } from '@components/errorBoundary/errorBoundary.css'
+import { getLanguageFromPath } from '@routes/paths'
 import type { PropsWithChildren } from 'react'
 import React, { useEffect, useMemo } from 'react'
 import { ErrorBoundary as ZskErrorBoundary } from 'zsk-react-error'
+
+// Translations may be what broke, so this screen brings its own words.
+const TEXTS = {
+  en: {
+    title: 'This page stopped working',
+    advice: 'Reload to get the newest version. If it happens again, email me and I’ll fix it.',
+    reload: 'Reload the page',
+  },
+  fr: {
+    title: 'Cette page ne fonctionne plus',
+    advice:
+      'Rechargez pour obtenir la dernière version. Si ça se reproduit, écrivez-moi et je vais régler ça.',
+    reload: 'Recharger la page',
+  },
+}
 
 const CHUNK_RELOAD_GUARD = 'zsk-chunk-reload-attempted'
 
@@ -30,10 +41,11 @@ const isChunkLoadError = (error: unknown) => {
 const ErrorFallback: React.FC<{
   error: unknown
 }> = ({ error }) => {
+  const text = TEXTS[getLanguageFromPath(window.location.pathname)]
   const chunkLoadError = useMemo(() => isChunkLoadError(error), [error])
 
   useEffect(() => {
-    if (!chunkLoadError || typeof window === 'undefined') {
+    if (!chunkLoadError) {
       return
     }
 
@@ -48,10 +60,6 @@ const ErrorFallback: React.FC<{
   }, [chunkLoadError])
 
   const handleRecover = async () => {
-    if (typeof window === 'undefined') {
-      return
-    }
-
     window.sessionStorage.removeItem(CHUNK_RELOAD_GUARD)
 
     try {
@@ -72,17 +80,13 @@ const ErrorFallback: React.FC<{
   }
 
   return (
-    <div className={errorContainer}>
-      <h2 className={errorHeading}>System Layout Error</h2>
-      <pre className={errorPre}>{(error as Error)?.message || 'Unknown network crash'}</pre>
-      {chunkLoadError && (
-        <p className={errorHint}>
-          A deployment/cache mismatch happened while loading this screen. Reloading should recover.
-        </p>
-      )}
-      <button className={errorButton} onClick={() => void handleRecover()}>
-        Reboot System
-      </button>
+    <div className={errorScreen}>
+      <h1>{text.title}</h1>
+      <p>{text.advice}</p>
+      <pre className={errorDetails}>{(error as Error)?.message ?? String(error)}</pre>
+      <Button type="button" onClick={() => void handleRecover()}>
+        {text.reload}
+      </Button>
     </div>
   )
 }

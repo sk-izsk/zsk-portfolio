@@ -1,3 +1,5 @@
+import { clamp, smoothstep } from '@utils/canvas'
+
 export interface GenieBox {
   left: number
   top: number
@@ -17,10 +19,6 @@ const NARROW_LEAD = 1.7
 const COLLAPSED_SCALE = 0.04
 const MIN_ROW_SCALE = 0.001
 const FADE_FROM = 0.92
-
-const smoothstep = (progress: number) => progress * progress * (3 - 2 * progress)
-
-const clamp = (value: number) => Math.min(Math.max(value, 0), 1)
 
 const roundScale = (value: number) => Math.round(value * 1000) / 1000
 

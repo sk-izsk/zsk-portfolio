@@ -1,30 +1,24 @@
 export const contactEn = {
-  title: 'Contact Me',
+  title: 'Say hi',
+  seoTitle: 'Contact',
   seoDescription:
-    'Get in touch with Shaikh Zeeshan Murshed – contact details, social links, and a message form to reach out directly.',
-
-  socials: {
-    heading: 'Do You Have Any Questions?',
-    subHeading: 'FEEL FREE TO REACH OUT TO ME',
-    call: 'Call Us On',
-    location: 'Location',
-    email: 'Email',
-    website: 'Website',
-    github: 'GitHub',
-    blog: 'Technical Blog',
-    linkedin: 'LinkedIn',
-    twitter: 'Twitter',
-    instagram: 'Instagram',
-    telegram: 'Telegram',
-  },
+    'Contact Zeeshan, senior frontend engineer in Montréal: email, a call, LinkedIn, GitHub or a message. Open to remote roles and to moving anywhere in Canada.',
+  copy: 'Copy email',
+  copied: 'Email copied',
+  copyFailed: 'Copy failed',
+  call: 'Book a call',
   form: {
-    heading: 'SEND ME AN EMAIL',
-    placeholders: {
-      name: 'Name',
-      email: 'Email',
-      subject: 'Subject',
-      message: 'Message',
+    title: 'Or write here',
+    intro:
+      'I’m looking for a senior frontend, full-stack or AI engineering role. I can work remotely for teams in Canada, the US or anywhere else, or move to any city in Canada.',
+    name: 'Your name',
+    email: 'Your email',
+    message: 'Message',
+    send: 'Send message',
+    status: {
+      sending: 'Sending…',
+      sent: 'Your message is on its way. I’ll reply by email.',
+      failed: 'The message didn’t go through. Please write to {{email}} instead.',
     },
-    submit: 'Send Message',
   },
 } as const
