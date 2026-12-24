@@ -55,6 +55,6 @@ describe.each(colourNames)('%s', (name) => {
 })
 
 it('starts with the same colours before and after the scripts load', () => {
-  expect(html).toContain("paper: isDark ? 'cherry' : 'pink', fabric: isDark ? 'navy' : 'sky'")
+  expect(html).toContain("paper: 'pink', fabric: 'sky'")
   expect(html).toContain(`<meta name="theme-color" content="${themes.pink.color.ground}" />`)
 })
