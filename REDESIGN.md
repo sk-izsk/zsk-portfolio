@@ -51,7 +51,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - [x] Phase 4: Blog (moved ahead; it shares the Projects catalogue pattern)
 - [x] Phase 5: About story and demos
 - [x] Phase 6: Contact, 404
-- [ ] Phase 7: Ask AI chat
+- [x] Phase 7: Ask AI chat
 - [ ] Phase 8: clean up
 - [ ] Phase 9: final review, push, draft PR
 
@@ -62,8 +62,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - Ask AI live answers could not be tested (server not running on this machine).
 - Phase 1: the frame lives in `src/components/frame/` and `src/styles/draft.css`
   (plain CSS variables; dark mode follows the OS). Dropped: colour themes, click
-  sounds, keyboard shortcuts, canvas page titles. Pages show a real `<h1>` with a
-  mono sheet number, and the title-block footer on every page.
+  sounds, keyboard shortcuts, canvas page titles.
 - Phase 2: Home is `HomeSheet`: intro, availability chips, three numbered jump rows.
   The GitHub-dot canvas is dropped (allowed); its code stays until 8.
 - Phase 3: Projects is a numbered catalogue (`ProjectIndex`); the search/kind filter
@@ -75,5 +74,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
   04 services, 05 education, 06 improvements) via a shared `AboutSection`; the demos
   keep their working internals, their shell got the new look.
 - Phase 6: the contact form is a bordered slip; the 404 is a "SHEET NOT FOUND" stamp.
+- Phase 7: the Ask AI panel and its trigger got the flat drawn look (bordered sheet,
+  accent tab, mono labels); behaviour and focus handling are untouched.
 - Old pieces (topBar, footer, pageTitle, HomeStory, ProjectLine/Blocks, theme store,
   sounds) stay unused until phase 8 removes them.
