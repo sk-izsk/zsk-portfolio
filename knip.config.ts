@@ -7,8 +7,6 @@ const config: KnipConfig = {
     'scripts/*.mjs',
   ],
   project: ['scripts/*.mjs', 'src/**/*.{ts,tsx}', 'tests/**/*.{ts,tsx}', '!src/vite-env.d.ts'],
-  // How vite.config.ts opens the browser on Windows and Linux.
-  ignoreBinaries: ['start', 'xdg-open'],
 }
 
 export default config
