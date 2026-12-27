@@ -53,7 +53,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - [x] Phase 0: plan
 - [x] Phase 1: frame (colours, fonts, nav, footer, title, transitions)
 - [x] Phase 2: Home
-- [ ] Phase 3: Projects
+- [x] Phase 3: Projects
 - [ ] Phase 4: About story
 - [ ] Phase 5: About demos
 - [ ] Phase 6: Blog, Contact, 404
@@ -75,3 +75,8 @@ and the numbering/title-block device gives every page a shared identity cheaply.
   jump rows (About, Projects, Contact) and the three services. The GitHub-dot canvas
   story is dropped (allowed); `HomeStory`, its hooks and styles stay unused until
   phase 8.
+- Phase 3: Projects is now a numbered catalogue (`ProjectIndex`) with the same
+  search/kind filter (still in the URL) and the same window-from-the-address
+  behaviour. The 3D clothesline (`ProjectLine`, genie animations) is dropped
+  (allowed); the entry dialog got a simple fade (`useDraftDialog`). `ProjectBlocks`
+  and the old dialog stay unused until phase 8.

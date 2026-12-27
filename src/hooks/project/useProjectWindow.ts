@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from 'react-router'
 
 interface OpenProject {
   project: Project
-  getOrigin: () => GeniePoint
+  getOrigin?: () => GeniePoint
 }
 
 /**
@@ -22,7 +22,7 @@ export const useProjectWindow = () => {
 
   return {
     opened,
-    open: (project: Project, getOrigin: () => GeniePoint) => {
+    open: (project: Project, getOrigin?: () => GeniePoint) => {
       isLeaving.current = false
       // The router changes the address in a transition, and the window has to appear with it.
       startTransition(() => {

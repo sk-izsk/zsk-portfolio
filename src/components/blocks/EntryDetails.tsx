@@ -1,5 +1,5 @@
 import type { BlogPost, Project } from '@app-types/portfolio'
-import * as styles from '@components/blocks/entryDetails.css'
+import * as styles from '@components/blocks/entry.css'
 import { RichText } from '@components/common/richText/RichText'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
@@ -17,7 +17,7 @@ export const EntryDetails: React.FC<EntryDetailsProps> = ({ entry, children }) =
     ) : null}
     <ul className={styles.highlights}>
       {entry.highlights.map((highlight) => (
-        <li key={highlight}>
+        <li key={highlight} className={styles.highlight}>
           <RichText content={highlight} variant="inline" />
         </li>
       ))}
