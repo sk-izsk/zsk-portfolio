@@ -1,3 +1,4 @@
+import { AboutSection } from '@components/about/AboutSection'
 import { EmailFix } from '@components/about/fixes/EmailFix'
 import { ErrorFix } from '@components/about/fixes/ErrorFix'
 import * as styles from '@components/about/fixes/fixes.css'
@@ -7,7 +8,6 @@ import { SessionFix } from '@components/about/fixes/SessionFix'
 import { TableFix } from '@components/about/fixes/TableFix'
 import { UploadFix } from '@components/about/fixes/UploadFix'
 import { useTranslation } from '@localization/localize'
-import { block, blockIntro } from '@styles/layout.css'
 import React from 'react'
 import { useLocation } from 'react-router'
 
@@ -35,9 +35,7 @@ export const Fixes: React.FC = () => {
   const linkedId = useLocation().hash.slice(1)
 
   return (
-    <div className={block}>
-      <h2>{t('about.fixes.title')}</h2>
-      <p className={blockIntro}>{t('about.fixes.intro')}</p>
+    <AboutSection number="01" title={t('about.fixes.title')} intro={t('about.fixes.intro')}>
       <div className={styles.fixes}>
         {FIXES.map(({ id, Demo }) => (
           <details
@@ -61,6 +59,6 @@ export const Fixes: React.FC = () => {
           </details>
         ))}
       </div>
-    </div>
+    </AboutSection>
   )
 }

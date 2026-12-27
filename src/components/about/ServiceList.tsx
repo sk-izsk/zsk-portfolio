@@ -1,7 +1,7 @@
-import { serviceList, serviceText } from '@components/about/about.css'
+import { AboutSection } from '@components/about/AboutSection'
+import * as styles from '@components/about/sheet.css'
 import { useServices } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { block } from '@styles/layout.css'
 import React from 'react'
 
 export const ServiceList: React.FC = () => {
@@ -9,16 +9,18 @@ export const ServiceList: React.FC = () => {
   const services = useServices()
 
   return (
-    <div className={block}>
-      <h2>{t('about.services')}</h2>
-      <div className={serviceList}>
-        {services?.map(({ id, title, description }) => (
-          <div key={id}>
-            <h3>{title}</h3>
-            <p className={serviceText}>{description}</p>
+    <AboutSection number="04" title={t('about.services')}>
+      <div className={styles.serviceGrid}>
+        {services?.map(({ id, title, description }, index) => (
+          <div key={id} className={styles.service}>
+            <span className={styles.serviceNumber} aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 className={styles.rowTitle}>{title}</h3>
+            <p className={styles.serviceText}>{description}</p>
           </div>
         ))}
       </div>
-    </div>
+    </AboutSection>
   )
 }

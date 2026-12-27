@@ -11,12 +11,12 @@ const PLUS_BAR = 'linear-gradient(currentColor, currentColor) center'
 const sheet = { background: '#fff', color: vars.color.deep } as const
 
 export const fixes = style({
-  marginTop: 26,
-  borderBottom: `2px solid ${vars.color.line}`,
+  marginTop: 20,
+  borderBottom: '1px solid var(--ds-line)',
 })
 
 export const fix = style({
-  borderTop: `2px solid ${vars.color.line}`,
+  borderTop: '1px solid var(--ds-line)',
   // Room for the sticky bar when a link jumps here.
   scrollMarginTop: 80,
 })
@@ -26,18 +26,19 @@ export const fixSummary = style({
   gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr) 22px',
   alignItems: 'center',
   gap: `4px ${GAP}`,
-  padding: '20px 0',
+  padding: '16px 0',
   cursor: 'pointer',
   listStyle: 'none',
   '::after': {
-    content: '',
+    content: '""',
     width: 22,
     height: 22,
-    background: `${PLUS_BAR} / 100% 4px no-repeat, ${PLUS_BAR} / 4px 100% no-repeat`,
+    color: 'var(--ds-accent)',
+    background: `${PLUS_BAR} / 100% 2px no-repeat, ${PLUS_BAR} / 2px 100% no-repeat`,
   },
   selectors: {
     '&::-webkit-details-marker': { display: 'none' },
-    [`${fix}[open] > &::after`]: { backgroundSize: '100% 4px, 0 0' },
+    [`${fix}[open] > &::after`]: { backgroundSize: '100% 2px, 0 0' },
   },
   '@media': {
     [NARROW_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr) 22px' },
@@ -46,17 +47,19 @@ export const fixSummary = style({
 
 export const fixTitle = style({
   ...heading,
-  fontSize: scaled('clamp(22px, 2.3vw, 32px)'),
-  lineHeight: 1.1,
+  fontSize: scaled('clamp(18px, 1.9vw, 24px)'),
+  lineHeight: 1.2,
   selectors: {
     [`${fixSummary}:hover &`]: {
-      textDecoration: `underline 3px ${vars.color.hot}`,
-      textUnderlineOffset: 6,
+      color: 'var(--ds-accent)',
     },
   },
 })
 
 export const fixResult = style({
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 12,
+  color: 'var(--ds-muted)',
   selectors: {
     [`${fix}[open] &`]: { visibility: 'hidden' },
   },
@@ -133,13 +136,20 @@ export const chips = style({
 })
 
 export const chip = style({
-  padding: '12px 16px',
-  border: 0,
-  background: vars.color.ring,
-  color: '#fff',
-  fontWeight: 800,
+  padding: '10px 14px',
+  border: '1px solid var(--ds-line)',
+  background: 'none',
+  color: 'var(--ds-ink)',
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 13,
+  fontWeight: 500,
+  cursor: 'pointer',
   selectors: {
-    '&[aria-pressed="true"]': { background: vars.color.tint, color: vars.color.deep },
+    '&[aria-pressed="true"]': {
+      background: 'var(--ds-accent)',
+      borderColor: 'var(--ds-accent)',
+      color: 'var(--ds-on-accent)',
+    },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
   },
 })

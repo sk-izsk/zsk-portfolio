@@ -16,11 +16,11 @@ const AboutScreen: React.FC = () => {
     <Screen title={t('about.title')} description={t('about.seoDescription')} path="/about">
       <AboutIntro />
       <Fixes />
-      <ImprovementsTable />
       <WorkHistory />
-      <ServiceList />
       <SkillList />
+      <ServiceList />
       <EducationList />
+      <ImprovementsTable />
     </Screen>
   )
 }
