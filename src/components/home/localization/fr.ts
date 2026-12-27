@@ -32,6 +32,14 @@ export const homeFr = {
   },
   ownBuilds: 'Projets IA et full-stack',
   lastWord: 'Allô.',
+  sheet: {
+    openTo: 'Ouvert à',
+    jumps: 'Où aller ensuite',
+    story: 'Lire le parcours',
+    work: 'Voir le travail',
+    contact: 'Me contacter',
+    services: 'Ce que j’apporte',
+  },
   activity: {
     busy: 'journée chargée',
     active: 'actif',

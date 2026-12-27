@@ -52,7 +52,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 
 - [x] Phase 0: plan
 - [x] Phase 1: frame (colours, fonts, nav, footer, title, transitions)
-- [ ] Phase 2: Home
+- [x] Phase 2: Home
 - [ ] Phase 3: Projects
 - [ ] Phase 4: About story
 - [ ] Phase 5: About demos
@@ -71,3 +71,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
   their script, the click sounds, the keyboard shortcuts, and the canvas page titles —
   pages now show a real `<h1>` with a mono sheet number. The title-block footer shows
   on every page, Home included.
+- Phase 2: Home is now `HomeSheet` — the intro, availability chips, three numbered
+  jump rows (About, Projects, Contact) and the three services. The GitHub-dot canvas
+  story is dropped (allowed); `HomeStory`, its hooks and styles stay unused until
+  phase 8.

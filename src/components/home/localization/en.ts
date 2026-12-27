@@ -31,6 +31,14 @@ export const homeEn = {
   },
   ownBuilds: 'AI and full-stack builds',
   lastWord: 'Hi.',
+  sheet: {
+    openTo: 'Open to',
+    jumps: 'Where to next',
+    story: 'Read the story',
+    work: 'See the work',
+    contact: 'Get in touch',
+    services: 'What I bring',
+  },
   activity: {
     busy: 'a busy day',
     active: 'active',
