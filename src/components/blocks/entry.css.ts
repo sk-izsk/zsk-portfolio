@@ -135,8 +135,3 @@ globalStyle(`.${actions} p`, {
   fontSize: 12,
   color: 'var(--ds-muted)',
 })
-
-// The page a shared project link opens: the same details, on the sheet itself.
-export const entryPage = style({
-  maxWidth: 760,
-})

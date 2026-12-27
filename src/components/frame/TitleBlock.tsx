@@ -17,7 +17,7 @@ export const TitleBlock: React.FC = () => {
       <div className={styles.titleCell}>
         <span className={styles.titleCellLabel}>{t('frame.sheet')}</span>
         <span className={styles.titleCellValue}>
-          {number ? `${number} — ${t(`topBar.nav.${id}`)}` : '—'}
+          {number ? `${number} — ${t(`frame.nav.${id}`)}` : '—'}
         </span>
       </div>
       <div className={styles.titleCell}>

@@ -6,7 +6,6 @@ import { contactFr } from '@components/contact/localization/fr'
 import { frameFr } from '@components/frame/localization/fr'
 import { homeFr } from '@components/home/localization/fr'
 import { projectsFr } from '@components/projects/localization/fr'
-import { topBarFr } from '@components/topBar/localization/fr'
 
 const notFoundFr = {
   title: 'Page introuvable',
@@ -25,5 +24,4 @@ export const fr = {
   home: homeFr,
   notFound: notFoundFr,
   projects: projectsFr,
-  topBar: topBarFr,
 } as const

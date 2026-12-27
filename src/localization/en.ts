@@ -6,7 +6,6 @@ import { contactEn } from '@components/contact/localization/en'
 import { frameEn } from '@components/frame/localization/en'
 import { homeEn } from '@components/home/localization/en'
 import { projectsEn } from '@components/projects/localization/en'
-import { topBarEn } from '@components/topBar/localization/en'
 
 const notFoundEn = {
   title: 'Page not found',
@@ -25,5 +24,4 @@ export const en = {
   home: homeEn,
   notFound: notFoundEn,
   projects: projectsEn,
-  topBar: topBarEn,
 } as const

@@ -52,7 +52,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - [x] Phase 5: About story and demos
 - [x] Phase 6: Contact, 404
 - [x] Phase 7: Ask AI chat
-- [ ] Phase 8: clean up
+- [x] Phase 8: clean up
 - [ ] Phase 9: final review, push, draft PR
 
 ## Notes
@@ -64,17 +64,17 @@ and the numbering/title-block device gives every page a shared identity cheaply.
   (plain CSS variables; dark mode follows the OS). Dropped: colour themes, click
   sounds, keyboard shortcuts, canvas page titles.
 - Phase 2: Home is `HomeSheet`: intro, availability chips, three numbered jump rows.
-  The GitHub-dot canvas is dropped (allowed); its code stays until 8.
-- Phase 3: Projects is a numbered catalogue (`ProjectIndex`); the search/kind filter
-  stays in the URL, and the window still follows the address. The 3D clothesline and
-  genie animations are dropped (allowed); the dialog got a simple fade.
+  The GitHub-dot canvas is dropped (allowed); its code and the githubDays sync went in 8.
+- Phase 3: Projects is a numbered catalogue (`ProjectIndex`); the search/kind filter stays
+  in the URL. The 3D clothesline and genie are dropped (allowed); the dialog got a fade.
 - Phase 4: Blog is the same numbered list (`BlogIndex`); the post window keeps its
   "Read the post" link. List styles live in `src/components/blocks/entryIndex.css.ts`.
 - Phase 5: About is numbered clauses (01 the seven fix demos, 02 work, 03 skills,
   04 services, 05 education, 06 improvements) via a shared `AboutSection`; the demos
   keep their working internals, their shell got the new look.
-- Phase 6: the contact form is a bordered slip; the 404 is a "SHEET NOT FOUND" stamp.
-- Phase 7: the Ask AI panel and its trigger got the flat drawn look (bordered sheet,
-  accent tab, mono labels); behaviour and focus handling are untouched.
-- Old pieces (topBar, footer, pageTitle, HomeStory, ProjectLine/Blocks, theme store,
-  sounds) stay unused until phase 8 removes them.
+- Phases 6–7: the contact form is a bordered slip, the 404 a "SHEET NOT FOUND" stamp;
+  the Ask AI panel and trigger got the flat drawn look, behaviour and focus untouched.
+- Phase 8: deleted the old design — topBar, footer, pageTitle, HomeStory, ProjectLine,
+  block grid, clothesline/canvas code, theme/sound stores, githubDays sync, three and
+  zsk-use-sound. `bun run knip` reports nothing. The old theme palette stays for the
+  About demos and rich text only.

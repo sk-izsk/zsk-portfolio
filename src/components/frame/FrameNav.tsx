@@ -36,7 +36,7 @@ export const FrameNav: React.FC = () => {
                   {number}
                 </span>
               ) : null}
-              {t(`topBar.nav.${id}`)}
+              {t(`frame.nav.${id}`)}
             </Link>
           )
         })}

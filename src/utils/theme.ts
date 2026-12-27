@@ -1,5 +1,5 @@
-// Paper is print: ink, dots and flat colour. Fabric is cloth: sheets, stitches and a clothesline.
-export type Look = 'paper' | 'fabric'
+// The two looks of the old theme picker. The styles still read them through the CSS contract.
+type Look = 'paper' | 'fabric'
 
 interface PageColours {
   ground: string
@@ -23,7 +23,7 @@ interface PaperColours {
   flash: string
 }
 
-// A sheet: its colour, the text on it, and the big print it gets on the clothesline.
+// A sheet: its colour, the text on it, and the big print on it.
 type Sheet = [background: string, text: string, print: string]
 
 interface FabricColours {
@@ -197,8 +197,8 @@ const linen: FabricColours = {
   },
 }
 
-// Every colour set, in the order the theme panel shows them. The first of each look is what new
-// visitors get.
+// Every colour set. The styles read them through the CSS theme contract, and the first of
+// each look is what new visitors get.
 export const themes = {
   pink: createPaper(pink),
   marigold: createPaper({
@@ -346,11 +346,7 @@ export const themes = {
   }),
 }
 
-export type Theme = ReturnType<typeof createPaper>
 export type ColourName = keyof typeof themes
-
-export const isColourName = (name: string | null): name is ColourName =>
-  name !== null && Object.hasOwn(themes, name)
 
 export const colourNames = Object.keys(themes) as ColourName[]
 
@@ -378,25 +374,3 @@ const fabricFont = {
 }
 
 export const fonts = { paper: paperFont, fabric: fabricFont }
-
-export const displayFont: Record<Look, (size: number) => string> = {
-  paper: (size) => `900 ${size}px "Schibsted Grotesk", sans-serif`,
-  fabric: (size) => `400 ${size}px "Bowlby One", sans-serif`,
-}
-
-// A canvas draws with whatever font is ready, so it has to wait for the real one.
-export const loadDisplayFont = (look: Look) =>
-  document.fonts.load(displayFont[look](40)).then(
-    () => undefined,
-    // Offline, the fallback font is still better than no drawing.
-    () => undefined,
-  )
-
-// The colours hang off the page's root element, so index.html can set them before anything paints.
-export const applyTheme = (name: ColourName) => {
-  const { look, color } = themes[name]
-
-  Object.assign(document.documentElement.dataset, { look, colour: name })
-  // Phones paint the browser's own bar with this.
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color.ground)
-}

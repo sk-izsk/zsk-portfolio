@@ -15,12 +15,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { changeLanguage } from 'zsk-react-i18n'
 
 vi.mock('@services/contactForm', () => ({ sendContactMessage: vi.fn() }))
-// There is no WebGL here, so the line falls back to its buttons.
-vi.mock('@utils/clothesline', () => ({
-  createClothesline: () => {
-    throw new Error('No WebGL')
-  },
-}))
 
 const open = (page: ReactNode, path?: string) =>
   render(<AllProviders path={path}>{page}</AllProviders>)

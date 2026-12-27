@@ -37,6 +37,3 @@ export const vars = createThemeContract({
     leading: null,
   },
 })
-
-// For the parts that change shape between the looks, not only colour.
-export const inFabric = '[data-look="fabric"] &'

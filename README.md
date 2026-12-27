@@ -8,13 +8,14 @@ Built with React 19, TypeScript, Vite 8 and Vanilla Extract.
 
 ## What is on it
 
-- **Home** draws one mark for every day since January 2018, from my GitHub history. Scrolling sorts the same marks into a portrait, a calendar, my jobs and a greeting.
+- **Home** is one sheet: who I am, what I’m open to, and where to go next.
 - **About** has seven problems I fixed at work, each as a small working copy.
-- **Projects** hangs eight of them on a 3D clothesline you can pull, with every project in blocks below.
+- **Projects** lists eight of them with search and filters; each opens as a sheet of details.
 - **Blog** and **Contact**. The form goes through the API, which emails the message.
 - **Ask AI** answers questions about my work. Its API is a [separate project](#ask-ai-streaming).
 
-There are two themes, Paper and Fabric, each in eight colours.
+The design is a drafting sheet: numbered sections, hairline rules and a title block as the
+footer. Light and dark follow the operating system.
 
 ## Run it
 
@@ -42,8 +43,8 @@ src/routes/         Pages and their addresses
 src/screens/        One file per page
 src/services/       Requests
 src/stores/         Zustand stores
-src/styles/         Theme and shared styles
-src/utils/          Everything without React, including the drawings
+src/styles/         Design tokens and shared styles
+src/utils/          Everything without React
 tests/              Same folders as src
 ```
 
@@ -54,10 +55,10 @@ To change a project, job or post, see [PORTFOLIO_DATA_GUIDE.md](PORTFOLIO_DATA_G
 - **Every page is finished HTML.** `scripts/build-site.mjs` renders each page in both languages, with its title, description, links between languages and structured data, so search engines, link previews and `curl` get all of the text. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`. The browser then takes over the same HTML.
 - **A new page** goes in `src/routes/paths.ts` and `AppRoutes.tsx`. The build picks it up from there.
 - **The language is in the address**, so each language can be found and shared.
-- **Drawings stop when nobody sees them**, and show finished pictures to people who prefer reduced motion. Three.js only loads on Projects.
-- **Colours are in one place**, `src/utils/theme.ts`, because both the styles and the drawings need them. A new colour is one more entry in `themes` there, plus its name in `src/components/topBar/localization/`. `tests/utils/theme.test.ts` checks that its text can be read.
+- **Animations stop when nobody sees them**, and people who prefer reduced motion get the finished state.
+- **The design tokens are in one place**, `src/styles/draft.css`: paper, ink and one accent, as plain CSS variables, so the dark scheme swaps them without a rebuild. A few older styles (the About demos and rich text) still read the theme contract in `src/utils/theme.ts`. `tests/utils/theme.test.ts` checks that its text can be read.
 
-Three small packages of mine are used here: [zsk-react-error](https://github.com/sk-izsk/zsk-react-error), [zsk-react-i18n](https://github.com/sk-izsk/zsk-react-i18n) and [zsk-use-sound](https://github.com/sk-izsk/zsk-use-sound).
+Two small packages of mine are used here: [zsk-react-error](https://github.com/sk-izsk/zsk-react-error) and [zsk-react-i18n](https://github.com/sk-izsk/zsk-react-i18n).
 
 ## Ask AI streaming
 
