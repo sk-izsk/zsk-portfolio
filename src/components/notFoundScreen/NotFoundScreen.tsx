@@ -1,6 +1,6 @@
+import * as styles from '@components/contact/sheet.css'
 import { Screen } from '@components/Screen'
 import { useTranslation } from '@localization/localize'
-import { lead, links } from '@styles/layout.css'
 import React from 'react'
 import { Link } from 'react-router'
 
@@ -9,10 +9,15 @@ const NotFoundScreen: React.FC = () => {
 
   return (
     <Screen title={t('notFound.title')} description={t('notFound.description')}>
-      <p className={lead}>{t('notFound.description')}</p>
-      <p className={links}>
-        <Link to="/">{t('notFound.goHome')}</Link>
-      </p>
+      <div className={styles.notFound}>
+        <p className={styles.notFoundStamp} aria-hidden="true">
+          {t('notFound.stamp')}
+        </p>
+        <p>{t('notFound.description')}</p>
+        <p className={styles.notFoundLinks}>
+          <Link to="/">{t('notFound.goHome')}</Link>
+        </p>
+      </div>
     </Screen>
   )
 }

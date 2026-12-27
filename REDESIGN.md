@@ -2,18 +2,15 @@
 
 ## Three ideas
 
-**A. Editorial broadsheet.** Newspaper-style: huge serif headline, hairline rules,
-columns, an index of sections. Calm, print-like, very readable.
+**A. Editorial broadsheet.** Newspaper-style: huge serif headline, hairline rules.
 Weakest point: quiet minimal portfolios are everywhere right now; it risks blending in.
 
-**B. Console.** Terminal aesthetic: monospace everywhere, command-palette navigation,
-prompt-style headings. Memorable for engineers.
+**B. Console.** Terminal aesthetic: monospace everywhere, command-palette navigation.
 Weakest point: gimmicky for recruiters, hard to read on phones, and it undersells the
 enterprise-SaaS work.
 
 **C. Drafting sheet ("Blueprint").** The site looks like a clean engineering drawing:
-numbered sections (01, 02…), hairline grid, and a drawing title block as the footer.
-Ties to the master's in engineering and to frontend precision, without being a costume.
+numbered sections (01, 02…), hairline grid, a drawing title block as the footer.
 Weakest point: can tip into kitsy if the drawing marks get loud; must stay restrained.
 
 ## Chosen: C, "Drafting Sheet"
@@ -35,7 +32,8 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 ## Pages
 
 - **Home:** name and role as the big title, availability line, three numbered jump
-  links. The old GitHub-dot canvas is dropped.- **About:** spec-sheet clauses — 01 the fix demos, 02 work, 03 skills, 04 services,
+  links. The old GitHub-dot canvas is dropped.
+- **About:** spec-sheet clauses — 01 the fix demos, 02 work, 03 skills, 04 services,
   05 education, 06 improvements — each with a mono section number.
 - **Projects:** a parts-catalogue index: search + filter chips above a numbered list;
   each project page is a spec sheet. The 3D clothesline is dropped.
@@ -52,7 +50,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - [x] Phase 3: Projects
 - [x] Phase 4: Blog (moved ahead; it shares the Projects catalogue pattern)
 - [x] Phase 5: About story and demos
-- [ ] Phase 6: Contact, 404
+- [x] Phase 6: Contact, 404
 - [ ] Phase 7: Ask AI chat
 - [ ] Phase 8: clean up
 - [ ] Phase 9: final review, push, draft PR
@@ -63,18 +61,19 @@ and the numbering/title-block device gives every page a shared identity cheaply.
   the three widths; I rely on the checks and on reading the CSS. Stated per the brief.
 - Ask AI live answers could not be tested (server not running on this machine).
 - Phase 1: the frame lives in `src/components/frame/` and `src/styles/draft.css`
-  (plain CSS variables; dark mode follows the OS). Dropped: colour themes and their
-  script, click sounds, keyboard shortcuts, canvas page titles — pages show a real
-  `<h1>` with a mono sheet number, and the title-block footer on every page.
-- Phase 2: Home is `HomeSheet`: intro, availability chips, three numbered jump rows,
-  the services. The GitHub-dot canvas is dropped (allowed); its code stays until 8.
+  (plain CSS variables; dark mode follows the OS). Dropped: colour themes, click
+  sounds, keyboard shortcuts, canvas page titles. Pages show a real `<h1>` with a
+  mono sheet number, and the title-block footer on every page.
+- Phase 2: Home is `HomeSheet`: intro, availability chips, three numbered jump rows.
+  The GitHub-dot canvas is dropped (allowed); its code stays until 8.
 - Phase 3: Projects is a numbered catalogue (`ProjectIndex`); the search/kind filter
   stays in the URL, and the window still follows the address. The 3D clothesline and
   genie animations are dropped (allowed); the dialog got a simple fade.
 - Phase 4: Blog is the same numbered list (`BlogIndex`); the post window keeps its
   "Read the post" link. List styles live in `src/components/blocks/entryIndex.css.ts`.
 - Phase 5: About is numbered clauses (01 the seven fix demos, 02 work, 03 skills,
-  04 services, 05 education, 06 improvements) via a shared `AboutSection`. The demos
-  keep their working internals; their shell got the new look.
-- Old design pieces (topBar, footer, pageTitle, HomeStory, ProjectLine/Blocks, theme
-  store, sounds) stay in place, unused, until phase 8 removes them.
+  04 services, 05 education, 06 improvements) via a shared `AboutSection`; the demos
+  keep their working internals, their shell got the new look.
+- Phase 6: the contact form is a bordered slip; the 404 is a "SHEET NOT FOUND" stamp.
+- Old pieces (topBar, footer, pageTitle, HomeStory, ProjectLine/Blocks, theme store,
+  sounds) stay unused until phase 8 removes them.

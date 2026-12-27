@@ -10,6 +10,7 @@ import { topBarEn } from '@components/topBar/localization/en'
 
 const notFoundEn = {
   title: 'Page not found',
+  stamp: 'SHEET NOT FOUND',
   description: 'This page doesn’t exist, or it has moved.',
   goHome: 'Go to the home page',
 }

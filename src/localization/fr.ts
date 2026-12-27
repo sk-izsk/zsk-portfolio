@@ -10,6 +10,7 @@ import { topBarFr } from '@components/topBar/localization/fr'
 
 const notFoundFr = {
   title: 'Page introuvable',
+  stamp: 'FEUILLE INTROUVABLE',
   description: 'Cette page n’existe pas, ou elle a été déplacée.',
   goHome: 'Aller à l’accueil',
 }

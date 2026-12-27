@@ -8,6 +8,7 @@
   --ds-line: #d9d4c6;
   --ds-accent: #1f4fc1;
   --ds-on-accent: #ffffff;
+  --ds-error: #b3261e;
   --ds-font-body: 'IBM Plex Sans', system-ui, sans-serif;
   --ds-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   color-scheme: light;
@@ -21,6 +22,7 @@
     --ds-line: #2a3648;
     --ds-accent: #8fb3ff;
     --ds-on-accent: #0e1520;
+    --ds-error: #ff9d95;
     color-scheme: dark;
   }
 }
