@@ -82,6 +82,34 @@ export const body = style({
   },
 })
 
+export const key = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '6px 20px',
+  marginTop: 18,
+  fontWeight: 800,
+  '@media': {
+    [PHONE_QUERY]: { marginTop: 10 },
+  },
+})
+
+export const keyItem = style({ display: 'flex', alignItems: 'center', gap: 8 })
+
+export const keyMark = style({
+  width: 14,
+  height: 14,
+  borderRadius: '50%',
+  selectors: {
+    '&[data-activity="quiet"]': { width: 4, height: 4 },
+    // A cross-stitch.
+    [`${inFabric}:not([data-activity="quiet"])`]: {
+      borderRadius: 0,
+      clipPath:
+        'polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%)',
+    },
+  },
+})
+
 const button = {
   background: vars.color.ink,
   color: vars.color.onInk,

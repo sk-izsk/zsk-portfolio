@@ -1,0 +1,24 @@
+# The Home page shows GitHub activity from the day it was built, so the site is built again every day.
+name: Daily build
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Netlify to build the site
+        env:
+          # Netlify: Project configuration, Build & deploy, Build hooks.
+          BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$BUILD_HOOK" ]; then
+            echo "::error::Add the NETLIFY_BUILD_HOOK secret first."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 --request POST --data '{}' "$BUILD_HOOK"

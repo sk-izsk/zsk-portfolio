@@ -136,6 +136,6 @@ Titles, buttons and the descriptions for search engines are in the `localization
 `bun run build` updates these by itself:
 
 - `public/resume-ai-profile.json`, which Ask AI answers from. It is made from the common and English files.
-- The days on Home, from GitHub (`bun run sync:github`).
+- The days on Home, from GitHub (`bun run sync:github`). A workflow builds the site every day to keep them current.
 
 French text has a non-breaking space before `:`, `?` and `!`, so a line never starts with one of them.

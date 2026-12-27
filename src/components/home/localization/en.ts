@@ -6,14 +6,14 @@ export const homeEn = {
   paper: {
     title: 'Zeeshan, one dot per day since 2018',
     body: 'Senior frontend engineer in Montréal. Every dot in this picture is a real day from my GitHub history.',
-    days: '{{years}} years, top to bottom. White dots are days I was active on GitHub, and the other colour marks the busiest ones. Point at any dot for its date.',
+    days: '{{years}} years, top to bottom. Every dot is a day on GitHub. Point at one for its date.',
     picture: 'A portrait of Zeeshan made of {{days}} dots, one for every day since January 2018',
     cue: 'Scroll to sort the dots',
   },
   fabric: {
     title: 'Zeeshan, one stitch per day since 2018',
     body: 'Senior frontend engineer in Montréal. Every stitch in this picture is a real day from my GitHub history.',
-    days: '{{years}} years, top to bottom. White stitches are days I was active on GitHub and yellow ones are the busiest. Point at any stitch for its date.',
+    days: '{{years}} years, top to bottom. Every stitch is a day on GitHub. Point at one for its date.',
     picture:
       'A portrait of Zeeshan sewn in {{days}} cross-stitches, one for every day since January 2018',
     cue: 'Scroll to unpick the stitches',
@@ -36,4 +36,5 @@ export const homeEn = {
     active: 'active',
     quiet: 'quiet',
   },
+  key: { quiet: 'Quiet', active: 'Active', busy: 'Busiest' },
 } as const

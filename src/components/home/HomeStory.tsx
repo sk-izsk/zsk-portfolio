@@ -1,5 +1,6 @@
 import * as styles from '@components/home/home.css'
 import { HomeDayTip } from '@components/home/HomeDayTip'
+import { HomeDayKey } from '@components/home/HomeDayKey'
 import { useHomeScene } from '@hooks/home/useHomeScene'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useContactInfo } from '@hooks/usePortfolioData'
@@ -57,6 +58,7 @@ export const HomeStory: React.FC = () => {
           <div key={title} className={cx(styles.text, index === step && styles.textShown)}>
             <h2 className={index === 0 ? styles.mainTitle : styles.title}>{title}</h2>
             <p className={styles.body}>{body}</p>
+            {index === 1 ? <HomeDayKey /> : null}
             {index === HOME_STEPS - 1 && contact ? (
               <a
                 className={styles.email}

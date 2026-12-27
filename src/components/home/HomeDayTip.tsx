@@ -1,7 +1,7 @@
 import { tip } from '@components/home/home.css'
 import type { AppLanguage } from '@localization/index'
 import { useTranslation } from '@localization/localize'
-import { dayLevels, getDate } from '@utils/homeDays'
+import { dayLevels, getActivity, getDate } from '@utils/homeDays'
 import React from 'react'
 
 interface HomeDayTipProps {
@@ -9,14 +9,6 @@ interface HomeDayTipProps {
   x: number
   y: number
   language: AppLanguage
-}
-
-const getActivity = (level: number) => {
-  if (!level) {
-    return 'quiet'
-  }
-
-  return level > 2 ? 'busy' : 'active'
 }
 
 export const HomeDayTip: React.FC<HomeDayTipProps> = ({ day, x, y, language }) => {

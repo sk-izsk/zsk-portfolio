@@ -11,6 +11,15 @@ export const dayLevels = Array.from(githubDays.levels, Number)
 // The last day the levels are known for. Everything after it is still to come.
 export const lastDay = Math.round((Date.parse(githubDays.updatedOn) - FIRST_DAY) / DAY_MS)
 
+// Quiet, active or busy: the words and colours a day gets.
+export const getActivity = (level: number) => {
+  if (!level) {
+    return 'quiet'
+  }
+
+  return level > 2 ? 'busy' : 'active'
+}
+
 export const activeDayCount = dayLevels.filter(Boolean).length
 
 export const getDate = (day: number) => new Date(FIRST_DAY + day * DAY_MS)
