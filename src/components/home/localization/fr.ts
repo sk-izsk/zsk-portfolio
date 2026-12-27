@@ -6,7 +6,7 @@ export const homeFr = {
   paper: {
     title: 'Zeeshan, un point par jour depuis 2018',
     body: 'Ingénieur frontend senior à Montréal. Chaque point de cette image est un vrai jour de mon historique GitHub.',
-    days: '{{years}} ans, de haut en bas. Les points blancs sont mes jours actifs sur GitHub, et l’autre couleur marque les plus chargés. Pointez-en un pour voir sa date.',
+    days: '{{years}} ans, de haut en bas. Chaque point est un jour sur GitHub. Pointez-en un pour voir sa date.',
     picture:
       'Un portrait de Zeeshan fait de {{days}} points, un pour chaque jour depuis janvier 2018',
     cue: 'Défilez pour trier les points',
@@ -14,7 +14,7 @@ export const homeFr = {
   fabric: {
     title: 'Zeeshan, un point par jour depuis 2018',
     body: 'Ingénieur frontend senior à Montréal. Chaque point de croix de cette image est un vrai jour de mon historique GitHub.',
-    days: '{{years}} ans, de haut en bas. Les points blancs sont mes jours actifs sur GitHub et les jaunes sont les plus chargés. Pointez-en un pour voir sa date.',
+    days: '{{years}} ans, de haut en bas. Chaque point est un jour sur GitHub. Pointez-en un pour voir sa date.',
     picture:
       'Un portrait de Zeeshan brodé en {{days}} points de croix, un pour chaque jour depuis janvier 2018',
     cue: 'Défilez pour défaire les points',
@@ -37,4 +37,5 @@ export const homeFr = {
     active: 'actif',
     quiet: 'calme',
   },
+  key: { quiet: 'Calmes', active: 'Actifs', busy: 'Chargés' },
 } as const
