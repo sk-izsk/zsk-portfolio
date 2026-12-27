@@ -40,11 +40,11 @@ const readColour = (look: Look, fallback: ColourName) => {
 // The pages are built with the default theme. A stored choice has to come after it, so that React
 // first sees what is in the HTML and then switches.
 if (typeof window !== 'undefined') {
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
   const look = readStorage(LOOK_KEY) === 'fabric' ? 'fabric' : 'paper'
+  const start = useThemeStore.getState().colours
   const colours = {
-    paper: readColour('paper', prefersDark ? 'cherry' : 'pink'),
-    fabric: readColour('fabric', prefersDark ? 'navy' : 'sky'),
+    paper: readColour('paper', start.paper),
+    fabric: readColour('fabric', start.fabric),
   }
 
   applyTheme(colours[look])

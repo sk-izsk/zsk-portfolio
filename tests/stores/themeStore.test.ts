@@ -1,4 +1,5 @@
 import { useThemeStore } from '@stores/themeStore'
+import { colourNames, themes } from '@utils/theme'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const root = document.documentElement
@@ -36,13 +37,15 @@ describe('themeStore', () => {
     expect(useThemeStore.getState().colours).toEqual({ paper: 'marigold', fabric: 'linen' })
   })
 
-  it('starts dark on a dark device, until someone picks a colour', async () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
+  it.each(['paper', 'fabric'] as const)(
+    'starts %s with its first colour, on a dark device too',
+    async (look) => {
+      vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
+      localStorage.setItem('portfolio-look', look)
 
-    expect(await load()).toBe('cherry')
-    localStorage.setItem('portfolio-paper', 'mint')
-    expect(await load()).toBe('mint')
-  })
+      expect(await load()).toBe(colourNames.find((name) => themes[name].look === look))
+    },
+  )
 
   it.each(['purple', 'sky', 'toString'])(
     'ignores a stored colour that is not Paper: %s',
