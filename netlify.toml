@@ -6,6 +6,8 @@ publish = "dist"
 
 # Netlify signs each proxied request with ASK_AI_PROXY_SIGNATURE (set in the Netlify UI), so the API can
 # trust the visitor IP this proxy forwards. The API checks it with the same value in NETLIFY_PROXY_SECRET.
+# The live site doesn't use this route: src/services/api.ts calls the API directly, because Netlify holds back
+# streamed replies.
 [[redirects]]
 from = "/api/ask-ai/*"
 to = "https://zsk-ai-resume-api.onrender.com/:splat"
