@@ -51,7 +51,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 ## Checklist
 
 - [x] Phase 0: plan
-- [ ] Phase 1: frame (colours, fonts, nav, footer, title, transitions)
+- [x] Phase 1: frame (colours, fonts, nav, footer, title, transitions)
 - [ ] Phase 2: Home
 - [ ] Phase 3: Projects
 - [ ] Phase 4: About story
@@ -66,3 +66,8 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - No browser is available in this environment, so I cannot visually inspect pages at
   the three widths; I rely on the checks and on reading the CSS. Stated per the brief.
 - Ask AI live answers could not be tested (server not running on this machine).
+- Phase 1: new frame lives in `src/components/frame/` and `src/styles/draft.css`
+  (plain CSS variables so dark mode follows the OS). Dropped: the colour themes and
+  their script, the click sounds, the keyboard shortcuts, and the canvas page titles —
+  pages now show a real `<h1>` with a mono sheet number. The title-block footer shows
+  on every page, Home included.

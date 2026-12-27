@@ -1,17 +1,16 @@
 import { ErrorBoundary } from '@components/errorBoundary/ErrorBoundary'
-import { Footer } from '@components/footer/Footer'
-import { PageTitle } from '@components/pageTitle/PageTitle'
+import { FrameNav } from '@components/frame/FrameNav'
+import { TitleBlock } from '@components/frame/TitleBlock'
+import * as frameStyles from '@components/frame/frame.css'
 import { skipLink } from '@components/skipLink.css'
-import { TopBar } from '@components/topBar/TopBar'
 import { useIsIdle } from '@hooks/useIsIdle'
-import { useKeyboardShortcuts } from '@hooks/useKeyboardShortcuts'
 import { usePage } from '@hooks/usePage'
-import { useSoundClick } from '@hooks/useSoundClick'
 import { localizeConfig, useTranslation } from '@localization/localize'
 import { type QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { trackPageView } from '@utils/analytics'
 import '@styles/global.css'
 import '@styles/themes.css'
+import '@styles/draft.css'
 import type { PropsWithChildren } from 'react'
 import { lazy, Suspense, useEffect } from 'react'
 import { LocalizeProvider } from 'zsk-react-i18n'
@@ -22,11 +21,8 @@ const LazyAskAiWidget = lazy(() =>
 
 const AppLayout = ({ children }: PropsWithChildren) => {
   const { t } = useTranslation()
-  const { id: pageId, path } = usePage()
+  const { path } = usePage()
   const isIdle = useIsIdle()
-
-  useKeyboardShortcuts()
-  useSoundClick()
 
   useEffect(() => {
     if (isIdle) {
@@ -39,13 +35,13 @@ const AppLayout = ({ children }: PropsWithChildren) => {
       <a className={skipLink} href="#main-content">
         {t('common.skipToContent')}
       </a>
-      <TopBar />
-      <main id="main-content" tabIndex={-1}>
-        <PageTitle />
-        {children}
-      </main>
-      {/* Home ends on its own last word. */}
-      {pageId === 'home' ? null : <Footer />}
+      <FrameNav />
+      <div className={frameStyles.content}>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <TitleBlock />
+      </div>
       {isIdle ? (
         <Suspense fallback={null}>
           <LazyAskAiWidget />

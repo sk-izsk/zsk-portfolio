@@ -1,6 +1,5 @@
 import { colourNames, themes } from '@utils/theme'
 import { describe, expect, it } from 'vitest'
-import html from '../../index.html?raw'
 
 const getLuminance = (hex: string) => {
   const digits = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex
@@ -52,9 +51,4 @@ describe.each(colourNames)('%s', (name) => {
 
     expect(tooWeak).toEqual([])
   })
-})
-
-it('starts with the same colours before and after the scripts load', () => {
-  expect(html).toContain("paper: 'pink', fabric: 'sky'")
-  expect(html).toContain(`<meta name="theme-color" content="${themes.pink.color.ground}" />`)
 })
