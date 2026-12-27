@@ -1,7 +1,7 @@
-import * as styles from '@components/about/about.css'
+import { AboutSection } from '@components/about/AboutSection'
+import * as styles from '@components/about/sheet.css'
 import { useSkills } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { block } from '@styles/layout.css'
 import React from 'react'
 
 export const SkillList: React.FC = () => {
@@ -9,16 +9,15 @@ export const SkillList: React.FC = () => {
   const skills = useSkills()
 
   return (
-    <div className={block}>
-      <h2>{t('about.skills')}</h2>
-      <dl className={styles.skills}>
+    <AboutSection number="03" title={t('about.skills')}>
+      <dl>
         {skills?.map(({ id, title, items }) => (
-          <div key={id} className={styles.skillGroup}>
-            <dt className={styles.skillTitle}>{title}</dt>
+          <div key={id} className={styles.row}>
+            <dt className={styles.rowTitle}>{title}</dt>
             <dd className={styles.skillItems}>{items.join(', ')}</dd>
           </div>
         ))}
       </dl>
-    </div>
+    </AboutSection>
   )
 }

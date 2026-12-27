@@ -1,7 +1,7 @@
-import * as styles from '@components/about/about.css'
+import { AboutSection } from '@components/about/AboutSection'
+import * as styles from '@components/about/sheet.css'
 import { useImprovements } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { block } from '@styles/layout.css'
 import React from 'react'
 
 export const ImprovementsTable: React.FC = () => {
@@ -9,20 +9,19 @@ export const ImprovementsTable: React.FC = () => {
   const improvements = useImprovements()
 
   return (
-    <div className={block}>
-      <h2>{t('about.improvements.title')}</h2>
+    <AboutSection number="06" title={t('about.improvements.title')}>
       <table className={styles.table}>
-        <thead className={styles.tableHead}>
+        <thead>
           <tr>
-            <th>{t('about.improvements.problem')}</th>
-            <th>{t('about.improvements.before')}</th>
-            <th>{t('about.improvements.now')}</th>
+            <th className={styles.tableHeadCell}>{t('about.improvements.problem')}</th>
+            <th className={styles.tableHeadCell}>{t('about.improvements.before')}</th>
+            <th className={styles.tableHeadCell}>{t('about.improvements.now')}</th>
           </tr>
         </thead>
         <tbody>
           {improvements?.map(({ id, problem, before, now }) => (
             <tr key={id} className={styles.tableRow}>
-              <th className={styles.tableCell} scope="row">
+              <th className={styles.tableProblem} scope="row">
                 {problem}
               </th>
               <td className={styles.tableCell}>
@@ -37,6 +36,6 @@ export const ImprovementsTable: React.FC = () => {
           ))}
         </tbody>
       </table>
-    </div>
+    </AboutSection>
   )
 }

@@ -1,9 +1,7 @@
-import { Button } from '@components/common/button/Button'
-import { mail } from '@components/contact/contact.css'
+import * as styles from '@components/contact/sheet.css'
 import { useCopyText } from '@hooks/useCopyText'
 import { useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { links } from '@styles/layout.css'
 import React from 'react'
 
 const CALL_URL = 'https://calendly.com/izsk/60min'
@@ -25,13 +23,13 @@ export const ContactLinks: React.FC = () => {
 
   return (
     <>
-      <a className={mail} href={`mailto:${contact.email}`}>
+      <a className={styles.mail} href={`mailto:${contact.email}`}>
         {contact.email}
       </a>
-      <div className={links}>
-        <Button type="button" onClick={() => void copy(contact.email)}>
+      <div className={styles.links}>
+        <button type="button" onClick={() => void copy(contact.email)}>
           {t(COPY_LABELS[status])}
-        </Button>
+        </button>
         <a href={CALL_URL} target="_blank" rel="noopener">
           {t('contact.call')}
         </a>

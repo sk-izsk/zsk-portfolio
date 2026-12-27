@@ -1,6 +1,5 @@
-import * as styles from '@components/contact/contact.css'
+import * as styles from '@components/contact/sheet.css'
 import { useTranslation } from '@localization/localize'
-import { field } from '@styles/layout.css'
 import type { ContactError, ContactField as FieldName } from '@utils/contactForm'
 import React, { useId } from 'react'
 
@@ -25,7 +24,7 @@ export const ContactField: React.FC<ContactFieldProps> = ({ name, error, childre
       <label className={styles.label}>
         {t(`contact.form.${name}`)}
         {children({
-          className: field,
+          className: styles.input,
           name,
           required: true,
           'aria-invalid': Boolean(error),

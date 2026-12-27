@@ -1,10 +1,10 @@
 import { TRIGGER_HEIGHT, TRIGGER_OFFSET } from '@components/askAi/askAiTrigger.css'
-import { vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, style } from '@vanilla-extract/css'
 
 const PANEL_GAP = 16
 
+// The chat panel: a bordered sheet on the paper, flat like the rest of the site.
 export const panel = style({
   position: 'fixed',
   right: TRIGGER_OFFSET,
@@ -12,9 +12,9 @@ export const panel = style({
   zIndex: 950,
   width: 'min(520px, calc(100vw - 48px))',
   height: 'min(680px, calc(100dvh - 128px))',
-  background: vars.color.paper,
-  color: vars.color.text,
-  boxShadow: `10px 10px 0 ${vars.color.shadow}`,
+  background: 'var(--ds-paper)',
+  color: 'var(--ds-ink)',
+  border: '1px solid var(--ds-ink)',
   outline: 'none',
   visibility: 'hidden',
   selectors: {
@@ -25,7 +25,7 @@ export const panel = style({
       inset: 0,
       width: '100vw',
       height: '100dvh',
-      boxShadow: 'none',
+      border: 0,
     },
   },
 })
@@ -44,7 +44,9 @@ export const closeButton = style({
   width: 44,
   height: 44,
   border: 0,
-  background: vars.color.ink,
-  color: vars.color.onInk,
-  ':hover': { background: vars.color.hot, color: vars.color.onHot },
+  background: 'var(--ds-ink)',
+  color: 'var(--ds-paper)',
+  selectors: {
+    '&:hover': { background: 'var(--ds-accent)', color: 'var(--ds-on-accent)' },
+  },
 })

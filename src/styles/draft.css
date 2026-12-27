@@ -1,0 +1,89 @@
+/* The drafting sheet: one accent on warm paper, ink navy text, hairline rules.
+   Plain CSS variables so the dark scheme can swap them without a rebuild. */
+
+:root {
+  --ds-paper: #f6f4ee;
+  --ds-ink: #1d2735;
+  --ds-muted: #57616f;
+  --ds-line: #d9d4c6;
+  --ds-accent: #1f4fc1;
+  --ds-on-accent: #ffffff;
+  --ds-error: #b3261e;
+  --ds-font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ds-paper: #111826;
+    --ds-ink: #e8e6dc;
+    --ds-muted: #a3adbb;
+    --ds-line: #2a3648;
+    --ds-accent: #8fb3ff;
+    --ds-on-accent: #0e1520;
+    --ds-error: #ff9d95;
+    color-scheme: dark;
+  }
+}
+
+body {
+  background: var(--ds-paper);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--ds-font-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+
+/* A page change is a quiet fade, like lifting one sheet off the next. */
+@keyframes ds-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: ds-fade-out 160ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: ds-fade-in 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

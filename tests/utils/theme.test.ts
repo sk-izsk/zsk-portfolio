@@ -1,6 +1,5 @@
 import { colourNames, themes } from '@utils/theme'
 import { describe, expect, it } from 'vitest'
-import html from '../../index.html?raw'
 
 const getLuminance = (hex: string) => {
   const digits = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex
@@ -47,14 +46,9 @@ describe.each(colourNames)('%s', (name) => {
   })
 
   // The names on the cloths are huge, so they need less.
-  it('has names on the clothesline that can be read', () => {
+  it('has names on the cloths that can be read', () => {
     const tooWeak = cloths.filter(({ cloth, print }) => getContrast(cloth, print) < 3)
 
     expect(tooWeak).toEqual([])
   })
-})
-
-it('starts with the same colours before and after the scripts load', () => {
-  expect(html).toContain("paper: isDark ? 'cherry' : 'pink', fabric: isDark ? 'navy' : 'sky'")
-  expect(html).toContain(`<meta name="theme-color" content="${themes.pink.color.ground}" />`)
 })

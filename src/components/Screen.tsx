@@ -1,8 +1,10 @@
+import { getSheetNumber } from '@components/frame/sheets'
+import * as styles from '@components/frame/frame.css'
 import { screen, screenState } from '@components/screen.css'
 import { SeoHead } from '@components/seo/SeoHead'
+import { usePage } from '@hooks/usePage'
 import { usePortfolioStatus } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { visuallyHidden } from '@styles/layout.css'
 import type { PropsWithChildren } from 'react'
 import React, { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
@@ -15,8 +17,6 @@ interface ScreenProps extends PropsWithChildren {
   // Without the language. A page without a path stays out of search results.
   path?: string
   className?: string
-  // The heading is hidden where the page draws its title on a canvas.
-  headingClassName?: string
 }
 
 export const Screen: React.FC<ScreenProps> = ({
@@ -25,10 +25,10 @@ export const Screen: React.FC<ScreenProps> = ({
   description,
   path,
   className = screen,
-  headingClassName = visuallyHidden,
   children,
 }) => {
   const { t } = useTranslation()
+  const { id } = usePage()
   const status = usePortfolioStatus()
   const headingRef = useRef<HTMLHeadingElement>(null)
   // The router gives the first page of a visit this key. There, focus belongs to the browser.
@@ -50,11 +50,17 @@ export const Screen: React.FC<ScreenProps> = ({
     }
   }, [])
 
+  const number = getSheetNumber(id)
+
   return (
     <section className={className}>
       <SeoHead title={seoTitle} description={description} path={path} />
-      {/* The visible title is drawn on a canvas, which only people who see it can read. */}
-      <h1 ref={headingRef} className={headingClassName} tabIndex={-1}>
+      <h1 ref={headingRef} className={styles.screenTitle} tabIndex={-1}>
+        {number ? (
+          <span className={styles.screenTitleNumber} aria-hidden="true">
+            {number}
+          </span>
+        ) : null}
         {title}
       </h1>
       {status === 'success' ? (

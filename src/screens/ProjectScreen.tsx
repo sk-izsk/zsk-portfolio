@@ -1,8 +1,7 @@
 import type { Project } from '@app-types/portfolio'
 import { EntryModal } from '@components/blocks/EntryModal'
 import NotFoundScreen from '@components/notFoundScreen/NotFoundScreen'
-import { ProjectBlocks } from '@components/projects/ProjectBlocks'
-import { ProjectLine } from '@components/projects/ProjectLine'
+import { ProjectIndex } from '@components/projects/ProjectIndex'
 import { ProjectLinks } from '@components/projects/ProjectLinks'
 import { ProjectPage } from '@components/projects/ProjectPage'
 import { Screen } from '@components/Screen'
@@ -37,12 +36,7 @@ const ProjectScreen: React.FC = () => {
       description={project?.excerpt ?? t('projects.seoDescription')}
       path={project ? getProjectPath(project) : '/projects'}
     >
-      {projects ? (
-        <>
-          <ProjectLine projects={projects} onOpen={open} />
-          <ProjectBlocks projects={projects} onOpen={open} />
-        </>
-      ) : null}
+      {projects ? <ProjectIndex projects={projects} onOpen={open} /> : null}
       {opened ? (
         <EntryModal
           entry={opened.project}

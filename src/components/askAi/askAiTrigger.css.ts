@@ -1,4 +1,3 @@
-import { vars } from '@styles/theme.css'
 import { MOTION_QUERY, PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
 import { keyframes, style } from '@vanilla-extract/css'
 
@@ -8,8 +7,6 @@ const SHAPE = `450ms ${spring}`
 
 export const TRIGGER_HEIGHT = 54
 export const TRIGGER_OFFSET = 20
-// A ring in the colour of the page keeps the button apart from whatever it floats over.
-const RING_WIDTH = 3
 const ICON_OFFSET = (TRIGGER_HEIGHT - 22) / 2
 
 const teaserSlide = keyframes({
@@ -29,7 +26,7 @@ export const triggerWrap = style({
     [PHONE_QUERY]: {
       selectors: {
         // The open chat fills a phone screen and has its own close button. Hidden rather than
-        // removed, because the genie still needs to know where the button is.
+        // removed, because the close motion still needs to know where the button is.
         '&[data-open]': { visibility: 'hidden' },
       },
     },
@@ -43,10 +40,11 @@ export const teaser = style({
   width: 'max-content',
   maxWidth: 'min(280px, calc(100vw - 48px))',
   padding: '10px 14px',
-  border: 0,
-  background: vars.color.paper,
-  color: vars.color.text,
-  boxShadow: `6px 6px 0 ${vars.color.shadow}`,
+  border: '1px solid var(--ds-ink)',
+  background: 'var(--ds-paper)',
+  color: 'var(--ds-ink)',
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 13,
   textAlign: 'left',
   opacity: 0,
   '@media': {
@@ -57,38 +55,38 @@ export const teaser = style({
   },
 })
 
+// A drawn tab: flat accent block, square corners, a mono label.
 export const trigger = style({
   position: 'relative',
   isolation: 'isolate',
   height: TRIGGER_HEIGHT,
   padding: '0 26px',
-  border: 0,
-  background: vars.color.ground,
-  color: vars.color.onInk,
-  // The button keeps its pill width and only shows its round end when it is the close button,
-  // so it can open from right to left without any layout changing.
-  clipPath: 'inset(0 0 0 0 round 99px)',
-  fontWeight: 800,
+  border: '1px solid var(--ds-ink)',
+  background: 'none',
+  color: 'var(--ds-on-accent)',
+  // The tab keeps its width and only shows its square end when it is the close button.
+  clipPath: 'inset(0 0 0 0 round 0)',
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 13,
+  fontWeight: 500,
   whiteSpace: 'nowrap',
   '@media': {
     [MOTION_QUERY]: { transition: `clip-path ${SHAPE}` },
   },
   selectors: {
-    '&[data-open]': { clipPath: `inset(0 0 0 calc(100% - ${TRIGGER_HEIGHT}px) round 99px)` },
+    '&[data-open]': { clipPath: `inset(0 0 0 calc(100% - ${TRIGGER_HEIGHT}px) round 0)` },
     // Drawn inside the button, because its clipped shape would cut off an outline outside it.
-    '&:focus-visible': { outline: `2px solid ${vars.color.onInk}`, outlineOffset: -8 },
+    '&:focus-visible': { outline: '2px solid var(--ds-accent)', outlineOffset: 3 },
   },
 })
 
 export const fill = style({
   position: 'absolute',
-  inset: RING_WIDTH,
+  inset: 0,
   zIndex: -1,
-  borderRadius: 99,
-  background: vars.color.ink,
+  background: 'var(--ds-accent)',
   selectors: {
-    '[data-open] > &': { left: `calc(100% - ${TRIGGER_HEIGHT - RING_WIDTH}px)` },
-    [`${trigger}:hover &`]: { background: vars.color.hot },
+    '[data-open] > &': { left: `calc(100% - ${TRIGGER_HEIGHT}px)` },
   },
 })
 
@@ -98,7 +96,7 @@ export const triggerLabel = style({
   },
   selectors: {
     '[data-open] > &': { opacity: 0 },
-    [`${trigger}:hover &`]: { color: vars.color.onHot },
+    [`${trigger}:hover &`]: { textDecoration: 'underline', textUnderlineOffset: 4 },
   },
 })
 
@@ -113,6 +111,5 @@ export const triggerClose = style({
   },
   selectors: {
     '[data-open] > &': { opacity: 1, transform: 'none' },
-    [`${trigger}:hover &`]: { color: vars.color.onHot },
   },
 })

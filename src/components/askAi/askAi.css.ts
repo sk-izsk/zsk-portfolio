@@ -1,9 +1,7 @@
-import { heading, scaled } from '@styles/heading'
-import { vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
-const LINE = `2px solid ${vars.color.line}`
+const LINE = '1px solid var(--ds-line)'
 const PADDING = 20
 const CONTROL_HEIGHT = 50
 
@@ -32,10 +30,9 @@ export const hero = style({
 })
 
 export const heroTitle = style({
-  ...heading,
   gridArea: 'title',
-  fontFamily: vars.font.display,
-  fontSize: scaled('28px'),
+  fontSize: 20,
+  fontWeight: 600,
 })
 
 export const meter = style({
@@ -44,7 +41,9 @@ export const meter = style({
   flexWrap: 'wrap',
   alignItems: 'center',
   gap: 6,
-  fontSize: 15,
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 12,
+  color: 'var(--ds-muted)',
 })
 
 export const meterSpinner = style({
@@ -69,10 +68,17 @@ export const messages = style({
   overflowY: 'auto',
   overscrollBehaviorY: 'contain',
   scrollbarWidth: 'thin',
-  scrollbarColor: `${vars.color.line} transparent`,
+  scrollbarColor: 'var(--ds-line) transparent',
 })
 
-export const promptsLabel = style({ fontWeight: 800 })
+export const promptsLabel = style({
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 10,
+  fontWeight: 600,
+  letterSpacing: '0.12em',
+  textTransform: 'uppercase',
+  color: 'var(--ds-muted)',
+})
 
 export const prompts = style({
   display: 'grid',
@@ -82,17 +88,20 @@ export const prompts = style({
 })
 
 export const prompt = style({
-  padding: '11px 14px',
-  border: 0,
-  background: vars.color.soft,
-  color: vars.color.text,
+  padding: '10px 14px',
+  border: '1px solid var(--ds-line)',
+  background: 'none',
+  color: 'var(--ds-ink)',
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 13,
   textAlign: 'left',
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.hot, color: vars.color.onHot },
+    '&:hover:not(:disabled)': { borderColor: 'var(--ds-accent)', color: 'var(--ds-accent)' },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
   },
 })
 
+// Messages read as annotations on the sheet: a mono name, then the note itself.
 export const message = style({
   display: 'grid',
   justifyItems: 'start',
@@ -105,10 +114,16 @@ export const messageMeta = style({
   display: 'flex',
   alignItems: 'center',
   gap: 8,
-  fontSize: 15,
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 11,
+  color: 'var(--ds-muted)',
 })
 
-export const messageName = style({ fontWeight: 800 })
+export const messageName = style({
+  fontWeight: 600,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+})
 
 export const copyButton = style({
   display: 'grid',
@@ -117,19 +132,23 @@ export const copyButton = style({
   height: 28,
   border: 0,
   background: 'none',
-  ':hover': { background: vars.color.soft },
+  color: 'var(--ds-muted)',
+  selectors: {
+    '&:hover': { color: 'var(--ds-accent)' },
+  },
 })
 
 export const messageText = style({
   maxWidth: '100%',
   overflowWrap: 'anywhere',
+  fontSize: 15,
 })
 
 export const userText = style({
   maxWidth: '88%',
-  padding: '12px 16px',
-  background: vars.color.ink,
-  color: vars.color.onInk,
+  padding: '10px 14px',
+  background: 'var(--ds-accent)',
+  color: 'var(--ds-on-accent)',
 })
 
 export const streamingText = style({
@@ -151,9 +170,13 @@ export const textButton = style({
   padding: '4px 0',
   border: 0,
   background: 'none',
-  fontWeight: 800,
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 12,
+  fontWeight: 500,
+  color: 'var(--ds-accent)',
   textDecoration: 'underline',
   textUnderlineOffset: 4,
+  cursor: 'pointer',
 })
 
 export const jumpButton = style([textButton, { padding: `8px ${PADDING}px`, textAlign: 'left' }])
@@ -166,10 +189,8 @@ export const markdownContent = style({
 globalStyle(`${markdownContent} > *`, { display: 'grid', gap: 10 })
 globalStyle(`${markdownContent} p`, { display: 'block' })
 globalStyle(`${markdownContent} :is(h1, h2, h3, h4)`, {
-  fontFamily: vars.font.body,
-  fontSize: 18,
-  fontWeight: 800,
-  letterSpacing: 0,
+  fontSize: 16,
+  fontWeight: 600,
   lineHeight: 1.3,
 })
 globalStyle(`${markdownContent} :is(ul, ol)`, {
@@ -180,18 +201,18 @@ globalStyle(`${markdownContent} :is(ul, ol)`, {
 })
 globalStyle(`${markdownContent} ol`, { listStyle: 'decimal' })
 globalStyle(`${markdownContent} code`, {
-  fontFamily: vars.font.code,
+  fontFamily: 'var(--ds-font-mono)',
   fontSize: '0.92em',
 })
 globalStyle(`${markdownContent} pre`, {
   padding: 14,
   overflowX: 'auto',
-  background: vars.color.rig,
-  color: vars.color.onRig,
+  background: 'var(--ds-ink)',
+  color: 'var(--ds-paper)',
 })
 globalStyle(`${markdownContent} blockquote`, {
   paddingLeft: 14,
-  borderLeft: `4px solid ${vars.color.hot}`,
+  borderLeft: '2px solid var(--ds-accent)',
 })
 globalStyle(`${markdownContent} table`, {
   display: 'block',
@@ -200,19 +221,21 @@ globalStyle(`${markdownContent} table`, {
 })
 globalStyle(`${markdownContent} :is(th, td)`, {
   padding: '6px 10px',
-  border: `1px solid ${vars.color.line}`,
+  border: LINE,
   textAlign: 'left',
 })
 
 export const sourceSummary = style({
-  fontSize: 15,
-  fontWeight: 800,
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 12,
+  fontWeight: 500,
   cursor: 'pointer',
 })
 
 export const sourceList = style({
   marginTop: 4,
-  fontSize: 15,
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 12,
 })
 
 export const typing = style({
@@ -222,10 +245,9 @@ export const typing = style({
 })
 
 export const typingDot = style({
-  width: 9,
-  height: 9,
-  borderRadius: '50%',
-  background: vars.color.hot,
+  width: 8,
+  height: 8,
+  background: 'var(--ds-accent)',
   animation: `${pulse} 1.15s ease-in-out infinite`,
   selectors: {
     '&:nth-child(2)': { animationDelay: '0.15s' },
@@ -237,7 +259,7 @@ export const composer = style({
   display: 'grid',
   gridTemplateColumns: `minmax(0, 1fr) ${CONTROL_HEIGHT}px`,
   alignItems: 'end',
-  borderTop: LINE,
+  borderTop: '1px solid var(--ds-ink)',
 })
 
 export const composerInputShell = style({ position: 'relative' })
@@ -246,7 +268,9 @@ export const characterCount = style({
   position: 'absolute',
   right: 10,
   bottom: 2,
-  fontSize: 13,
+  fontFamily: 'var(--ds-font-mono)',
+  fontSize: 11,
+  color: 'var(--ds-muted)',
   pointerEvents: 'none',
 })
 
@@ -258,9 +282,10 @@ export const input = style({
   border: 0,
   borderRadius: 0,
   background: 'none',
+  color: 'var(--ds-ink)',
   lineHeight: '24px',
   resize: 'none',
-  '::placeholder': { color: 'inherit', opacity: 0.75 },
+  '::placeholder': { color: 'var(--ds-muted)' },
   ':disabled': { opacity: 0.6 },
   // Drawn inside the field, which touches both edges of the window.
   ':focus-visible': { outlineOffset: -3 },
@@ -275,28 +300,33 @@ export const sendButton = style({
   width: CONTROL_HEIGHT,
   height: CONTROL_HEIGHT,
   border: 0,
-  background: vars.color.ink,
-  color: vars.color.onInk,
+  background: 'var(--ds-accent)',
+  color: 'var(--ds-on-accent)',
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.hot, color: vars.color.onHot },
+    '&:hover:not(:disabled)': { opacity: 0.88 },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
   },
 })
 
 // Takes no room until there is a status to read, and stays mounted so it is still announced.
 export const status = style({
-  fontSize: 15,
+  fontSize: 14,
   selectors: {
-    '&:not(:empty)': { padding: `8px ${PADDING}px 12px`, borderTop: LINE },
+    '&:not(:empty)': {
+      padding: `8px ${PADDING}px 12px`,
+      borderTop: LINE,
+      fontFamily: 'var(--ds-font-mono)',
+    },
   },
 })
 
-export const incomplete = style({ fontSize: 15 })
+export const incomplete = style({ fontSize: 14 })
 
 export const retryNotice = style({
   display: 'grid',
   justifyItems: 'start',
   gap: 6,
   padding: 14,
-  background: vars.color.soft,
+  border: LINE,
+  background: 'none',
 })

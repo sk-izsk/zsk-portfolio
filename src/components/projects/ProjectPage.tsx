@@ -13,12 +13,7 @@ export const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
   const { t } = useTranslation()
 
   return (
-    <Screen
-      title={project.title}
-      description={project.excerpt}
-      path={getProjectPath(project)}
-      headingClassName={styles.title}
-    >
+    <Screen title={project.title} description={project.excerpt} path={getProjectPath(project)}>
       <div className={styles.details}>
         <EntryDetails entry={project}>
           <ProjectLinks project={project} />

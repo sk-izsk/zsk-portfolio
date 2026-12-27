@@ -35,7 +35,7 @@ const buildRow = (panel: HTMLElement, box: DOMRect, rowTop: number, rowHeight: n
 }
 
 /** Shows something above everything else on the page, only to look at. */
-export const showLayer = (...children: Element[]) => {
+const showLayer = (...children: Element[]) => {
   const layer = document.createElement('div')
   layer.className = genieLayer
   layer.setAttribute('aria-hidden', 'true')
@@ -80,12 +80,6 @@ export const getButtonEnd = (trigger: HTMLElement): GeniePoint => {
   const button = trigger.getBoundingClientRect()
 
   return { x: button.right - button.height / 2, y: button.top + button.height / 2 }
-}
-
-export const getCenter = (element: Element): GeniePoint => {
-  const box = element.getBoundingClientRect()
-
-  return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
 /**
