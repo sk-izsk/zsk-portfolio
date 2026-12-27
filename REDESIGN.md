@@ -53,7 +53,7 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - [x] Phase 6: Contact, 404
 - [x] Phase 7: Ask AI chat
 - [x] Phase 8: clean up
-- [ ] Phase 9: final review, push, draft PR
+- [x] Phase 9: final review, push, draft PR
 
 ## Notes
 

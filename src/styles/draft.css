@@ -80,3 +80,10 @@ a {
 ::view-transition-new(root) {
   animation: ds-fade-in 220ms ease-out both;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
