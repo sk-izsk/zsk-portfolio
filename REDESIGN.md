@@ -54,9 +54,9 @@ and the numbering/title-block device gives every page a shared identity cheaply.
 - [x] Phase 1: frame (colours, fonts, nav, footer, title, transitions)
 - [x] Phase 2: Home
 - [x] Phase 3: Projects
-- [ ] Phase 4: About story
-- [ ] Phase 5: About demos
-- [ ] Phase 6: Blog, Contact, 404
+- [x] Phase 4: Blog (moved ahead; it shares the Projects catalogue pattern)
+- [ ] Phase 5: About story and demos
+- [ ] Phase 6: Contact, 404
 - [ ] Phase 7: Ask AI chat
 - [ ] Phase 8: clean up
 - [ ] Phase 9: final review, push, draft PR
@@ -80,3 +80,6 @@ and the numbering/title-block device gives every page a shared identity cheaply.
   behaviour. The 3D clothesline (`ProjectLine`, genie animations) is dropped
   (allowed); the entry dialog got a simple fade (`useDraftDialog`). `ProjectBlocks`
   and the old dialog stay unused until phase 8.
+- Phase 4: Blog is the same numbered list (`BlogIndex`) with the search and kind
+  filter, and the post window keeps its "Read the post" link. The list styles moved
+  to `src/components/blocks/entryIndex.css.ts` so both pages share one drawing.

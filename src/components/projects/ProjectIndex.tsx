@@ -1,5 +1,5 @@
 import type { Project } from '@app-types/portfolio'
-import * as styles from '@components/projects/projectIndex.css'
+import * as styles from '@components/blocks/entryIndex.css'
 import { useBlockFilter } from '@hooks/useBlockFilter'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useProjectKinds } from '@hooks/usePortfolioData'
