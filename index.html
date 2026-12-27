@@ -15,8 +15,7 @@
         const root = document.documentElement
 
         const look = localStorage.getItem('portfolio-look') === 'fabric' ? 'fabric' : 'paper'
-        const isDark = matchMedia('(prefers-color-scheme: dark)').matches
-        const start = { paper: isDark ? 'cherry' : 'pink', fabric: isDark ? 'navy' : 'sky' }
+        const start = { paper: 'pink', fabric: 'sky' }
 
         root.dataset.look = look
         root.dataset.colour = localStorage.getItem(`portfolio-${look}`) || start[look]
