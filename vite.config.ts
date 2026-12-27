@@ -1,53 +1,13 @@
 import babelPlugin from '@rolldown/plugin-babel'
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import { exec } from 'node:child_process'
 import path from 'node:path'
-import { loadEnv, type ViteDevServer } from 'vite'
+import { loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
 const rootDir = import.meta.dirname
 const localApiEnv = loadEnv('development', rootDir, 'VITE_ASK_AI_')
-
-const openUrl = (url: string) => {
-  const quotedUrl = JSON.stringify(url)
-
-  if (process.platform === 'darwin') {
-    exec(`open ${quotedUrl}`)
-    return
-  }
-
-  if (process.platform === 'win32') {
-    exec(`start "" ${quotedUrl}`)
-    return
-  }
-
-  exec(`xdg-open ${quotedUrl}`)
-}
-
-const openBrowserOnStart = () => {
-  let hasOpened = false
-
-  return {
-    name: 'open-browser-on-start',
-    configureServer(server: ViteDevServer) {
-      server.httpServer?.once('listening', () => {
-        if (hasOpened) {
-          return
-        }
-
-        hasOpened = true
-
-        const url = process.env.PORTLESS_URL ?? server.resolvedUrls?.local[0]
-
-        if (url) {
-          openUrl(url)
-        }
-      })
-    },
-  }
-}
 
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
@@ -73,6 +33,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   server: {
     port: 2222,
+    open: process.env.PORTLESS_URL ?? true,
     proxy: {
       '/api/ask-ai': {
         target:
@@ -84,6 +45,8 @@ export default defineConfig(({ isSsrBuild }) => ({
       },
     },
   },
+  // Otherwise this follows `server.open`.
+  preview: { open: false },
   // The prebuilt pages are written by a script in Node, which can't load styles from packages.
   ssr: { noExternal: ['zsk-react-error', 'zsk-react-i18n'] },
   build: {
@@ -166,7 +129,6 @@ export default defineConfig(({ isSsrBuild }) => ({
         ],
       },
     }),
-    openBrowserOnStart(),
   ],
   test: {
     globals: true,

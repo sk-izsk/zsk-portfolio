@@ -19,11 +19,11 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-query": "^5.108.11",
     "@vanilla-extract/css": "^1.21.3",
     "ky": "^2.3.0",
     "lucide-react": "^1.96.0",
-    "markdown-to-jsx": "^9.12.0",
+    "markdown-to-jsx": "^9.12.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-ga4": "^3.0.1",
@@ -49,7 +49,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "babel-plugin-react-compiler": "^1.0.0",
     "jsdom": "^31.3.0",
-    "knip": "^6.58.0",
+    "knip": "^6.59.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "portless": "^0.19.0",
@@ -57,6 +57,12 @@
     "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "glob": "^15.0.17",
+    "i18next": "^26.3.4",
+    "minimatch": "^11.0.8"
   },
   "packageManager": "bun@1.3.14"
 }

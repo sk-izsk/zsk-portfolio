@@ -6,6 +6,8 @@ publish = "dist"
 
 # Netlify signs each proxied request with ASK_AI_PROXY_SIGNATURE (set in the Netlify UI), so the API can
 # trust the visitor IP this proxy forwards. The API checks it with the same value in NETLIFY_PROXY_SECRET.
+# The live site doesn't use this route: src/services/api.ts calls the API directly, because Netlify holds back
+# streamed replies.
 [[redirects]]
 from = "/api/ask-ai/*"
 to = "https://zsk-ai-resume-api.onrender.com/:splat"
@@ -69,8 +71,11 @@ for = "/*"
 [headers.values]
 X-Content-Type-Options = "nosniff"
 Referrer-Policy = "strict-origin-when-cross-origin"
-# No other site can show this one in a frame and trick visitors into clicking on it.
-Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+# Only the listed sources can load, and no other site can show this one in a frame and trick visitors into
+# clicking on it. The hash is of the inline script in index.html and changes with it;
+# tests/utils/scriptPolicy.test.ts checks that they match.
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-CQpbC2wmYPqTrCWIuXz5IJfTZeg4uf7SF/cYMVVMCEw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://zsk-ai-resume-api.onrender.com https://*.google-analytics.com https://*.google.com https://*.googletagmanager.com; worker-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # The pages belong in search results, not the data behind them.
 [[headers]]
