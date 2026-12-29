@@ -24,6 +24,7 @@ export const useClothesline = (
   const [hint, setHint] = useState<LineHint | null>(null)
   const openSheet = useEffectEvent(onOpen)
   const sheetCount = sheets.length
+  const { look } = theme
 
   // Three.js is large, so only this page loads it, and only after the rest of the page shows.
   useEffect(() => {
@@ -37,6 +38,7 @@ export const useClothesline = (
 
         lineRef.current = createClothesline({
           canvas: canvasRef.current,
+          look,
           sheetCount,
           isCalm: !canAnimate(),
           onSelect: setSelected,
@@ -54,7 +56,7 @@ export const useClothesline = (
       lineRef.current = null
       setIsReady(false)
     }
-  }, [canvasRef, sheetCount])
+  }, [canvasRef, sheetCount, look])
 
   const sheetsKey = JSON.stringify(sheets)
 

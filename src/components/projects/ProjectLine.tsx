@@ -2,6 +2,7 @@ import type { Project } from '@app-types/portfolio'
 import { Button } from '@components/common/button/Button'
 import * as styles from '@components/projects/projectLine.css'
 import { useClothesline } from '@hooks/project/useClothesline'
+import { useThemeStore } from '@stores/themeStore'
 import { useTranslation } from '@localization/localize'
 import type { GeniePoint } from '@utils/genie'
 import { getCenter } from '@utils/genieLayer'
@@ -16,6 +17,7 @@ interface ProjectLineProps {
 
 export const ProjectLine: React.FC<ProjectLineProps> = ({ projects, onOpen }) => {
   const { t } = useTranslation()
+  const isPaper = useThemeStore(({ look }) => look === 'paper')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const hung = getHungProjects(projects)
   const { hasFailed, selected, hint, select } = useClothesline(
@@ -96,7 +98,11 @@ export const ProjectLine: React.FC<ProjectLineProps> = ({ projects, onOpen }) =>
         >
           {t('projects.line.openProject', { name })}
         </Button>
-        {hasFailed ? null : <p className={styles.help}>{t('projects.line.help')}</p>}
+        {hasFailed ? null : (
+          <p className={styles.help}>
+            {t(isPaper ? 'projects.line.helpPaper' : 'projects.line.help')}
+          </p>
+        )}
       </div>
     </div>
   )

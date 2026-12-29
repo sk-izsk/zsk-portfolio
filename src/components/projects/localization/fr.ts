@@ -21,5 +21,6 @@ export const projectsFr = {
     openProject: 'Ouvrir {{name}}',
     atCompany: '{{text}}, chez {{company}}',
     help: 'Tirez la corde de côté, ou cliquez sur un drap pour l’ouvrir.',
+    helpPaper: 'Tirez la bande de côté, ou cliquez sur une feuille pour l’ouvrir.',
   },
 } as const

@@ -86,6 +86,8 @@ No code has to change. The block, its window, its page in both languages, the si
 
 ### Hang it on the clothesline
 
+The clothesline is in the Fabric theme. In Paper the same sheets are one long folded strip, and nothing else has to be set for it.
+
 Add `"print": "letters"`. The cloth then shows the first letters of the name as a pattern. The line shows professional work first, and otherwise has the order of the page.
 
 For a drawing instead:
@@ -104,6 +106,7 @@ For a drawing instead:
 - Keep the first line as it is. Firefox needs the width and height.
 - `currentColor` is the ink and `var(--cloth)` the colour of the cloth, so the drawing follows every theme. Use no other colours.
 - Draw thick lines (13 to 34 wide) and a few simple shapes. The cloth moves, so details get lost.
+- Leave the top 60 empty. Paper has a row of holes there.
 - No text, photos, logos of other companies, gradients or scripts. The name is printed below the drawing.
 
 ### Change its address
