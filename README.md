@@ -10,7 +10,7 @@ Built with React 19, TypeScript, Vite 8 and Vanilla Extract.
 
 - **Home** draws one mark for every day since January 2018, from my GitHub history. Scrolling sorts the same marks into a portrait, a calendar, my jobs and a greeting.
 - **About** has seven problems I fixed at work, each as a small working copy.
-- **Projects** hangs eight of them on a 3D clothesline you can pull, with every project in blocks below.
+- **Projects** shows eight of them in 3D, on a clothesline (Fabric) or a folded paper strip (Paper) you can pull, with every project in blocks below.
 - **Blog** and **Contact**. The form goes through the API, which emails the message.
 - **Ask AI** answers questions about my work. Its API is a [separate project](#ask-ai-streaming).
 

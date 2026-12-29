@@ -13,8 +13,9 @@ import {
   stepSheet,
 } from '@utils/clothSheet'
 import type { GeniePoint } from '@utils/genie'
+import { foldStrip, layPage } from '@utils/paperFold'
 import { getInitials } from '@utils/projects'
-import { displayFont, type Theme } from '@utils/theme'
+import { displayFont, type Look, type Theme } from '@utils/theme'
 import {
   BoxGeometry,
   CanvasTexture,
@@ -40,9 +41,12 @@ import {
 
 const STEP_MS = 1000 / 60
 // From the middle of one sheet to the middle of the next.
-const SPACING = 25
-// Only the sheet in view and its neighbours are worth moving.
-const NEAR = SPACING * 1.9
+const CLOTH_SPACING = 25
+// Blank paper before the first project and after the last one.
+const BLANKS_BEFORE = 2
+const BLANKS_AFTER = 1
+// How far the paper gives when it is pulled past its first or last page.
+const PAPER_GIVE = 3
 const WIND = 0.0026
 // Off the cloth, so nothing reacts to the hand.
 const AWAY = 1000
@@ -58,12 +62,55 @@ export interface LinePaint {
 
 interface ClotheslineOptions {
   canvas: HTMLCanvasElement
+  // Cloth hangs on a line. Paper is one long folded strip.
+  look: Look
   sheetCount: number
   isCalm: boolean
   onSelect: (index: number) => void
   onOpen: (index: number, point: GeniePoint) => void
   // What a mouse can do at this spot, for the tag beside it.
   onHint: (hint: { action: 'drag' | 'open'; x: number; y: number } | null) => void
+}
+
+const HOLES_PER_PAGE = 19
+
+// The holes along the edges of printer paper, and the dotted line where two pages tear apart.
+const punch = (context: CanvasRenderingContext2D, colour: string) => {
+  context.save()
+  context.globalCompositeOperation = 'destination-out'
+  for (let hole = 0; hole < HOLES_PER_PAGE; hole += 1) {
+    const x = ((hole + 0.5) * PRINT_WIDTH) / HOLES_PER_PAGE
+
+    for (const y of [38, PRINT_HEIGHT - 38]) {
+      context.beginPath()
+      context.arc(x, y, 15, 0, Math.PI * 2)
+      context.fill()
+    }
+  }
+  context.restore()
+  context.strokeStyle = colour
+  context.globalAlpha = 0.45
+  context.lineWidth = 5
+  context.lineCap = 'butt'
+  context.setLineDash([16, 14])
+  context.strokeRect(0, -10, PRINT_WIDTH, PRINT_HEIGHT + 20)
+}
+
+const printBlank = ({ theme }: LinePaint, isSoft: boolean) => {
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext('2d')
+  const { cloth, print } = getClothColours(theme, isSoft ? 3 : 0)
+
+  canvas.width = PRINT_WIDTH
+  canvas.height = PRINT_HEIGHT
+
+  if (context) {
+    context.fillStyle = cloth
+    context.fillRect(0, 0, PRINT_WIDTH, PRINT_HEIGHT)
+    punch(context, print)
+  }
+
+  return canvas
 }
 
 const printSheet = (index: number, { theme, sheets }: LinePaint) => {
@@ -98,14 +145,19 @@ const printSheet = (index: number, { theme, sheets }: LinePaint) => {
     )
     context.font = getFont(size)
     context.fillText(name, PRINT_WIDTH / 2, 790 + size * 0.36)
+
+    if (theme.look === 'paper') {
+      punch(context, print)
+    }
   }
 
   return canvas
 }
 
-/** Hangs the projects on a line in 3D. Throws when the browser has no WebGL. */
+/** Hangs the projects on a line in 3D, or folds them into a paper strip. Throws when the browser has no WebGL. */
 export const createClothesline = ({
   canvas,
+  look,
   sheetCount,
   isCalm,
   onSelect,
@@ -117,6 +169,10 @@ export const createClothesline = ({
   renderer.shadowMap.type = PCFShadowMap
   renderer.setPixelRatio(getPixelRatio())
 
+  const isPaper = look === 'paper'
+  const spacing = isPaper ? SHEET_WIDTH : CLOTH_SPACING
+  // Only the sheet in view and its neighbours are worth moving.
+  const near = spacing * (isPaper ? 3 : 1.9)
   const scene = new Scene()
   const camera = new PerspectiveCamera(28, 1, 1, 200)
   const sun = new DirectionalLight('#fff2e6', 2.5)
@@ -133,7 +189,7 @@ export const createClothesline = ({
   // Only the shadow shows on the wall, so the sheets hang straight on the page.
   const wallMaterial = new ShadowMaterial()
   const wall = new Mesh(new PlaneGeometry(240, 90), wallMaterial)
-  wall.position.z = -9
+  wall.position.z = isPaper ? -13 : -9
   wall.receiveShadow = true
 
   const ropePoints = Array.from({ length: 31 }, (_, index) => {
@@ -145,16 +201,25 @@ export const createClothesline = ({
     new MeshStandardMaterial({ color: '#fff4f2', roughness: 0.8 }),
   )
   rope.castShadow = true
+  rope.visible = !isPaper
   scene.add(wall, rope)
 
   const pegGeometry = new BoxGeometry(0.34, 1.3, 0.5)
   const pegMaterial = new MeshStandardMaterial({ color: '#e0a254', roughness: 0.7 })
 
-  const sheets = Array.from({ length: sheetCount }, (_, index) => {
+  const blanksBefore = isPaper ? BLANKS_BEFORE : 0
+  const pageCount = sheetCount + (isPaper ? BLANKS_BEFORE + BLANKS_AFTER : 0)
+  const pages = Array.from({ length: pageCount }, (_, page) => {
+    const index = page - blanksBefore
     const geometry = new PlaneGeometry(SHEET_WIDTH, SHEET_HEIGHT, COLUMNS - 1, ROWS - 1)
-    const material = new MeshStandardMaterial({ roughness: 0.86, side: DoubleSide })
+    const material = new MeshStandardMaterial({
+      roughness: 0.86,
+      side: DoubleSide,
+      // Cuts the holes out of the paper, and out of its shadow.
+      alphaTest: isPaper ? 0.5 : 0,
+    })
     const mesh = new Mesh(geometry, material)
-    const pegs = PEG_COLUMNS.map(() => {
+    const pegs = (isPaper ? [] : PEG_COLUMNS).map(() => {
       const peg = new Mesh(pegGeometry, pegMaterial)
       peg.castShadow = true
       return peg
@@ -171,11 +236,14 @@ export const createClothesline = ({
       geometry,
       material,
       pegs,
-      sheet: createSheet(geometry.attributes.position.array as Float32Array, index * SPACING),
-      centerX: index * SPACING,
+      sheet: createSheet(geometry.attributes.position.array as Float32Array, index * spacing),
+      centerX: index * spacing,
       isNear: true,
     }
   })
+
+  // The pages with a project on them. On the clothesline that is all of them.
+  const sheets = pages.slice(blanksBefore, blanksBefore + sheetCount)
 
   const raycaster = new Raycaster()
   const linePlane = new Plane(new Vector3(0, 0, 1), 0)
@@ -187,6 +255,8 @@ export const createClothesline = ({
   // How far the line has been pulled, and how far a finger is pulling it right now.
   let pulled = 0
   let slide = 0
+  // For paper: how hard it is pulled.
+  let tension = 0
   let pressedAt: number | null = null
   let time = 0
   let clock = 0
@@ -214,18 +284,28 @@ export const createClothesline = ({
   }
 
   const step = () => {
+    const before = pulled
     time += STEP_MS / 1000
+    const wanted = selected * spacing + slide + getTug()
+    const target = isPaper
+      ? clamp(wanted, -PAPER_GIVE, (sheetCount - 1) * spacing + PAPER_GIVE)
+      : wanted
     pulled += clamp(
-      (selected * SPACING + slide + getTug() - pulled) * (isCalm ? 1 : 0.07),
+      (target - pulled) * (isCalm ? 1 : 0.07),
       isCalm ? -Infinity : -0.75,
       isCalm ? Infinity : 0.75,
     )
 
+    if (isPaper) {
+      tension += (Math.min(1, Math.abs(pulled - before) / 0.75) - tension) * 0.1
+      return
+    }
+
     sheets.forEach((item, index) => {
-      const centerX = index * SPACING - pulled
+      const centerX = index * spacing - pulled
       const wasNear = item.isNear
 
-      item.isNear = Math.abs(centerX) < NEAR
+      item.isNear = Math.abs(centerX) < near
 
       if (!item.isNear) {
         return
@@ -254,7 +334,22 @@ export const createClothesline = ({
       step()
     }
 
-    sheets.forEach(({ mesh, geometry, pegs, sheet, isNear }) => {
+    if (isPaper) {
+      const center = pulled / spacing + blanksBefore
+      const folded = foldStrip(center, isCalm ? 0 : tension, pageCount)
+
+      pages.forEach((item, index) => {
+        const page = folded[index]
+        item.isNear = Math.abs(index - center) * spacing < near
+
+        if (item.isNear) {
+          item.centerX = page.x
+          layPage(item.sheet.points, page)
+        }
+      })
+    }
+
+    pages.forEach(({ mesh, geometry, pegs, sheet, isNear }) => {
       mesh.visible = isNear
       pegs.forEach((peg, index) => {
         const point = PEG_COLUMNS[index] * 3
@@ -276,6 +371,12 @@ export const createClothesline = ({
 
   const select = (index: number) => {
     isUsed = true
+
+    if (isPaper) {
+      pressedAt = null
+      slide = 0
+    }
+
     selected = clamp(index, 0, sheets.length - 1)
     onSelect(selected)
   }
@@ -285,7 +386,7 @@ export const createClothesline = ({
     slide = 0
 
     if (Math.abs(distance) > 2.5) {
-      select(selected + Math.sign(distance) * Math.max(1, Math.round(Math.abs(distance) / SPACING)))
+      select(selected + Math.sign(distance) * Math.max(1, Math.round(Math.abs(distance) / spacing)))
     }
   }
 
@@ -304,15 +405,19 @@ export const createClothesline = ({
 
   const findTouchedSheet = () =>
     touched.y > getLineY(0) - SHEET_HEIGHT - 1 && touched.y < getLineY(0) + 0.5
-      ? sheets.findIndex(
-          (_, index) => Math.abs(touched.x - (index * SPACING - pulled)) < SHEET_WIDTH / 2,
-        )
+      ? sheets.findIndex(({ centerX }) => Math.abs(touched.x - centerX) < SHEET_WIDTH / 2)
       : -1
 
   const movePointer = (event: PointerEvent) => {
     const { x, y } = hand
 
     aim(event)
+
+    // The browser can miss the release, and the strip would then follow the bare cursor.
+    if (isPaper && pressedAt !== null && event.pointerType !== 'touch' && event.buttons === 0) {
+      pressedAt = null
+      settle()
+    }
 
     if (x < AWAY) {
       hand.speedX = clamp(hand.speedX + hand.x - x, -3, 3)
@@ -337,6 +442,10 @@ export const createClothesline = ({
   }
 
   const press = (event: PointerEvent) => {
+    if (isPaper && event.button !== 0) {
+      return
+    }
+
     aim(event)
     pressedAt = hand.x
     isUsed = true
@@ -387,7 +496,7 @@ export const createClothesline = ({
 
     event.preventDefault()
     isUsed = true
-    slide = clamp(slide + (event.deltaX || event.deltaY) * 0.05, -SPACING, SPACING)
+    slide = clamp(slide + (event.deltaX || event.deltaY) * 0.05, -spacing, spacing)
     window.clearTimeout(settleTimer)
     settleTimer = window.setTimeout(settle, 130)
   }
@@ -404,12 +513,17 @@ export const createClothesline = ({
   return {
     select,
     paint: (paint: LinePaint) => {
-      const { look, isDark, color } = paint.theme
+      const { isDark, color } = paint.theme
 
       wallMaterial.color.set(isDark ? '#000000' : color.deep)
-      wallMaterial.opacity = isDark ? 0.4 : look === 'fabric' ? 0.22 : 0.3
-      sheets.forEach(({ material }, index) => {
-        const texture = new CanvasTexture(printSheet(index, paint))
+      wallMaterial.opacity = isDark ? 0.4 : isPaper ? 0.3 : 0.22
+      pages.forEach(({ material }, page) => {
+        const index = page - blanksBefore
+        const isBlank = index < 0 || index >= sheetCount
+        const texture = new CanvasTexture(
+          // The page beside the first project is soft, so the two don't run together.
+          isBlank ? printBlank(paint, index === -1) : printSheet(index, paint),
+        )
 
         texture.colorSpace = SRGBColorSpace
         texture.anisotropy = renderer.capabilities.getMaxAnisotropy()
@@ -422,7 +536,7 @@ export const createClothesline = ({
       listeners.abort()
       window.clearTimeout(settleTimer)
       loop.stop()
-      sheets.forEach(({ geometry, material }) => {
+      pages.forEach(({ geometry, material }) => {
         geometry.dispose()
         material.map?.dispose()
         material.dispose()

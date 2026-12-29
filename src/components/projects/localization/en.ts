@@ -21,5 +21,6 @@ export const projectsEn = {
     openProject: 'Open {{name}}',
     atCompany: '{{text}}, at {{company}}',
     help: 'Drag the line sideways, or click a sheet to open it.',
+    helpPaper: 'Drag the strip sideways, or click a sheet to open it.',
   },
 } as const
