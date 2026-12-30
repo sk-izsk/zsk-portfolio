@@ -1,4 +1,5 @@
 import { Button } from '@components/common/button/Button'
+import { progressButton } from '@components/common/button/progressButton.css'
 import * as styles from '@components/contact/contact.css'
 import { ContactField } from '@components/contact/ContactField'
 import { useContactForm } from '@hooks/contact/useContactForm'
@@ -15,6 +16,14 @@ const STATUS_TEXTS = {
   success: 'contact.form.status.sent',
   error: 'contact.form.status.failed',
 } as const
+
+const BUTTON_TEXTS = {
+  idle: 'contact.form.send',
+  pending: 'contact.form.status.sending',
+  success: 'contact.form.sent',
+  error: 'contact.form.send',
+} as const
+const BUTTON_STATES = { idle: undefined, pending: 'busy', success: 'done', error: undefined }
 
 export const ContactForm: React.FC = () => {
   const { t } = useTranslation()
@@ -56,11 +65,19 @@ export const ContactForm: React.FC = () => {
           aria-hidden="true"
         />
         <div>
-          <Button type="submit" disabled={status === 'pending'}>
-            {t('contact.form.send')}
+          <Button
+            className={progressButton}
+            type="submit"
+            data-state={BUTTON_STATES[status]}
+            disabled={status === 'pending'}
+          >
+            {t(BUTTON_TEXTS[status])}
           </Button>
         </div>
-        <p role="status">{status === 'idle' ? '' : t(STATUS_TEXTS[status], { email })}</p>
+        {/* The button itself says that it is sending. */}
+        <p role="status" className={status === 'pending' ? visuallyHidden : undefined}>
+          {status === 'idle' ? '' : t(STATUS_TEXTS[status], { email })}
+        </p>
       </form>
     </div>
   )

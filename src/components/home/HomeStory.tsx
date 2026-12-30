@@ -1,6 +1,7 @@
 import * as styles from '@components/home/home.css'
 import { HomeDayTip } from '@components/home/HomeDayTip'
 import { HomeDayKey } from '@components/home/HomeDayKey'
+import { buttonLabel } from '@components/common/button/button.css'
 import { useHomeScene } from '@hooks/home/useHomeScene'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useContactInfo } from '@hooks/usePortfolioData'
@@ -62,19 +63,24 @@ export const HomeStory: React.FC = () => {
             {index === HOME_STEPS - 1 && contact ? (
               <a
                 className={styles.email}
+                data-magnet=""
                 href={`mailto:${contact.email}`}
                 // Reached with the Tab key, the link brings its own text into view.
                 onFocus={() => step !== index && goToStep(index)}
               >
-                {t('home.next.email', { email: contact.email })}
+                <span className={buttonLabel} data-magnet-label="">
+                  {t('home.next.email', { email: contact.email })}
+                </span>
               </a>
             ) : null}
           </div>
         ))}
         {step === HOME_STEPS - 1 ? null : (
-          <button className={styles.cue} type="button" onClick={goToNextStep}>
+          <button className={styles.cue} type="button" data-magnet="" onClick={goToNextStep}>
             <span className={styles.cueDot} aria-hidden="true" />
-            <span className={styles.cueLong}>{t(`home.${look}.cue`)}</span>
+            <span className={styles.cueLong} data-magnet-label="">
+              {t(`home.${look}.cue`)}
+            </span>
             <span className={styles.cueShort}>{t('home.scroll')}</span>
           </button>
         )}

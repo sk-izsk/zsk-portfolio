@@ -5,6 +5,7 @@ import { skipLink } from '@components/skipLink.css'
 import { TopBar } from '@components/topBar/TopBar'
 import { useIsIdle } from '@hooks/useIsIdle'
 import { useKeyboardShortcuts } from '@hooks/useKeyboardShortcuts'
+import { useMagneticButtons } from '@hooks/useMagneticButtons'
 import { usePage } from '@hooks/usePage'
 import { useSoundClick } from '@hooks/useSoundClick'
 import { localizeConfig, useTranslation } from '@localization/localize'
@@ -27,6 +28,7 @@ const AppLayout = ({ children }: PropsWithChildren) => {
 
   useKeyboardShortcuts()
   useSoundClick()
+  useMagneticButtons()
 
   useEffect(() => {
     if (isIdle) {

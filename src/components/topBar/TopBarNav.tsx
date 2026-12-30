@@ -1,7 +1,8 @@
 import { usePage } from '@hooks/usePage'
+import { useMarkGlide } from '@hooks/useMarkGlide'
 import { useTranslation } from '@localization/localize'
 import { PAGES } from '@routes/paths'
-import React from 'react'
+import React, { useRef } from 'react'
 import { Link } from 'react-router'
 
 interface TopBarNavProps {
@@ -20,9 +21,11 @@ export const TopBarNav: React.FC<TopBarNavProps> = ({
 }) => {
   const { t } = useTranslation()
   const { id: activeId } = usePage()
+  const navRef = useRef<HTMLElement>(null)
+  useMarkGlide(navRef, activeId)
 
   return (
-    <nav className={className} aria-label={t('topBar.label')}>
+    <nav ref={navRef} className={className} aria-label={t('topBar.label')}>
       {PAGES.filter(({ id }) => hasHome || id !== 'home').map(({ id, path }) => (
         <Link
           key={id}

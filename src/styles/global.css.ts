@@ -3,9 +3,12 @@ import { vars } from '@styles/theme.css'
 import { PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
 import { globalStyle, keyframes } from '@vanilla-extract/css'
 
-// Changing the look pulls the page along like a sheet on a line.
+// Changing the look pulls the page along like a sheet on a line. Fabric is the button on the right,
+// so it comes from there, and going back to Paper pulls the other way.
 const pullOut = keyframes({ to: { transform: 'translateX(-100%)' } })
 const pullIn = keyframes({ from: { transform: 'translateX(100%)' } })
+const pullOutBack = keyframes({ to: { transform: 'translateX(100%)' } })
+const pullInBack = keyframes({ from: { transform: 'translateX(-100%)' } })
 const PULL = '750ms cubic-bezier(0.6, 0, 0.2, 1) both'
 
 // Keeps the footer down on a short page.
@@ -69,6 +72,8 @@ globalStyle('[tabindex="-1"]:focus', { outline: 'none' })
 
 globalStyle('::view-transition-old(root)', { animation: `${pullOut} ${PULL}` })
 globalStyle('::view-transition-new(root)', { animation: `${pullIn} ${PULL}` })
+globalStyle(':root[data-pull="back"]::view-transition-old(root)', { animationName: pullOutBack })
+globalStyle(':root[data-pull="back"]::view-transition-new(root)', { animationName: pullInBack })
 // A new colour in the same look covers the page instead. See useColourSwitch.ts.
 globalStyle(
   ':root[data-recolour]::view-transition-old(root), :root[data-recolour]::view-transition-new(root)',

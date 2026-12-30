@@ -1,5 +1,5 @@
 import { heading, scaled } from '@styles/heading'
-import { vars } from '@styles/theme.css'
+import { inFabric, vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
@@ -12,6 +12,42 @@ const pulse = keyframes({
   '40%': { opacity: 1, transform: 'translateY(-3px)' },
 })
 const spin = keyframes({ to: { transform: 'rotate(360deg)' } })
+
+// The three loading dots become a line that runs across and leaves the answer behind it.
+const HANDOFF_MS = 750
+const DOTS_WIDTH = 39
+const run = {
+  '60%': { width: '35%' },
+  to: { left: '100%', width: 0, height: 3, opacity: 1 },
+}
+// On Paper the dots flow together like ink. The gaps close, and the ends stay where they are.
+const inkLine = keyframes({
+  from: {
+    left: 0,
+    width: 9,
+    height: 9,
+    opacity: 1,
+    boxShadow: `15px 0 ${vars.color.hot}, 30px 0 ${vars.color.hot}`,
+  },
+  '30%': {
+    left: 0,
+    width: DOTS_WIDTH,
+    height: 5,
+    boxShadow: `0 0 ${vars.color.hot}, 0 0 ${vars.color.hot}`,
+  },
+  ...run,
+})
+// On Fabric they flatten into three stitches of a thread that is pulled through.
+const threadLine = keyframes({
+  from: { left: 0, width: DOTS_WIDTH, height: 9, opacity: 1 },
+  '30%': { left: 0, width: DOTS_WIDTH, height: 3 },
+  ...run,
+})
+const uncover = keyframes({
+  'from, 30%': { clipPath: 'inset(0 100% 0 0)' },
+  to: { clipPath: 'inset(0)' },
+})
+const caretWait = keyframes({ 'from, to': { visibility: 'hidden' } })
 const caretBlink = keyframes({ to: { opacity: 0 } })
 
 export const shell = style({
@@ -133,6 +169,26 @@ export const userText = style({
 })
 
 export const streamingText = style({
+  position: 'relative',
+  // Without motion it is never seen.
+  '::before': {
+    content: '',
+    position: 'absolute',
+    // The middle of the first line of text, where the dots were.
+    top: '0.75em',
+    translate: '0 -50%',
+    borderRadius: 9,
+    background: vars.color.hot,
+    opacity: 0,
+    animation: `${inkLine} ${HANDOFF_MS}ms ease-in-out`,
+  },
+  selectors: {
+    [`${inFabric}::before`]: {
+      borderRadius: 0,
+      background: `radial-gradient(circle closest-side, ${vars.color.hot} 96%, transparent) 0 50% / 15px 9px repeat-x`,
+      animationName: threadLine,
+    },
+  },
   '::after': {
     content: '',
     display: 'inline-block',
@@ -141,9 +197,11 @@ export const streamingText = style({
     marginLeft: 2,
     background: 'currentColor',
     verticalAlign: 'text-bottom',
-    animation: `${caretBlink} 1s steps(2, start) infinite`,
+    animation: `${caretBlink} 1s steps(2, start) infinite, ${caretWait} ${HANDOFF_MS}ms`,
   },
 })
+
+globalStyle(`${streamingText} > *`, { animation: `${uncover} ${HANDOFF_MS}ms ease-in-out` })
 
 export const plainMessagePreview = style({ whiteSpace: 'pre-wrap' })
 

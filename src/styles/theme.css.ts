@@ -40,3 +40,4 @@ export const vars = createThemeContract({
 
 // For the parts that change shape between the looks, not only colour.
 export const inFabric = '[data-look="fabric"] &'
+export const inPaper = '[data-look="paper"] &'

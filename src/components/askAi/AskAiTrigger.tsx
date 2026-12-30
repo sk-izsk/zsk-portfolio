@@ -36,6 +36,8 @@ export const AskAiTrigger: React.FC<AskAiTriggerProps> = ({
       <button
         ref={triggerRef}
         className={styles.trigger}
+        // Only while it is a pill. The round close button is just the end of a wider one.
+        data-magnet={isCloseShape ? undefined : ''}
         data-open={isCloseShape || undefined}
         type="button"
         onClick={onClick}
@@ -43,7 +45,9 @@ export const AskAiTrigger: React.FC<AskAiTriggerProps> = ({
         aria-label={isOpen ? t('askAi.closeChat') : t('askAi.openChat')}
       >
         <span className={styles.fill} aria-hidden="true" />
-        <span className={styles.triggerLabel}>{t('askAi.triggerLabel')}</span>
+        <span className={styles.triggerLabel} data-magnet-label="">
+          {t('askAi.triggerLabel')}
+        </span>
         <X className={styles.triggerClose} size={22} aria-hidden="true" />
       </button>
     </div>

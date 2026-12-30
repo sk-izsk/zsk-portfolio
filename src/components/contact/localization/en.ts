@@ -15,6 +15,7 @@ export const contactEn = {
     email: 'Your email',
     message: 'Message',
     send: 'Send message',
+    sent: 'Message sent',
     errors: {
       name: 'Please enter your name.',
       email: 'Please enter a full email address, like name@example.com.',

@@ -1,4 +1,5 @@
 import { Button } from '@components/common/button/Button'
+import { progressButton } from '@components/common/button/progressButton.css'
 import { mail } from '@components/contact/contact.css'
 import { useCopyText } from '@hooks/useCopyText'
 import { useContactInfo } from '@hooks/usePortfolioData'
@@ -29,7 +30,12 @@ export const ContactLinks: React.FC = () => {
         {contact.email}
       </a>
       <div className={links}>
-        <Button type="button" onClick={() => void copy(contact.email)}>
+        <Button
+          className={progressButton}
+          type="button"
+          data-state={status === 'copied' ? 'done' : undefined}
+          onClick={() => void copy(contact.email)}
+        >
           {t(COPY_LABELS[status])}
         </Button>
         <a href={CALL_URL} target="_blank" rel="noopener">
