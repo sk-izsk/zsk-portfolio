@@ -123,7 +123,8 @@ export async function* askAiStreamApi(message: string, signal: AbortSignal) {
   let timer = setTimeout(() => timeout.abort(), 60000)
   const touch = () => {
     clearTimeout(timer)
-    timer = setTimeout(() => timeout.abort(), 30000)
+    // The API now buffers provider text until its final reply is validated.
+    timer = setTimeout(() => timeout.abort(), 60000)
   }
   try {
     const response = await ky.post(`${apiBaseUrl}/chat/stream`, {
