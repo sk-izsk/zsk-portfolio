@@ -93,6 +93,7 @@ export const fill = style({
 })
 
 export const triggerLabel = style({
+  display: 'inline-block',
   '@media': {
     [MOTION_QUERY]: { transition: 'opacity 200ms ease-out' },
   },

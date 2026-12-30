@@ -123,6 +123,7 @@ export const readingValue = style({
 export const note = style({ margin: '12px 0 0' })
 
 export const chips = style({
+  isolation: 'isolate',
   display: 'flex',
   flexWrap: 'wrap',
   gap: 8,
@@ -133,14 +134,36 @@ export const chips = style({
 })
 
 export const chip = style({
+  position: 'relative',
   padding: '12px 16px',
   border: 0,
   background: vars.color.ring,
   color: '#fff',
   fontWeight: 800,
   selectors: {
-    '&[aria-pressed="true"]': { background: vars.color.tint, color: vars.color.deep },
+    '&[aria-pressed="true"]': { color: vars.color.deep },
+    // Slides between the tabs, over their backgrounds and under their labels. See useMarkGlide.ts.
+    '&[aria-pressed="true"]::after': {
+      content: '',
+      position: 'absolute',
+      zIndex: 1,
+      top: 0,
+      bottom: 0,
+      left: 0,
+      right: 0,
+      background: vars.color.tint,
+    },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
+  },
+})
+
+export const chipLabel = style({
+  position: 'relative',
+  zIndex: 2,
+  // The highlight reaches the new label first and leaves the old one later.
+  transition: 'color 0.1s 0.2s',
+  selectors: {
+    [`${chip}[aria-pressed="true"] &`]: { transitionDelay: '0s' },
   },
 })
 

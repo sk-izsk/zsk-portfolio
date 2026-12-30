@@ -40,11 +40,22 @@ export const kinds = style({
 })
 
 export const kind = style({
+  position: 'relative',
   padding: '13px 16px',
   border: 0,
   fontWeight: 800,
   selectors: {
-    '&[aria-pressed="true"]': { boxShadow: `inset 0 -6px 0 ${vars.color.hot}` },
+    // Above its neighbours, because the line slides over them. See useMarkGlide.ts.
+    '&[aria-pressed="true"], &:hover': { zIndex: 1 },
+    '&[aria-pressed="true"]::after': {
+      content: '',
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      height: 6,
+      background: vars.color.hot,
+    },
   },
 })
 

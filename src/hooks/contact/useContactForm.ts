@@ -58,6 +58,11 @@ export const useContactForm = (formRef: RefObject<HTMLFormElement | null>) => {
     clearError: (event: React.FormEvent<HTMLFormElement>) => {
       const { name } = event.target as HTMLInputElement
 
+      // A new message brings the send button back.
+      if (status === 'success') {
+        reset()
+      }
+
       setErrors((current) => ({ ...current, [name]: undefined }))
     },
   }

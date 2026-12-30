@@ -15,6 +15,7 @@ export const contactFr = {
     email: 'Votre courriel',
     message: 'Message',
     send: 'Envoyer',
+    sent: 'Message envoyé',
     errors: {
       name: 'Veuillez entrer votre nom.',
       email: 'Veuillez entrer une adresse courriel complète, comme nom@exemple.com.',

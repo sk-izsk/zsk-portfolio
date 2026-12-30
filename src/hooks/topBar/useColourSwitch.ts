@@ -33,6 +33,7 @@ export const useColourSwitch = () => {
 
     // Changing the look has its own animation, in global.css.ts.
     document.documentElement.toggleAttribute('data-recolour', !isNewLook)
+    document.documentElement.dataset.pull = isNewLook && look === 'paper' ? 'back' : ''
 
     if (!isNewLook) {
       transition.ready
