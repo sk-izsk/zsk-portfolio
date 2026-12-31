@@ -1,5 +1,5 @@
 import { heading, scaled } from '@styles/heading'
-import { BAR_HEIGHT } from '@styles/layout.css'
+import { BAR_HEIGHT, TRIGGER_HEIGHT, TRIGGER_OFFSET, TRIGGER_RING } from '@styles/layout.css'
 import { inFabric, vars } from '@styles/theme.css'
 import { GUTTER } from '@utils/gutter'
 import { MOTION_QUERY, PHONE_QUERY } from '@utils/media'
@@ -16,7 +16,8 @@ export const track = style({
 export const stage = style({
   position: 'sticky',
   top: BAR_HEIGHT,
-  height: `calc(100svh - ${BAR_HEIGHT})`,
+  // The tallest the screen gets, so no gap opens below when a phone hides its address bar.
+  height: `calc(100lvh - ${BAR_HEIGHT})`,
   overflow: 'hidden',
   selectors: {
     // The hem at the top of the cloth.
@@ -49,7 +50,7 @@ export const text = style({
   pointerEvents: 'none',
   transition: 'opacity 0.35s',
   '@media': {
-    [PHONE_QUERY]: { top: 'auto', bottom: 84, transform: 'none' },
+    [PHONE_QUERY]: { top: 'auto', bottom: 'calc(84px + 100lvh - 100svh)', transform: 'none' },
   },
 })
 
@@ -130,17 +131,19 @@ export const email = style({
 
 export const cue = style({
   ...button,
-  position: 'absolute',
+  // Fixed like the Ask AI button, so both follow a phone's address bar together.
+  position: 'fixed',
   left: GUTTER,
-  bottom: 24,
+  bottom: TRIGGER_OFFSET + TRIGGER_RING,
+  height: TRIGGER_HEIGHT - 2 * TRIGGER_RING,
   display: 'flex',
   alignItems: 'center',
   gap: 12,
-  padding: '14px 20px',
+  padding: '0 20px',
   border: 0,
   fontSize: 16,
   '@media': {
-    [PHONE_QUERY]: { bottom: 20, padding: '13px 14px', fontSize: 15 },
+    [PHONE_QUERY]: { padding: '0 14px', fontSize: 15 },
   },
 })
 
