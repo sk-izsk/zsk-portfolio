@@ -38,9 +38,11 @@ const isChunkLoadError = (error: unknown) => {
   )
 }
 
-const ErrorFallback: React.FC<{
+interface ErrorFallbackProps {
   error: unknown
-}> = ({ error }) => {
+}
+
+const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error }) => {
   const text = TEXTS[getLanguageFromPath(window.location.pathname)]
   const chunkLoadError = useMemo(() => isChunkLoadError(error), [error])
 

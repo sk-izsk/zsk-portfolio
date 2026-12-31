@@ -38,6 +38,10 @@ export const canvas = style({
   width: '100%',
   height: '100%',
   touchAction: 'pan-y',
+  selectors: {
+    // Its label stays in the page for screen readers while the opening covers it.
+    ':root[data-opening]:not([data-opening="reveal"]) &': { opacity: 0 },
+  },
 })
 
 export const text = style({

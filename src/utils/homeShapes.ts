@@ -16,6 +16,33 @@ import type { Look } from '@utils/theme'
 // Numbers per mark: x, y, depth, radius and colour.
 export const MARK_SIZE = 5
 
+// How far away the eye is. Marks that come closer look bigger.
+export const EYE_DISTANCE = 1100
+
+// The point the picture turns around, in canvas pixels.
+export const getHomeCenter = (width: number, height: number, isPhone: boolean) => ({
+  x: isPhone ? width / 2 : width * 0.71,
+  y: height * (isPhone ? 0.3 : 0.5),
+})
+
+/** Applies the portrait's depth and eye distance to every mark, as the resting scene draws it. */
+export const projectShape = (shape: Float32Array, center: { x: number; y: number }) => {
+  const projected = new Float32Array(shape.length)
+
+  for (let at = 0; at < shape.length; at += MARK_SIZE) {
+    const depth = shape[at + 2]
+    const zoom = EYE_DISTANCE / (EYE_DISTANCE - Math.min(depth, 900))
+
+    projected[at] = center.x + (shape[at] - center.x) * zoom
+    projected[at + 1] = center.y + (shape[at + 1] - center.y) * zoom
+    projected[at + 2] = depth
+    projected[at + 3] = shape[at + 3] * zoom
+    projected[at + 4] = shape[at + 4]
+  }
+
+  return projected
+}
+
 // The order of the colours a mark can have.
 export const MARK_INKS = ['ink', 'light', 'hot', 'extra', 'accent'] as const
 

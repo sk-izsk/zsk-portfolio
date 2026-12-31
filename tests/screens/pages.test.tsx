@@ -1,3 +1,5 @@
+import { homeEn } from '@components/home/localization/en'
+import { homeFr } from '@components/home/localization/fr'
 import AboutScreen from '@screens/AboutScreen'
 import BlogScreen from '@screens/BlogScreen'
 import ContactScreen from '@screens/ContactScreen'
@@ -53,6 +55,25 @@ describe('Home', () => {
       'href',
       `mailto:${portfolioData.en.contact.email}`,
     )
+  })
+
+  it('keeps its headline and text, with the opening hidden from assistive technology', () => {
+    open(<HomeScreen />)
+
+    expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
+      'Zeeshan, one dot per day since 2018',
+    )
+    expect(screen.getByText(/Every dot in this picture/)).toBeInTheDocument()
+    const overlay = document.querySelector('[aria-hidden="true"] canvas')?.parentElement
+    expect(overlay).toHaveAttribute('aria-hidden', 'true')
+    expect(overlay).toHaveTextContent('')
+  })
+
+  it('starts the Paper title with the name in both languages', () => {
+    for (const home of [homeEn, homeFr]) {
+      expect(home.name).toBe('Zeeshan')
+      expect(home.paper.title.startsWith(home.name)).toBe(true)
+    }
   })
 })
 

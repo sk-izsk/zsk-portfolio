@@ -4,7 +4,11 @@ import { usePageTitleCanvas } from '@hooks/usePageTitleCanvas'
 import { useTranslation } from '@localization/localize'
 import React, { useRef } from 'react'
 
-const TitleCanvas: React.FC<{ text: string }> = ({ text }) => {
+interface TitleCanvasProps {
+  text: string
+}
+
+const TitleCanvas: React.FC<TitleCanvasProps> = ({ text }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   usePageTitleCanvas(canvasRef, text)

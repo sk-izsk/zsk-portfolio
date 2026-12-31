@@ -1,5 +1,9 @@
 export const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
 
+export const span = (time: number, from: number, to: number) => clamp((time - from) / (to - from))
+
+export const easeOut = (progress: number) => 1 - (1 - progress) ** 3
+
 export const smoothstep = (progress: number) => progress * progress * (3 - 2 * progress)
 
 export const easeInOut = (progress: number) =>
