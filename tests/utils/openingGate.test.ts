@@ -1,9 +1,11 @@
-import { rememberVisit, shouldPlayOpening, VISIT_KEY } from '@utils/openingGate'
+import { rememberVisit, shouldPlayOpening, VISIT_KEYS } from '@utils/openingGate'
+import type { Look } from '@utils/theme'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import page from '../../index.html?raw'
 
 const script = page.match(/<script>(.*?)<\/script>/s)![1]
 const originalMatchMedia = window.matchMedia
+const looks: Look[] = ['paper', 'fabric']
 
 const setMotion = (allowed: boolean) => {
   window.matchMedia = (query: string) =>
@@ -17,6 +19,14 @@ const setMotion = (allowed: boolean) => {
       removeListener() {},
       dispatchEvent: () => false,
     }) as MediaQueryList
+}
+
+const setLook = (look: Look) => {
+  if (look === 'fabric') {
+    localStorage.setItem('portfolio-look', 'fabric')
+  } else {
+    localStorage.removeItem('portfolio-look')
+  }
 }
 
 const runInlineScript = () => {
@@ -58,16 +68,15 @@ afterEach(() => {
 
 describe('shouldPlayOpening', () => {
   type Options = Parameters<typeof shouldPlayOpening>[0]
-  const valid: Options = { state: 'wait', look: 'paper', canAnimate: true, scrollTop: 0 }
+  const valid: Options = { state: 'wait', canAnimate: true, scrollTop: 0 }
   const cases: Array<[string, Options]> = [
     ['another state', { ...valid, state: 'play' }],
     ['no state', { ...valid, state: undefined }],
-    ['Fabric', { ...valid, look: 'fabric' }],
     ['reduced motion', { ...valid, canAnimate: false }],
     ['scrolled down', { ...valid, scrollTop: 20 }],
   ]
 
-  it('plays only for the waiting Paper opening at the top with motion allowed', () => {
+  it('plays only for the waiting opening at the top with motion allowed', () => {
     expect(shouldPlayOpening(valid)).toBe(true)
   })
 
@@ -77,67 +86,83 @@ describe('shouldPlayOpening', () => {
 })
 
 describe('rememberVisit', () => {
-  it('writes the visit key', () => {
-    rememberVisit()
-    expect(localStorage.getItem(VISIT_KEY)).toBe('yes')
+  it.each(looks)('writes only the %s visit key', (look) => {
+    const other = look === 'paper' ? 'fabric' : 'paper'
+
+    rememberVisit(look)
+
+    expect(localStorage.getItem(VISIT_KEYS[look])).toBe('yes')
+    expect(localStorage.getItem(VISIT_KEYS[other])).toBeNull()
   })
 
-  it('survives blocked storage', () => {
+  it.each(looks)('survives blocked storage for %s', (look) => {
     vi.stubGlobal('localStorage', blockedStorage())
 
-    expect(() => rememberVisit()).not.toThrow()
+    expect(() => rememberVisit(look)).not.toThrow()
   })
 })
 
 describe('the inline opening hold', () => {
-  it.each(['/', '/fr', '/fr/'])('holds on %s', (path) => {
-    history.replaceState({}, '', path)
+  it.each(looks)('holds on the top of Home on the first %s visit', (look) => {
+    setLook(look)
+
+    for (const path of ['/', '/fr', '/fr/']) {
+      history.replaceState({}, '', path)
+      delete document.documentElement.dataset.opening
+      runInlineScript()
+
+      expect(document.documentElement.dataset.opening).toBe('wait')
+    }
+  })
+
+  it.each(looks)('does not hold off the top of Home for %s', (look) => {
+    setLook(look)
+
+    for (const path of ['/about', '/#about', '/?chat', '/fr#about']) {
+      history.replaceState({}, '', path)
+      delete document.documentElement.dataset.opening
+      runInlineScript()
+
+      expect(document.documentElement.dataset.opening).toBeUndefined()
+    }
+  })
+
+  it.each(looks)('does not hold on a later %s visit', (look) => {
+    setLook(look)
+    localStorage.setItem(VISIT_KEYS[look], 'yes')
+    runInlineScript()
+
+    expect(document.documentElement.dataset.opening).toBeUndefined()
+  })
+
+  it.each(looks)('holds for %s even after the other look was visited', (look) => {
+    const other = look === 'paper' ? 'fabric' : 'paper'
+
+    setLook(look)
+    localStorage.setItem(VISIT_KEYS[other], 'yes')
     runInlineScript()
 
     expect(document.documentElement.dataset.opening).toBe('wait')
   })
 
-  it.each([
-    ['about', '/about'],
-    ['a hash', '/#about'],
-    ['the chat query', '/?chat'],
-    ['French with a hash', '/fr#about'],
-  ])('does not hold on %s', (_, path) => {
-    history.replaceState({}, '', path)
-    runInlineScript()
-
-    expect(document.documentElement.dataset.opening).toBeUndefined()
-  })
-
-  it('does not hold on Fabric', () => {
-    localStorage.setItem('portfolio-look', 'fabric')
-    runInlineScript()
-
-    expect(document.documentElement.dataset.opening).toBeUndefined()
-  })
-
-  it('does not hold on a later visit', () => {
-    localStorage.setItem(VISIT_KEY, 'yes')
-    runInlineScript()
-
-    expect(document.documentElement.dataset.opening).toBeUndefined()
-  })
-
-  it('does not hold with reduced motion', () => {
+  it.each(looks)('does not hold with reduced motion for %s', (look) => {
+    setLook(look)
     setMotion(false)
     runInlineScript()
 
     expect(document.documentElement.dataset.opening).toBeUndefined()
   })
 
-  it('does not hold when storage is blocked', () => {
+  it.each(looks)('does not hold when storage is blocked for %s', (look) => {
+    setLook(look)
     vi.stubGlobal('localStorage', blockedStorage())
     runInlineScript()
 
     expect(document.documentElement.dataset.opening).toBeUndefined()
   })
 
-  it('releases the hold on a key press', () => {
+  it.each(looks)('releases the hold on a key press for %s', (look) => {
+    setLook(look)
     runInlineScript()
     expect(document.documentElement.dataset.opening).toBe('wait')
 
@@ -146,7 +171,8 @@ describe('the inline opening hold', () => {
     expect(document.documentElement.dataset.opening).toBeUndefined()
   })
 
-  it('releases the hold after 1500 ms', () => {
+  it.each(looks)('releases the hold after 1500 ms for %s', (look) => {
+    setLook(look)
     runInlineScript()
     expect(document.documentElement.dataset.opening).toBe('wait')
 

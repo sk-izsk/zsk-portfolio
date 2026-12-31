@@ -4,6 +4,7 @@ import { createHomeScene, HOME_STEPS } from '@utils/homeScene'
 import type { HomeLabel } from '@utils/homeShapes'
 import { canAnimate } from '@utils/media'
 import { clearOpeningState, getOpeningState, shouldPlayOpening } from '@utils/openingGate'
+import { playFabricOpening } from '@utils/fabricOpening'
 import { playHomeOpening } from '@utils/homeOpening'
 import { loadDisplayFont } from '@utils/theme'
 import { useEffect, useRef, useState } from 'react'
@@ -38,16 +39,22 @@ export const useHomeScene = () => {
         return
       }
 
+      const theme = selectTheme(useThemeStore.getState())
+
+      // On built pages React can first run with the default look, before the stored one arrives.
+      if (theme.look !== look) {
+        return
+      }
+
       const playsOpening = shouldPlayOpening({
         state: getOpeningState(),
-        look,
         canAnimate: canAnimate(),
         scrollTop: window.scrollY,
       })
       const scene = createHomeScene({
         canvas: canvasRef.current,
         track: trackRef.current,
-        theme: selectTheme(useThemeStore.getState()),
+        theme,
         isCalm: !canAnimate(),
         isCovered: playsOpening,
         lastWord: t('home.lastWord'),
@@ -70,6 +77,26 @@ export const useHomeScene = () => {
 
       const layer = openingRef.current
       const openingCanvas = layer?.querySelector('canvas') ?? null
+
+      if (look === 'fabric') {
+        if (!scene || !layer || !openingCanvas) {
+          scene?.uncover()
+          clearOpeningState()
+          return
+        }
+
+        opening = playFabricOpening({
+          layer,
+          canvas: openingCanvas,
+          homeCanvas: canvasRef.current,
+          theme,
+          getRestingMarks: () => scene.getRestingMarks(),
+          getRestingGrid: () => scene.getRestingGrid(),
+          uncover: () => scene.uncover(),
+        })
+        return
+      }
+
       const count = layer?.querySelector('span') ?? null
 
       if (!scene || !layer || !titleRef.current || !openingCanvas || !count) {
@@ -85,7 +112,7 @@ export const useHomeScene = () => {
         title: titleRef.current,
         name: t('home.name'),
         homeCanvas: canvasRef.current,
-        theme: selectTheme(useThemeStore.getState()),
+        theme,
         formatNumber: new Intl.NumberFormat(`${language}-CA`).format,
         getRestingMarks: () => scene.getRestingMarks(),
         onFinished: () => scene.uncover(),

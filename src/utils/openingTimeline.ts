@@ -1,11 +1,8 @@
-import { clamp, easeInOut } from '@utils/canvas'
+import { easeInOut, easeOut, span } from '@utils/canvas'
 
 export const OPENING_SECONDS = 4
 
 const SAMPLE_SECONDS = 5.6
-
-const span = (t: number, from: number, to: number) => clamp((t - from) / (to - from))
-const out = (progress: number) => 1 - (1 - progress) ** 3
 
 /** Maps real elapsed seconds onto the sample's time marks, tightened to four seconds. */
 export const getOpeningMoment = (elapsedSeconds: number) => {
@@ -15,8 +12,8 @@ export const getOpeningMoment = (elapsedSeconds: number) => {
     t,
     load: easeInOut(span(t, 0, 1.15)),
     squeeze: easeInOut(span(t, 1.15, 1.4)),
-    flood: out(span(t, 1.38, 1.85)),
-    grow: out(span(t, 1.45, 2.15)),
+    flood: easeOut(span(t, 1.38, 1.85)),
+    grow: easeOut(span(t, 1.45, 2.15)),
     spell: span(t, 2.55, 3.4),
     print: span(t, 3.55, 4.25),
     solid: span(t, 3.7, 4.2),

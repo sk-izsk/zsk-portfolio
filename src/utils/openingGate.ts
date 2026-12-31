@@ -1,27 +1,24 @@
 import { writeStorage } from '@utils/storage'
 import type { Look } from '@utils/theme'
 
-// index.html reads the same key before the first paint.
-export const VISIT_KEY = 'portfolio-visited'
+// index.html reads the same keys before the first paint.
+export const VISIT_KEYS: Record<Look, string> = {
+  paper: 'portfolio-visited',
+  fabric: 'portfolio-visited-fabric',
+}
 
-export const rememberVisit = () => {
-  writeStorage(VISIT_KEY, 'yes')
+export const rememberVisit = (look: Look) => {
+  writeStorage(VISIT_KEYS[look], 'yes')
 }
 
 interface ShouldPlayOpeningOptions {
   state: string | undefined
-  look: Look
   canAnimate: boolean
   scrollTop: number
 }
 
-export const shouldPlayOpening = ({
-  state,
-  look,
-  canAnimate,
-  scrollTop,
-}: ShouldPlayOpeningOptions) =>
-  state === 'wait' && look === 'paper' && canAnimate && scrollTop === 0
+export const shouldPlayOpening = ({ state, canAnimate, scrollTop }: ShouldPlayOpeningOptions) =>
+  state === 'wait' && canAnimate && scrollTop === 0
 
 export const getOpeningState = () => document.documentElement.dataset.opening
 

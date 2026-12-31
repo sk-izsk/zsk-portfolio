@@ -3,6 +3,13 @@ import { clamp, getPixelRatio } from '@utils/canvas'
 // Small stitches need thicker thread, or the picture fades on a phone.
 export const getThreadWidth = (cell: number) => cell * (cell < 8 ? 0.56 : 0.36)
 
+export const isQuietStitch = (radius: number, threadWidth: number) => radius < threadWidth * 0.6
+
+export const QUIET_INKS = {
+  dark: 'rgba(255, 243, 214, 0.4)',
+  light: 'rgba(6, 20, 45, 0.5)',
+} as const
+
 export const darken = (hex: string) =>
   `#${[1, 3, 5]
     .map((start) => Math.round(parseInt(hex.slice(start, start + 2), 16) * 0.86))

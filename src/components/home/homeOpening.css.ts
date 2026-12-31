@@ -10,6 +10,7 @@ export const opening = style({
   selectors: {
     ':root[data-opening] &': { display: 'block' },
     ':root[data-opening="wait"] &': { background: vars.color.ground },
+    ':root[data-look="fabric"][data-opening] &': { background: vars.color.ground },
   },
 })
 

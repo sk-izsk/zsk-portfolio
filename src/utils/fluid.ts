@@ -4,6 +4,11 @@ const MAX_STEP = 0.034
 const PRESSURE_ROUNDS = 18
 const DEFAULT_DRAG = 1.4
 
+export interface FluidDye {
+  getDistance(x: number, y: number): number
+  carry(xs: Float32Array, ys: Float32Array, dt: number): void
+}
+
 const readField = (field: Float32Array, columns: number, rows: number, x: number, y: number) => {
   const px = clamp(x, 0.5, columns - 1.5)
   const py = clamp(y, 0.5, rows - 1.5)
@@ -20,7 +25,7 @@ const readField = (field: Float32Array, columns: number, rows: number, x: number
 }
 
 /** The small fluid that lets the resting Paper portrait ripple under the pointer. */
-export const createFluid = (width: number, height: number, isPhone: boolean) => {
+export const createFluid = (width: number, height: number, isPhone: boolean, tracksDye = false) => {
   const columns = isPhone ? 48 : 84
   const cell = Math.max(1, width) / (columns - 2)
   const rows = Math.ceil(Math.max(0, height) / cell) + 2
@@ -31,6 +36,23 @@ export const createFluid = (width: number, height: number, isPhone: boolean) => 
   let v2 = new Float32Array(size)
   const pressure = new Float32Array(size)
   const divergence = new Float32Array(size)
+  let mapX: Float32Array | null = null
+  let mapY: Float32Array | null = null
+  let tmpX: Float32Array | null = null
+  let tmpY: Float32Array | null = null
+
+  if (tracksDye) {
+    mapX = new Float32Array(size)
+    mapY = new Float32Array(size)
+    tmpX = new Float32Array(size)
+    tmpY = new Float32Array(size)
+    for (let index = 0; index < size; index += 1) {
+      const column = index % columns
+      const row = Math.floor(index / columns)
+      mapX[index] = tmpX[index] = (column - 0.5) * cell
+      mapY[index] = tmpY[index] = (row - 0.5) * cell
+    }
+  }
 
   const push = (x: number, y: number, speedX: number, speedY: number, radius: number) => {
     const cx = x / cell + 0.5
@@ -107,6 +129,36 @@ export const createFluid = (width: number, height: number, isPhone: boolean) => 
         v[index] -= (pressure[index + columns] - pressure[index - columns]) / 2
       }
     }
+
+    if (mapX && mapY && tmpX && tmpY) {
+      for (let row = 1; row < rows - 1; row += 1) {
+        for (let column = 1; column < columns - 1; column += 1) {
+          const index = row * columns + column
+
+          tmpX[index] = readField(
+            mapX,
+            columns,
+            rows,
+            column - u[index] * step,
+            row - v[index] * step,
+          )
+          tmpY[index] = readField(
+            mapY,
+            columns,
+            rows,
+            column - u[index] * step,
+            row - v[index] * step,
+          )
+        }
+      }
+
+      const nextX = mapX
+      mapX = tmpX
+      tmpX = nextX
+      const nextY = mapY
+      mapY = tmpY
+      tmpY = nextY
+    }
   }
 
   const clear = () => {
@@ -128,5 +180,42 @@ export const createFluid = (width: number, height: number, isPhone: boolean) => 
     }
   }
 
-  return { cell, push, flow, clear, read }
+  const dye: FluidDye | null = tracksDye
+    ? {
+        getDistance: (x, y) => {
+          if (!mapX || !mapY) {
+            return 0
+          }
+
+          const column = x / cell + 0.5
+          const row = y / cell + 0.5
+
+          return Math.hypot(
+            readField(mapX, columns, rows, column, row) - width / 2,
+            readField(mapY, columns, rows, column, row) - height / 2,
+          )
+        },
+        carry: (xs, ys, dt) => {
+          const step = Math.min(MAX_STEP, Math.max(0, dt))
+          for (let index = 0; index < xs.length; index += 1) {
+            const x = xs[index]
+            const y = ys[index]
+            const column = x / cell + 0.5
+            const row = y / cell + 0.5
+            xs[index] = clamp(
+              x + readField(u, columns, rows, column, row) * cell * step,
+              4,
+              width - 4,
+            )
+            ys[index] = clamp(
+              y + readField(v, columns, rows, column, row) * cell * step,
+              4,
+              height - 4,
+            )
+          }
+        },
+      }
+    : null
+
+  return { cell, push, flow, clear, read, dye }
 }

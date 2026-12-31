@@ -1,11 +1,4 @@
-import {
-  clamp,
-  createFrameLoop,
-  easeInOut,
-  fitCanvas,
-  seededRandom,
-  smoothstep,
-} from '@utils/canvas'
+import { clamp, easeInOut, easeOut, fitCanvas, seededRandom, smoothstep } from '@utils/canvas'
 import { createDotPen, type DotBatch } from '@utils/dotPen'
 import { dayLevels, lastDay } from '@utils/homeDays'
 import {
@@ -16,7 +9,7 @@ import {
 } from '@utils/openingName'
 import type { OpeningColours } from '@utils/openingShapes'
 import { getOpeningColours, spiral } from '@utils/openingShapes'
-import { clearOpeningState, setOpeningState } from '@utils/openingGate'
+import { playOpening, type OpeningFrame } from '@utils/openingPlayer'
 import { getOpeningMoment } from '@utils/openingTimeline'
 import { isPhone } from '@utils/media'
 import { MARK_SIZE } from '@utils/homeShapes'
@@ -24,9 +17,7 @@ import type { Theme } from '@utils/theme'
 
 const TAU = Math.PI * 2
 const COUNT_DAYS = dayLevels.length
-const MAX_FRAME_SECONDS = 0.1
 
-const out = (progress: number) => 1 - (1 - progress) ** 3
 const mix = (from: number, to: number, progress: number) => from + (to - from) * progress
 
 interface PlayHomeOpeningOptions {
@@ -62,10 +53,6 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
     getRestingMarks,
     onFinished,
   } = options
-  let controller: AbortController | null = null
-  let finished = false
-  let loop: ReturnType<typeof createFrameLoop> | undefined
-  let context: CanvasRenderingContext2D | null = null
   let pen: ReturnType<typeof createDotPen> | null = null
   let colours: OpeningColours | null = null
   let style: OpeningNameStyle | null = null
@@ -76,45 +63,9 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
   let width = 0
   let height = 0
   let ratio = 1
-  let lastWidth = -1
-  let lastHeight = -1
   let isSmall = false
-  let elapsed = 0
-  let lastTime = 0
 
-  const removeListeners = () => {
-    controller?.abort()
-  }
-
-  const cleanup = (withFinished: boolean) => {
-    if (finished) {
-      return
-    }
-
-    finished = true
-    removeListeners()
-    loop?.stop()
-    count.textContent = ''
-
-    if (withFinished) {
-      try {
-        onFinished()
-      } catch {
-        // The page still has to show if uncovering it fails.
-      }
-    }
-
-    clearOpeningState()
-  }
-
-  const finish = () => cleanup(true)
-  const destroy = () => cleanup(false)
-
-  const measure = () => {
-    if (!context) {
-      throw new Error('No drawing context for the opening')
-    }
-
+  const measure = (context: CanvasRenderingContext2D) => {
     const size = fitCanvas(canvas, context)
 
     width = size.width
@@ -174,36 +125,10 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
     pen = createDotPen(context, width, height, ratio)
   }
 
-  const paint = () => {
-    try {
-      if (!context) {
-        throw new Error('No drawing context for the opening')
-      }
-
-      if (canvas.clientWidth !== lastWidth || canvas.clientHeight !== lastHeight) {
-        measure()
-        lastWidth = canvas.clientWidth
-        lastHeight = canvas.clientHeight
-      }
-
-      drawOpening()
-    } catch {
-      finish()
-      return false
-    }
-
-    if (getOpeningMoment(elapsed).isDone) {
-      finish()
-      return false
-    }
-
-    return true
-  }
-
-  const drawOpening = () => {
+  const drawOpening = (context: CanvasRenderingContext2D, elapsed: number) => {
     const dotPen = pen
 
-    if (!context || !dotPen || !colours || !style || !big || !nameBox) {
+    if (!dotPen || !colours || !style || !big || !nameBox) {
       throw new Error('The opening is not measured')
     }
 
@@ -290,7 +215,7 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
 
         const age = clamp((load - at) * 5)
         const angle = -Math.PI / 2 - TAU * at
-        const orbit = ring + (seededRandom(day) - 0.3) * 70 * out(age)
+        const orbit = ring + (seededRandom(day) - 0.3) * 70 * easeOut(age)
 
         dotPen.dot(
           batch,
@@ -400,57 +325,20 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
     }
   }
 
-  const frame = (now: number) => {
-    if (finished) {
-      return false
-    }
-
-    const delta = Math.min(MAX_FRAME_SECONDS, Math.max(0, (now - lastTime) / 1000))
-
-    lastTime = now
-    elapsed += delta
-
-    return paint()
+  const draw = ({ context, elapsed }: OpeningFrame) => {
+    drawOpening(context, elapsed)
+    return getOpeningMoment(elapsed).isDone
   }
 
-  const skip = () => {
-    finish()
-  }
-
-  const addListeners = () => {
-    if (!controller) {
-      throw new Error('No listener controller for the opening')
-    }
-
-    const { signal } = controller
-
-    window.addEventListener('click', skip, { capture: true, passive: true, signal })
-    window.addEventListener('keydown', skip, { passive: true, signal })
-    window.addEventListener('wheel', skip, { passive: true, signal })
-    window.addEventListener('scroll', skip, { passive: true, signal })
-    layer.addEventListener('click', skip, { passive: true, signal })
-  }
-
-  try {
-    controller = new AbortController()
-    context = canvas.getContext('2d')
-
-    if (!context) {
-      throw new Error('No drawing context for the opening')
-    }
-
-    if (!paint() || finished) {
-      return { destroy }
-    }
-
-    addListeners()
-    setOpeningState('play')
-    lastTime = performance.now()
-    loop = createFrameLoop(canvas, frame)
-    loop.wake()
-  } catch {
-    finish()
-  }
-
-  return { destroy }
+  return playOpening({
+    layer,
+    canvas,
+    sizeSource: canvas,
+    measure,
+    draw,
+    onCleanup: () => {
+      count.textContent = ''
+    },
+    onFinished,
+  })
 }

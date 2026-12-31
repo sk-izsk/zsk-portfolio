@@ -40,7 +40,7 @@ export const canvas = style({
   touchAction: 'pan-y',
   selectors: {
     // Its label stays in the page for screen readers while the opening covers it.
-    ':root[data-opening] &': { opacity: 0 },
+    ':root[data-opening]:not([data-opening="reveal"]) &': { opacity: 0 },
   },
 })
 

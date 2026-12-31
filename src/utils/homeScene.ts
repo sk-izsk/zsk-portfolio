@@ -1,6 +1,12 @@
 import { clamp, createFrameLoop, easeInOut, fitCanvas, seededRandom } from '@utils/canvas'
 import { createFluid } from '@utils/fluid'
-import { createHomeCloth, darken, getThreadWidth } from '@utils/homeCloth'
+import {
+  createHomeCloth,
+  darken,
+  getThreadWidth,
+  isQuietStitch,
+  QUIET_INKS,
+} from '@utils/homeCloth'
 import { dayLevels, lastDay } from '@utils/homeDays'
 import {
   EYE_DISTANCE,
@@ -129,20 +135,32 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     }
   }
 
-  const getRestingMarks = () => {
+  const ensureMeasured = () => {
     if (!canvas.clientWidth || !canvas.clientHeight) {
-      return null
+      return false
     }
 
     if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
       measure()
     }
 
-    if (!layout) {
+    return Boolean(layout)
+  }
+
+  const getRestingMarks = () => {
+    if (!ensureMeasured() || !layout) {
       return null
     }
 
     return projectShape(layout.shapes[0], getHomeCenter(width, height, isSmall))
+  }
+
+  const getRestingGrid = () => {
+    if (!ensureMeasured() || !layout) {
+      return null
+    }
+
+    return { cell: layout.cells[0], origin: layout.origin }
   }
 
   const getProgress = () => {
@@ -368,7 +386,7 @@ export const createHomeScene = (options: HomeSceneOptions) => {
       if (!cloth) {
         over[ink].moveTo(screenX + radius, screenY)
         over[ink].arc(screenX, screenY, radius, 0, FULL_CIRCLE)
-      } else if (radius < nearestThread * 0.6) {
+      } else if (isQuietStitch(radius, nearestThread)) {
         // Too small for a cross: a quiet day is one short stitch.
         if (radius > 0.4) {
           quiet.rect(screenX - radius, screenY - radius, radius * 2, radius * 2)
@@ -394,7 +412,7 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     }
 
     if (cloth) {
-      context.fillStyle = theme.isDark ? 'rgba(255, 243, 214, 0.4)' : 'rgba(6, 20, 45, 0.5)'
+      context.fillStyle = theme.isDark ? QUIET_INKS.dark : QUIET_INKS.light
       context.fill(quiet)
 
       if (raw > 0 && raw < 1) {
@@ -519,6 +537,7 @@ export const createHomeScene = (options: HomeSceneOptions) => {
       loop.wake()
     },
     getRestingMarks,
+    getRestingGrid,
     uncover,
     destroy: () => {
       canvas.removeEventListener('pointermove', movePointer)

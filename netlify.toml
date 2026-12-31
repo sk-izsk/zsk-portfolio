@@ -74,7 +74,7 @@ Referrer-Policy = "strict-origin-when-cross-origin"
 # Only the listed sources can load, and no other site can show this one in a frame and trick visitors into
 # clicking on it. The hash is of the inline script in index.html and changes with it;
 # tests/utils/scriptPolicy.test.ts checks that they match.
-Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-/4PlynjpcHg9RExLZovLLg3G2lbY4js11OfaWLnoV6Q=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://zsk-ai-resume-api.onrender.com https://*.google-analytics.com https://*.google.com https://*.googletagmanager.com; worker-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-K2DshFYFTL0FqPEuUQzdNzOUtIpAadM0cnCBavxXSxw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://zsk-ai-resume-api.onrender.com https://*.google-analytics.com https://*.google.com https://*.googletagmanager.com; worker-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # The pages belong in search results, not the data behind them.
