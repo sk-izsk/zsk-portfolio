@@ -1,4 +1,4 @@
-import { TRIGGER_HEIGHT, TRIGGER_OFFSET } from '@components/askAi/askAiTrigger.css'
+import { TRIGGER_HEIGHT, TRIGGER_OFFSET } from '@styles/layout.css'
 import { vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, style } from '@vanilla-extract/css'

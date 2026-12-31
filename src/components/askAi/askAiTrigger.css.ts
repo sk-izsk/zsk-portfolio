@@ -1,3 +1,4 @@
+import { TRIGGER_HEIGHT, TRIGGER_OFFSET, TRIGGER_RING } from '@styles/layout.css'
 import { vars } from '@styles/theme.css'
 import { MOTION_QUERY, PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
 import { keyframes, style } from '@vanilla-extract/css'
@@ -6,10 +7,6 @@ import { keyframes, style } from '@vanilla-extract/css'
 const spring = 'cubic-bezier(0.34, 1.4, 0.64, 1)'
 const SHAPE = `450ms ${spring}`
 
-export const TRIGGER_HEIGHT = 54
-export const TRIGGER_OFFSET = 20
-// A ring in the colour of the page keeps the button apart from whatever it floats over.
-const RING_WIDTH = 3
 const ICON_OFFSET = (TRIGGER_HEIGHT - 22) / 2
 
 const teaserSlide = keyframes({
@@ -82,12 +79,12 @@ export const trigger = style({
 
 export const fill = style({
   position: 'absolute',
-  inset: RING_WIDTH,
+  inset: TRIGGER_RING,
   zIndex: -1,
   borderRadius: 99,
   background: vars.color.ink,
   selectors: {
-    '[data-open] > &': { left: `calc(100% - ${TRIGGER_HEIGHT - RING_WIDTH}px)` },
+    '[data-open] > &': { left: `calc(100% - ${TRIGGER_HEIGHT - TRIGGER_RING}px)` },
     [`${trigger}:hover &`]: { background: vars.color.hot },
   },
 })
