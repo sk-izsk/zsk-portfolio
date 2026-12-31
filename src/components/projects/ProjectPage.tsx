@@ -8,8 +8,12 @@ import { getProjectPath } from '@routes/paths'
 import React from 'react'
 import { Link } from 'react-router'
 
+interface ProjectPageProps {
+  project: Project
+}
+
 // What a direct link to a project opens. From the Projects page the same details open in a window.
-export const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
+export const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
   const { t } = useTranslation()
 
   return (

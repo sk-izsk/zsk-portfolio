@@ -5,7 +5,12 @@ import React, { useState } from 'react'
 
 const EMAILS = ['ada@lovelcae.com', 'ada@analytcal.org']
 
-const EmailList: React.FC<{ title: string; isEditable?: boolean }> = ({ title, isEditable }) => {
+interface EmailListProps {
+  title: string
+  isEditable?: boolean
+}
+
+const EmailList: React.FC<EmailListProps> = ({ title, isEditable }) => {
   const { t } = useTranslation()
   const [emails, setEmails] = useState(EMAILS)
 

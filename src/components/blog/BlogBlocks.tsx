@@ -19,7 +19,11 @@ interface OpenPost {
   getOrigin: () => GeniePoint
 }
 
-export const BlogBlocks: React.FC<{ posts: BlogPost[] }> = ({ posts }) => {
+interface BlogBlocksProps {
+  posts: BlogPost[]
+}
+
+export const BlogBlocks: React.FC<BlogBlocksProps> = ({ posts }) => {
   const { t } = useTranslation()
   const { currentLanguage } = useLanguageSwitch()
   const kinds = useBlogKinds() ?? []

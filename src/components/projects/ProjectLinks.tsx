@@ -4,7 +4,11 @@ import { useTranslation } from '@localization/localize'
 import React from 'react'
 import { Link } from 'react-router'
 
-export const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
+interface ProjectLinksProps {
+  project: Project
+}
+
+export const ProjectLinks: React.FC<ProjectLinksProps> = ({ project }) => {
   const { t } = useTranslation()
   const { company, url, demo_link, about_demo } = project
 

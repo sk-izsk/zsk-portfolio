@@ -7,7 +7,11 @@ import { block, blockIntro } from '@styles/layout.css'
 import { countMonths, formatMonth } from '@utils/dates'
 import React from 'react'
 
-const Job: React.FC<{ job: Experience }> = ({ job }) => {
+interface JobProps {
+  job: Experience
+}
+
+const Job: React.FC<JobProps> = ({ job }) => {
   const { t } = useTranslation()
   const { currentLanguage } = useLanguageSwitch()
   const monthCount = countMonths(job)
