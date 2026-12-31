@@ -2,8 +2,6 @@ import App from '@/App'
 import { getLanguageBase, getLanguageFromPath } from '@routes/paths'
 import { getPortfolioQuery } from '@services/api'
 import { createQueryClient } from '@services/queryClient'
-import { useThemeStore } from '@stores/themeStore'
-import { rememberVisit } from '@utils/opening/gate'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
@@ -20,8 +18,6 @@ if (import.meta.env.PROD && !isLocalhost) {
     },
   })
 }
-
-rememberVisit(useThemeStore.getState().look)
 
 const root = document.getElementById('root')!
 const language = getLanguageFromPath(window.location.pathname)

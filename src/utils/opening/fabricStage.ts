@@ -33,12 +33,8 @@ export const getDyePalette = (theme: Theme): DyePalette => {
 
 /** The dye and the threads in it. It keeps the size it started with, also after a resize. */
 export const createDyeBath = (width: number, height: number, isPhone: boolean) => {
-  const fluid = createFluid(width, height, isPhone, true)
+  const fluid = createFluid(width, height, isPhone)
   const { dye } = fluid
-
-  if (!dye) {
-    throw new Error('The dye map is not ready')
-  }
 
   const reach = Math.min(width, height) * (isPhone ? 0.52 : 0.44)
   const startX = new Float32Array(dayLevels.length)

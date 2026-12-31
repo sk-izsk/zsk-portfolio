@@ -8,6 +8,5 @@ interface HomeOpeningProps {
 export const HomeOpening: React.FC<HomeOpeningProps> = ({ ref }) => (
   <div ref={ref} className={styles.opening} aria-hidden="true">
     <canvas className={styles.canvas} />
-    <span className={styles.count} />
   </div>
 )

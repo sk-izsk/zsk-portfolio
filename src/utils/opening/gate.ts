@@ -1,16 +1,3 @@
-import { writeStorage } from '@utils/storage'
-import type { Look } from '@utils/theme'
-
-// index.html reads the same keys before the first paint.
-export const VISIT_KEYS: Record<Look, string> = {
-  paper: 'portfolio-visited',
-  fabric: 'portfolio-visited-fabric',
-}
-
-export const rememberVisit = (look: Look) => {
-  writeStorage(VISIT_KEYS[look], 'yes')
-}
-
 interface ShouldPlayOpeningOptions {
   state: string | undefined
   canAnimate: boolean
