@@ -40,6 +40,21 @@ export const createDotPen = (
     return canvas
   }
 
+  // Two crossed bars look round at the size of a trail, and paint many times faster than a stamp.
+  const drawRoughDots = (colour: string, values: number[]) => {
+    context.fillStyle = colour
+
+    for (let index = 0; index < values.length; index += 3) {
+      const x = values[index]
+      const y = values[index + 1]
+      const long = values[index + 2] * 0.92
+      const short = long * 0.6
+
+      context.fillRect(x - long, y - short, long * 2, short * 2)
+      context.fillRect(x - short, y - long, short * 2, long * 2)
+    }
+  }
+
   const drawDots = (colour: string, values: number[]) => {
     context.fillStyle = colour
 
@@ -79,7 +94,7 @@ export const createDotPen = (
     }
   }
 
-  const flush = (batch: DotBatch, order: readonly string[] = []) => {
+  const flush = (batch: DotBatch, order: readonly string[] = [], draw = drawDots) => {
     const seen = new Set<string>()
 
     for (const colour of [...order, ...Object.keys(batch)]) {
@@ -91,11 +106,13 @@ export const createDotPen = (
       const values = batch[colour]
 
       if (values) {
-        drawDots(colour, values)
+        draw(colour, values)
         delete batch[colour]
       }
     }
   }
 
-  return { dot, flush }
+  const flushRough = (batch: DotBatch) => flush(batch, [], drawRoughDots)
+
+  return { dot, flush, flushRough }
 }

@@ -164,14 +164,28 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
       reach: number,
       band: number,
       distance: (x: number, y: number) => number,
+      fillSolid: (solidReach: number) => void,
     ) => {
       const G = 16
       const batch: DotBatch = {}
+      // Behind the edge the dots have grown into one flat colour, which is quicker to fill.
+      const solidReach = reach - band
+
+      if (solidReach > 0) {
+        g.fillStyle = colour
+        fillSolid(solidReach)
+      }
 
       for (let row = 0; row * G <= H + G; row += 1) {
         for (let x = (row % 2) * 8; x <= W + G; x += G) {
           const y = row * G
-          const radius = G * 0.74 * smoothstep(clamp((reach - distance(x, y)) / band))
+          const away = distance(x, y)
+
+          if (away < solidReach - G) {
+            continue
+          }
+
+          const radius = G * 0.74 * smoothstep(clamp((reach - away) / band))
 
           dotPen.dot(batch, colour, x, y, radius)
         }
@@ -241,7 +255,17 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
     if (t >= 1.85 && print < 1) {
       ground(colours.night)
     } else if (t > 1.38 && print < 1) {
-      halftone(colours.night, flood * (far + 240), 240, (x, y) => Math.hypot(x - cx, y - cy))
+      halftone(
+        colours.night,
+        flood * (far + 240),
+        240,
+        (x, y) => Math.hypot(x - cx, y - cy),
+        (solidReach) => {
+          g.beginPath()
+          g.arc(cx, cy, solidReach, 0, TAU)
+          g.fill()
+        },
+      )
     }
 
     if (print === 1) {
@@ -249,11 +273,14 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
         ground(colours.ground)
       }
     } else if (print > 0) {
-      halftone(colours.ground, front, 300, fromRight)
+      halftone(colours.ground, front, 300, fromRight, (solidReach) => {
+        g.fillRect(W - solidReach, 0, solidReach, H)
+      })
     }
 
     if (t > 1.45) {
       const batch: DotBatch = {}
+      const trails: DotBatch = {}
 
       for (let day = 0; day < COUNT_DAYS; day += 1) {
         const level = dayLevels[day]
@@ -290,7 +317,7 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
             const earlier = spiral(day, t - 1.45 - trail * 0.035, grow, W, H)
 
             dotPen.dot(
-              batch,
+              trails,
               nightInk,
               mix(earlier.x, target.x, spellProgress),
               mix(earlier.y, target.y, spellProgress),
@@ -305,6 +332,7 @@ export const playHomeOpening = (options: PlayHomeOpeningOptions) => {
         dotPen.dot(batch, colour, x, y, radius)
       }
 
+      dotPen.flushRough(trails)
       dotPen.flush(batch, flushOrder)
 
       if (solid > 0) {
