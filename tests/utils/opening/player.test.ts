@@ -41,7 +41,7 @@ afterEach(() => {
 
 describe('playOpening', () => {
   it('finishes once on each skip event and removes its listeners', () => {
-    const events = ['click', 'keydown', 'wheel', 'scroll', 'layer-click'] as const
+    const events = ['click', 'keydown', 'layer-click'] as const
 
     for (const event of events) {
       const { layer, canvas, signals } = makeOpening()
@@ -62,10 +62,8 @@ describe('playOpening', () => {
         layer.dispatchEvent(new MouseEvent('click', { bubbles: true }))
       } else if (event === 'click') {
         window.dispatchEvent(new MouseEvent('click'))
-      } else if (event === 'keydown') {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }))
       } else {
-        window.dispatchEvent(new Event(event))
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }))
       }
 
       expect(onFinished).toHaveBeenCalledTimes(1)
@@ -82,6 +80,24 @@ describe('playOpening', () => {
       cleanupDom()
       vi.restoreAllMocks()
     }
+  })
+
+  it.each(['wheel', 'scroll'])('plays on through a %s', (type) => {
+    const { canvas } = makeOpening()
+    const onFinished = vi.fn()
+    const opening = playOpening({
+      canvas,
+      sizeSource: canvas,
+      measure: () => undefined,
+      draw: () => false,
+      onFinished,
+    })
+
+    window.dispatchEvent(new Event(type))
+
+    expect(onFinished).not.toHaveBeenCalled()
+    expect(getOpeningState()).toBe('play')
+    opening.destroy()
   })
 
   it('does not call onFinished on destroy', () => {

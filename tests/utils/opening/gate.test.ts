@@ -1,4 +1,4 @@
-import { rememberVisit, shouldPlayOpening, VISIT_KEYS } from '@utils/opening/gate'
+import { shouldPlayOpening } from '@utils/opening/gate'
 import type { Look } from '@utils/theme'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import page from '../../../index.html?raw'
@@ -85,25 +85,8 @@ describe('shouldPlayOpening', () => {
   })
 })
 
-describe('rememberVisit', () => {
-  it.each(looks)('writes only the %s visit key', (look) => {
-    const other = look === 'paper' ? 'fabric' : 'paper'
-
-    rememberVisit(look)
-
-    expect(localStorage.getItem(VISIT_KEYS[look])).toBe('yes')
-    expect(localStorage.getItem(VISIT_KEYS[other])).toBeNull()
-  })
-
-  it.each(looks)('survives blocked storage for %s', (look) => {
-    vi.stubGlobal('localStorage', blockedStorage())
-
-    expect(() => rememberVisit(look)).not.toThrow()
-  })
-})
-
 describe('the inline opening hold', () => {
-  it.each(looks)('holds on the top of Home on the first %s visit', (look) => {
+  it.each(looks)('holds on Home for %s', (look) => {
     setLook(look)
 
     for (const path of ['/', '/fr', '/fr/']) {
@@ -127,22 +110,22 @@ describe('the inline opening hold', () => {
     }
   })
 
-  it.each(looks)('does not hold on a later %s visit', (look) => {
+  it.each(looks)('holds again on every later %s load', (look) => {
     setLook(look)
-    localStorage.setItem(VISIT_KEYS[look], 'yes')
-    runInlineScript()
-
-    expect(document.documentElement.dataset.opening).toBeUndefined()
-  })
-
-  it.each(looks)('holds for %s even after the other look was visited', (look) => {
-    const other = look === 'paper' ? 'fabric' : 'paper'
-
-    setLook(look)
-    localStorage.setItem(VISIT_KEYS[other], 'yes')
+    // Left behind by the version that played once per look.
+    localStorage.setItem('portfolio-visited', 'yes')
+    localStorage.setItem('portfolio-visited-fabric', 'yes')
     runInlineScript()
 
     expect(document.documentElement.dataset.opening).toBe('wait')
+  })
+
+  it.each(['reload', 'navigate'])('only sends a reload back to the top: %s', (type) => {
+    history.scrollRestoration = 'auto'
+    vi.stubGlobal('performance', { getEntriesByType: () => [{ type }] })
+    runInlineScript()
+
+    expect(history.scrollRestoration).toBe(type === 'reload' ? 'manual' : 'auto')
   })
 
   it.each(looks)('does not hold with reduced motion for %s', (look) => {
@@ -171,12 +154,12 @@ describe('the inline opening hold', () => {
     expect(document.documentElement.dataset.opening).toBeUndefined()
   })
 
-  it.each(looks)('releases the hold after 1500 ms for %s', (look) => {
+  it.each(looks)('releases the hold after 3000 ms for %s', (look) => {
     setLook(look)
     runInlineScript()
     expect(document.documentElement.dataset.opening).toBe('wait')
 
-    vi.advanceTimersByTime(1499)
+    vi.advanceTimersByTime(2999)
     expect(document.documentElement.dataset.opening).toBe('wait')
 
     vi.advanceTimersByTime(1)

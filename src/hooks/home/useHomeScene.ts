@@ -16,8 +16,7 @@ interface PointedDay {
 }
 
 export const useHomeScene = () => {
-  const { t, i18n } = useTranslation()
-  const language = i18n.resolvedLanguage === 'fr' ? 'fr' : 'en'
+  const { t } = useTranslation()
   const theme = useThemeStore(selectTheme)
   const { look } = theme
   const trackRef = useRef<HTMLDivElement>(null)
@@ -97,9 +96,7 @@ export const useHomeScene = () => {
         return
       }
 
-      const count = layer?.querySelector('span') ?? null
-
-      if (!scene || !layer || !titleRef.current || !openingCanvas || !count) {
+      if (!scene || !layer || !titleRef.current || !openingCanvas) {
         scene?.uncover()
         clearOpeningState()
         return
@@ -107,12 +104,10 @@ export const useHomeScene = () => {
 
       opening = playPaperOpening({
         canvas: openingCanvas,
-        count,
         title: titleRef.current,
         name: t('home.name'),
         homeCanvas: canvasRef.current,
         theme,
-        formatNumber: new Intl.NumberFormat(`${language}-CA`).format,
         getRestingMarks: () => scene.getRestingMarks(),
         onFinished: () => scene.uncover(),
       })
@@ -125,7 +120,7 @@ export const useHomeScene = () => {
       sceneRef.current?.destroy()
       sceneRef.current = null
     }
-  }, [look, t, language])
+  }, [look, t])
 
   useEffect(() => {
     sceneRef.current?.paint(theme)

@@ -7,7 +7,6 @@ import {
   QUIET_INKS,
 } from '@utils/homeCloth'
 import { dayLevels, lastDay } from '@utils/homeDays'
-import { createHomeLiquid } from '@utils/homeLiquid'
 import {
   EYE_DISTANCE,
   getHomeCenter,
@@ -78,8 +77,6 @@ export const createHomeScene = (options: HomeSceneOptions) => {
   let isSmall = false
   let layout: HomeLayout | undefined
   let cloth: ReturnType<typeof createHomeCloth> | undefined
-  let liquid: ReturnType<typeof createHomeLiquid> | undefined
-  let isPortraitAtRest = false
   let shown = 0
   let bornAt = 0
   let lastNow = 0
@@ -118,8 +115,6 @@ export const createHomeScene = (options: HomeSceneOptions) => {
         isPhone: isSmall,
         isCalm,
       })
-    } else if (!isCalm) {
-      liquid = createHomeLiquid(width, height, isSmall, count)
     }
   }
 
@@ -235,7 +230,6 @@ export const createHomeScene = (options: HomeSceneOptions) => {
 
     bornAt ||= now
 
-    const elapsed = lastNow ? clamp((now - lastNow) / 1000, 0, 0.034) : 0
     const steps = clamp((now - (lastNow || now)) / (1000 / 60), 0, 3)
     // Without motion the finished pictures follow each other directly.
     const progress = isCalm ? Math.round(getProgress()) : getProgress()
@@ -278,9 +272,6 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     const under = inks.map(() => new Path2D())
     const quiet = new Path2D()
 
-    const isLiquid = liquid?.flow(elapsed, from === 0) ?? false
-
-    isPortraitAtRest = intro === 1 && from === 0 && raw === 0
     report(progress, raw)
     context.clearRect(0, 0, width, height)
     cloth?.move(now, Math.round(steps))
@@ -318,12 +309,6 @@ export const createHomeScene = (options: HomeSceneOptions) => {
         const spot = cloth.getSpot(screenX, screenY)
         screenX += cloth.slidesX[spot] * (1 - flight)
         screenY += cloth.slidesY[spot] * (1 - flight)
-      }
-
-      if (liquid && isLiquid) {
-        liquid.carry(day, screenX, screenY, elapsed)
-        screenX += liquid.offsetX[day] * (1 - travel)
-        screenY += liquid.offsetY[day] * (1 - travel)
       }
 
       xs[day] = screenX
@@ -392,12 +377,11 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     const isResting = raw === 0 || raw === 1
     point(isResting)
 
-    const isFlowing = liquid?.settle(elapsed) ?? false
     const isLeaning = Math.abs(targetLeanX - lean.x) + Math.abs(targetLeanY - lean.y) > 0.0005
     const isWaiting = !hasScrolled && !isCalm
     const isMoving = shown !== progress || intro < 1
 
-    return isMoving || isLeaning || isWaiting || isFlowing || (isFabric && !isCalm)
+    return isMoving || isLeaning || isWaiting || (isFabric && !isCalm)
   }
 
   const loop = createFrameLoop(canvas, draw)
@@ -417,10 +401,6 @@ export const createHomeScene = (options: HomeSceneOptions) => {
 
     if (pointer.isOver && !isCalm) {
       cloth?.push(x, y, Math.min(9, Math.hypot(x - pointer.x, y - pointer.y) * 0.3))
-    }
-
-    if (pointer.isOver && isPortraitAtRest) {
-      liquid?.push(x, y, x - pointer.x, y - pointer.y)
     }
 
     Object.assign(pointer, { x, y, isOver: true })

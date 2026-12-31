@@ -101,8 +101,6 @@ export const playOpening = ({
 
     window.addEventListener('click', finish, { ...options, capture: true })
     window.addEventListener('keydown', finish, options)
-    window.addEventListener('wheel', finish, options)
-    window.addEventListener('scroll', finish, options)
     setOpeningState('play')
     lastTime = performance.now()
     loop = createFrameLoop(canvas, paint)

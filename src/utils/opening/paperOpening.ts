@@ -1,5 +1,5 @@
 import { fitCanvas } from '@utils/canvas'
-import { dayLevels, lastDay } from '@utils/homeDays'
+import { dayLevels } from '@utils/homeDays'
 import { MARK_SIZE } from '@utils/homeShapes'
 import { isPhone } from '@utils/media'
 import { createDotPen } from '@utils/opening/dotPen'
@@ -20,12 +20,10 @@ import type { Theme } from '@utils/theme'
 
 interface PlayPaperOpeningOptions {
   canvas: HTMLCanvasElement
-  count: HTMLElement
   title: HTMLElement | null
   name: string
   homeCanvas: HTMLCanvasElement
   theme: Theme
-  formatNumber: (value: number) => string
   getRestingMarks: () => Float32Array | null
   onFinished: () => void
 }
@@ -33,12 +31,10 @@ interface PlayPaperOpeningOptions {
 /** Plays the galaxy of days over Home, and ends exactly on the resting Paper portrait. */
 export const playPaperOpening = ({
   canvas,
-  count,
   title,
   name,
   homeCanvas,
   theme,
-  formatNumber,
   getRestingMarks,
   onFinished,
 }: PlayPaperOpeningOptions) => {
@@ -105,8 +101,6 @@ export const playPaperOpening = ({
 
       const moment = getOpeningMoment(elapsed)
 
-      count.textContent =
-        moment.t < 1.4 ? formatNumber(Math.round(moment.load * (lastDay + 1))) : ''
       drawPage(stage, moment)
       drawRing(stage, moment)
       drawNight(stage, moment)
@@ -115,9 +109,6 @@ export const playPaperOpening = ({
       drawName(stage, moment)
 
       return moment.isDone
-    },
-    onCleanup: () => {
-      count.textContent = ''
     },
     onFinished,
   })

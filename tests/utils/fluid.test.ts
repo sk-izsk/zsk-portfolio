@@ -11,7 +11,7 @@ describe('createFluid', () => {
 
     expect(speed(fluid.read(400, 300))).toBe(0)
 
-    fluid.flow(0.016)
+    fluid.flow(0.016, 1.4)
 
     expect(speed(fluid.read(400, 300))).toBe(0)
   })
@@ -20,7 +20,7 @@ describe('createFluid', () => {
     const fluid = createFluid(800, 600, false)
 
     fluid.push(400, 300, 10, 0, 2.2)
-    fluid.flow(0.016)
+    fluid.flow(0.016, 1.4)
 
     const near = speed(fluid.read(400, 300))
     const far = speed(fluid.read(40, 40))
@@ -29,7 +29,7 @@ describe('createFluid', () => {
     expect(near).toBeGreaterThan(far)
 
     for (let step = 0; step < 500; step += 1) {
-      fluid.flow(0.016)
+      fluid.flow(0.016, 1.4)
     }
 
     expect(speed(fluid.read(400, 300))).toBeLessThan(0.001)
@@ -41,7 +41,7 @@ describe('createFluid', () => {
     fluid.push(0, 0, 14, 14, 1.6)
     fluid.push(320, 240, -14, -14, 1.6)
     fluid.push(-100, -100, 10, 10, 1.6)
-    fluid.flow(1)
+    fluid.flow(1, 1.4)
 
     for (const [x, y] of [
       [-50, -50],
@@ -53,41 +53,30 @@ describe('createFluid', () => {
       expect(isFiniteVelocity(fluid.read(x, y))).toBe(true)
     }
 
-    fluid.flow(-1)
-    fluid.flow(0)
+    fluid.flow(-1, 1.4)
+    fluid.flow(0, 1.4)
     expect(isFiniteVelocity(fluid.read(160, 120))).toBe(true)
-
-    fluid.clear()
-    fluid.flow(0.016)
-    expect(speed(fluid.read(160, 120))).toBe(0)
   })
 
-  it('has no dye map by default', () => {
+  it('tracks where the dye came from', () => {
     const fluid = createFluid(800, 600, false)
-
-    expect(fluid.dye).toBeNull()
-  })
-
-  it('tracks where the dye came from when asked', () => {
-    const fluid = createFluid(800, 600, false, true)
     const dye = fluid.dye
 
-    expect(dye).not.toBeNull()
-    expect(dye?.getDistance(400, 300)).toBeCloseTo(0)
-    expect(dye?.getDistance(100, 200)).toBeCloseTo(Math.hypot(300, 100))
+    expect(dye.getDistance(400, 300)).toBeCloseTo(0)
+    expect(dye.getDistance(100, 200)).toBeCloseTo(Math.hypot(300, 100))
 
-    const before = dye!.getDistance(350, 300)
+    const before = dye.getDistance(350, 300)
     fluid.push(350, 300, 30, 10, 3)
     for (let step = 0; step < 4; step += 1) {
       fluid.flow(0.016, 0.5)
     }
 
-    expect(dye!.getDistance(350, 300)).not.toBe(before)
+    expect(dye.getDistance(350, 300)).not.toBe(before)
   })
 
   it('keeps the tracked dye finite at the edges and carried points inside', () => {
-    const fluid = createFluid(320, 240, true, true)
-    const dye = fluid.dye!
+    const fluid = createFluid(320, 240, true)
+    const dye = fluid.dye
 
     fluid.push(0, 0, 14, 14, 1.6)
     fluid.push(320, 240, -14, -14, 1.6)

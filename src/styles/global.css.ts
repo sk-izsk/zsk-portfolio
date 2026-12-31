@@ -25,6 +25,22 @@ globalStyle('html:has(dialog[open])', {
   overflow: 'hidden',
 })
 
+// The page can't scroll until the opening on Home has shown the portrait. The room for the scrollbar
+// stays, so that the portrait doesn't shift when it comes back.
+globalStyle(':root[data-opening]', {
+  overflow: 'hidden',
+  scrollbarGutter: 'stable',
+})
+
+// Covers the whole site until the opening draws its first frame. The header can be there before Home is.
+globalStyle(':root[data-opening="wait"]::before', {
+  content: '""',
+  position: 'fixed',
+  inset: 0,
+  zIndex: 1000,
+  background: vars.color.ground,
+})
+
 globalStyle('body', {
   background: vars.color.ground,
   color: vars.color.ink,
