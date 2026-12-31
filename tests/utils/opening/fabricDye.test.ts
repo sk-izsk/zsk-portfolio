@@ -1,4 +1,5 @@
-import { getDyeColours, getDyePalette, getRingReach } from '@utils/fabricDye'
+import { getRingReach } from '@utils/opening/fabricDye'
+import { getDyeColours, getDyePalette } from '@utils/opening/fabricStage'
 import { MARK_INKS } from '@utils/homeShapes'
 import { colourNames, themes } from '@utils/theme'
 import { describe, expect, it } from 'vitest'

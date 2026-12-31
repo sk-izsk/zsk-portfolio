@@ -4,7 +4,7 @@ const MAX_STEP = 0.034
 const PRESSURE_ROUNDS = 18
 const DEFAULT_DRAG = 1.4
 
-export interface FluidDye {
+interface FluidDye {
   getDistance(x: number, y: number): number
   carry(xs: Float32Array, ys: Float32Array, dt: number): void
 }

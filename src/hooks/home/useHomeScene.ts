@@ -3,9 +3,9 @@ import { selectTheme, useThemeStore } from '@stores/themeStore'
 import { createHomeScene, HOME_STEPS } from '@utils/homeScene'
 import type { HomeLabel } from '@utils/homeShapes'
 import { canAnimate } from '@utils/media'
-import { clearOpeningState, getOpeningState, shouldPlayOpening } from '@utils/openingGate'
-import { playFabricOpening } from '@utils/fabricOpening'
-import { playHomeOpening } from '@utils/homeOpening'
+import { clearOpeningState, getOpeningState, shouldPlayOpening } from '@utils/opening/gate'
+import { playFabricOpening } from '@utils/opening/fabricOpening'
+import { playPaperOpening } from '@utils/opening/paperOpening'
 import { loadDisplayFont } from '@utils/theme'
 import { useEffect, useRef, useState } from 'react'
 
@@ -31,7 +31,7 @@ export const useHomeScene = () => {
 
   useEffect(() => {
     let isCurrent = true
-    let opening: ReturnType<typeof playHomeOpening> | null = null
+    let opening: ReturnType<typeof playPaperOpening> | null = null
 
     // The last word is traced from the font, so the font has to be there first.
     void loadDisplayFont(look).then(() => {
@@ -105,8 +105,7 @@ export const useHomeScene = () => {
         return
       }
 
-      opening = playHomeOpening({
-        layer,
+      opening = playPaperOpening({
         canvas: openingCanvas,
         count,
         title: titleRef.current,

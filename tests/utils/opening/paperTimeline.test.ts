@@ -1,4 +1,4 @@
-import { getOpeningMoment, OPENING_SECONDS } from '@utils/openingTimeline'
+import { getOpeningMoment, OPENING_SECONDS } from '@utils/opening/paperTimeline'
 import { describe, expect, it } from 'vitest'
 
 const PROGRESS_KEYS = [

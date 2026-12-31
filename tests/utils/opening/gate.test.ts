@@ -1,7 +1,7 @@
-import { rememberVisit, shouldPlayOpening, VISIT_KEYS } from '@utils/openingGate'
+import { rememberVisit, shouldPlayOpening, VISIT_KEYS } from '@utils/opening/gate'
 import type { Look } from '@utils/theme'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import page from '../../index.html?raw'
+import page from '../../../index.html?raw'
 
 const script = page.match(/<script>(.*?)<\/script>/s)![1]
 const originalMatchMedia = window.matchMedia

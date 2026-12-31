@@ -1,29 +1,14 @@
-import { getDyeRemaining } from '@utils/fabricDye'
-import { getFlightPoint, getThreadDelay, getThreadProgress } from '@utils/fabricThreads'
+import { getDyeRemaining } from '@utils/opening/fabricDye'
+import { getThreadDelay, getThreadProgress } from '@utils/opening/fabricStage'
+import { getFlightPoint } from '@utils/opening/fabricThreads'
 import { describe, expect, it } from 'vitest'
 
 describe('fabric thread geometry', () => {
   it('starts a flight at its start point and ends exactly on its target', () => {
-    const point = { x: 0, y: 0, flight: 0 }
+    const way = { startX: 120, startY: 80, targetX: 400, targetY: 300, curl: 0.4 }
 
-    getFlightPoint(point, 0, 120, 80, 400, 300, 0.4, 0, 0)
-    expect(point.x).toBe(120)
-    expect(point.y).toBe(80)
-    expect(point.flight).toBe(0)
-
-    getFlightPoint(point, 1, 120, 80, 400, 300, 0.4, 0, 0)
-    expect(point.x).toBe(400)
-    expect(point.y).toBe(300)
-    expect(point.flight).toBe(0)
-  })
-
-  it('lands on the target with its cloth slide at the end', () => {
-    const point = { x: 0, y: 0, flight: 0 }
-
-    getFlightPoint(point, 1, 120, 80, 400, 300, 0.4, 6, -4)
-
-    expect(point.x).toBe(406)
-    expect(point.y).toBe(296)
+    expect(getFlightPoint({ ...way, progress: 0 })).toEqual({ x: 120, y: 80, flight: 0 })
+    expect(getFlightPoint({ ...way, progress: 1 })).toEqual({ x: 400, y: 300, flight: 0 })
   })
 
   it('has landed every thread delay by gather 1', () => {

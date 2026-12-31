@@ -1,5 +1,5 @@
-import { getOpeningState, setOpeningState } from '@utils/openingGate'
-import { playOpening } from '@utils/openingPlayer'
+import { getOpeningState, setOpeningState } from '@utils/opening/gate'
+import { playOpening } from '@utils/opening/player'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const makeOpening = () => {
@@ -48,7 +48,6 @@ describe('playOpening', () => {
       const onFinished = vi.fn()
       const draw = vi.fn(() => false)
       const opening = playOpening({
-        layer,
         canvas,
         sizeSource: canvas,
         measure: () => undefined,
@@ -86,10 +85,9 @@ describe('playOpening', () => {
   })
 
   it('does not call onFinished on destroy', () => {
-    const { layer, canvas, signals } = makeOpening()
+    const { canvas, signals } = makeOpening()
     const onFinished = vi.fn()
     const opening = playOpening({
-      layer,
       canvas,
       sizeSource: canvas,
       measure: () => undefined,
@@ -110,12 +108,11 @@ describe('playOpening', () => {
   })
 
   it('clears the state when measure fails', () => {
-    const { layer, canvas } = makeOpening()
+    const { canvas } = makeOpening()
     const onFinished = vi.fn()
     setOpeningState('wait')
 
     playOpening({
-      layer,
       canvas,
       sizeSource: canvas,
       measure: () => {
@@ -130,12 +127,11 @@ describe('playOpening', () => {
   })
 
   it('clears the state when draw fails', () => {
-    const { layer, canvas } = makeOpening()
+    const { canvas } = makeOpening()
     const onFinished = vi.fn()
     setOpeningState('wait')
 
     playOpening({
-      layer,
       canvas,
       sizeSource: canvas,
       measure: () => undefined,

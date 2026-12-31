@@ -1,6 +1,6 @@
 import { dayLevels } from '@utils/homeDays'
 import { MARK_INKS } from '@utils/homeShapes'
-import { getOpeningColours, ORBIT, spiral } from '@utils/openingShapes'
+import { getOpeningColours, ORBIT, spiral } from '@utils/opening/paperShapes'
 import { colourNames, themes } from '@utils/theme'
 import { describe, expect, it } from 'vitest'
 

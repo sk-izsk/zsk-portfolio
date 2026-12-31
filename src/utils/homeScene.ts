@@ -1,5 +1,4 @@
 import { clamp, createFrameLoop, easeInOut, fitCanvas, seededRandom } from '@utils/canvas'
-import { createFluid } from '@utils/fluid'
 import {
   createHomeCloth,
   darken,
@@ -8,6 +7,7 @@ import {
   QUIET_INKS,
 } from '@utils/homeCloth'
 import { dayLevels, lastDay } from '@utils/homeDays'
+import { createHomeLiquid } from '@utils/homeLiquid'
 import {
   EYE_DISTANCE,
   getHomeCenter,
@@ -67,26 +67,19 @@ export const createHomeScene = (options: HomeSceneOptions) => {
   let shadows = inks.map(darken)
   const xs = new Float32Array(count)
   const ys = new Float32Array(count)
-  const offsetX = new Float32Array(count)
-  const offsetY = new Float32Array(count)
   const pointer = { x: 0, y: 0, isOver: false }
   const lean = { x: 0, y: 0 }
-  let covered = Boolean(options.isCovered)
-  const skipsIntro = Boolean(options.isCovered)
+  // An opening plays on top. It ends on the finished picture, so there is no intro after it.
+  const { isCovered = false } = options
+  let isHidden = isCovered
 
   let width = 0
   let height = 0
   let isSmall = false
   let layout: HomeLayout | undefined
   let cloth: ReturnType<typeof createHomeCloth> | undefined
-  let fluid: ReturnType<typeof createFluid> | undefined
-  let fluidEnergy = 0
-  let fluidActive = false
-  let fluidIsClear = false
-  let isSettling = false
-  let latestIntro = 0
-  let latestFrom = 0
-  let latestRaw = 0
+  let liquid: ReturnType<typeof createHomeLiquid> | undefined
+  let isPortraitAtRest = false
   let shown = 0
   let bornAt = 0
   let lastNow = 0
@@ -126,12 +119,7 @@ export const createHomeScene = (options: HomeSceneOptions) => {
         isCalm,
       })
     } else if (!isCalm) {
-      fluid = createFluid(width, height, isSmall)
-      offsetX.fill(0)
-      offsetY.fill(0)
-      fluidEnergy = 0
-      fluidActive = false
-      fluidIsClear = false
+      liquid = createHomeLiquid(width, height, isSmall, count)
     }
   }
 
@@ -233,7 +221,7 @@ export const createHomeScene = (options: HomeSceneOptions) => {
   }
 
   const draw = (now: number) => {
-    if (covered) {
+    if (isHidden) {
       return false
     }
 
@@ -252,7 +240,7 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     // Without motion the finished pictures follow each other directly.
     const progress = isCalm ? Math.round(getProgress()) : getProgress()
     const hint = getHint(now)
-    const intro = isCalm || skipsIntro ? 1 : clamp((now - bornAt) / INTRO_MS)
+    const intro = isCalm || isCovered ? 1 : clamp((now - bornAt) / INTRO_MS)
 
     lastNow = now
     hasScrolled ||= progress > 0.05
@@ -290,35 +278,13 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     const under = inks.map(() => new Path2D())
     const quiet = new Path2D()
 
-    latestIntro = intro
-    latestFrom = from
-    latestRaw = raw
+    const isLiquid = liquid?.flow(elapsed, from === 0) ?? false
 
-    if (fluid) {
-      if (from > 0) {
-        if (!fluidIsClear) {
-          fluid.clear()
-          offsetX.fill(0)
-          offsetY.fill(0)
-          fluidEnergy = 0
-          fluidActive = false
-          fluidIsClear = true
-        }
-      } else {
-        fluidIsClear = false
-
-        if (fluidActive) {
-          fluid.flow(elapsed, 1.4)
-        }
-      }
-    }
-
+    isPortraitAtRest = intro === 1 && from === 0 && raw === 0
     report(progress, raw)
     context.clearRect(0, 0, width, height)
     cloth?.move(now, Math.round(steps))
     cloth?.drawGround()
-
-    let mostOffset = 0
 
     for (let day = 0; day < count; day += 1) {
       const at = day * MARK_SIZE
@@ -354,23 +320,10 @@ export const createHomeScene = (options: HomeSceneOptions) => {
         screenY += cloth.slidesY[spot] * (1 - flight)
       }
 
-      if (fluid && from === 0 && fluidActive) {
-        const velocity = fluid.read(screenX + offsetX[day], screenY + offsetY[day])
-        const decay = Math.exp(-3.2 * elapsed)
-
-        offsetX[day] = offsetX[day] * decay + velocity.x * fluid.cell * elapsed
-        offsetY[day] = offsetY[day] * decay + velocity.y * fluid.cell * elapsed
-
-        const magnitude = Math.abs(offsetX[day]) + Math.abs(offsetY[day])
-
-        if (magnitude > mostOffset) {
-          mostOffset = magnitude
-        }
-
-        const fade = 1 - travel
-
-        screenX += offsetX[day] * fade
-        screenY += offsetY[day] * fade
+      if (liquid && isLiquid) {
+        liquid.carry(day, screenX, screenY, elapsed)
+        screenX += liquid.offsetX[day] * (1 - travel)
+        screenY += liquid.offsetY[day] * (1 - travel)
       }
 
       xs[day] = screenX
@@ -439,41 +392,18 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     const isResting = raw === 0 || raw === 1
     point(isResting)
 
-    let isFluidMoving = false
-
-    if (fluid && from === 0 && fluidActive) {
-      fluidEnergy = Math.max(0, fluidEnergy - elapsed)
-
-      if (mostOffset > 0.15 || fluidEnergy > 0) {
-        isFluidMoving = true
-      } else {
-        const hadOffset = mostOffset > 0
-
-        fluid.clear()
-        offsetX.fill(0)
-        offsetY.fill(0)
-        fluidEnergy = 0
-        fluidActive = false
-
-        if (hadOffset && !isSettling) {
-          isSettling = true
-          draw(now)
-          isSettling = false
-        }
-      }
-    }
-
+    const isFlowing = liquid?.settle(elapsed) ?? false
     const isLeaning = Math.abs(targetLeanX - lean.x) + Math.abs(targetLeanY - lean.y) > 0.0005
     const isWaiting = !hasScrolled && !isCalm
     const isMoving = shown !== progress || intro < 1
 
-    return isMoving || isLeaning || isWaiting || isFluidMoving || (isFabric && !isCalm)
+    return isMoving || isLeaning || isWaiting || isFlowing || (isFabric && !isCalm)
   }
 
   const loop = createFrameLoop(canvas, draw)
 
   const uncover = () => {
-    covered = false
+    isHidden = false
     bornAt = 0
     lastNow = 0
     draw(performance.now())
@@ -489,25 +419,8 @@ export const createHomeScene = (options: HomeSceneOptions) => {
       cloth?.push(x, y, Math.min(9, Math.hypot(x - pointer.x, y - pointer.y) * 0.3))
     }
 
-    if (
-      pointer.isOver &&
-      fluid &&
-      !isCalm &&
-      latestIntro >= 1 &&
-      latestFrom === 0 &&
-      latestRaw === 0
-    ) {
-      const factor = 0.22
-
-      fluid.push(
-        x,
-        y,
-        clamp((x - pointer.x) * factor, -14, 14),
-        clamp((y - pointer.y) * factor, -14, 14),
-        isSmall ? 1.6 : 2.2,
-      )
-      fluidEnergy = 0.5
-      fluidActive = true
+    if (pointer.isOver && isPortraitAtRest) {
+      liquid?.push(x, y, x - pointer.x, y - pointer.y)
     }
 
     Object.assign(pointer, { x, y, isOver: true })

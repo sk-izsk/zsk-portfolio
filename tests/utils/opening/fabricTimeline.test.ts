@@ -1,4 +1,8 @@
-import { createStepper, FABRIC_OPENING_SECONDS, getFabricMoment } from '@utils/fabricTimeline'
+import {
+  createStepper,
+  FABRIC_OPENING_SECONDS,
+  getFabricMoment,
+} from '@utils/opening/fabricTimeline'
 import { describe, expect, it } from 'vitest'
 
 const PROGRESS_KEYS = ['drop', 'rings', 'swirl', 'gather', 'reveal'] as const

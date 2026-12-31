@@ -4,6 +4,9 @@ export const FABRIC_OPENING_SECONDS = 4.2
 
 export const STEP_SECONDS = 1 / 60
 
+// The moments the six rings of dye land.
+export const RING_STARTS = Array.from({ length: 6 }, (_, ring) => 0.35 + (ring * 0.85) / 6)
+
 /** Splits frames of any length into even steps, so the cloth moves the same on every screen. */
 export const createStepper = () => {
   let rest = 0
