@@ -1,4 +1,5 @@
 export const homeFr = {
+  name: 'Zeeshan',
   title: 'Shaikh Zeeshan Murshed, ingénieur frontend senior',
   seoTitle: 'Shaikh Zeeshan Murshed, ingénieur frontend senior à Montréal',
   seoDescription:

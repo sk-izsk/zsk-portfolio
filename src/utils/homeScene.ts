@@ -1,12 +1,16 @@
 import { clamp, createFrameLoop, easeInOut, fitCanvas, seededRandom } from '@utils/canvas'
+import { createFluid } from '@utils/fluid'
 import { createHomeCloth, darken, getThreadWidth } from '@utils/homeCloth'
 import { dayLevels, lastDay } from '@utils/homeDays'
 import {
+  EYE_DISTANCE,
+  getHomeCenter,
   type HomeLabel,
   type HomeLayout,
   layoutHome,
   MARK_INKS,
   MARK_SIZE,
+  projectShape,
 } from '@utils/homeShapes'
 import { isPhone } from '@utils/media'
 import type { Theme } from '@utils/theme'
@@ -18,8 +22,6 @@ const INTRO_MS = 2300
 const FULL_CIRCLE = Math.PI * 2
 // Bigger things on top, so the light marks of the face stay visible: light, extra, ink, hot.
 const PAPER_LAYERS = [1, 3, 0, 2]
-// How far away the eye is. Marks that come closer look bigger.
-const EYE_DISTANCE = 1100
 
 // Until someone scrolls, a few marks break away now and then to show that they move.
 const HINT_DELAY_MS = 4500
@@ -32,6 +34,7 @@ interface HomeSceneOptions {
   track: HTMLElement
   theme: Theme
   isCalm: boolean
+  isCovered?: boolean
   lastWord: string
   jobNames: Parameters<typeof layoutHome>[0]['jobNames']
   // The step whose text shows, or null while the marks are on their way.
@@ -58,20 +61,34 @@ export const createHomeScene = (options: HomeSceneOptions) => {
   let shadows = inks.map(darken)
   const xs = new Float32Array(count)
   const ys = new Float32Array(count)
+  const offsetX = new Float32Array(count)
+  const offsetY = new Float32Array(count)
   const pointer = { x: 0, y: 0, isOver: false }
   const lean = { x: 0, y: 0 }
+  let covered = Boolean(options.isCovered)
+  const skipsIntro = Boolean(options.isCovered)
 
   let width = 0
   let height = 0
   let isSmall = false
   let layout: HomeLayout | undefined
   let cloth: ReturnType<typeof createHomeCloth> | undefined
+  let fluid: ReturnType<typeof createFluid> | undefined
+  let fluidEnergy = 0
+  let fluidActive = false
+  let fluidIsClear = false
+  let isSettling = false
+  let latestIntro = 0
+  let latestFrom = 0
+  let latestRaw = 0
   let shown = 0
   let bornAt = 0
   let lastNow = 0
   let hasScrolled = false
   let step: number | null | undefined
   let pointedDay = -1
+  let pointedX = 0
+  let pointedY = 0
 
   const measure = () => {
     if (!canvas.clientWidth) {
@@ -102,7 +119,30 @@ export const createHomeScene = (options: HomeSceneOptions) => {
         isPhone: isSmall,
         isCalm,
       })
+    } else if (!isCalm) {
+      fluid = createFluid(width, height, isSmall)
+      offsetX.fill(0)
+      offsetY.fill(0)
+      fluidEnergy = 0
+      fluidActive = false
+      fluidIsClear = false
     }
+  }
+
+  const getRestingMarks = () => {
+    if (!canvas.clientWidth || !canvas.clientHeight) {
+      return null
+    }
+
+    if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
+      measure()
+    }
+
+    if (!layout) {
+      return null
+    }
+
+    return projectShape(layout.shapes[0], getHomeCenter(width, height, isSmall))
   }
 
   const getProgress = () => {
@@ -152,7 +192,17 @@ export const createHomeScene = (options: HomeSceneOptions) => {
 
     if (day !== pointedDay) {
       pointedDay = day
+
+      if (day >= 0) {
+        pointedX = xs[day]
+        pointedY = ys[day]
+      }
+
       options.onPoint(day < 0 ? null : { day, x: xs[day], y: ys[day] })
+    } else if (day >= 0 && (xs[day] - pointedX) ** 2 + (ys[day] - pointedY) ** 2 > 1) {
+      pointedX = xs[day]
+      pointedY = ys[day]
+      options.onPoint({ day, x: xs[day], y: ys[day] })
     }
 
     if (day >= 0) {
@@ -165,6 +215,10 @@ export const createHomeScene = (options: HomeSceneOptions) => {
   }
 
   const draw = (now: number) => {
+    if (covered) {
+      return false
+    }
+
     if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
       measure()
     }
@@ -175,11 +229,12 @@ export const createHomeScene = (options: HomeSceneOptions) => {
 
     bornAt ||= now
 
+    const elapsed = lastNow ? clamp((now - lastNow) / 1000, 0, 0.034) : 0
     const steps = clamp((now - (lastNow || now)) / (1000 / 60), 0, 3)
     // Without motion the finished pictures follow each other directly.
     const progress = isCalm ? Math.round(getProgress()) : getProgress()
     const hint = getHint(now)
-    const intro = isCalm ? 1 : clamp((now - bornAt) / INTRO_MS)
+    const intro = isCalm || skipsIntro ? 1 : clamp((now - bornAt) / INTRO_MS)
 
     lastNow = now
     hasScrolled ||= progress > 0.05
@@ -190,8 +245,19 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     }
 
     const canLean = !isCalm && !isFabric && pointer.isOver
-    lean.x += ((canLean ? pointer.x / width - 0.5 : 0) - lean.x) * (1 - 0.93 ** steps)
-    lean.y += ((canLean ? pointer.y / height - 0.5 : 0) - lean.y) * (1 - 0.93 ** steps)
+    const targetLeanX = canLean ? pointer.x / width - 0.5 : 0
+    const targetLeanY = canLean ? pointer.y / height - 0.5 : 0
+    const leanStep = 1 - 0.93 ** steps
+
+    lean.x += (targetLeanX - lean.x) * leanStep
+    lean.y += (targetLeanY - lean.y) * leanStep
+
+    const leanDistance = Math.abs(targetLeanX - lean.x) + Math.abs(targetLeanY - lean.y)
+
+    if (leanDistance < 0.001) {
+      lean.x = targetLeanX
+      lean.y = targetLeanY
+    }
 
     const from = Math.min(LAST_STEP - 1, Math.floor(shown))
     const raw = clamp((shown - from - 0.22) / 0.56)
@@ -199,18 +265,42 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     const after = layout.shapes[from + 1]
     const threads = layout.cells.map(getThreadWidth)
     const nearestThread = threads[Math.round(shown)]
-    const centerX = isSmall ? width / 2 : width * 0.71
-    const centerY = height * (isSmall ? 0.3 : 0.5)
+    const { x: centerX, y: centerY } = getHomeCenter(width, height, isSmall)
     const yaw = lean.x * 0.5
     const tilt = lean.y * 0.35
     const over = inks.map(() => new Path2D())
     const under = inks.map(() => new Path2D())
     const quiet = new Path2D()
 
+    latestIntro = intro
+    latestFrom = from
+    latestRaw = raw
+
+    if (fluid) {
+      if (from > 0) {
+        if (!fluidIsClear) {
+          fluid.clear()
+          offsetX.fill(0)
+          offsetY.fill(0)
+          fluidEnergy = 0
+          fluidActive = false
+          fluidIsClear = true
+        }
+      } else {
+        fluidIsClear = false
+
+        if (fluidActive) {
+          fluid.flow(elapsed, 1.4)
+        }
+      }
+    }
+
     report(progress, raw)
     context.clearRect(0, 0, width, height)
     cloth?.move(now, Math.round(steps))
     cloth?.drawGround()
+
+    let mostOffset = 0
 
     for (let day = 0; day < count; day += 1) {
       const at = day * MARK_SIZE
@@ -244,6 +334,25 @@ export const createHomeScene = (options: HomeSceneOptions) => {
         const spot = cloth.getSpot(screenX, screenY)
         screenX += cloth.slidesX[spot] * (1 - flight)
         screenY += cloth.slidesY[spot] * (1 - flight)
+      }
+
+      if (fluid && from === 0 && fluidActive) {
+        const velocity = fluid.read(screenX + offsetX[day], screenY + offsetY[day])
+        const decay = Math.exp(-3.2 * elapsed)
+
+        offsetX[day] = offsetX[day] * decay + velocity.x * fluid.cell * elapsed
+        offsetY[day] = offsetY[day] * decay + velocity.y * fluid.cell * elapsed
+
+        const magnitude = Math.abs(offsetX[day]) + Math.abs(offsetY[day])
+
+        if (magnitude > mostOffset) {
+          mostOffset = magnitude
+        }
+
+        const fade = 1 - travel
+
+        screenX += offsetX[day] * fade
+        screenY += offsetY[day] * fade
       }
 
       xs[day] = screenX
@@ -312,14 +421,46 @@ export const createHomeScene = (options: HomeSceneOptions) => {
     const isResting = raw === 0 || raw === 1
     point(isResting)
 
-    const isLeaning = Math.abs(lean.x) + Math.abs(lean.y) > 0.001
+    let isFluidMoving = false
+
+    if (fluid && from === 0 && fluidActive) {
+      fluidEnergy = Math.max(0, fluidEnergy - elapsed)
+
+      if (mostOffset > 0.15 || fluidEnergy > 0) {
+        isFluidMoving = true
+      } else {
+        const hadOffset = mostOffset > 0
+
+        fluid.clear()
+        offsetX.fill(0)
+        offsetY.fill(0)
+        fluidEnergy = 0
+        fluidActive = false
+
+        if (hadOffset && !isSettling) {
+          isSettling = true
+          draw(now)
+          isSettling = false
+        }
+      }
+    }
+
+    const isLeaning = Math.abs(targetLeanX - lean.x) + Math.abs(targetLeanY - lean.y) > 0.0005
     const isWaiting = !hasScrolled && !isCalm
     const isMoving = shown !== progress || intro < 1
 
-    return isMoving || isLeaning || isWaiting || (isFabric && !isCalm)
+    return isMoving || isLeaning || isWaiting || isFluidMoving || (isFabric && !isCalm)
   }
 
   const loop = createFrameLoop(canvas, draw)
+
+  const uncover = () => {
+    covered = false
+    bornAt = 0
+    lastNow = 0
+    draw(performance.now())
+    loop.wake()
+  }
 
   const movePointer = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect()
@@ -328,6 +469,27 @@ export const createHomeScene = (options: HomeSceneOptions) => {
 
     if (pointer.isOver && !isCalm) {
       cloth?.push(x, y, Math.min(9, Math.hypot(x - pointer.x, y - pointer.y) * 0.3))
+    }
+
+    if (
+      pointer.isOver &&
+      fluid &&
+      !isCalm &&
+      latestIntro >= 1 &&
+      latestFrom === 0 &&
+      latestRaw === 0
+    ) {
+      const factor = 0.22
+
+      fluid.push(
+        x,
+        y,
+        clamp((x - pointer.x) * factor, -14, 14),
+        clamp((y - pointer.y) * factor, -14, 14),
+        isSmall ? 1.6 : 2.2,
+      )
+      fluidEnergy = 0.5
+      fluidActive = true
     }
 
     Object.assign(pointer, { x, y, isOver: true })
@@ -356,6 +518,8 @@ export const createHomeScene = (options: HomeSceneOptions) => {
       measure()
       loop.wake()
     },
+    getRestingMarks,
+    uncover,
     destroy: () => {
       canvas.removeEventListener('pointermove', movePointer)
       canvas.removeEventListener('pointerleave', leave)

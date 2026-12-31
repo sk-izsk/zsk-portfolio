@@ -1,6 +1,7 @@
 import * as styles from '@components/home/home.css'
 import { HomeDayTip } from '@components/home/HomeDayTip'
 import { HomeDayKey } from '@components/home/HomeDayKey'
+import { HomeOpening } from '@components/home/HomeOpening'
 import { buttonLabel } from '@components/common/button/button.css'
 import { useHomeScene } from '@hooks/home/useHomeScene'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
@@ -14,7 +15,8 @@ import React, { useRef } from 'react'
 export const HomeStory: React.FC = () => {
   const { t } = useTranslation()
   const { currentLanguage } = useLanguageSwitch()
-  const { trackRef, canvasRef, look, step, labels, pointedDay, goToStep } = useHomeScene()
+  const { trackRef, canvasRef, openingRef, titleRef, look, step, labels, pointedDay, goToStep } =
+    useHomeScene()
   const contact = useContactInfo()
   // Between two steps no text shows, and the button still has to know where it goes next.
   const lastStep = useRef(0)
@@ -57,7 +59,12 @@ export const HomeStory: React.FC = () => {
         </div>
         {texts.map(({ title, body }, index) => (
           <div key={title} className={cx(styles.text, index === step && styles.textShown)}>
-            <h2 className={index === 0 ? styles.mainTitle : styles.title}>{title}</h2>
+            <h2
+              ref={index === 0 ? titleRef : undefined}
+              className={index === 0 ? styles.mainTitle : styles.title}
+            >
+              {title}
+            </h2>
             <p className={styles.body}>{body}</p>
             {index === 1 ? <HomeDayKey /> : null}
             {index === HOME_STEPS - 1 && contact ? (
@@ -86,6 +93,7 @@ export const HomeStory: React.FC = () => {
         )}
         {pointedDay ? <HomeDayTip {...pointedDay} language={currentLanguage} /> : null}
       </div>
+      <HomeOpening ref={openingRef} />
     </div>
   )
 }

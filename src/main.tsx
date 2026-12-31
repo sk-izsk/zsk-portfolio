@@ -2,6 +2,7 @@ import App from '@/App'
 import { getLanguageBase, getLanguageFromPath } from '@routes/paths'
 import { getPortfolioQuery } from '@services/api'
 import { createQueryClient } from '@services/queryClient'
+import { rememberVisit } from '@utils/openingGate'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
@@ -18,6 +19,8 @@ if (import.meta.env.PROD && !isLocalhost) {
     },
   })
 }
+
+rememberVisit()
 
 const root = document.getElementById('root')!
 const language = getLanguageFromPath(window.location.pathname)

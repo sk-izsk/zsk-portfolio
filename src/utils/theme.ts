@@ -385,12 +385,18 @@ export const displayFont: Record<Look, (size: number) => string> = {
 }
 
 // A canvas draws with whatever font is ready, so it has to wait for the real one.
-export const loadDisplayFont = (look: Look) =>
-  document.fonts.load(displayFont[look](40)).then(
+export const loadDisplayFont = (look: Look) => {
+  const fonts =
+    look === 'paper'
+      ? [displayFont.paper(40), '800 40px "Schibsted Grotesk"']
+      : [displayFont[look](40)]
+
+  return Promise.all(fonts.map((font) => document.fonts.load(font))).then(
     () => undefined,
     // Offline, the fallback font is still better than no drawing.
     () => undefined,
   )
+}
 
 // The colours hang off the page's root element, so index.html can set them before anything paints.
 export const applyTheme = (name: ColourName) => {

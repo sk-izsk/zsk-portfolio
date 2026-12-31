@@ -10,7 +10,8 @@
     <script>
       // Runs before the first paint, so a visitor who chose another theme or colour never
       // sees a flash of the default. Keep the keys and names the same as in
-      // src/stores/themeStore.ts and src/hooks/useLanguageSwitch.ts. It is above the stylesheets, because a script waits for those.
+      // src/stores/themeStore.ts and src/hooks/useLanguageSwitch.ts. The opening also shares
+      // its visit key with src/utils/openingGate.ts. It is above the stylesheets, because a script waits for those.
       try {
         const root = document.documentElement
 
@@ -23,6 +24,36 @@
         // Someone who read the site in French before gets French on the plain address too.
         if (location.pathname === '/' && localStorage.getItem('app-language') === 'fr') {
           location.replace(`/fr${location.search}`)
+        }
+
+        // Hold the page for the opening only on a first visit to the top of Home, on Paper and with motion allowed.
+        if (
+          look === 'paper' &&
+          /^\/(fr\/?)?$/.test(location.pathname) &&
+          !location.hash &&
+          !new URLSearchParams(location.search).has('chat') &&
+          !localStorage.getItem('portfolio-visited') &&
+          matchMedia('(prefers-reduced-motion: no-preference)').matches
+        ) {
+          root.dataset.opening = 'wait'
+
+          const abort = new AbortController()
+          const skip = () => {
+            delete root.dataset.opening
+            abort.abort()
+          }
+
+          for (const type of ['click', 'keydown', 'wheel', 'scroll']) {
+            window.addEventListener(type, skip, { passive: true, signal: abort.signal })
+          }
+
+          setTimeout(() => {
+            if (root.dataset.opening === 'wait') {
+              delete root.dataset.opening
+            }
+
+            abort.abort()
+          }, 1500)
         }
       } catch {
         // Storage is blocked. The default look applies.
