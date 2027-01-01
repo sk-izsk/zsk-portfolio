@@ -297,7 +297,7 @@ describe('French', () => {
     ['À propos', AboutScreen],
     ['Projets', ProjectScreen],
     ['Blogue', BlogScreen],
-    ['Écrivez-moi', ContactScreen],
+    ['Sonnez à la porte', ContactScreen],
   ])('shows %s without a missing text', async (title, Page) => {
     await changeLanguage('fr')
     open(<Page />)

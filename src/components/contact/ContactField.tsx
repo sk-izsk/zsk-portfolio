@@ -2,6 +2,7 @@ import * as styles from '@components/contact/contact.css'
 import { useTranslation } from '@localization/localize'
 import { field } from '@styles/layout.css'
 import type { ContactError, ContactField as FieldName } from '@utils/contactForm'
+import { CircleAlert } from 'lucide-react'
 import React, { useId } from 'react'
 
 interface ContactFieldProps {
@@ -21,7 +22,7 @@ export const ContactField: React.FC<ContactFieldProps> = ({ name, error, childre
   const errorId = useId()
 
   return (
-    <div>
+    <div className={styles.fieldBlock}>
       <label className={styles.label}>
         {t(`contact.form.${name}`)}
         {children({
@@ -34,7 +35,8 @@ export const ContactField: React.FC<ContactFieldProps> = ({ name, error, childre
       </label>
       {error ? (
         <p id={errorId} className={styles.error}>
-          {t(`contact.form.errors.${error}`)}
+          <CircleAlert className={styles.errorIcon} size={18} aria-hidden="true" />
+          <span>{t(`contact.form.errors.${error}`)}</span>
         </p>
       ) : null}
     </div>

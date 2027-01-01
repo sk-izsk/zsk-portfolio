@@ -8,9 +8,10 @@ import { projectsEn } from '@components/projects/localization/en'
 import { topBarEn } from '@components/topBar/localization/en'
 
 const notFoundEn = {
-  title: 'Page not found',
-  description: 'This page doesn’t exist, or it has moved.',
-  goHome: 'Go to the home page',
+  title: "This door doesn't open",
+  description: 'The page behind it has moved, or the address has a typo.',
+  goHome: 'Go home',
+  goProjects: 'See the projects',
 }
 
 export const en = {
