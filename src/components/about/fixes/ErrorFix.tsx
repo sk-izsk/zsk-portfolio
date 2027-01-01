@@ -1,3 +1,4 @@
+import * as errorStyles from '@components/about/fixes/errors.css'
 import * as styles from '@components/about/fixes/fixes.css'
 import { FixTabs } from '@components/about/fixes/FixTabs'
 import { useTranslation } from '@localization/localize'
@@ -21,12 +22,12 @@ export const ErrorFix: React.FC = () => {
         selected={view}
         onSelect={setView}
       />
-      <div className={styles.errorBox} aria-live="polite">
+      <div className={errorStyles.errorBox} aria-live="polite">
         {view === 'raw' ? (
-          <pre className={styles.rawLog}>{RAW_LOG}</pre>
+          <pre className={errorStyles.rawLog}>{RAW_LOG}</pre>
         ) : (
           <>
-            <b className={styles.errorTitle}>{t('about.fixes.errors.message')}</b>
+            <b className={errorStyles.errorTitle}>{t('about.fixes.errors.message')}</b>
             <p>{t('about.fixes.errors.advice')}</p>
           </>
         )}

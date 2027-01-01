@@ -1,102 +1,119 @@
-import { focusRing, light, room, vars } from '@styles/theme.css'
-import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
-import { keyframes, style } from '@vanilla-extract/css'
+import { focusRing, vars } from '@styles/theme.css'
+import { PHONE_QUERY } from '@utils/media'
+import { createVar, style } from '@vanilla-extract/css'
 
-const fade = keyframes({ from: { opacity: 0.95 }, to: { opacity: 0 } })
-const GAP = 'clamp(24px, 5vw, 80px)'
-const PLUS_BAR = 'linear-gradient(currentColor, currentColor) center'
-
-// The demos copy screens from work, so they stay white in every room.
-const sheet = { background: vars.color.white, color: vars.color.ink } as const
+const doorAngle = createVar()
+const INK_LINE = `8px solid ${vars.color.ink}`
 
 export const fixes = style({
   marginTop: 26,
-  borderBottom: `2px solid ${vars.color.ink}`,
 })
 
 export const fix = style({
-  borderTop: `2px solid ${vars.color.ink}`,
+  borderTop: INK_LINE,
   // Room for the sticky bar when a link jumps here.
   scrollMarginTop: 80,
+  interpolateSize: 'allow-keywords',
+  selectors: {
+    '&::details-content': {
+      blockSize: 0,
+      overflow: 'hidden',
+      contentVisibility: 'hidden',
+      transition: `block-size 400ms ${vars.ease.heavy}, content-visibility 400ms allow-discrete`,
+    },
+    '&[open]::details-content': {
+      blockSize: 'auto',
+      contentVisibility: 'visible',
+    },
+  },
 })
 
 export const fixSummary = style({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr) 22px',
+  display: 'flex',
   alignItems: 'center',
-  gap: `4px ${GAP}`,
+  gap: 26,
   padding: '20px 0',
   cursor: 'pointer',
   listStyle: 'none',
-  '::after': {
-    content: '',
-    width: 22,
-    height: 22,
-    background: `${PLUS_BAR} / 100% 4px no-repeat, ${PLUS_BAR} / 4px 100% no-repeat`,
-  },
+  vars: { [doorAngle]: '0deg' },
   selectors: {
     '&::-webkit-details-marker': { display: 'none' },
-    [`${fix}[open] > &::after`]: { backgroundSize: '100% 4px, 0 0' },
+    '&:hover': { vars: { [doorAngle]: '30deg' } },
+    [`${fix}[open] &`]: { vars: { [doorAngle]: '68deg' } },
   },
   '@media': {
-    [NARROW_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr) 22px' },
+    [PHONE_QUERY]: { gap: 18 },
   },
+})
+
+export const fixDoor = style({
+  position: 'relative',
+  flex: 'none',
+  width: 50,
+  height: 76,
+  background: vars.color.white,
+  boxShadow: `0 0 0 5px ${vars.color.ink}`,
+  perspective: '240px',
+  selectors: {
+    '&::after': {
+      content: '',
+      position: 'absolute',
+      inset: 0,
+      background: vars.room.about,
+      transformOrigin: '0 50%',
+      transform: `rotateY(${doorAngle})`,
+      transition: `transform .55s ${vars.ease.swing}`,
+    },
+  },
+})
+
+export const fixHeading = style({
+  display: 'grid',
+  gap: 4,
+  minWidth: 0,
 })
 
 export const fixTitle = style({
-  fontSize: 'clamp(22px, 2.3vw, 32px)',
+  fontSize: 'clamp(24px, 2.9vw, 44px)',
   fontWeight: 500,
   letterSpacing: '-0.035em',
-  lineHeight: 1.1,
-  selectors: {
-    [`${fixSummary}:hover &`]: {
-      textDecoration: `underline 3px ${vars.color.ink}`,
-      textUnderlineOffset: 6,
-    },
-  },
+  lineHeight: 1,
+  overflowWrap: 'anywhere',
 })
 
 export const fixResult = style({
-  selectors: {
-    [`${fix}[open] &`]: { visibility: 'hidden' },
-  },
-  '@media': {
-    [NARROW_QUERY]: {
-      gridRow: 2,
-      selectors: {
-        [`${fix}[open] &`]: { display: 'none' },
-      },
-    },
-  },
+  fontSize: 17,
+  lineHeight: 1.4,
+  overflowWrap: 'anywhere',
 })
 
 export const fixBody = style({
   display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.7fr)',
-  alignItems: 'center',
-  gap: `24px ${GAP}`,
-  padding: '4px 0 40px',
-  '@media': {
-    [NARROW_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)' },
-  },
+  gap: 'clamp(18px, 2.5vw, 28px)',
+  padding: '4px 0 0',
 })
 
 export const fixText = style({
   display: 'grid',
-  gap: 12,
-  maxWidth: '44ch',
+  gridTemplateColumns: 'repeat(2, minmax(0, 60ch))',
+  gap: '12px clamp(24px, 4vw, 48px)',
+  '@media': {
+    [PHONE_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)' },
+  },
 })
 
 export const rig = style({
   vars: { [focusRing]: vars.color.white },
-  padding: 'clamp(16px, 2.2vw, 30px)',
+  marginBottom: 28,
+  padding: 'clamp(20px, 3vw, 44px)',
   background: vars.color.ink,
   color: vars.color.white,
+  overflowWrap: 'anywhere',
 })
 
 export const pair = style({
   display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
   gap: 'clamp(14px, 2vw, 28px)',
   '@media': {
     [PHONE_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)' },
@@ -105,6 +122,7 @@ export const pair = style({
 
 export const reading = style({
   display: 'flex',
+  flexWrap: 'wrap',
   justifyContent: 'space-between',
   alignItems: 'end',
   gap: 12,
@@ -114,7 +132,7 @@ export const reading = style({
 
 export const readingValue = style({
   fontSize: 'clamp(30px, 3.4vw, 52px)',
-  fontWeight: 800,
+  fontWeight: 500,
   fontVariantNumeric: 'tabular-nums',
   letterSpacing: '-0.04em',
   lineHeight: 0.9,
@@ -124,265 +142,37 @@ export const readingValue = style({
 export const note = style({ margin: '12px 0 0' })
 
 export const chips = style({
-  isolation: 'isolate',
   display: 'flex',
   flexWrap: 'wrap',
   gap: 8,
   margin: '0 0 20px',
   selectors: {
-    'p + &': { marginTop: 10 },
+    'p + &': { marginTop: 12 },
   },
 })
 
 export const chip = style({
-  position: 'relative',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  minHeight: 44,
   padding: '12px 16px',
   border: 0,
   background: vars.color.white,
   color: vars.color.ink,
-  fontWeight: 800,
+  fontWeight: 600,
+  lineHeight: 1.2,
+  textAlign: 'left',
   selectors: {
-    '&[aria-pressed="true"]::after': {
-      content: '',
-      position: 'absolute',
-      zIndex: 1,
-      top: 0,
-      bottom: 0,
-      left: 0,
-      right: 0,
-      background: room,
+    '&[aria-pressed="true"]': {
+      background: vars.room.about,
+      boxShadow: `inset 0 0 0 3px ${vars.color.ink}`,
     },
-    '&:disabled': { opacity: 0.5, cursor: 'default' },
+    '&:disabled': {
+      background: vars.color.wallLow,
+      color: vars.color.ink,
+      boxShadow: `inset 0 0 0 3px ${vars.color.ink}`,
+      cursor: 'default',
+    },
   },
-})
-
-export const chipLabel = style({
-  position: 'relative',
-  zIndex: 2,
-  transition: 'color 0.1s',
-})
-
-export const swatch = style({
-  width: 46,
-  height: 46,
-  border: 0,
-})
-
-export const lightButton = style({
-  marginTop: 18,
-  padding: '14px 20px',
-  border: 0,
-  background: light,
-  color: vars.color.ink,
-  fontWeight: 800,
-})
-
-export const fields = style({
-  display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  gap: 8,
-})
-
-export const field = style({
-  position: 'relative',
-  display: 'block',
-})
-
-export const fieldLabel = style({
-  position: 'absolute',
-  left: 12,
-  top: 7,
-  color: vars.color.ink,
-  fontSize: 13,
-  lineHeight: 1.1,
-})
-
-export const fieldInput = style({
-  ...sheet,
-  width: '100%',
-  height: 50,
-  padding: '18px 12px 2px',
-  border: 0,
-  borderRadius: 0,
-  fontSize: 16,
-  fontWeight: 800,
-})
-
-export const flash = style({
-  position: 'absolute',
-  inset: 0,
-  background: vars.color.refused,
-  opacity: 0,
-  pointerEvents: 'none',
-  animation: `${fade} 0.5s ease-out`,
-})
-
-export const softFlash = style([flash, { background: light }])
-
-export const apps = style({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(3, 1fr)',
-  gap: 14,
-  '@media': {
-    [PHONE_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)' },
-  },
-})
-
-export const app = style({
-  ...sheet,
-  display: 'grid',
-  justifyItems: 'start',
-  gap: 26,
-  padding: 16,
-  '@media': {
-    [PHONE_QUERY]: { gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 12 },
-  },
-})
-
-export const appButton = style({
-  padding: '12px 16px',
-  color: vars.color.white,
-  fontWeight: 800,
-  transition: 'background 0.25s',
-})
-
-export const track = style({
-  position: 'relative',
-  height: 12,
-  margin: '8px 0 30px',
-  background: vars.color.wallLow,
-})
-
-export const ball = style({
-  position: 'absolute',
-  left: 0,
-  top: -9,
-  width: 30,
-  height: 30,
-  borderRadius: '50%',
-  background: light,
-})
-
-export const list = style({
-  ...sheet,
-  position: 'relative',
-  overflowY: 'auto',
-})
-
-export const listRow = style({
-  position: 'absolute',
-  left: 0,
-  right: 0,
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  gap: 12,
-  padding: '0 16px',
-  borderBottom: `1px solid ${light}`,
-  fontVariantNumeric: 'tabular-nums',
-})
-
-export const session = style({
-  display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  alignItems: 'center',
-  gap: 28,
-  '@media': {
-    [PHONE_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)' },
-  },
-})
-
-export const dial = style({
-  display: 'block',
-  width: '100%',
-  maxWidth: 280,
-  margin: 'auto',
-})
-
-export const dialTrack = style({
-  fill: 'none',
-  stroke: vars.color.white,
-  strokeOpacity: 0.25,
-  strokeWidth: 24,
-})
-
-export const dialArc = style({
-  fill: 'none',
-  stroke: light,
-  strokeWidth: 24,
-})
-
-export const dialArcLow = style({ stroke: vars.color.refused })
-
-export const dialText = style({
-  fill: vars.color.white,
-  fontSize: 50,
-  fontWeight: 800,
-})
-
-export const state = style({
-  fontSize: 'clamp(24px, 2.5vw, 36px)',
-  fontWeight: 800,
-  letterSpacing: '-0.03em',
-  lineHeight: 1.05,
-})
-
-export const emails = style({
-  display: 'grid',
-  alignContent: 'start',
-  gap: 8,
-})
-
-export const emailsTitle = style({
-  marginBottom: 6,
-  fontWeight: 800,
-})
-
-export const email = style({
-  ...sheet,
-  display: 'flex',
-  alignItems: 'center',
-  gap: 8,
-})
-
-export const emailText = style({
-  flex: 1,
-  padding: '13px 12px',
-  border: 0,
-  background: 'none',
-  overflowWrap: 'anywhere',
-  '@media': {
-    [PHONE_QUERY]: { fontSize: 16 },
-  },
-})
-
-export const emailDelete = style({
-  padding: '13px 12px',
-  border: 0,
-  background: 'none',
-  color: vars.color.ink,
-  fontWeight: 800,
-})
-
-export const errorBox = style({
-  ...sheet,
-  minHeight: 170,
-  padding: 20,
-  overflowWrap: 'anywhere',
-})
-
-export const rawLog = style({
-  fontFamily: vars.font.code,
-  fontSize: 14,
-  lineHeight: 1.6,
-  whiteSpace: 'pre-wrap',
-})
-
-export const errorTitle = style({
-  display: 'block',
-  marginBottom: 8,
-  fontSize: 24,
-  fontWeight: 800,
-  letterSpacing: '-0.02em',
-  lineHeight: 1.15,
 })
