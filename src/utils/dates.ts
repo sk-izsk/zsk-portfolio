@@ -21,3 +21,26 @@ export const formatMonth = (date: string, language: AppLanguage) =>
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${date.slice(0, 7)}-01`))
+
+const DURATION_UNITS = {
+  en: { year: ['year', 'years'], month: ['month', 'months'] },
+  fr: { year: ['an', 'ans'], month: ['mois', 'mois'] },
+} as const
+
+// Whole years first, then the months left over: 65 months is 5 years, 5 months.
+export const formatDuration = (months: number, language: AppLanguage) => {
+  const units = DURATION_UNITS[language]
+  const years = Math.floor(months / 12)
+  const leftOverMonths = months % 12
+  const parts: string[] = []
+
+  if (years > 0) {
+    parts.push(`${years} ${units.year[years === 1 ? 0 : 1]}`)
+  }
+
+  if (leftOverMonths > 0) {
+    parts.push(`${leftOverMonths} ${units.month[leftOverMonths === 1 ? 0 : 1]}`)
+  }
+
+  return parts.join(', ')
+}
