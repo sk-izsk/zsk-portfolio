@@ -2,8 +2,6 @@ import { vars } from '@styles/theme.css'
 import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
-export const BAR_HEIGHT = '60px'
-
 // The Ask AI button. The scroll button on Home lines up with it.
 export const TRIGGER_HEIGHT = 54
 export const TRIGGER_OFFSET = 20

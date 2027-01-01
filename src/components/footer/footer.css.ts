@@ -1,4 +1,5 @@
 import { globalStyle, style } from '@vanilla-extract/css'
+import { PALETTE } from '@utils/palette'
 
 export const footer = style({
   display: 'grid',
@@ -6,8 +7,8 @@ export const footer = style({
   alignItems: 'end',
   gap: '24px 32px',
   padding: 'clamp(34px, 5vw, 68px) 5vw',
-  background: '#203bdc',
-  color: '#f8f7f2',
+  background: PALETTE.blue,
+  color: PALETTE.bone,
 })
 
 export const footerName = style({
@@ -27,11 +28,11 @@ export const footerLinks = style({
 })
 
 globalStyle(`${footerLinks} a`, { textUnderlineOffset: 5, textDecorationThickness: 1 })
-globalStyle(`${footerLinks} a:focus-visible`, { outlineColor: '#e1ff55' })
+globalStyle(`${footerLinks} a:focus-visible`, { outlineColor: PALETTE.acid })
 
 export const footerNote = style({
   justifySelf: 'end',
-  color: '#e1ff55',
+  color: PALETTE.acid,
   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
   fontSize: 12,
   textAlign: 'right',

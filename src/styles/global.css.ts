@@ -1,4 +1,5 @@
 import { PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
+import { PALETTE } from '@utils/palette'
 import { globalStyle } from '@vanilla-extract/css'
 
 // Keeps the footer down on a short page.
@@ -16,8 +17,8 @@ globalStyle('html:has(dialog[open])', {
 })
 
 globalStyle('body', {
-  background: '#f8f7f2',
-  color: '#171714',
+  background: PALETTE.bone,
+  color: PALETTE.ink,
   fontFamily: 'Inter, Helvetica Neue, Arial, sans-serif',
   fontSize: 17,
   fontWeight: 500,
@@ -61,7 +62,7 @@ globalStyle('button', { cursor: 'pointer' })
 globalStyle('ul, ol', { listStyle: 'none' })
 
 globalStyle(':focus-visible', {
-  outline: '3px solid #203bdc',
+  outline: `3px solid ${PALETTE.blue}`,
   outlineOffset: 3,
 })
 

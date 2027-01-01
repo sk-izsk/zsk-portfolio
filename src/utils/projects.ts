@@ -1,7 +1,4 @@
-import type { Kind, Project } from '@app-types/portfolio'
-
-export const getKindColour = (kinds: Kind[], id: string) =>
-  kinds.find((kind) => kind.id === id)?.colour ?? 0
+import type { Project } from '@app-types/portfolio'
 
 // The projects on the clothesline: professional work first, and otherwise in the order of the page.
 export const getHungProjects = (projects: Project[]) =>

@@ -1,4 +1,5 @@
 import { PHONE_QUERY } from '@utils/media'
+import { PALETTE } from '@utils/palette'
 import { style } from '@vanilla-extract/css'
 
 export const bar = style({
@@ -11,7 +12,7 @@ export const bar = style({
   minHeight: 78,
   padding: '14px 5vw',
   borderBottom: '1px solid #d7d5cd',
-  background: '#f8f7f2',
+  background: PALETTE.bone,
   '@media': {
     [PHONE_QUERY]: {
       gridTemplateColumns: '1fr auto',
@@ -26,7 +27,7 @@ export const brand = style({
   width: 'fit-content',
   alignItems: 'center',
   gap: 9,
-  color: '#171714',
+  color: PALETTE.ink,
   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
   fontSize: 15,
   fontWeight: 800,
@@ -34,7 +35,7 @@ export const brand = style({
   textDecoration: 'none',
 })
 
-export const mark = style({ width: 26, height: 26, color: '#203bdc' })
+export const mark = style({ width: 26, height: 26, color: PALETTE.blue })
 
 export const nav = style({
   display: 'flex',
@@ -59,7 +60,7 @@ const link = {
   display: 'inline-flex',
   alignItems: 'center',
   minHeight: 32,
-  color: '#171714',
+  color: PALETTE.ink,
   fontSize: 14,
   fontWeight: 650,
   textDecoration: 'none',
@@ -72,13 +73,13 @@ const link = {
       bottom: 1,
       left: 0,
       height: 2,
-      background: '#203bdc',
+      background: PALETTE.blue,
       transform: 'scaleX(0)',
       transformOrigin: 'left center',
       transition: 'transform 180ms ease',
     },
     '&:hover::after, &[aria-current="page"]::after': { transform: 'scaleX(1)' },
-    '&:focus-visible': { outline: '3px solid #203bdc', outlineOffset: 4 },
+    '&:focus-visible': { outline: `3px solid ${PALETTE.blue}`, outlineOffset: 4 },
   },
 } as const
 
@@ -87,10 +88,6 @@ export const language = style({
   ...link,
   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
 })
-// Kept as aliases while older menu components remain in the tree.
-export const barItem = navLink
-export const menuButton = style({ display: 'none' })
-
 export const controls = style({
   display: 'flex',
   justifyContent: 'flex-end',
@@ -105,14 +102,14 @@ export const resume = style({
   gap: 10,
   minHeight: 40,
   padding: '0 14px',
-  background: '#171714',
-  color: '#f8f7f2',
+  background: PALETTE.ink,
+  color: PALETTE.bone,
   fontSize: 13,
   fontWeight: 700,
   textDecoration: 'none',
   whiteSpace: 'nowrap',
   selectors: {
-    '&:focus-visible': { outline: '3px solid #203bdc', outlineOffset: 3 },
+    '&:focus-visible': { outline: `3px solid ${PALETTE.blue}`, outlineOffset: 3 },
   },
 })
 

@@ -1,34 +1,35 @@
 import { vars } from '@styles/theme.css'
+import { PALETTE } from '@utils/palette'
 import { createGlobalTheme } from '@vanilla-extract/css'
 
 const { font, ...colourVars } = vars
 
 createGlobalTheme(':root', colourVars, {
   color: {
-    ground: '#f8f7f2',
-    ink: '#171714',
-    onInk: '#f8f7f2',
-    paper: '#fffefa',
-    text: '#171714',
-    soft: '#d7d5cd',
-    hot: '#203bdc',
-    onHot: '#f8f7f2',
-    line: '#d7d5cd',
+    ground: PALETTE.bone,
+    ink: PALETTE.ink,
+    onInk: PALETTE.bone,
+    paper: PALETTE.paper,
+    text: PALETTE.ink,
+    soft: PALETTE.line,
+    hot: PALETTE.blue,
+    onHot: PALETTE.bone,
+    line: PALETTE.line,
     shadow: 'rgba(23, 23, 20, 0.14)',
-    rig: '#171714',
-    onRig: '#f8f7f2',
-    tint: '#f8f7f2',
-    deep: '#171714',
-    flash: '#e1ff55',
-    ring: '#203bdc',
+    rig: PALETTE.ink,
+    onRig: PALETTE.bone,
+    tint: PALETTE.bone,
+    deep: PALETTE.ink,
+    flash: PALETTE.acid,
+    ring: PALETTE.blue,
   },
   kind: {
-    plain: { background: '#fffefa', text: '#171714' },
-    0: { background: '#203bdc', text: '#f8f7f2' },
-    1: { background: '#f8f7f2', text: '#171714' },
-    2: { background: '#e1ff55', text: '#171714' },
-    3: { background: '#203bdc', text: '#f8f7f2' },
-    4: { background: '#171714', text: '#f8f7f2' },
+    plain: { background: PALETTE.paper, text: PALETTE.ink },
+    0: { background: PALETTE.blue, text: PALETTE.bone },
+    1: { background: PALETTE.bone, text: PALETTE.ink },
+    2: { background: PALETTE.acid, text: PALETTE.ink },
+    3: { background: PALETTE.blue, text: PALETTE.bone },
+    4: { background: PALETTE.ink, text: PALETTE.bone },
   },
 })
 

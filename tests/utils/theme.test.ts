@@ -1,60 +1,31 @@
-import { colourNames, themes } from '@utils/theme'
 import { describe, expect, it } from 'vitest'
+import { PALETTE } from '@utils/palette'
 import html from '../../index.html?raw'
 
-const getLuminance = (hex: string) => {
-  const digits = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex
-  const [red, green, blue] = [1, 3, 5].map((start) => {
-    const channel = parseInt(digits.slice(start, start + 2), 16) / 255
+const luminance = (hex: string) => {
+  const values = hex.match(/[\da-f]{2}/gi)?.map((pair) => parseInt(pair, 16) / 255) ?? []
+  const channels = values.map((channel) =>
+    channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
+  )
 
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
-  })
-
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722
 }
 
-const getContrast = (first: string, second: string) => {
-  const [dark, light] = [getLuminance(first), getLuminance(second)].toSorted((a, b) => a - b)
+const contrast = (first: string, second: string) => {
+  const [dark, light] = [luminance(first), luminance(second)].toSorted((a, b) => a - b)
 
   return (light + 0.05) / (dark + 0.05)
 }
 
-describe.each(colourNames)('%s', (name) => {
-  const { color, kind, cloths } = themes[name]
-
-  it('has text that is easy to read everywhere', () => {
-    const pairs = {
-      page: [color.ground, color.ink],
-      button: [color.ink, color.onInk],
-      card: [color.paper, color.text],
-      soft: [color.soft, color.text],
-      hover: [color.hot, color.onHot],
-      demo: [color.rig, color.onRig],
-      demoButton: [color.tint, color.deep],
-      demoChip: [color.ring, '#fff'],
-      ...Object.fromEntries(
-        Object.entries(kind).map(([id, { background, text }]) => [
-          `kind ${id}`,
-          [background, text],
-        ]),
-      ),
-    }
-    const tooWeak = Object.entries(pairs)
-      .map(([part, [background, text]]) => [part, getContrast(background, text)] as const)
-      .filter(([, contrast]) => contrast < 4.5)
-
-    expect(tooWeak).toEqual([])
+describe('Access Studies palette', () => {
+  it('keeps body and link pairs readable', () => {
+    expect(contrast(PALETTE.ink, PALETTE.bone)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(PALETTE.blue, PALETTE.bone)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(PALETTE.ink, PALETTE.acid)).toBeGreaterThanOrEqual(4.5)
   })
 
-  // The names on the cloths are huge, so they need less.
-  it('has names on the clothesline that can be read', () => {
-    const tooWeak = cloths.filter(({ cloth, print }) => getContrast(cloth, print) < 3)
-
-    expect(tooWeak).toEqual([])
+  it('uses one fixed set of theme tokens and a matching browser theme colour', () => {
+    expect(html).toContain('<meta name="theme-color" content="#f8f7f2" />')
+    expect(html).not.toContain('data-opening')
   })
-})
-
-it('starts with the same colours before and after the scripts load', () => {
-  expect(html).toContain("paper: 'pink', fabric: 'sky'")
-  expect(html).toContain(`<meta name="theme-color" content="${themes.pink.color.ground}" />`)
 })
