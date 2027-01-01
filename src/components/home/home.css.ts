@@ -12,7 +12,7 @@ const statusPulse = keyframes({
   '50%': { opacity: 0.45 },
 })
 
-export const section = style({
+const section = style({
   width: '100%',
   maxWidth: '1200px',
   marginInline: 'auto',

@@ -4,7 +4,7 @@ import ContactScreen from '@screens/ContactScreen'
 import HomeScreen from '@screens/HomeScreen'
 import ProjectScreen from '@screens/ProjectScreen'
 import { sendContactMessage } from '@services/contactForm'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AllProviders } from '@tests/helpers/AllProviders'
 import { portfolioData } from '@tests/helpers/portfolioData'
@@ -15,12 +15,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { changeLanguage } from 'zsk-react-i18n'
 
 vi.mock('@services/contactForm', () => ({ sendContactMessage: vi.fn() }))
-// There is no WebGL here, so the line falls back to its buttons.
-vi.mock('@utils/clothesline', () => ({
-  createClothesline: () => {
-    throw new Error('No WebGL')
-  },
-}))
 
 const open = (page: ReactNode, path?: string) =>
   render(<AllProviders path={path}>{page}</AllProviders>)
@@ -67,7 +61,8 @@ describe('Home', () => {
     const aiLayer = screen.getByRole('button', { name: /Applied AI/i })
     await userEvent.click(aiLayer)
     expect(aiLayer).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('link', { name: 'Tubewise' })).toHaveAttribute(
+    const readout = screen.getByText('Selected layer').parentElement!.parentElement!
+    expect(within(readout).getByRole('link', { name: 'Tubewise' })).toHaveAttribute(
       'href',
       '/projects/tubewise',
     )
@@ -215,15 +210,17 @@ describe('Projects', () => {
     expect(screen.getByText(/nothing matches|no .*match/i)).toBeInTheDocument()
   })
 
-  it('works without the 3D line', async () => {
+  it('switches projects in the spotlight deck without WebGL', async () => {
     openProjects()
 
     const [, second] = getHungProjects(projects)
     const { name } = splitTitle(second.title)
 
-    await userEvent.click(await screen.findByRole('button', { name }))
-    expect(screen.getByRole('button', { name: `Open ${name}` })).toBeInTheDocument()
-    await waitFor(() => expect(document.querySelector('canvas')).not.toBeInTheDocument())
+    const tab = screen.getByRole('button', { name: new RegExp(name) })
+    await userEvent.click(tab)
+    expect(tab).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('heading', { level: 2, name: second.title })).toBeInTheDocument()
+    expect(document.querySelector('canvas')).not.toBeInTheDocument()
   })
 })
 

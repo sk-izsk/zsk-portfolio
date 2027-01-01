@@ -54,9 +54,6 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
       <article className={styles.dossierCard}>
         <EntryDetails entry={project}>
           <ProjectLinks project={project} />
-          <Link to="/projects" className={styles.linkText}>
-            {t('projects.backToAll')}
-          </Link>
         </EntryDetails>
       </article>
 

@@ -3,7 +3,7 @@ import { cx } from '@utils/cn'
 import React from 'react'
 import { Link, type LinkProps } from 'react-router'
 
-export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost'
+type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost'
 
 type SharedProps = {
   variant?: ButtonVariant

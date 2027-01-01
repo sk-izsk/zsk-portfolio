@@ -1,50 +1,67 @@
-import { TRIGGER_HEIGHT, TRIGGER_OFFSET } from '@styles/layout.css'
 import { vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, style } from '@vanilla-extract/css'
 
-const PANEL_GAP = 16
-
 export const panel = style({
   position: 'fixed',
-  right: TRIGGER_OFFSET,
-  bottom: TRIGGER_OFFSET + TRIGGER_HEIGHT + PANEL_GAP,
-  zIndex: 950,
-  width: 'min(520px, calc(100vw - 48px))',
-  height: 'min(680px, calc(100dvh - 128px))',
-  background: vars.color.paper,
-  color: vars.color.text,
-  boxShadow: `10px 10px 0 ${vars.color.shadow}`,
-  outline: 'none',
+  top: 0,
+  right: 0,
+  bottom: 0,
+  zIndex: 60,
+  width: 'min(100vw, 430px)',
+  height: '100dvh',
+  display: 'flex',
+  flexDirection: 'column',
+  borderLeft: `1px solid ${vars.color.borderStrong}`,
+  backgroundColor: vars.color.surface,
+  color: vars.color.ink,
+  boxShadow: vars.color.shadowLg,
+  transform: 'translateX(100%)',
+  opacity: 0,
   visibility: 'hidden',
+  pointerEvents: 'none',
+  transition: `transform ${vars.motion.normal} ${vars.motion.ease}, opacity ${vars.motion.fast} ${vars.motion.ease}, visibility ${vars.motion.normal}`,
   selectors: {
-    '&[data-open]': { visibility: 'visible' },
+    '&[data-open]': {
+      transform: 'translateX(0)',
+      opacity: 1,
+      visibility: 'visible',
+      pointerEvents: 'auto',
+    },
   },
   '@media': {
     [PHONE_QUERY]: {
-      inset: 0,
       width: '100vw',
-      height: '100dvh',
-      boxShadow: 'none',
+      borderLeft: 0,
     },
   },
 })
 
-// The page behind a chat that fills the screen must not scroll.
 globalStyle(`html:has(${panel}[data-open])`, {
   '@media': {
-    [PHONE_QUERY]: { overflow: 'hidden' },
+    [PHONE_QUERY]: {
+      overflow: 'hidden',
+    },
   },
 })
 
 export const closeButton = style({
-  gridArea: 'close',
-  display: 'grid',
-  placeItems: 'center',
-  width: 44,
-  height: 44,
-  border: 0,
-  background: vars.color.ink,
-  color: vars.color.onInk,
-  ':hover': { background: vars.color.hot, color: vars.color.onHot },
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '32px',
+  height: '32px',
+  marginLeft: 'auto',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.surface,
+  color: vars.color.ink,
+  transition: `border-color ${vars.motion.fast} ${vars.motion.ease}, background-color ${vars.motion.fast} ${vars.motion.ease}`,
+  selectors: {
+    '&:hover': {
+      borderColor: vars.color.accent,
+      backgroundColor: vars.color.accentSoft,
+      color: vars.color.accentSoftInk,
+    },
+  },
 })

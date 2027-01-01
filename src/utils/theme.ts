@@ -2,7 +2,7 @@ export type ThemeMode = 'light' | 'dark'
 
 export const themeModes: readonly ThemeMode[] = ['light', 'dark']
 
-export interface KindPalette {
+interface KindPalette {
   bg: string
   text: string
   border: string
