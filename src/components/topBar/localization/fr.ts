@@ -1,5 +1,7 @@
 export const topBarFr = {
   label: 'Principal',
+  homeLink: 'izsk.dev, accueil',
+  resume: 'CV',
   menu: 'Menu',
   close: 'Fermer',
   nav: {

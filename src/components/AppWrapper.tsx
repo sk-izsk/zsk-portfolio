@@ -1,6 +1,5 @@
 import { ErrorBoundary } from '@components/errorBoundary/ErrorBoundary'
 import { Footer } from '@components/footer/Footer'
-import { PageTitle } from '@components/pageTitle/PageTitle'
 import { skipLink } from '@components/skipLink.css'
 import { TopBar } from '@components/topBar/TopBar'
 import { useIsIdle } from '@hooks/useIsIdle'
@@ -23,7 +22,7 @@ const LazyAskAiWidget = lazy(() =>
 
 const AppLayout = ({ children }: PropsWithChildren) => {
   const { t } = useTranslation()
-  const { id: pageId, path } = usePage()
+  const { path } = usePage()
   const isIdle = useIsIdle()
 
   useKeyboardShortcuts()
@@ -43,11 +42,9 @@ const AppLayout = ({ children }: PropsWithChildren) => {
       </a>
       <TopBar />
       <main id="main-content" tabIndex={-1}>
-        <PageTitle />
         {children}
       </main>
-      {/* Home ends on its own last word. */}
-      {pageId === 'home' ? null : <Footer />}
+      <Footer />
       {isIdle ? (
         <Suspense fallback={null}>
           <LazyAskAiWidget />

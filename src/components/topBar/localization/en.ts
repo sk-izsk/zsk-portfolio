@@ -1,5 +1,7 @@
 export const topBarEn = {
   label: 'Main',
+  homeLink: 'izsk.dev, home',
+  resume: 'Resume',
   menu: 'Menu',
   close: 'Close',
   nav: {
