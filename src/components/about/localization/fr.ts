@@ -43,16 +43,16 @@ export const aboutFr = {
       },
     },
     library: {
-      title: 'Trois copies de chaque bouton',
+      title: '3 copies de chaque bouton',
       result: 'Une bibliothèque, environ deux tiers de code en double en moins',
       problem:
-        'Trois applications web gardaient chacune leur copie de la même interface, donc chaque changement était fait trois fois. J’ai créé une bibliothèque partagée à partir de zéro.',
+        '3 applications web gardaient chacune leur copie de la même interface, donc chaque changement était fait 3 fois. J’ai créé une bibliothèque partagée à partir de zéro.',
       more: 'Une quatrième application l’a utilisée dès le premier jour. Les deux tiers sont mon estimation.',
-      copies: 'Trois copies',
+      copies: '3 copies',
       one: 'Une bibliothèque',
       pick: 'Choisissez une couleur de bouton',
       colours: { green: 'Vert', purple: 'Violet', orange: 'Orange' },
-      apps: { one: 'Application 1', two: 'Application 2', three: 'Application 3' },
+      apps: { app1: 'Application 1', app2: 'Application 2', app3: 'Application 3' },
       save: 'Enregistrer',
       updated: {
         0: 'Rien n’a encore changé.',

@@ -13,7 +13,7 @@ export const table = style({
   tableLayout: 'fixed',
   textAlign: 'left',
   '@media': {
-    // Too narrow for three columns: every row turns into a small list.
+    // Too narrow for all columns: every row turns into a small list.
     [NARROW_QUERY]: { display: 'block' },
   },
 })

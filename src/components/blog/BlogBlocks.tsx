@@ -9,14 +9,12 @@ import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useBlogKinds } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
 import { formatMonth } from '@utils/dates'
-import type { GeniePoint } from '@utils/genie'
 import { getKindColour } from '@utils/projects'
 import React, { useState } from 'react'
 
 interface OpenPost {
   post: BlogPost
   isOpen: boolean
-  getOrigin: () => GeniePoint
 }
 
 interface BlogBlocksProps {
@@ -52,16 +50,15 @@ export const BlogBlocks: React.FC<BlogBlocksProps> = ({ posts }) => {
           note: formatMonth(post.publishDate, currentLanguage),
           colour: getKindColour(kinds, post.kind),
         }))}
-        onOpen={(id, getOrigin) => {
+        onOpen={(id) => {
           const post = posts.find((item) => item.id === id)
-          setOpened(post ? { post, getOrigin, isOpen: true } : null)
+          setOpened(post ? { post, isOpen: true } : null)
         }}
       />
       {opened ? (
         <EntryModal
           entry={opened.post}
           isOpen={opened.isOpen}
-          getOrigin={opened.getOrigin}
           onClose={() => setOpened({ ...opened, isOpen: false })}
           onClosed={() => setOpened(null)}
         >

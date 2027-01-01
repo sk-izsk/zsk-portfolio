@@ -1,9 +1,6 @@
 import * as styles from '@components/blocks/blocks.css'
-import { useBlockGlide } from '@hooks/useBlockGlide'
 import { cx } from '@utils/cn'
-import type { GeniePoint } from '@utils/genie'
-import { getCenter } from '@utils/genieLayer'
-import React, { type MouseEvent, useRef } from 'react'
+import React, { type MouseEvent } from 'react'
 import { Link } from 'react-router'
 
 interface Block {
@@ -22,8 +19,7 @@ interface BlockGridProps {
   // One level below the heading above the blocks.
   heading: 'h2' | 'h4'
   hasLongTitles?: boolean
-  // The window opens out of the block that was clicked.
-  onOpen: (id: number, getOrigin: () => GeniePoint) => void
+  onOpen: (id: number) => void
 }
 
 const wantsNewTab = ({ metaKey, ctrlKey, shiftKey, altKey }: MouseEvent) =>
@@ -35,11 +31,8 @@ export const BlockGrid: React.FC<BlockGridProps> = ({
   hasLongTitles,
   onOpen,
 }) => {
-  const gridRef = useRef<HTMLUListElement>(null)
-  useBlockGlide(gridRef, blocks.map(({ id }) => id).join())
-
   return (
-    <ul ref={gridRef} className={styles.grid}>
+    <ul className={styles.grid}>
       {blocks.map(({ id, href, title, text, note, colour }) => (
         <li key={id} className={styles.cell}>
           <Link
@@ -47,11 +40,9 @@ export const BlockGrid: React.FC<BlockGridProps> = ({
             to={href}
             aria-haspopup="dialog"
             onClick={(event) => {
-              const { currentTarget } = event
-
               if (!wantsNewTab(event)) {
                 event.preventDefault()
-                onOpen(id, () => getCenter(currentTarget))
+                onOpen(id)
               }
             }}
           >

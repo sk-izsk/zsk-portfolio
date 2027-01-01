@@ -9,7 +9,7 @@ const COLOURS = [
   { id: 'purple', value: '#6a2bc4' },
   { id: 'orange', value: '#b8400a' },
 ] as const
-const APPS = ['one', 'two', 'three'] as const
+const APPS = ['app1', 'app2', 'app3'] as const
 
 export const LibraryFix: React.FC = () => {
   const { t } = useTranslation()

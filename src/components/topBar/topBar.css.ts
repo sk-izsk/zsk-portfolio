@@ -28,7 +28,6 @@ export const barItem = style({
   selectors: {
     '&:hover': { borderColor: vars.color.soft },
     '&[aria-current]': { borderColor: 'transparent' },
-    // Not the border itself, because the line slides between the pages. See useMarkGlide.ts.
     '&[aria-current]::after': {
       content: '',
       position: 'absolute',

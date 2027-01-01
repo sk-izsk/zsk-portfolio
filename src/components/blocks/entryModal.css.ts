@@ -1,9 +1,6 @@
 import { scaled } from '@styles/heading'
 import { vars } from '@styles/theme.css'
-import { MOTION_QUERY } from '@utils/media'
-import { keyframes, style } from '@vanilla-extract/css'
-
-const appear = keyframes({ from: { opacity: 0 } })
+import { style } from '@vanilla-extract/css'
 
 export const dialog = style({
   position: 'fixed',
@@ -18,13 +15,7 @@ export const dialog = style({
   overflow: 'hidden',
   selectors: {
     '&[open]': { display: 'grid', placeItems: 'center' },
-    '&::backdrop': { background: 'rgba(20, 6, 16, 0.55)', transition: 'opacity 0.4s' },
-    '&[data-closing]::backdrop': { opacity: 0 },
-  },
-  '@media': {
-    [MOTION_QUERY]: {
-      selectors: { '&::backdrop': { animation: `${appear} 0.4s` } },
-    },
+    '&::backdrop': { background: 'rgba(20, 6, 16, 0.55)' },
   },
 })
 

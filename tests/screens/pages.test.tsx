@@ -4,23 +4,17 @@ import ContactScreen from '@screens/ContactScreen'
 import HomeScreen from '@screens/HomeScreen'
 import ProjectScreen from '@screens/ProjectScreen'
 import { sendContactMessage } from '@services/contactForm'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AllProviders } from '@tests/helpers/AllProviders'
 import { portfolioData } from '@tests/helpers/portfolioData'
-import { getHungProjects, splitTitle } from '@utils/projects'
+import { splitTitle } from '@utils/projects'
 import type { ReactNode } from 'react'
 import { Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { changeLanguage } from 'zsk-react-i18n'
 
 vi.mock('@services/contactForm', () => ({ sendContactMessage: vi.fn() }))
-// There is no WebGL here, so the line falls back to its buttons.
-vi.mock('@utils/clothesline', () => ({
-  createClothesline: () => {
-    throw new Error('No WebGL')
-  },
-}))
 
 const open = (page: ReactNode, path?: string) =>
   render(<AllProviders path={path}>{page}</AllProviders>)
@@ -33,7 +27,6 @@ const openProjects = (path = '/projects') =>
     path,
   )
 
-// Projects on the line have a button there too, so this looks in the blocks only.
 const getBlock = (title: string) =>
   screen.getByRole('heading', { name: splitTitle(title).name }).closest('a')!
 
@@ -213,17 +206,6 @@ describe('Projects', () => {
     await userEvent.type(screen.getByRole('searchbox'), ' nothing')
     expect(countBlocks()).toBe(0)
     expect(screen.getByText(/nothing matches|no .*match/i)).toBeInTheDocument()
-  })
-
-  it('works without the 3D line', async () => {
-    openProjects()
-
-    const [, second] = getHungProjects(projects)
-    const { name } = splitTitle(second.title)
-
-    await userEvent.click(await screen.findByRole('button', { name }))
-    expect(screen.getByRole('button', { name: `Open ${name}` })).toBeInTheDocument()
-    await waitFor(() => expect(document.querySelector('canvas')).not.toBeInTheDocument())
   })
 })
 

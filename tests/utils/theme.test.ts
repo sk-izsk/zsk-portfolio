@@ -20,7 +20,7 @@ const getContrast = (first: string, second: string) => {
 }
 
 describe.each(colourNames)('%s', (name) => {
-  const { color, kind, cloths } = themes[name]
+  const { color, kind } = themes[name]
 
   it('has text that is easy to read everywhere', () => {
     const pairs = {
@@ -42,13 +42,6 @@ describe.each(colourNames)('%s', (name) => {
     const tooWeak = Object.entries(pairs)
       .map(([part, [background, text]]) => [part, getContrast(background, text)] as const)
       .filter(([, contrast]) => contrast < 4.5)
-
-    expect(tooWeak).toEqual([])
-  })
-
-  // The names on the cloths are huge, so they need less.
-  it('has names on the clothesline that can be read', () => {
-    const tooWeak = cloths.filter(({ cloth, print }) => getContrast(cloth, print) < 3)
 
     expect(tooWeak).toEqual([])
   })

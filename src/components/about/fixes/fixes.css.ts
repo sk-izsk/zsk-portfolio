@@ -142,7 +142,6 @@ export const chip = style({
   fontWeight: 800,
   selectors: {
     '&[aria-pressed="true"]': { color: vars.color.deep },
-    // Slides between the tabs, over their backgrounds and under their labels. See useMarkGlide.ts.
     '&[aria-pressed="true"]::after': {
       content: '',
       position: 'absolute',
@@ -160,11 +159,7 @@ export const chip = style({
 export const chipLabel = style({
   position: 'relative',
   zIndex: 2,
-  // The highlight reaches the new label first and leaves the old one later.
-  transition: 'color 0.1s 0.2s',
-  selectors: {
-    [`${chip}[aria-pressed="true"] &`]: { transitionDelay: '0s' },
-  },
+  transition: 'color 0.1s',
 })
 
 export const swatch = style({

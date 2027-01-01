@@ -25,8 +25,7 @@ export const triggerWrap = style({
   '@media': {
     [PHONE_QUERY]: {
       selectors: {
-        // The open chat fills a phone screen and has its own close button. Hidden rather than
-        // removed, because the genie still needs to know where the button is.
+        // The open chat fills a phone screen and has its own close button.
         '&[data-open]': { visibility: 'hidden' },
       },
     },

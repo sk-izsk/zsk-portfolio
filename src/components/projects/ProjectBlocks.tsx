@@ -9,13 +9,12 @@ import { useTranslation } from '@localization/localize'
 import { getProjectPath } from '@routes/paths'
 import { block } from '@styles/layout.css'
 import { formatMonth } from '@utils/dates'
-import type { GeniePoint } from '@utils/genie'
 import { getKindColour, splitTitle } from '@utils/projects'
 import React from 'react'
 
 interface ProjectBlocksProps {
   projects: Project[]
-  onOpen: (project: Project, getOrigin: () => GeniePoint) => void
+  onOpen: (project: Project) => void
 }
 
 export const ProjectBlocks: React.FC<ProjectBlocksProps> = ({ projects, onOpen }) => {
@@ -28,11 +27,11 @@ export const ProjectBlocks: React.FC<ProjectBlocksProps> = ({ projects, onOpen }
     { id: 'own', projects: found.filter((project) => project.kind !== 'work') },
   ] as const
 
-  const openById = (id: number, getOrigin: () => GeniePoint) => {
+  const openById = (id: number) => {
     const project = projects.find((item) => item.id === id)
 
     if (project) {
-      onOpen(project, getOrigin)
+      onOpen(project)
     }
   }
 

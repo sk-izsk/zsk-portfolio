@@ -7,15 +7,10 @@ import React, { type RefObject } from 'react'
 
 interface AskAiTriggerProps {
   triggerRef: RefObject<HTMLButtonElement | null>
-  isCloseShape: boolean
   onClick: () => void
 }
 
-export const AskAiTrigger: React.FC<AskAiTriggerProps> = ({
-  triggerRef,
-  isCloseShape,
-  onClick,
-}) => {
+export const AskAiTrigger: React.FC<AskAiTriggerProps> = ({ triggerRef, onClick }) => {
   const { t } = useTranslation()
   const isOpen = useAskAiWidgetStore((state) => state.isOpen)
   const isButtonHidden = useAskAiWidgetStore((state) => state.isButtonHidden)
@@ -24,8 +19,8 @@ export const AskAiTrigger: React.FC<AskAiTriggerProps> = ({
   return (
     <div
       className={styles.triggerWrap}
-      data-open={isCloseShape || undefined}
-      data-hidden={(isButtonHidden && !isCloseShape) || undefined}
+      data-open={isOpen || undefined}
+      data-hidden={(isButtonHidden && !isOpen) || undefined}
     >
       {hasOpened ? null : (
         <AskAiTeaser
@@ -36,18 +31,14 @@ export const AskAiTrigger: React.FC<AskAiTriggerProps> = ({
       <button
         ref={triggerRef}
         className={styles.trigger}
-        // Only while it is a pill. The round close button is just the end of a wider one.
-        data-magnet={isCloseShape ? undefined : ''}
-        data-open={isCloseShape || undefined}
+        data-open={isOpen || undefined}
         type="button"
         onClick={onClick}
         aria-expanded={isOpen}
         aria-label={isOpen ? t('askAi.closeChat') : t('askAi.openChat')}
       >
         <span className={styles.fill} aria-hidden="true" />
-        <span className={styles.triggerLabel} data-magnet-label="">
-          {t('askAi.triggerLabel')}
-        </span>
+        <span className={styles.triggerLabel}>{t('askAi.triggerLabel')}</span>
         <X className={styles.triggerClose} size={22} aria-hidden="true" />
       </button>
     </div>

@@ -1,4 +1,4 @@
-// Paper is print: ink, dots and flat colour. Fabric is cloth: sheets, stitches and a clothesline.
+// The two looks of the site.
 export type Look = 'paper' | 'fabric'
 
 interface PageColours {
@@ -23,7 +23,6 @@ interface PaperColours {
   flash: string
 }
 
-// A sheet: its colour, the text on it, and the big print it gets on the clothesline.
 type Sheet = [background: string, text: string, print: string]
 
 interface FabricColours {
@@ -41,8 +40,8 @@ const toKind = ([background, text]: readonly string[]) => ({ background, text })
 
 const createPaper = (
   colours: PaperColours,
-  // A dark set keeps the cards and cloths of its bright twin, but has its own page and dots.
-  dark?: { page: PageColours; dots: { ink: string; hot: string; extra: string } },
+  // A dark set keeps the cards of its bright twin, but has its own page.
+  dark?: { page: PageColours },
 ) => {
   const { ground, ink, light, soft, hot, mid, bright, flash } = colours
   const page = dark?.page ?? { ground, ink, paper: light, text: ink, soft, hot, line: ink }
@@ -71,27 +70,12 @@ const createPaper = (
       3: toKind([mid, light]),
       4: toKind([bright, ink]),
     },
-    // Extra inks for the printed drawings.
-    inks: dark
-      ? { ...dark.dots, light, accent: dark.dots.hot }
-      : { ink, light, hot, extra: hot, accent: hot },
-    // The sheets on the projects line, in order. No two neighbours share a colour.
-    cloths: [
-      { cloth: light, print: hot },
-      { cloth: mid, print: soft },
-      { cloth: hot, print: light },
-      { cloth: soft, print: mid },
-      { cloth: ink, print: bright },
-      { cloth: bright, print: ink },
-      { cloth: light, print: ink },
-      { cloth: soft, print: hot },
-    ],
   }
 }
 
 const createFabric = (
   { ground, ink, rig, ring, sheets }: FabricColours,
-  dark?: { page: PageColours; stitch: string },
+  dark?: { page: PageColours },
 ) => {
   const { strong, sunny, red, soft, deep } = sheets
   const page = dark?.page ?? {
@@ -127,23 +111,6 @@ const createFabric = (
       3: toKind(soft),
       4: toKind(deep),
     },
-    inks: {
-      ink: dark?.stitch ?? ink,
-      light: '#ffffff',
-      hot: sunny[0],
-      extra: red[0],
-      accent: soft[0],
-    },
-    cloths: [
-      { cloth: '#ffffff', print: red[0] },
-      { cloth: sunny[0], print: sunny[2] },
-      { cloth: red[0], print: red[2] },
-      { cloth: strong[0], print: strong[2] },
-      { cloth: deep[0], print: deep[2] },
-      { cloth: soft[0], print: soft[2] },
-      { cloth: '#ffffff', print: strong[0] },
-      { cloth: sunny[0], print: red[0] },
-    ],
   }
 }
 
@@ -252,7 +219,6 @@ export const themes = {
       hot: '#ff5c78',
       line: '#8a2f4e',
     },
-    dots: { ink: '#e52d50', hot: '#ffa3b5', extra: '#8a1f42' },
   }),
   forest: createPaper(mint, {
     page: {
@@ -264,7 +230,6 @@ export const themes = {
       hot: '#7be8bd',
       line: '#2f7a5e',
     },
-    dots: { ink: '#2fa67c', hot: '#a5ecca', extra: '#1b5a44' },
   }),
   sky: createFabric(sky),
   meadow: createFabric({
@@ -330,7 +295,6 @@ export const themes = {
       hot: '#ffc72e',
       line: '#49659f',
     },
-    stitch: '#3f6fe0',
   }),
   charcoal: createFabric(linen, {
     page: {
@@ -342,11 +306,9 @@ export const themes = {
       hot: '#ffc54d',
       line: '#6b7482',
     },
-    stitch: '#7c8794',
   }),
 }
 
-export type Theme = ReturnType<typeof createPaper>
 export type ColourName = keyof typeof themes
 
 export const isColourName = (name: string | null): name is ColourName =>
@@ -378,25 +340,6 @@ const fabricFont = {
 }
 
 export const fonts = { paper: paperFont, fabric: fabricFont }
-
-export const displayFont: Record<Look, (size: number) => string> = {
-  paper: (size) => `900 ${size}px "Schibsted Grotesk", sans-serif`,
-  fabric: (size) => `400 ${size}px "Bowlby One", sans-serif`,
-}
-
-// A canvas draws with whatever font is ready, so it has to wait for the real one.
-export const loadDisplayFont = (look: Look) => {
-  const fonts =
-    look === 'paper'
-      ? [displayFont.paper(40), '800 40px "Schibsted Grotesk"']
-      : [displayFont[look](40)]
-
-  return Promise.all(fonts.map((font) => document.fonts.load(font))).then(
-    () => undefined,
-    // Offline, the fallback font is still better than no drawing.
-    () => undefined,
-  )
-}
 
 // The colours hang off the page's root element, so index.html can set them before anything paints.
 export const applyTheme = (name: ColourName) => {

@@ -29,8 +29,6 @@ export const useThemeStore = create<ThemeStore>((set) => ({
   },
 }))
 
-export const selectTheme = ({ look, colours }: ThemeStore) => themes[colours[look]]
-
 const readColour = (look: Look, fallback: ColourName) => {
   const name = readStorage(COLOUR_KEYS[look])
 

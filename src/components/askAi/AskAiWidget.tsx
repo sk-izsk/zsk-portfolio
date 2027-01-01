@@ -1,7 +1,6 @@
 import { AskAiContent } from '@components/askAi/AskAiContent'
 import { AskAiTrigger } from '@components/askAi/AskAiTrigger'
 import * as styles from '@components/askAi/askAiWidget.css'
-import { useAskAiButtonMotion } from '@hooks/askAi/useAskAiButtonMotion'
 import { useAskAiPanelFocus } from '@hooks/askAi/useAskAiPanelFocus'
 import { useAskAiPhoneModal } from '@hooks/askAi/useAskAiPhoneModal'
 import { useTranslation } from '@localization/localize'
@@ -16,15 +15,13 @@ export const AskAiWidget: React.FC = () => {
   const close = useAskAiWidgetStore((state) => state.close)
   const panelRef = useRef<HTMLElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const { isCloseShape, playPop } = useAskAiButtonMotion(panelRef, triggerRef, isOpen)
 
-  useAskAiPanelFocus(panelRef, triggerRef, isOpen, isCloseShape, close)
+  useAskAiPanelFocus(panelRef, triggerRef, isOpen, close)
   useAskAiPhoneModal(panelRef, isOpen)
 
   const handleTriggerClick = () => {
     if (!isOpen) {
       trackGaEvent('AskAi', 'chat_open_click', 'Open chat')
-      playPop()
     }
 
     toggle()
@@ -43,11 +40,7 @@ export const AskAiWidget: React.FC = () => {
       >
         <AskAiContent onClose={close} />
       </section>
-      <AskAiTrigger
-        triggerRef={triggerRef}
-        isCloseShape={isCloseShape}
-        onClick={handleTriggerClick}
-      />
+      <AskAiTrigger triggerRef={triggerRef} onClick={handleTriggerClick} />
     </>
   )
 }

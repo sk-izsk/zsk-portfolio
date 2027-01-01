@@ -45,7 +45,6 @@ export const kind = style({
   border: 0,
   fontWeight: 800,
   selectors: {
-    // Above its neighbours, because the line slides over them. See useMarkGlide.ts.
     '&[aria-pressed="true"], &:hover': { zIndex: 1 },
     '&[aria-pressed="true"]::after': {
       content: '',

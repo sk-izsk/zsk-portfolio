@@ -13,7 +13,7 @@ const pulse = keyframes({
 })
 const spin = keyframes({ to: { transform: 'rotate(360deg)' } })
 
-// The three loading dots become a line that runs across and leaves the answer behind it.
+// The loading dots become a line that runs across and leaves the answer behind it.
 const HANDOFF_MS = 750
 const DOTS_WIDTH = 39
 const run = {
@@ -37,7 +37,7 @@ const inkLine = keyframes({
   },
   ...run,
 })
-// On Fabric they flatten into three stitches of a thread that is pulled through.
+// On Fabric they flatten into stitches that are pulled through.
 const threadLine = keyframes({
   from: { left: 0, width: DOTS_WIDTH, height: 9, opacity: 1 },
   '30%': { left: 0, width: DOTS_WIDTH, height: 3 },

@@ -119,15 +119,17 @@ describe('AskAiWidget', () => {
     expect(document.querySelector('[data-hidden]')).toBeInTheDocument()
   })
 
-  it('opens from the button and closes with Escape', async () => {
+  it('opens from the button, closes with Escape and gives focus back', async () => {
     const user = userEvent.setup()
     renderWidget()
+    const button = screen.getByRole('button', { name: 'Ask AI about me' })
 
-    await user.click(screen.getByRole('button', { name: 'Ask AI about me' }))
+    await user.click(button)
     expect(useAskAiWidgetStore.getState().isOpen).toBe(true)
 
     await user.keyboard('{Escape}')
     expect(useAskAiWidgetStore.getState().isOpen).toBe(false)
+    expect(button).toHaveFocus()
   })
 
   it('keeps the conversation after closing and opening again', async () => {
