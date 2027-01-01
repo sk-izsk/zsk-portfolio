@@ -4,11 +4,6 @@ import { style } from '@vanilla-extract/css'
 
 export const BAR_HEIGHT = '64px'
 
-// The Ask AI button.
-export const TRIGGER_HEIGHT = 54
-export const TRIGGER_OFFSET = 20
-export const TRIGGER_RING = 3
-
 const COLUMN_GAP = 'clamp(24px, 5vw, 80px)'
 
 export const visuallyHidden = style({

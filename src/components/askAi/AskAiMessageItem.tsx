@@ -2,10 +2,13 @@ import type { ChatMessage } from '@app-types/askAi'
 import { AskAiMarkdown } from '@components/askAi/AskAiMarkdown'
 import * as styles from '@components/askAi/askAi.css'
 import { CopyButton } from '@components/common/CopyButton'
+import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useTranslation } from '@localization/localize'
+import { getLocalizedPath } from '@routes/paths'
+import { formatAskAiProvider, getAskAiSourcePath, isExternalAskAiSource } from '@utils/askAi'
 import { cx } from '@utils/cn'
-import { formatAskAiProvider } from '@utils/askAi'
 import React, { useState } from 'react'
+import { Link } from 'react-router'
 
 const COLLAPSE_AFTER = 900
 
@@ -14,11 +17,9 @@ interface AskAiMessageItemProps {
   streaming?: boolean
 }
 
-export const AskAiMessageItem = React.memo(function AskAiMessageItem({
-  item,
-  streaming = false,
-}: AskAiMessageItemProps) {
+export const AskAiMessageItem: React.FC<AskAiMessageItemProps> = ({ item, streaming = false }) => {
   const { t } = useTranslation()
+  const { currentLanguage } = useLanguageSwitch()
   const isUser = item.role === 'user'
   const providerLabel = isUser ? null : formatAskAiProvider(item.provider, item.cached)
   const [expanded, setExpanded] = useState(false)
@@ -29,18 +30,11 @@ export const AskAiMessageItem = React.memo(function AskAiMessageItem({
 
   return (
     <div className={cx(styles.message, isUser && styles.userMessage)}>
-      <div className={styles.messageMeta}>
-        <span className={styles.messageName}>
-          {isUser ? t('askAi.userName') : t('askAi.assistantName')}
-        </span>
-        {providerLabel ? <span>{providerLabel}</span> : null}
-        <CopyButton className={styles.copyButton} text={item.text} label={t('askAi.copy')} />
-      </div>
       <div
         className={cx(
           styles.messageText,
+          !isUser && styles.assistantText,
           isUser && styles.userText,
-          streaming && styles.streamingText,
         )}
       >
         {showPlainPreview ? (
@@ -54,6 +48,26 @@ export const AskAiMessageItem = React.memo(function AskAiMessageItem({
       {!isUser && item.incomplete && !streaming ? (
         <p className={styles.incomplete}>{t('askAi.incomplete')}</p>
       ) : null}
+      {!isUser && item.sources.length ? (
+        <ul className={styles.sourceList} aria-label={t('askAi.evidence')}>
+          {item.sources.map((source) => (
+            <li key={source}>
+              {isExternalAskAiSource(source) ? (
+                <a className={styles.sourceLink} href={source} target="_blank" rel="noreferrer">
+                  {source}
+                </a>
+              ) : (
+                <Link
+                  className={styles.sourceLink}
+                  to={getLocalizedPath(getAskAiSourcePath(source), currentLanguage)}
+                >
+                  {source}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {isCollapsible ? (
         <button
           className={styles.textButton}
@@ -63,12 +77,10 @@ export const AskAiMessageItem = React.memo(function AskAiMessageItem({
           {t(expanded ? 'askAi.showLess' : 'askAi.showMore')}
         </button>
       ) : null}
-      {!isUser && item.sources.length ? (
-        <details>
-          <summary className={styles.sourceSummary}>{t('askAi.evidence')}</summary>
-          <p className={styles.sourceList}>{item.sources.join(', ')}</p>
-        </details>
-      ) : null}
+      <div className={styles.messageMeta}>
+        {providerLabel ? <span>{providerLabel}</span> : null}
+        <CopyButton className={styles.copyButton} text={item.text} label={t('askAi.copy')} />
+      </div>
     </div>
   )
-})
+}

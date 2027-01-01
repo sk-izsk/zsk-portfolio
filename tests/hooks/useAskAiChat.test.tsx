@@ -62,7 +62,7 @@ describe('streaming chat lifecycle', () => {
     })
     const { result } = setup()
     let pending: Promise<void>
-    act(() => {
+    await act(async () => {
       pending = result.current.submitMessage('React?')
     })
     await waitFor(() => expect(result.current.activeMessage?.text).toBe('He built'))

@@ -1,8 +1,8 @@
+import { ASK_AI_BUTTON_ID } from '@utils/askAi'
 import { useEffect, useRef, type RefObject } from 'react'
 
 export const useAskAiPanelFocus = (
   panelRef: RefObject<HTMLElement | null>,
-  triggerRef: RefObject<HTMLElement | null>,
   isOpen: boolean,
   close: () => void,
 ) => {
@@ -13,15 +13,21 @@ export const useAskAiPanelFocus = (
 
     if (isOpen) {
       wasOpen.current = true
-      panel?.focus({ preventScroll: true })
+      const field = panel?.querySelector<HTMLTextAreaElement>('textarea')
+
+      if (field && !field.disabled) {
+        field.focus({ preventScroll: true })
+      } else {
+        panel?.focus({ preventScroll: true })
+      }
       return
     }
 
     if (wasOpen.current) {
       wasOpen.current = false
-      triggerRef.current?.focus({ preventScroll: true })
+      document.getElementById(ASK_AI_BUTTON_ID)?.focus({ preventScroll: true })
     }
-  }, [panelRef, triggerRef, isOpen])
+  }, [panelRef, isOpen])
 
   // Listens on the window because focus leaves the panel when a clicked suggestion disappears.
   useEffect(() => {

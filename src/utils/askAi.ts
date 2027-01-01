@@ -1,11 +1,38 @@
 import type { ChatMessage } from '@app-types/askAi'
 import { isHTTPError, isNetworkError, isTimeoutError } from 'ky'
 
+export const ASK_AI_BUTTON_ID = 'ask-ai-button'
+export const ASK_AI_PANEL_ID = 'ask-ai-panel'
+
 interface AskAiErrorDetail {
   message?: string
   remaining?: number
   reset_in_seconds?: number
 }
+
+const SOURCE_PATHS: Record<string, string> = {
+  identity: '/',
+  summary: '/about',
+  contact: '/contact',
+  skills: '/about',
+  education: '/about',
+  experience: '/about',
+  services: '/about',
+  projects: '/projects',
+  blog: '/blog',
+}
+
+export const getAskAiSourcePath = (source: string) => {
+  const trimmed = source.trim()
+
+  if (trimmed.startsWith('/')) {
+    return trimmed
+  }
+
+  return SOURCE_PATHS[trimmed.toLowerCase()] ?? '/about'
+}
+
+export const isExternalAskAiSource = (source: string) => /^https?:\/\//.test(source.trim())
 
 export const toAskAiMessageId = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`
 

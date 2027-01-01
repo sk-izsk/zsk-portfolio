@@ -1,71 +1,45 @@
-import { room, vars } from '@styles/theme.css'
-import { PHONE_QUERY } from '@utils/media'
+import { vars } from '@styles/theme.css'
+import { PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
-const LINE = `2px solid ${vars.color.ink}`
-const PADDING = 20
-const CONTROL_HEIGHT = 50
+const CONTROL_HEIGHT = 54
 
-const pulse = keyframes({
-  '0%, 80%, 100%': { opacity: 0.35, transform: 'none' },
-  '40%': { opacity: 1, transform: 'translateY(-3px)' },
-})
 const spin = keyframes({ to: { transform: 'rotate(360deg)' } })
-
-// The loading dots become a line that runs across and leaves the answer behind it.
-const HANDOFF_MS = 750
-const DOTS_WIDTH = 39
-const run = {
-  '60%': { width: '35%' },
-  to: { left: '100%', width: 0, height: 3, opacity: 1 },
-}
-const inkLine = keyframes({
-  from: {
-    left: 0,
-    width: 9,
-    height: 9,
-    opacity: 1,
-    boxShadow: `15px 0 ${vars.color.ink}, 30px 0 ${vars.color.ink}`,
-  },
-  '30%': {
-    left: 0,
-    width: DOTS_WIDTH,
-    height: 5,
-    boxShadow: `0 0 ${vars.color.ink}, 0 0 ${vars.color.ink}`,
-  },
-  ...run,
+const doorSwing = keyframes({
+  '0%, 15%': { transform: 'rotateY(0deg)' },
+  '40%, 65%': { transform: 'rotateY(72deg)' },
+  '90%, 100%': { transform: 'rotateY(0deg)' },
 })
-const uncover = keyframes({
-  'from, 30%': { clipPath: 'inset(0 100% 0 0)' },
-  to: { clipPath: 'inset(0)' },
-})
-const caretWait = keyframes({ 'from, to': { visibility: 'hidden' } })
-const caretBlink = keyframes({ to: { opacity: 0 } })
 
 export const shell = style({
-  display: 'grid',
-  gridTemplateRows: 'auto minmax(0, 1fr)',
+  display: 'flex',
+  flexDirection: 'column',
+  flex: 1,
+  minHeight: 0,
   width: '100%',
-  height: '100%',
 })
 
-export const hero = style({
+export const header = style({
   display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) auto',
-  gridTemplateAreas: '"title close" "meter meter"',
+  gap: 8,
+  flexShrink: 0,
+})
+
+export const headerRow = style({
+  display: 'flex',
   alignItems: 'center',
-  gap: '8px 16px',
-  padding: `${PADDING}px ${PADDING}px 14px`,
-  borderBottom: LINE,
+  justifyContent: 'space-between',
+  gap: 16,
 })
 
 export const heroTitle = style({
-  gridArea: 'title',
-  fontSize: 28,
+  fontSize: 30,
+  fontWeight: 500,
+  lineHeight: 1,
+  letterSpacing: '-0.03em',
 })
 
 export const meter = style({
-  gridArea: 'meter',
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
@@ -82,6 +56,7 @@ export const chatPanel = style({
   position: 'relative',
   display: 'flex',
   flexDirection: 'column',
+  flex: 1,
   minHeight: 0,
 })
 
@@ -89,32 +64,43 @@ export const messages = style({
   flex: 1,
   display: 'flex',
   flexDirection: 'column',
-  gap: 20,
+  gap: 16,
   minHeight: 0,
-  padding: PADDING,
+  padding: '20px 0',
   overflowY: 'auto',
   overscrollBehaviorY: 'contain',
   scrollbarWidth: 'thin',
   scrollbarColor: `${vars.color.ink} transparent`,
 })
 
-export const promptsLabel = style({ fontWeight: 800 })
+globalStyle(`${messages} > :first-child`, { marginTop: 'auto' })
+
+export const empty = style({
+  display: 'grid',
+  gap: 16,
+})
+
+export const emptyBody = style({
+  maxWidth: '36em',
+  fontSize: 18,
+  lineHeight: 1.45,
+})
 
 export const prompts = style({
   display: 'grid',
   justifyItems: 'start',
   gap: 8,
-  marginTop: 12,
 })
 
 export const prompt = style({
-  padding: '11px 14px',
+  padding: '13px 16px',
   border: 0,
-  background: room,
+  background: vars.light.desk,
   color: vars.color.ink,
+  fontWeight: 500,
   textAlign: 'left',
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.ink, color: vars.color.white },
+    '&:hover:not(:disabled)': { background: vars.color.white, color: vars.color.ink },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
   },
 })
@@ -134,8 +120,6 @@ export const messageMeta = style({
   fontSize: 15,
 })
 
-export const messageName = style({ fontWeight: 800 })
-
 export const copyButton = style({
   display: 'grid',
   placeItems: 'center',
@@ -143,7 +127,7 @@ export const copyButton = style({
   height: 28,
   border: 0,
   background: 'none',
-  ':hover': { background: room },
+  ':hover': { background: vars.light.desk },
 })
 
 export const messageText = style({
@@ -151,40 +135,18 @@ export const messageText = style({
   overflowWrap: 'anywhere',
 })
 
+export const assistantText = style({
+  maxWidth: '36em',
+  fontSize: 18,
+  lineHeight: 1.45,
+})
+
 export const userText = style({
-  maxWidth: '88%',
+  maxWidth: '85%',
   padding: '12px 16px',
   background: vars.color.ink,
   color: vars.color.white,
 })
-
-export const streamingText = style({
-  position: 'relative',
-  // Without motion it is never seen.
-  '::before': {
-    content: '',
-    position: 'absolute',
-    // The middle of the first line of text, where the dots were.
-    top: '0.75em',
-    translate: '0 -50%',
-    borderRadius: 9,
-    background: vars.color.ink,
-    opacity: 0,
-    animation: `${inkLine} ${HANDOFF_MS}ms ease-in-out`,
-  },
-  '::after': {
-    content: '',
-    display: 'inline-block',
-    width: '0.5ch',
-    height: '1em',
-    marginLeft: 2,
-    background: 'currentColor',
-    verticalAlign: 'text-bottom',
-    animation: `${caretBlink} 1s steps(2, start) infinite, ${caretWait} ${HANDOFF_MS}ms`,
-  },
-})
-
-globalStyle(`${streamingText} > *`, { animation: `${uncover} ${HANDOFF_MS}ms ease-in-out` })
 
 export const plainMessagePreview = style({ whiteSpace: 'pre-wrap' })
 
@@ -192,12 +154,12 @@ export const textButton = style({
   padding: '4px 0',
   border: 0,
   background: 'none',
-  fontWeight: 800,
+  fontWeight: 600,
   textDecoration: 'underline',
   textUnderlineOffset: 4,
 })
 
-export const jumpButton = style([textButton, { padding: `8px ${PADDING}px`, textAlign: 'left' }])
+export const jumpButton = style([textButton, { padding: '8px 0', textAlign: 'left' }])
 
 export const markdownContent = style({
   display: 'grid',
@@ -209,8 +171,8 @@ globalStyle(`${markdownContent} p`, { display: 'block' })
 globalStyle(`${markdownContent} :is(h1, h2, h3, h4)`, {
   fontFamily: vars.font.body,
   fontSize: 18,
-  fontWeight: 800,
-  letterSpacing: 0,
+  fontWeight: 500,
+  letterSpacing: '-0.02em',
   lineHeight: 1.3,
 })
 globalStyle(`${markdownContent} :is(ul, ol)`, {
@@ -245,43 +207,59 @@ globalStyle(`${markdownContent} :is(th, td)`, {
   textAlign: 'left',
 })
 
-export const sourceSummary = style({
-  fontSize: 15,
-  fontWeight: 800,
-  cursor: 'pointer',
-})
-
 export const sourceList = style({
+  display: 'grid',
+  gap: 4,
   marginTop: 4,
   fontSize: 15,
 })
 
+export const sourceLink = style({
+  color: vars.color.ink,
+  textDecoration: 'underline',
+  textUnderlineOffset: 4,
+})
+
 export const typing = style({
   display: 'flex',
+  alignItems: 'center',
   gap: 6,
   padding: '8px 0',
 })
 
-export const typingDot = style({
-  width: 9,
-  height: 9,
-  borderRadius: '50%',
-  background: vars.color.ink,
-  animation: `${pulse} 1.15s ease-in-out infinite`,
+export const typingDoor = style({
+  position: 'relative',
+  flex: 'none',
+  width: 12,
+  height: 18,
+  background: vars.light.desk,
+  boxShadow: `0 0 0 2px ${vars.color.ink}`,
+  perspective: 80,
+})
+
+export const typingLeaf = style({
+  position: 'absolute',
+  inset: 0,
+  background: vars.room.desk,
+  transformOrigin: '0 50%',
+  animation: `${doorSwing} 1.5s ${vars.ease.swing} infinite`,
   selectors: {
-    '&:nth-child(2)': { animationDelay: '0.15s' },
-    '&:nth-child(3)': { animationDelay: '0.3s' },
+    [`${typingDoor}:nth-child(2) &`]: { animationDelay: '0.18s' },
+    [`${typingDoor}:nth-child(3) &`]: { animationDelay: '0.36s' },
+  },
+  '@media': {
+    [REDUCED_MOTION_QUERY]: { animation: 'none', transform: 'rotateY(72deg)' },
   },
 })
 
 export const composer = style({
-  display: 'grid',
-  gridTemplateColumns: `minmax(0, 1fr) ${CONTROL_HEIGHT}px`,
-  alignItems: 'end',
-  borderTop: LINE,
+  display: 'flex',
+  alignItems: 'flex-end',
+  gap: 6,
+  flexShrink: 0,
 })
 
-export const composerInputShell = style({ position: 'relative' })
+export const composerInputShell = style({ position: 'relative', flex: 1, minWidth: 0 })
 
 export const characterCount = style({
   position: 'absolute',
@@ -295,40 +273,42 @@ export const input = style({
   display: 'block',
   width: '100%',
   height: CONTROL_HEIGHT,
-  padding: `13px ${PADDING}px`,
+  padding: '14px 16px',
   border: 0,
   borderRadius: 0,
-  background: 'none',
-  lineHeight: '24px',
+  background: vars.color.white,
+  color: vars.color.ink,
+  lineHeight: '26px',
   resize: 'none',
-  '::placeholder': { color: 'inherit', opacity: 0.75 },
+  '::placeholder': { color: 'inherit', opacity: 0.7 },
   ':disabled': { opacity: 0.6 },
-  // Drawn inside the field, which touches both edges of the window.
-  ':focus-visible': { outlineOffset: -3 },
   '@media': {
     [PHONE_QUERY]: { fontSize: 16 },
   },
 })
 
 export const sendButton = style({
-  display: 'grid',
+  display: 'inline-grid',
   placeItems: 'center',
-  width: CONTROL_HEIGHT,
   height: CONTROL_HEIGHT,
+  padding: '0 20px',
   border: 0,
   background: vars.color.ink,
   color: vars.color.white,
+  fontWeight: 600,
+  whiteSpace: 'nowrap',
   selectors: {
     '&:hover:not(:disabled)': { background: vars.color.ink, color: vars.color.white },
-    '&:disabled': { opacity: 0.5, cursor: 'default' },
+    '&:disabled': { opacity: 0.4, cursor: 'default' },
   },
 })
 
 // Takes no room until there is a status to read, and stays mounted so it is still announced.
 export const status = style({
   fontSize: 15,
+  flexShrink: 0,
   selectors: {
-    '&:not(:empty)': { padding: `8px ${PADDING}px 12px`, borderTop: LINE },
+    '&:not(:empty)': { paddingTop: 8 },
   },
 })
 
@@ -339,5 +319,5 @@ export const retryNotice = style({
   justifyItems: 'start',
   gap: 6,
   padding: 14,
-  background: room,
+  background: vars.light.desk,
 })

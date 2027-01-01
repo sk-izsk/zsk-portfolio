@@ -1,31 +1,38 @@
-import { TRIGGER_HEIGHT, TRIGGER_OFFSET } from '@styles/layout.css'
 import { vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, style } from '@vanilla-extract/css'
 
-const PANEL_GAP = 16
+const SHUTTER_MS = '450ms'
 
 export const panel = style({
   position: 'fixed',
-  right: TRIGGER_OFFSET,
-  bottom: TRIGGER_OFFSET + TRIGGER_HEIGHT + PANEL_GAP,
-  zIndex: 950,
-  width: 'min(520px, calc(100vw - 48px))',
-  height: 'min(680px, calc(100dvh - 128px))',
-  background: vars.color.white,
+  top: 0,
+  right: 0,
+  bottom: 0,
+  zIndex: 45,
+  width: 'min(500px, 100vw)',
+  display: 'flex',
+  flexDirection: 'column',
+  padding: 20,
+  background: vars.room.desk,
   color: vars.color.ink,
-  boxShadow: `10px 10px 0 ${vars.color.ink}`,
-  outline: 'none',
+  clipPath: 'inset(100% 0 0 0)',
   visibility: 'hidden',
+  transition: `clip-path ${SHUTTER_MS} ${vars.ease.heavy}, visibility 0s ${SHUTTER_MS}`,
+  outline: 'none',
   selectors: {
-    '&[data-open]': { visibility: 'visible' },
+    '&[data-open]': {
+      clipPath: 'inset(0)',
+      visibility: 'visible',
+      transition: `clip-path ${SHUTTER_MS} ${vars.ease.heavy}`,
+    },
   },
   '@media': {
     [PHONE_QUERY]: {
       inset: 0,
       width: '100vw',
       height: '100dvh',
-      boxShadow: 'none',
+      paddingBottom: `calc(20px + env(safe-area-inset-bottom))`,
     },
   },
 })
@@ -35,16 +42,4 @@ globalStyle(`html:has(${panel}[data-open])`, {
   '@media': {
     [PHONE_QUERY]: { overflow: 'hidden' },
   },
-})
-
-export const closeButton = style({
-  gridArea: 'close',
-  display: 'grid',
-  placeItems: 'center',
-  width: 44,
-  height: 44,
-  border: 0,
-  background: vars.color.ink,
-  color: vars.color.white,
-  ':hover': { background: vars.color.ink, color: vars.color.white },
 })

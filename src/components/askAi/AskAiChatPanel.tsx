@@ -81,12 +81,15 @@ export const AskAiChatPanel: React.FC<AskAiChatPanelProps> = ({
     <div className={styles.chatPanel}>
       <div ref={containerRef} onScroll={onScroll} className={styles.messages} aria-busy={isSending}>
         {messages.length === 0 ? (
-          <AskAiSuggestionCards
-            label={t('askAi.emptyBody')}
-            prompts={prompts}
-            disabled={isLimitReached}
-            onSubmit={submitMessage}
-          />
+          <div className={styles.empty}>
+            <p className={styles.emptyBody}>{t('askAi.emptyBody')}</p>
+            <AskAiSuggestionCards
+              label={t('askAi.suggestions')}
+              prompts={prompts}
+              disabled={isLimitReached}
+              onSubmit={submitMessage}
+            />
+          </div>
         ) : (
           <>
             {messages.map((item) => (
