@@ -12,13 +12,11 @@ export const LiveBenchStrip: React.FC = () => {
   return (
     <section className={styles.homeBlock} aria-labelledby="live-bench-heading">
       <div className={styles.benchPlate}>
-        <div className={styles.sectionHead} style={{ marginBottom: 0 }}>
+        <div className={styles.benchHead}>
           <div className={styles.sectionTitleGroup}>
             <span className={styles.sectionEyebrow}>{t('home.bench.eyebrow')}</span>
             <h2 id="live-bench-heading">{t('home.bench.title')}</h2>
-            <p className={styles.workCardExcerpt} style={{ maxWidth: '64ch' }}>
-              {t('home.bench.body')}
-            </p>
+            <p className={styles.benchBody}>{t('home.bench.body')}</p>
           </div>
           <Link to="/about#forms" className={styles.sectionLink}>
             <span>{t('home.bench.cta')}</span>

@@ -247,6 +247,11 @@ export const layerNum = style({
   fontSize: '12px',
   fontWeight: 600,
   color: vars.color.accent,
+  selectors: {
+    '[aria-pressed="true"] &': {
+      color: vars.color.accentSoftInk,
+    },
+  },
 })
 
 export const layerInfo = style({
@@ -593,6 +598,20 @@ export const benchPlate = style({
   display: 'grid',
   gap: '20px',
 })
+
+export const benchHead = style([
+  sectionHead,
+  {
+    marginBottom: 0,
+  },
+])
+
+export const benchBody = style([
+  workCardExcerpt,
+  {
+    maxWidth: '64ch',
+  },
+])
 
 export const benchChips = style({
   display: 'grid',
