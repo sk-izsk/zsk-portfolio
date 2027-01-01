@@ -1,4 +1,4 @@
-import { chip, chipLabel, chips } from '@components/about/fixes/fixes.css'
+import { chip, chips } from '@components/about/fixes/fixes.css'
 import React from 'react'
 
 interface FixTabsProps<Id extends string> {
@@ -22,7 +22,7 @@ export const FixTabs = <Id extends string>({
           aria-pressed={id === selected}
           onClick={() => onSelect(id)}
         >
-          <span className={chipLabel}>{label}</span>
+          {label}
         </button>
       ))}
     </div>

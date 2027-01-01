@@ -2,7 +2,7 @@ export const aboutEn = {
   title: 'About',
   seoDescription:
     'The work of Zeeshan, senior frontend engineer: seven problems fixed at SwiftConnect that you can try yourself, work history since 2017, skills and education.',
-  resume: 'Open my resume',
+  invite: 'Take the lift down to where it started.',
   services: 'What I do',
   skills: 'Skills',
   education: 'Education',
@@ -13,11 +13,9 @@ export const aboutEn = {
     now: 'Now',
   },
   work: {
-    title: 'Where I’ve worked',
-    intro: 'Each dot is a month. Each row is a year.',
-    months: '{{count}} months',
     period: '{{from}} to {{to}}',
     since: '{{from}} to now',
+    periodWithLength: '{{period}} · {{length}}',
   },
   fixes: {
     title: 'Some problems I’ve fixed',

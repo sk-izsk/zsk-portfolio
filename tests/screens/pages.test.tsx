@@ -114,7 +114,36 @@ describe('About', () => {
     portfolioData.en.skills.forEach(({ title }) =>
       expect(screen.getAllByText(title).length).toBeGreaterThan(0),
     )
+    portfolioData.en.improvements.forEach(({ problem }) =>
+      expect(screen.getByText(problem)).toBeInTheDocument(),
+    )
+    portfolioData.en.education.forEach(({ degree }) =>
+      expect(screen.getByRole('heading', { name: degree })).toBeInTheDocument(),
+    )
     expect(document.querySelectorAll('details')).toHaveLength(7)
+  })
+
+  it('shows the length of each job in its period line', () => {
+    open(<AboutScreen />)
+
+    const firstJob = portfolioData.en.experience[0]
+    const floor = document.querySelector(`[data-floor-id="${firstJob.id}"]`)!
+
+    expect(floor).toHaveTextContent(firstJob.company)
+    expect(floor).toHaveTextContent(/years|year|months|month/)
+  })
+
+  it('keeps the improvements as a table for screen readers', () => {
+    open(<AboutScreen />)
+
+    const table = screen.getByRole('table')
+    const problems = portfolioData.en.improvements.map(({ problem }) => problem)
+
+    expect(
+      within(table)
+        .getAllByRole('rowheader')
+        .map((cell) => cell.textContent),
+    ).toEqual(problems)
   })
 
   it('opens the demo a project links to', () => {

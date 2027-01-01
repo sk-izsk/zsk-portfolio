@@ -1,4 +1,5 @@
 import * as styles from '@components/about/fixes/fixes.css'
+import * as uploadStyles from '@components/about/fixes/uploads.css'
 import { useFreezeMeter } from '@hooks/about/useFreezeMeter'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useTranslation } from '@localization/localize'
@@ -17,8 +18,8 @@ export const UploadFix: React.FC = () => {
         <span>{t('about.fixes.uploads.freeze')}</span>
         <b className={styles.readingValue}>{longestFreeze} ms</b>
       </p>
-      <div className={styles.track}>
-        <span ref={ballRef} className={styles.ball} />
+      <div className={uploadStyles.track}>
+        <span ref={ballRef} className={uploadStyles.ball} />
       </div>
       <div className={styles.chips}>
         <button
