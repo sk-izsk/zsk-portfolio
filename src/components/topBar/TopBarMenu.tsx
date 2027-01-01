@@ -1,5 +1,4 @@
 import { LanguageLink } from '@components/topBar/LanguageLink'
-import { ThemePicker } from '@components/topBar/ThemePicker'
 import * as styles from '@components/topBar/topBarMenu.css'
 import { barItem, menuButton } from '@components/topBar/topBar.css'
 import { TopBarNav } from '@components/topBar/TopBarNav'
@@ -13,8 +12,7 @@ interface TopBarMenuProps {
   onClosed: () => void
 }
 
-// The phone and tablet menu. On Paper the button's dot grows until it fills the screen. On Fabric
-// a cloth drops from the top with the pages sewn on.
+// The phone and tablet menu. The button's dot grows until it fills the screen.
 export const TopBarMenu: React.FC<TopBarMenuProps> = ({ buttonRef, onClosed }) => {
   const { t } = useTranslation()
   const { dialogRef, close } = useTopBarMenuDialog(buttonRef, onClosed)
@@ -42,7 +40,6 @@ export const TopBarMenu: React.FC<TopBarMenuProps> = ({ buttonRef, onClosed }) =
         onNavigate={close}
       />
       <div className={styles.menuControls}>
-        <ThemePicker />
         <LanguageLink className={styles.menuControl} />
       </div>
     </dialog>

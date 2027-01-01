@@ -1,5 +1,4 @@
 import { LanguageLink } from '@components/topBar/LanguageLink'
-import { ThemeMenu } from '@components/topBar/ThemeMenu'
 import * as styles from '@components/topBar/topBar.css'
 import { TopBarMenu } from '@components/topBar/TopBarMenu'
 import { TopBarNav } from '@components/topBar/TopBarNav'
@@ -20,7 +19,6 @@ export const TopBar: React.FC = () => {
       <div className={styles.wideOnly}>
         <TopBarNav className={styles.nav} linkClassName={styles.barItem} hasHome={false} />
         <div className={styles.controls}>
-          <ThemeMenu />
           <LanguageLink className={styles.barItem} />
         </div>
       </div>

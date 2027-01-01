@@ -6,11 +6,11 @@ export const button = style({
   padding: '14px 20px',
   border: 0,
   background: vars.color.ink,
-  color: vars.color.onInk,
+  color: vars.color.white,
   fontWeight: 800,
   textDecoration: 'none',
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.hot, color: vars.color.onHot },
+    '&:hover:not(:disabled)': { background: vars.color.ink, color: vars.color.white },
     '&:disabled': { opacity: 0.4, cursor: 'default' },
   },
 })

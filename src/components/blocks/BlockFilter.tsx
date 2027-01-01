@@ -49,10 +49,10 @@ export const BlockFilter: React.FC<BlockFilterProps> = ({
         >
           {t('common.filters.all')}
         </button>
-        {kinds.map(({ id, name, colour }) => (
+        {kinds.map(({ id, name }) => (
           <button
             key={id}
-            className={cx(styles.kind, styles.colours[colour])}
+            className={styles.kind}
             type="button"
             aria-pressed={kind === id}
             onClick={() => onKind(id)}

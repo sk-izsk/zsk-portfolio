@@ -6,9 +6,10 @@ import { useIsIdle } from '@hooks/useIsIdle'
 import { usePage } from '@hooks/usePage'
 import { localizeConfig, useTranslation } from '@localization/localize'
 import { type QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { page, rooms } from '@styles/rooms.css'
 import { trackPageView } from '@utils/analytics'
+import { cx } from '@utils/cn'
 import '@styles/global.css'
-import '@styles/themes.css'
 import type { PropsWithChildren } from 'react'
 import { lazy, Suspense, useEffect } from 'react'
 import { LocalizeProvider } from 'zsk-react-i18n'
@@ -19,7 +20,7 @@ const LazyAskAiWidget = lazy(() =>
 
 const AppLayout = ({ children }: PropsWithChildren) => {
   const { t } = useTranslation()
-  const { path } = usePage()
+  const { id, path } = usePage()
   const isIdle = useIsIdle()
 
   useEffect(() => {
@@ -29,7 +30,7 @@ const AppLayout = ({ children }: PropsWithChildren) => {
   }, [isIdle, path])
 
   return (
-    <>
+    <div className={cx(page, rooms[id ?? 'home'])}>
       <a className={skipLink} href="#main-content">
         {t('common.skipToContent')}
       </a>
@@ -43,7 +44,7 @@ const AppLayout = ({ children }: PropsWithChildren) => {
           <LazyAskAiWidget />
         </Suspense>
       ) : null}
-    </>
+    </div>
   )
 }
 

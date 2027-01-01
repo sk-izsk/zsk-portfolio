@@ -85,8 +85,8 @@ export default defineConfig(({ isSsrBuild }) => ({
         name: 'Shaikh Zeeshan Murshed',
         short_name: 'Zeeshan',
         description: 'Senior frontend engineer in Montréal',
-        theme_color: '#f3a9bb',
-        background_color: '#f3a9bb',
+        theme_color: '#dfe4ea',
+        background_color: '#dfe4ea',
         display: 'standalone',
         icons: [
           { src: '/images/icon-192.png', sizes: '192x192', type: 'image/png' },

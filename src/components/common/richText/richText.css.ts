@@ -9,8 +9,8 @@ export const code = style({
 
 export const codeBlock = style({
   padding: 14,
-  background: vars.color.rig,
-  color: vars.color.onRig,
+  background: vars.color.ink,
+  color: vars.color.white,
   fontFamily: vars.font.code,
   fontSize: '0.92em',
   whiteSpace: 'pre-wrap',

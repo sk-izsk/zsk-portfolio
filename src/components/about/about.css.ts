@@ -3,7 +3,7 @@ import { vars } from '@styles/theme.css'
 import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
-const LINE = `2px solid ${vars.color.line}`
+const LINE = `2px solid ${vars.color.ink}`
 const cellPadding = '16px 24px 16px 0'
 
 export const table = style({

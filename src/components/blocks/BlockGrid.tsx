@@ -10,8 +10,6 @@ interface Block {
   title: string
   text?: string
   note: string
-  // The place of its kind in the filter, which decides the colour.
-  colour: number
 }
 
 interface BlockGridProps {
@@ -33,10 +31,10 @@ export const BlockGrid: React.FC<BlockGridProps> = ({
 }) => {
   return (
     <ul className={styles.grid}>
-      {blocks.map(({ id, href, title, text, note, colour }) => (
+      {blocks.map(({ id, href, title, text, note }) => (
         <li key={id} className={styles.cell}>
           <Link
-            className={cx(styles.block, styles.colours[colour])}
+            className={styles.block}
             to={href}
             aria-haspopup="dialog"
             onClick={(event) => {

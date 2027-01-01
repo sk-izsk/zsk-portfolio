@@ -2,7 +2,7 @@ import page from '../../index.html?raw'
 import netlifyConfig from '../../netlify.toml?raw'
 import { expect, it } from 'vitest'
 
-// The browser blocks the script when its hash is missing, which breaks the theme and the French redirect.
+// The browser blocks the script when its hash is missing, which breaks the French redirect.
 it('allows the inline script of index.html in the Content-Security-Policy', async () => {
   const scripts = [...page.matchAll(/<script>(.*?)<\/script>/gs)].map(([, script]) => script)
   expect(scripts).toHaveLength(1)

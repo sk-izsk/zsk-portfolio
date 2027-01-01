@@ -1,4 +1,3 @@
-import { scaled } from '@styles/heading'
 import { vars } from '@styles/theme.css'
 import { style } from '@vanilla-extract/css'
 
@@ -15,7 +14,7 @@ export const dialog = style({
   overflow: 'hidden',
   selectors: {
     '&[open]': { display: 'grid', placeItems: 'center' },
-    '&::backdrop': { background: 'rgba(20, 6, 16, 0.55)' },
+    '&::backdrop': { background: `color-mix(in srgb, ${vars.color.ink} 60%, transparent)` },
   },
 })
 
@@ -25,8 +24,8 @@ export const panel = style({
   padding: 'clamp(22px, 3.4vw, 44px)',
   overflow: 'auto',
   overscrollBehavior: 'contain',
-  background: vars.color.paper,
-  color: vars.color.text,
+  background: vars.color.white,
+  color: vars.color.ink,
 })
 
 export const top = style({
@@ -37,7 +36,7 @@ export const top = style({
 })
 
 export const title = style({
-  fontSize: scaled('clamp(26px, 3.6vw, 44px)'),
+  fontSize: 'clamp(26px, 3.6vw, 44px)',
   overflowWrap: 'anywhere',
 })
 
@@ -49,6 +48,6 @@ export const close = style({
   height: 44,
   border: 0,
   background: vars.color.ink,
-  color: vars.color.onInk,
-  ':hover': { background: vars.color.hot, color: vars.color.onHot },
+  color: vars.color.white,
+  ':hover': { background: vars.color.ink, color: vars.color.white },
 })

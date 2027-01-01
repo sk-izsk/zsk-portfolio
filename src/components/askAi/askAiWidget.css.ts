@@ -12,9 +12,9 @@ export const panel = style({
   zIndex: 950,
   width: 'min(520px, calc(100vw - 48px))',
   height: 'min(680px, calc(100dvh - 128px))',
-  background: vars.color.paper,
-  color: vars.color.text,
-  boxShadow: `10px 10px 0 ${vars.color.shadow}`,
+  background: vars.color.white,
+  color: vars.color.ink,
+  boxShadow: `10px 10px 0 ${vars.color.ink}`,
   outline: 'none',
   visibility: 'hidden',
   selectors: {
@@ -45,6 +45,6 @@ export const closeButton = style({
   height: 44,
   border: 0,
   background: vars.color.ink,
-  color: vars.color.onInk,
-  ':hover': { background: vars.color.hot, color: vars.color.onHot },
+  color: vars.color.white,
+  ':hover': { background: vars.color.ink, color: vars.color.white },
 })

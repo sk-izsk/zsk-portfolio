@@ -1,9 +1,8 @@
-import { heading, scaled } from '@styles/heading'
-import { inFabric, vars } from '@styles/theme.css'
+import { room, vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
-const LINE = `2px solid ${vars.color.line}`
+const LINE = `2px solid ${vars.color.ink}`
 const PADDING = 20
 const CONTROL_HEIGHT = 50
 
@@ -20,27 +19,20 @@ const run = {
   '60%': { width: '35%' },
   to: { left: '100%', width: 0, height: 3, opacity: 1 },
 }
-// On Paper the dots flow together like ink. The gaps close, and the ends stay where they are.
 const inkLine = keyframes({
   from: {
     left: 0,
     width: 9,
     height: 9,
     opacity: 1,
-    boxShadow: `15px 0 ${vars.color.hot}, 30px 0 ${vars.color.hot}`,
+    boxShadow: `15px 0 ${vars.color.ink}, 30px 0 ${vars.color.ink}`,
   },
   '30%': {
     left: 0,
     width: DOTS_WIDTH,
     height: 5,
-    boxShadow: `0 0 ${vars.color.hot}, 0 0 ${vars.color.hot}`,
+    boxShadow: `0 0 ${vars.color.ink}, 0 0 ${vars.color.ink}`,
   },
-  ...run,
-})
-// On Fabric they flatten into stitches that are pulled through.
-const threadLine = keyframes({
-  from: { left: 0, width: DOTS_WIDTH, height: 9, opacity: 1 },
-  '30%': { left: 0, width: DOTS_WIDTH, height: 3 },
   ...run,
 })
 const uncover = keyframes({
@@ -68,10 +60,8 @@ export const hero = style({
 })
 
 export const heroTitle = style({
-  ...heading,
   gridArea: 'title',
-  fontFamily: vars.font.display,
-  fontSize: scaled('28px'),
+  fontSize: 28,
 })
 
 export const meter = style({
@@ -105,7 +95,7 @@ export const messages = style({
   overflowY: 'auto',
   overscrollBehaviorY: 'contain',
   scrollbarWidth: 'thin',
-  scrollbarColor: `${vars.color.line} transparent`,
+  scrollbarColor: `${vars.color.ink} transparent`,
 })
 
 export const promptsLabel = style({ fontWeight: 800 })
@@ -120,11 +110,11 @@ export const prompts = style({
 export const prompt = style({
   padding: '11px 14px',
   border: 0,
-  background: vars.color.soft,
-  color: vars.color.text,
+  background: room,
+  color: vars.color.ink,
   textAlign: 'left',
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.hot, color: vars.color.onHot },
+    '&:hover:not(:disabled)': { background: vars.color.ink, color: vars.color.white },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
   },
 })
@@ -153,7 +143,7 @@ export const copyButton = style({
   height: 28,
   border: 0,
   background: 'none',
-  ':hover': { background: vars.color.soft },
+  ':hover': { background: room },
 })
 
 export const messageText = style({
@@ -165,7 +155,7 @@ export const userText = style({
   maxWidth: '88%',
   padding: '12px 16px',
   background: vars.color.ink,
-  color: vars.color.onInk,
+  color: vars.color.white,
 })
 
 export const streamingText = style({
@@ -178,16 +168,9 @@ export const streamingText = style({
     top: '0.75em',
     translate: '0 -50%',
     borderRadius: 9,
-    background: vars.color.hot,
+    background: vars.color.ink,
     opacity: 0,
     animation: `${inkLine} ${HANDOFF_MS}ms ease-in-out`,
-  },
-  selectors: {
-    [`${inFabric}::before`]: {
-      borderRadius: 0,
-      background: `radial-gradient(circle closest-side, ${vars.color.hot} 96%, transparent) 0 50% / 15px 9px repeat-x`,
-      animationName: threadLine,
-    },
   },
   '::after': {
     content: '',
@@ -244,12 +227,12 @@ globalStyle(`${markdownContent} code`, {
 globalStyle(`${markdownContent} pre`, {
   padding: 14,
   overflowX: 'auto',
-  background: vars.color.rig,
-  color: vars.color.onRig,
+  background: vars.color.ink,
+  color: vars.color.white,
 })
 globalStyle(`${markdownContent} blockquote`, {
   paddingLeft: 14,
-  borderLeft: `4px solid ${vars.color.hot}`,
+  borderLeft: `4px solid ${vars.color.ink}`,
 })
 globalStyle(`${markdownContent} table`, {
   display: 'block',
@@ -258,7 +241,7 @@ globalStyle(`${markdownContent} table`, {
 })
 globalStyle(`${markdownContent} :is(th, td)`, {
   padding: '6px 10px',
-  border: `1px solid ${vars.color.line}`,
+  border: `1px solid ${vars.color.ink}`,
   textAlign: 'left',
 })
 
@@ -283,7 +266,7 @@ export const typingDot = style({
   width: 9,
   height: 9,
   borderRadius: '50%',
-  background: vars.color.hot,
+  background: vars.color.ink,
   animation: `${pulse} 1.15s ease-in-out infinite`,
   selectors: {
     '&:nth-child(2)': { animationDelay: '0.15s' },
@@ -334,9 +317,9 @@ export const sendButton = style({
   height: CONTROL_HEIGHT,
   border: 0,
   background: vars.color.ink,
-  color: vars.color.onInk,
+  color: vars.color.white,
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.hot, color: vars.color.onHot },
+    '&:hover:not(:disabled)': { background: vars.color.ink, color: vars.color.white },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
   },
 })
@@ -356,5 +339,5 @@ export const retryNotice = style({
   justifyItems: 'start',
   gap: 6,
   padding: 14,
-  background: vars.color.soft,
+  background: room,
 })

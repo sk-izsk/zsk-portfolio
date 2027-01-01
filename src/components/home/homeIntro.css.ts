@@ -1,11 +1,9 @@
-import { heading, scaled } from '@styles/heading'
 import { style } from '@vanilla-extract/css'
 
 export const intro = style({ maxWidth: 960 })
 
 export const name = style({
-  ...heading,
-  fontSize: scaled('clamp(40px, 6.5vw, 88px)'),
+  fontSize: 'clamp(40px, 6.5vw, 88px)',
   overflowWrap: 'anywhere',
 })
 

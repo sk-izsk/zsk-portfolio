@@ -9,7 +9,7 @@ import { useTranslation } from '@localization/localize'
 import { getProjectPath } from '@routes/paths'
 import { block } from '@styles/layout.css'
 import { formatMonth } from '@utils/dates'
-import { getKindColour, splitTitle } from '@utils/projects'
+import { splitTitle } from '@utils/projects'
 import React from 'react'
 
 interface ProjectBlocksProps {
@@ -65,7 +65,6 @@ export const ProjectBlocks: React.FC<ProjectBlocksProps> = ({ projects, onOpen }
                   note:
                     project.company ??
                     (project.publishDate ? formatMonth(project.publishDate, currentLanguage) : ''),
-                  colour: getKindColour(kinds, project.kind),
                 }
               })}
               onOpen={openById}

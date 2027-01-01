@@ -9,7 +9,6 @@ import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useBlogKinds } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
 import { formatMonth } from '@utils/dates'
-import { getKindColour } from '@utils/projects'
 import React, { useState } from 'react'
 
 interface OpenPost {
@@ -48,7 +47,6 @@ export const BlogBlocks: React.FC<BlogBlocksProps> = ({ posts }) => {
           href: post.url,
           title: post.title,
           note: formatMonth(post.publishDate, currentLanguage),
-          colour: getKindColour(kinds, post.kind),
         }))}
         onOpen={(id) => {
           const post = posts.find((item) => item.id === id)

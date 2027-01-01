@@ -1,22 +1,21 @@
-import { heading, scaled } from '@styles/heading'
-import { vars } from '@styles/theme.css'
+import { focusRing, light, room, vars } from '@styles/theme.css'
 import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
-import { globalStyle, keyframes, style } from '@vanilla-extract/css'
+import { keyframes, style } from '@vanilla-extract/css'
 
 const fade = keyframes({ from: { opacity: 0.95 }, to: { opacity: 0 } })
 const GAP = 'clamp(24px, 5vw, 80px)'
 const PLUS_BAR = 'linear-gradient(currentColor, currentColor) center'
 
-// The demos copy screens from work, so they stay white in every theme.
-const sheet = { background: '#fff', color: vars.color.deep } as const
+// The demos copy screens from work, so they stay white in every room.
+const sheet = { background: vars.color.white, color: vars.color.ink } as const
 
 export const fixes = style({
   marginTop: 26,
-  borderBottom: `2px solid ${vars.color.line}`,
+  borderBottom: `2px solid ${vars.color.ink}`,
 })
 
 export const fix = style({
-  borderTop: `2px solid ${vars.color.line}`,
+  borderTop: `2px solid ${vars.color.ink}`,
   // Room for the sticky bar when a link jumps here.
   scrollMarginTop: 80,
 })
@@ -45,12 +44,13 @@ export const fixSummary = style({
 })
 
 export const fixTitle = style({
-  ...heading,
-  fontSize: scaled('clamp(22px, 2.3vw, 32px)'),
+  fontSize: 'clamp(22px, 2.3vw, 32px)',
+  fontWeight: 500,
+  letterSpacing: '-0.035em',
   lineHeight: 1.1,
   selectors: {
     [`${fixSummary}:hover &`]: {
-      textDecoration: `underline 3px ${vars.color.hot}`,
+      textDecoration: `underline 3px ${vars.color.ink}`,
       textUnderlineOffset: 6,
     },
   },
@@ -88,9 +88,10 @@ export const fixText = style({
 })
 
 export const rig = style({
+  vars: { [focusRing]: vars.color.white },
   padding: 'clamp(16px, 2.2vw, 30px)',
-  background: vars.color.rig,
-  color: vars.color.onRig,
+  background: vars.color.ink,
+  color: vars.color.white,
 })
 
 export const pair = style({
@@ -137,11 +138,10 @@ export const chip = style({
   position: 'relative',
   padding: '12px 16px',
   border: 0,
-  background: vars.color.ring,
-  color: '#fff',
+  background: vars.color.white,
+  color: vars.color.ink,
   fontWeight: 800,
   selectors: {
-    '&[aria-pressed="true"]': { color: vars.color.deep },
     '&[aria-pressed="true"]::after': {
       content: '',
       position: 'absolute',
@@ -150,7 +150,7 @@ export const chip = style({
       bottom: 0,
       left: 0,
       right: 0,
-      background: vars.color.tint,
+      background: room,
     },
     '&:disabled': { opacity: 0.5, cursor: 'default' },
   },
@@ -172,8 +172,8 @@ export const lightButton = style({
   marginTop: 18,
   padding: '14px 20px',
   border: 0,
-  background: vars.color.tint,
-  color: vars.color.deep,
+  background: light,
+  color: vars.color.ink,
   fontWeight: 800,
 })
 
@@ -192,7 +192,7 @@ export const fieldLabel = style({
   position: 'absolute',
   left: 12,
   top: 7,
-  color: '#5d4a55',
+  color: vars.color.ink,
   fontSize: 13,
   lineHeight: 1.1,
 })
@@ -211,13 +211,13 @@ export const fieldInput = style({
 export const flash = style({
   position: 'absolute',
   inset: 0,
-  background: vars.color.flash,
+  background: vars.color.refused,
   opacity: 0,
   pointerEvents: 'none',
   animation: `${fade} 0.5s ease-out`,
 })
 
-export const softFlash = style([flash, { background: vars.color.tint }])
+export const softFlash = style([flash, { background: light }])
 
 export const apps = style({
   display: 'grid',
@@ -241,7 +241,7 @@ export const app = style({
 
 export const appButton = style({
   padding: '12px 16px',
-  color: '#fff',
+  color: vars.color.white,
   fontWeight: 800,
   transition: 'background 0.25s',
 })
@@ -250,7 +250,7 @@ export const track = style({
   position: 'relative',
   height: 12,
   margin: '8px 0 30px',
-  background: vars.color.ring,
+  background: vars.color.wallLow,
 })
 
 export const ball = style({
@@ -260,7 +260,7 @@ export const ball = style({
   width: 30,
   height: 30,
   borderRadius: '50%',
-  background: vars.color.tint,
+  background: light,
 })
 
 export const list = style({
@@ -278,7 +278,7 @@ export const listRow = style({
   alignItems: 'center',
   gap: 12,
   padding: '0 16px',
-  borderBottom: `1px solid ${vars.color.tint}`,
+  borderBottom: `1px solid ${light}`,
   fontVariantNumeric: 'tabular-nums',
 })
 
@@ -301,20 +301,21 @@ export const dial = style({
 
 export const dialTrack = style({
   fill: 'none',
-  stroke: vars.color.ring,
+  stroke: vars.color.white,
+  strokeOpacity: 0.25,
   strokeWidth: 24,
 })
 
 export const dialArc = style({
   fill: 'none',
-  stroke: vars.color.tint,
+  stroke: light,
   strokeWidth: 24,
 })
 
-export const dialArcLow = style({ stroke: vars.color.flash })
+export const dialArcLow = style({ stroke: vars.color.refused })
 
 export const dialText = style({
-  fill: '#fff',
+  fill: vars.color.white,
   fontSize: 50,
   fontWeight: 800,
 })
@@ -359,7 +360,7 @@ export const emailDelete = style({
   padding: '13px 12px',
   border: 0,
   background: 'none',
-  color: '#a11330',
+  color: vars.color.ink,
   fontWeight: 800,
 })
 
@@ -384,9 +385,4 @@ export const errorTitle = style({
   fontWeight: 800,
   letterSpacing: '-0.02em',
   lineHeight: 1.15,
-})
-
-// White fields on a dark box need an outline that shows on both.
-globalStyle(`${rig} :focus-visible`, {
-  outlineColor: vars.color.flash,
 })

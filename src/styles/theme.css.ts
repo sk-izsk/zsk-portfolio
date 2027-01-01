@@ -1,43 +1,47 @@
-import { createThemeContract } from '@vanilla-extract/css'
+import { createGlobalTheme, createVar } from '@vanilla-extract/css'
 
-const kind = { background: null, text: null }
-
-export const vars = createThemeContract({
+export const palette = {
   color: {
-    // The page and what is written straight onto it.
-    ground: null,
-    ink: null,
-    onInk: null,
-    // Blocks, windows and fields that lie on the page.
-    paper: null,
-    text: null,
-    soft: null,
-    hot: null,
-    onHot: null,
-    line: null,
-    shadow: null,
-    // The box the working demos sit in.
-    rig: null,
-    onRig: null,
-    tint: null,
-    deep: null,
-    flash: null,
-    ring: null,
+    wall: '#dfe4ea',
+    wallLow: '#cfd6de',
+    floor: '#b9c2cd',
+    ink: '#17213a',
+    white: '#ffffff',
+    refused: '#ff5a4d',
+    allowed: '#43e08f',
   },
-  // One colour per kind of project or post.
-  kind: { plain: kind, 0: kind, 1: kind, 2: kind, 3: kind, 4: kind },
+  room: {
+    projects: '#ffc62e',
+    about: '#ff7d5c',
+    blog: '#3fc98a',
+    contact: '#6fb6ff',
+    desk: '#ff9fc6',
+  },
+  light: {
+    projects: '#fff0bd',
+    about: '#ffe0d6',
+    blog: '#d3f6e4',
+    contact: '#dceeff',
+    desk: '#ffe3ef',
+  },
+}
+
+export const vars = createGlobalTheme(':root', {
+  ...palette,
   font: {
-    body: null,
+    body: "'Host Grotesk', system-ui, sans-serif",
     // For real code only, such as a code block in an answer from Ask AI.
-    code: null,
-    display: null,
-    weight: null,
-    tracking: null,
-    scale: null,
-    leading: null,
+    code: 'ui-monospace, monospace',
+  },
+  ease: {
+    swing: 'cubic-bezier(.3,1.35,.5,1)',
+    heavy: 'cubic-bezier(.7,0,.2,1)',
   },
 })
 
-// For the parts that change shape between the looks, not only colour.
-export const inFabric = '[data-look="fabric"] &'
-export const inPaper = '[data-look="paper"] &'
+// The colour of the room the page is in, and its light.
+export const room = createVar()
+export const light = createVar()
+
+// The focus ring. An area with an ink background sets it to white.
+export const focusRing = createVar()

@@ -8,7 +8,7 @@ export const skipLink = style({
   zIndex: 20,
   padding: '10px 16px',
   background: vars.color.ink,
-  color: vars.color.onInk,
+  color: vars.color.white,
   fontWeight: 800,
   transform: 'translateY(-200%)',
   ':focus': { transform: 'none' },

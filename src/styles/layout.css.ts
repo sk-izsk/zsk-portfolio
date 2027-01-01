@@ -7,7 +7,6 @@ export const BAR_HEIGHT = '60px'
 // The Ask AI button.
 export const TRIGGER_HEIGHT = 54
 export const TRIGGER_OFFSET = 20
-// A ring in the colour of the page keeps the button apart from whatever it floats over.
 export const TRIGGER_RING = 3
 
 const COLUMN_GAP = 'clamp(24px, 5vw, 80px)'
@@ -63,8 +62,8 @@ export const field = style({
   padding: '13px 16px',
   border: 0,
   borderRadius: 0,
-  background: vars.color.paper,
-  color: vars.color.text,
+  background: vars.color.white,
+  color: vars.color.ink,
   fontWeight: 500,
   '::placeholder': { color: 'inherit', opacity: 0.7 },
   '@media': {

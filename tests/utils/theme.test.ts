@@ -1,11 +1,10 @@
-import { colourNames, themes } from '@utils/theme'
+import { palette } from '@styles/theme.css'
 import { describe, expect, it } from 'vitest'
 import html from '../../index.html?raw'
 
 const getLuminance = (hex: string) => {
-  const digits = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex
   const [red, green, blue] = [1, 3, 5].map((start) => {
-    const channel = parseInt(digits.slice(start, start + 2), 16) / 255
+    const channel = parseInt(hex.slice(start, start + 2), 16) / 255
 
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
   })
@@ -19,24 +18,19 @@ const getContrast = (first: string, second: string) => {
   return (light + 0.05) / (dark + 0.05)
 }
 
-describe.each(colourNames)('%s', (name) => {
-  const { color, kind } = themes[name]
+describe('palette', () => {
+  const { color, room, light } = palette
 
   it('has text that is easy to read everywhere', () => {
     const pairs = {
-      page: [color.ground, color.ink],
-      button: [color.ink, color.onInk],
-      card: [color.paper, color.text],
-      soft: [color.soft, color.text],
-      hover: [color.hot, color.onHot],
-      demo: [color.rig, color.onRig],
-      demoButton: [color.tint, color.deep],
-      demoChip: [color.ring, '#fff'],
+      wall: [color.wall, color.ink],
+      white: [color.white, color.ink],
+      ink: [color.ink, color.white],
       ...Object.fromEntries(
-        Object.entries(kind).map(([id, { background, text }]) => [
-          `kind ${id}`,
-          [background, text],
-        ]),
+        Object.entries(room).map(([name, value]) => [`room ${name}`, [value, color.ink]]),
+      ),
+      ...Object.fromEntries(
+        Object.entries(light).map(([name, value]) => [`light ${name}`, [value, color.ink]]),
       ),
     }
     const tooWeak = Object.entries(pairs)
@@ -45,9 +39,8 @@ describe.each(colourNames)('%s', (name) => {
 
     expect(tooWeak).toEqual([])
   })
-})
 
-it('starts with the same colours before and after the scripts load', () => {
-  expect(html).toContain("paper: 'pink', fabric: 'sky'")
-  expect(html).toContain(`<meta name="theme-color" content="${themes.pink.color.ground}" />`)
+  it('starts with the wall colour in the browser bar', () => {
+    expect(html).toContain(`<meta name="theme-color" content="${color.wall}" />`)
+  })
 })

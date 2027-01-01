@@ -1,10 +1,10 @@
-import { heading, scaled } from '@styles/heading'
 import { BAR_HEIGHT } from '@styles/layout.css'
-import { inFabric, vars } from '@styles/theme.css'
+import { focusRing, vars } from '@styles/theme.css'
 import { GUTTER } from '@utils/gutter'
 import { style } from '@vanilla-extract/css'
 
 export const menu = style({
+  vars: { [focusRing]: vars.color.white },
   position: 'fixed',
   inset: 0,
   width: '100%',
@@ -15,15 +15,9 @@ export const menu = style({
   padding: `0 ${GUTTER} 28px`,
   overflowY: 'auto',
   background: vars.color.ink,
-  color: vars.color.onInk,
+  color: vars.color.white,
   selectors: {
     '&[open]': { display: 'flex', flexDirection: 'column' },
-    // The hem of the cloth, with a line of stitches along it.
-    [inFabric]: {
-      background: vars.color.paper,
-      color: vars.color.text,
-      borderBottom: `14px solid ${vars.color.soft}`,
-    },
     '&::backdrop': { background: 'transparent' },
   },
 })
@@ -36,11 +30,8 @@ export const menuTop = style({
 })
 
 export const closeButton = style({
-  background: vars.color.onInk,
+  background: vars.color.white,
   color: vars.color.ink,
-  selectors: {
-    [inFabric]: { background: vars.color.text, color: vars.color.paper },
-  },
 })
 
 export const menuNav = style({
@@ -52,21 +43,19 @@ export const menuNav = style({
 })
 
 export const menuLink = style({
-  ...heading,
   justifySelf: 'start',
   padding: '6px 0',
-  fontSize: scaled('clamp(38px, 12vw, 68px)'),
+  fontSize: 'clamp(38px, 12vw, 68px)',
+  fontWeight: 500,
+  letterSpacing: '-0.035em',
+  lineHeight: 1,
   textDecoration: 'none',
   textUnderlineOffset: '0.14em',
   selectors: {
     '&[aria-current]': {
       textDecoration: 'underline',
-      textDecorationColor: vars.color.hot,
+      textDecorationColor: vars.color.white,
       textDecorationThickness: '0.09em',
-    },
-    [inFabric]: {
-      padding: '10px 0',
-      borderBottom: `4px dashed ${vars.color.soft}`,
     },
   },
 })

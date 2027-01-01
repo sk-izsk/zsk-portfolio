@@ -1,5 +1,5 @@
 import { TRIGGER_HEIGHT, TRIGGER_OFFSET, TRIGGER_RING } from '@styles/layout.css'
-import { vars } from '@styles/theme.css'
+import { room, vars } from '@styles/theme.css'
 import { MOTION_QUERY, PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
 import { keyframes, style } from '@vanilla-extract/css'
 
@@ -40,9 +40,9 @@ export const teaser = style({
   maxWidth: 'min(280px, calc(100vw - 48px))',
   padding: '10px 14px',
   border: 0,
-  background: vars.color.paper,
-  color: vars.color.text,
-  boxShadow: `6px 6px 0 ${vars.color.shadow}`,
+  background: vars.color.white,
+  color: vars.color.ink,
+  boxShadow: `6px 6px 0 ${vars.color.ink}`,
   textAlign: 'left',
   opacity: 0,
   '@media': {
@@ -59,8 +59,8 @@ export const trigger = style({
   height: TRIGGER_HEIGHT,
   padding: '0 26px',
   border: 0,
-  background: vars.color.ground,
-  color: vars.color.onInk,
+  background: room,
+  color: vars.color.white,
   // The button keeps its pill width and only shows its round end when it is the close button,
   // so it can open from right to left without any layout changing.
   clipPath: 'inset(0 0 0 0 round 99px)',
@@ -72,7 +72,7 @@ export const trigger = style({
   selectors: {
     '&[data-open]': { clipPath: `inset(0 0 0 calc(100% - ${TRIGGER_HEIGHT}px) round 99px)` },
     // Drawn inside the button, because its clipped shape would cut off an outline outside it.
-    '&:focus-visible': { outline: `2px solid ${vars.color.onInk}`, outlineOffset: -8 },
+    '&:focus-visible': { outline: `2px solid ${vars.color.white}`, outlineOffset: -8 },
   },
 })
 
@@ -84,7 +84,7 @@ export const fill = style({
   background: vars.color.ink,
   selectors: {
     '[data-open] > &': { left: `calc(100% - ${TRIGGER_HEIGHT - TRIGGER_RING}px)` },
-    [`${trigger}:hover &`]: { background: vars.color.hot },
+    [`${trigger}:hover &`]: { background: vars.color.ink },
   },
 })
 
@@ -95,7 +95,7 @@ export const triggerLabel = style({
   },
   selectors: {
     '[data-open] > &': { opacity: 0 },
-    [`${trigger}:hover &`]: { color: vars.color.onHot },
+    [`${trigger}:hover &`]: { color: vars.color.white },
   },
 })
 
@@ -110,6 +110,6 @@ export const triggerClose = style({
   },
   selectors: {
     '[data-open] > &': { opacity: 1, transform: 'none' },
-    [`${trigger}:hover &`]: { color: vars.color.onHot },
+    [`${trigger}:hover &`]: { color: vars.color.white },
   },
 })

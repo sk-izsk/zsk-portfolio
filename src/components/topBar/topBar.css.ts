@@ -1,5 +1,5 @@
 import { BAR_HEIGHT } from '@styles/layout.css'
-import { vars } from '@styles/theme.css'
+import { light, room, vars } from '@styles/theme.css'
 import { NARROW_QUERY } from '@utils/media'
 import { GUTTER } from '@utils/gutter'
 import { style } from '@vanilla-extract/css'
@@ -13,7 +13,7 @@ export const bar = style({
   gap: 26,
   height: BAR_HEIGHT,
   padding: `0 ${GUTTER}`,
-  background: vars.color.ground,
+  background: room,
 })
 
 export const barItem = style({
@@ -26,7 +26,7 @@ export const barItem = style({
   whiteSpace: 'nowrap',
   position: 'relative',
   selectors: {
-    '&:hover': { borderColor: vars.color.soft },
+    '&:hover': { borderColor: light },
     '&[aria-current]': { borderColor: 'transparent' },
     '&[aria-current]::after': {
       content: '',
@@ -35,7 +35,7 @@ export const barItem = style({
       right: 0,
       bottom: -4,
       height: 4,
-      background: vars.color.hot,
+      background: vars.color.ink,
     },
   },
 })
@@ -66,7 +66,7 @@ export const menuButton = style({
   padding: '9px 16px',
   border: 0,
   background: vars.color.ink,
-  color: vars.color.onInk,
+  color: vars.color.white,
   fontWeight: 800,
   '@media': {
     [NARROW_QUERY]: { display: 'block' },
