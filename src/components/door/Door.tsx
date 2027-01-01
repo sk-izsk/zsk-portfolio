@@ -39,6 +39,7 @@ export const Door: React.FC<DoorProps> = ({
       ref={ref}
       to={to}
       className={cx(styles.door, rooms[room])}
+      data-room={room}
       data-state={isWalking ? 'open' : state}
       onClick={(event) => {
         onClick?.(event)
@@ -50,7 +51,7 @@ export const Door: React.FC<DoorProps> = ({
         <span className={styles.leafTitle}>{title}</span>
         {note ? <span className={styles.leafNote}>{note}</span> : null}
       </span>
-      {hasReader ? <span className={styles.reader} aria-hidden="true" /> : null}
+      {hasReader ? <span className={styles.reader} data-reader="" aria-hidden="true" /> : null}
     </Link>
   )
 }

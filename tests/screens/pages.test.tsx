@@ -38,54 +38,69 @@ const withLinks = projects.find(({ demo_link, url }) => demo_link && url)!
 afterEach(() => changeLanguage('en'))
 
 describe('Home', () => {
-  it('says who this is in text, not only in the drawing', () => {
+  const checkDoors = (doors: readonly (readonly [string, string])[]) => {
+    for (const [name, path] of doors) {
+      expect(screen.getByRole('link', { name: new RegExp(name) })).toHaveAttribute('href', path)
+    }
+  }
+
+  it('states the headline and the paragraph', () => {
     open(<HomeScreen />)
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/senior frontend engineer/i)
-    expect(screen.getByRole('link', { name: /@/ })).toHaveAttribute(
-      'href',
-      `mailto:${portfolioData.en.contact.email}`,
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Zeeshan builds the software that opens doors',
     )
+    const paragraph = screen.getByText(/Senior frontend engineer in Montréal/)
+
+    expect(paragraph).toHaveTextContent(
+      'At SwiftConnect I built the web app where companies decide who can open which doors.',
+    )
+    expect(paragraph).toHaveTextContent('Yours could be next.')
   })
 
-  it('shows the name, profession, city and links to move on', () => {
+  it('opens the four rooms with the right addresses', () => {
     open(<HomeScreen />)
 
-    expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
-      portfolioData.en.personalInfo.name,
-    )
-    expect(screen.getByText(portfolioData.en.personalInfo.profession)).toBeInTheDocument()
-    expect(screen.getByText(portfolioData.en.personalInfo.location.city)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'See my projects' })).toHaveAttribute(
-      'href',
-      '/projects',
-    )
-    expect(screen.getByRole('link', { name: 'Say hi' })).toHaveAttribute('href', '/contact')
-    expect(screen.getByRole('link', { name: 'Open my resume' })).toHaveAttribute(
-      'href',
-      portfolioData.en.personalInfo.resume_link,
-    )
+    checkDoors([
+      ['Projects', '/projects'],
+      ['About', '/about'],
+      ['Blog', '/blog'],
+      ['Contact', '/contact'],
+    ])
+    expect(
+      screen.getByText(`${portfolioData.en.projects.length} things I built`),
+    ).toBeInTheDocument()
   })
 
-  it('shows French words on the French home page', async () => {
+  it('shows French words and doors on the French home page', async () => {
     await changeLanguage('fr')
     open(<HomeScreen />)
 
-    expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
-      portfolioData.fr.personalInfo.name,
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Zeeshan crée les logiciels qui ouvrent les portes',
     )
-    expect(screen.getByText(/Disponibilité/)).toBeInTheDocument()
-    expect(screen.getByText(/Temps plein, À distance, Hybride, Sur place/)).toBeInTheDocument()
-    expect(screen.queryByText(/\b(?:Full time|Remote|Hybrid|Onsite)\b/)).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Voir mes projets' })).toHaveAttribute(
-      'href',
-      '/projects',
+    expect(screen.getByText(/Ingénieur frontend senior à Montréal/)).toHaveTextContent(
+      'La vôtre pourrait être la prochaine.',
     )
-    expect(screen.getByRole('link', { name: 'Écrivez-moi' })).toHaveAttribute('href', '/contact')
-    expect(screen.getByRole('link', { name: 'Voir mon CV' })).toHaveAttribute(
-      'href',
-      portfolioData.fr.personalInfo.resume_link,
-    )
+    checkDoors([
+      ['Projets', '/projects'],
+      ['À propos', '/about'],
+      ['Blogue', '/blog'],
+      ['Contact', '/contact'],
+    ])
+    expect(
+      screen.getByText(`${portfolioData.fr.projects.length} choses que j’ai créées`),
+    ).toBeInTheDocument()
+  })
+
+  it('hides the decorative badge from screen readers', () => {
+    open(<HomeScreen />)
+
+    const name = screen.getByText(portfolioData.en.personalInfo.name)
+    const job = screen.getByText(portfolioData.en.personalInfo.title)
+
+    expect(name.closest('[aria-hidden="true"]')).toBeInTheDocument()
+    expect(job.closest('[aria-hidden="true"]')).toBeInTheDocument()
   })
 })
 

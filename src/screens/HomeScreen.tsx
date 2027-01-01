@@ -1,4 +1,5 @@
-import { HomeIntro } from '@components/home/HomeIntro'
+import * as styles from '@components/home/hallway.css'
+import { Hallway } from '@components/home/Hallway'
 import { Screen } from '@components/Screen'
 import { useTranslation } from '@localization/localize'
 import React from 'react'
@@ -8,12 +9,14 @@ const HomeScreen: React.FC = () => {
 
   return (
     <Screen
+      className={styles.hall}
+      headingClassName={styles.sayTitle}
       title={t('home.title')}
       seoTitle={t('home.seoTitle')}
       description={t('home.seoDescription')}
       path="/"
     >
-      <HomeIntro />
+      <Hallway />
     </Screen>
   )
 }
