@@ -1,11 +1,9 @@
 import type { Kind } from '@app-types/portfolio'
 import * as styles from '@components/blocks/blocks.css'
-import { buttonLabel } from '@components/common/button/button.css'
-import { useMarkGlide } from '@hooks/useMarkGlide'
 import { useTranslation } from '@localization/localize'
-import { field } from '@styles/layout.css'
-import { cx } from '@utils/cn'
-import React, { useRef } from 'react'
+import { vars } from '@styles/theme.css'
+import { Search, X } from 'lucide-react'
+import React from 'react'
 
 interface BlockFilterProps {
   label: string
@@ -14,7 +12,10 @@ interface BlockFilterProps {
   onSearch: (value: string) => void
   kinds: Kind[]
   kind: string | undefined
-  onKind: (kind: string | undefined) => void
+  onKind: (id: string | undefined) => void
+  totalCount: number
+  matchCount: number
+  countsByKind?: Record<string, number>
 }
 
 export const BlockFilter: React.FC<BlockFilterProps> = ({
@@ -25,56 +26,84 @@ export const BlockFilter: React.FC<BlockFilterProps> = ({
   kinds,
   kind,
   onKind,
+  totalCount,
+  matchCount,
+  countsByKind,
 }) => {
   const { t } = useTranslation()
-  const kindsRef = useRef<HTMLDivElement>(null)
-  useMarkGlide(kindsRef, kind)
 
   return (
-    <div className={styles.filter}>
-      <label className={styles.search}>
-        {label}
-        <input
-          className={field}
-          type="search"
-          value={search}
-          placeholder={placeholder}
-          autoComplete="off"
-          enterKeyHint="search"
-          onChange={(event) => onSearch(event.target.value)}
-        />
-      </label>
-      <div
-        ref={kindsRef}
-        className={styles.kinds}
-        role="group"
-        aria-label={t('common.filters.label')}
-      >
+    <div className={styles.filterBar}>
+      <div className={styles.filterTopRow}>
+        <label className={styles.searchLabel}>
+          <span>{label}</span>
+          <span className={styles.searchWrap}>
+            <Search size={16} className={styles.searchIcon} aria-hidden="true" />
+            <input
+              className={styles.searchInput}
+              type="search"
+              placeholder={placeholder}
+              value={search}
+              onChange={(event) => onSearch(event.target.value)}
+            />
+            {search ? (
+              <button
+                type="button"
+                className={styles.clearButton}
+                aria-label={t('common.filters.clear')}
+                onClick={() => onSearch('')}
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            ) : null}
+          </span>
+        </label>
+
+        <span className={styles.matchCount} role="status" aria-live="polite">
+          {t('common.filters.results', { count: matchCount })}
+        </span>
+      </div>
+
+      <div className={styles.kindRow} role="group" aria-label={t('common.filters.label')}>
         <button
-          className={cx(styles.kind, styles.allKinds)}
           type="button"
-          data-magnet="row"
+          className={styles.kindPill}
           aria-pressed={!kind}
           onClick={() => onKind(undefined)}
         >
-          <span className={buttonLabel} data-magnet-label="">
-            {t('common.filters.all')}
+          <span>{t('common.filters.all')}</span>
+          <span className={styles.kindCount} aria-hidden="true">
+            {totalCount}
           </span>
         </button>
-        {kinds.map(({ id, name, colour }) => (
-          <button
-            key={id}
-            className={cx(styles.kind, styles.colours[colour])}
-            type="button"
-            data-magnet="row"
-            aria-pressed={kind === id}
-            onClick={() => onKind(id)}
-          >
-            <span className={buttonLabel} data-magnet-label="">
-              {name}
-            </span>
-          </button>
-        ))}
+
+        {kinds.map((item) => {
+          const dotColor =
+            vars.kind[item.colour as keyof typeof vars.kind]?.text ?? vars.color.accent
+          const count = countsByKind?.[item.id]
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={styles.kindPill}
+              aria-pressed={kind === item.id}
+              onClick={() => onKind(kind === item.id ? undefined : item.id)}
+            >
+              <span
+                className={styles.kindDot}
+                style={{ backgroundColor: dotColor }}
+                aria-hidden="true"
+              />
+              <span>{item.name}</span>
+              {count !== undefined ? (
+                <span className={styles.kindCount} aria-hidden="true">
+                  {count}
+                </span>
+              ) : null}
+            </button>
+          )
+        })}
       </div>
     </div>
   )
