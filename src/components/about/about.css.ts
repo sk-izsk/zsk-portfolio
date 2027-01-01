@@ -4,6 +4,7 @@ import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
 const LINE = `2px solid ${vars.color.line}`
+const GAP = 'clamp(24px, 5vw, 80px)'
 const cellPadding = '16px 24px 16px 0'
 
 export const table = style({
@@ -49,31 +50,44 @@ export const cellLabel = style({
   },
 })
 
-export const entries = style({ marginTop: 26 })
+export const biography = style({
+  display: 'block',
+  maxWidth: '66ch',
+  marginTop: 24,
+  borderTop: LINE,
+  borderBottom: LINE,
+  padding: '14px 0',
+  selectors: { '&[open]': { paddingBottom: 18 } },
+})
 
-export const entry = style([columns, { padding: '32px 0', borderTop: LINE }])
+export const entries = style({ marginTop: 26, borderBottom: LINE })
 
-export const entryDetail = style({ marginTop: 4 })
+export const entry = style({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(170px, 0.7fr) minmax(0, 2fr)',
+  gap: `12px ${GAP}`,
+  padding: '28px 0',
+  borderTop: LINE,
+  '@media': { [NARROW_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)', gap: 10 } },
+})
+
+export const dates = style({
+  margin: 0,
+  color: '#44443f',
+  fontFamily: vars.font.code,
+  fontSize: 14,
+  fontVariantNumeric: 'tabular-nums',
+})
+
+export const job = style({ minWidth: 0 })
+
+export const entryDetail = style({ marginTop: 4, fontWeight: 700 })
 
 export const summary = style({
   display: 'grid',
   gap: 10,
   maxWidth: '62ch',
   marginTop: 14,
-})
-
-export const months = style({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(12, 13px)',
-  alignContent: 'start',
-  gap: 4,
-})
-
-export const month = style({
-  width: 13,
-  height: 13,
-  borderRadius: '50%',
-  background: vars.color.ink,
 })
 
 export const serviceList = style({

@@ -3,6 +3,12 @@ export const projectsEn = {
   seoDescription:
     'Projects by Zeeshan, senior frontend engineer: access management, shared SDKs and a UI library at SwiftConnect, online leases at Guiker, and open-source apps of his own.',
   all: 'All projects',
+  count: '{{count}} projects',
+  metadata: 'Project details',
+  category: 'Type',
+  company: 'Company',
+  date: 'Date',
+  tools: 'Tools',
   backToAll: 'See all projects',
   search: 'Search by name or technology',
   live: 'See it live',
@@ -12,15 +18,5 @@ export const projectsEn = {
   groups: {
     work: 'At work',
     own: 'My own projects',
-  },
-  line: {
-    previous: 'Previous project',
-    next: 'Next project',
-    drag: 'Drag',
-    open: 'Open',
-    openProject: 'Open {{name}}',
-    atCompany: '{{text}}, at {{company}}',
-    help: 'Drag the line sideways, or click a sheet to open it.',
-    helpPaper: 'Drag the strip sideways, or click a sheet to open it.',
   },
 } as const

@@ -21,7 +21,7 @@ const FIXES = [
   { id: 'errors', Demo: ErrorFix },
 ] as const
 
-// Done on the page itself, because the prebuilt HTML can't know what comes after the # sign.
+// Open the exhibit named by a direct link, including links from a project page.
 const openLinkedFix = (element: HTMLDetailsElement | null) => {
   if (element) {
     element.open = true
@@ -29,15 +29,36 @@ const openLinkedFix = (element: HTMLDetailsElement | null) => {
   }
 }
 
-// A project can link to its demo, for example with /about#library.
 export const Fixes: React.FC = () => {
   const { t } = useTranslation()
   const linkedId = useLocation().hash.slice(1)
 
   return (
-    <div className={block}>
-      <h2>{t('about.fixes.title')}</h2>
+    <section className={block} aria-labelledby="exhibits-heading">
+      <h2 id="exhibits-heading">{t('about.fixes.title')}</h2>
       <p className={blockIntro}>{t('about.fixes.intro')}</p>
+      <nav className={styles.contents} aria-label={t('about.fixes.contents')}>
+        <ol>
+          {FIXES.map(({ id }, index) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                onClick={() =>
+                  openLinkedFix(document.getElementById(id) as HTMLDetailsElement | null)
+                }
+              >
+                <span className={styles.contentNumber} aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{t(`about.fixes.${id}.title`)}</span>
+                <span className={styles.contentArrow} aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
       <div className={styles.fixes}>
         {FIXES.map(({ id, Demo }) => (
           <details
@@ -56,11 +77,13 @@ export const Fixes: React.FC = () => {
                 <p>{t(`about.fixes.${id}.problem`)}</p>
                 <p>{t(`about.fixes.${id}.more`)}</p>
               </div>
-              <Demo />
+              <div className={styles.demoFrame}>
+                <Demo />
+              </div>
             </div>
           </details>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
