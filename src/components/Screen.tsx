@@ -2,12 +2,16 @@ import { screen, screenState } from '@components/screen.css'
 import { SeoHead } from '@components/seo/SeoHead'
 import { usePortfolioStatus } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import type { PropsWithChildren } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 import React, { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 
 interface ScreenProps extends PropsWithChildren {
   title: string
+  // Content inside the heading when it is more than plain text.
+  heading?: ReactNode
+  // Sits above the heading, such as a link back to a list.
+  beforeHeading?: ReactNode
   // What the browser tab says, when that differs from the title on the page.
   seoTitle?: string
   description: string
@@ -19,6 +23,8 @@ interface ScreenProps extends PropsWithChildren {
 
 export const Screen: React.FC<ScreenProps> = ({
   title,
+  heading,
+  beforeHeading,
   seoTitle = title,
   description,
   path,
@@ -51,8 +57,9 @@ export const Screen: React.FC<ScreenProps> = ({
   return (
     <section className={className}>
       <SeoHead title={seoTitle} description={description} path={path} />
+      {beforeHeading}
       <h1 ref={headingRef} className={headingClassName} tabIndex={-1}>
-        {title}
+        {heading ?? title}
       </h1>
       {status === 'success' ? (
         children

@@ -1,4 +1,5 @@
 import { light, vars } from '@styles/theme.css'
+import { GUTTER } from '@utils/gutter'
 import { PHONE_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
@@ -6,49 +7,65 @@ export const filter = style({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'end',
-  gap: '14px 24px',
-  margin: '26px 0',
+  gap: '14px 30px',
+  margin: '40px 0 26px',
 })
 
 export const search = style({
-  flex: '1 1 240px',
-  maxWidth: 380,
-  fontWeight: 800,
+  fontWeight: 500,
+})
+
+export const searchField = style({
+  display: 'block',
+  marginTop: 6,
+  width: 'min(320px, 86vw)',
+  height: 52,
+  padding: '0 16px',
+  border: 0,
+  background: vars.color.white,
+  color: vars.color.ink,
+  font: 'inherit',
+  '::placeholder': { color: 'inherit', opacity: 0.7 },
+  '@media': {
+    [PHONE_QUERY]: { fontSize: 16 },
+  },
 })
 
 export const kinds = style({
   display: 'flex',
   flexWrap: 'wrap',
-  gap: 8,
-})
-
-export const kind = style({
-  position: 'relative',
-  padding: '13px 16px',
-  border: 0,
-  background: vars.color.white,
-  color: vars.color.ink,
-  fontWeight: 800,
-  selectors: {
-    '&[aria-pressed="true"], &:hover': { zIndex: 1 },
-    '&[aria-pressed="true"]::after': {
-      content: '',
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: 0,
-      height: 6,
-      background: vars.color.ink,
+  gap: 4,
+  '@media': {
+    [PHONE_QUERY]: {
+      flexWrap: 'nowrap',
+      overflowX: 'auto',
+      width: `calc(100% + ${GUTTER})`,
+      marginRight: `calc(${GUTTER} * -1)`,
+      paddingRight: GUTTER,
+      scrollbarWidth: 'none',
+      selectors: {
+        '&::-webkit-scrollbar': { display: 'none' },
+      },
     },
   },
 })
 
-export const allKinds = style({
-  background: vars.color.white,
+export const kind = style({
+  flex: 'none',
+  height: 52,
+  padding: '0 16px',
+  border: 0,
+  background: 'transparent',
   color: vars.color.ink,
+  fontWeight: 500,
+  whiteSpace: 'nowrap',
+  selectors: {
+    '&[aria-pressed="true"]': {
+      background: vars.color.ink,
+      color: vars.color.white,
+    },
+  },
 })
-
-export const groupTitle = style({ margin: '44px 0 18px' })
 
 export const empty = style({ padding: '30px 0' })
 

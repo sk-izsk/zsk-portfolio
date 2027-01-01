@@ -9,8 +9,4 @@ export const projectsEn = {
   code: 'See the code',
   aboutDemo: 'Try a small copy on my About page',
   private: 'This is private work at {{company}}, so there’s no link.',
-  groups: {
-    work: 'At work',
-    own: 'My own projects',
-  },
 } as const

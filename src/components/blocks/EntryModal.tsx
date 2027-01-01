@@ -1,10 +1,10 @@
 import type { BlogPost, Project } from '@app-types/portfolio'
 import { EntryDetails } from '@components/blocks/EntryDetails'
 import * as styles from '@components/blocks/entryModal.css'
+import { useGrowFrom } from '@hooks/useGrowFrom'
 import { useTranslation } from '@localization/localize'
-import { X } from 'lucide-react'
 import type { PropsWithChildren } from 'react'
-import React, { useEffect, useId, useLayoutEffect, useRef } from 'react'
+import React, { useEffect, useId } from 'react'
 
 export interface EntryModalProps extends PropsWithChildren {
   entry: Project | BlogPost
@@ -23,48 +23,7 @@ export const EntryModal: React.FC<EntryModalProps> = ({
 }) => {
   const { t } = useTranslation()
   const titleId = useId()
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const openerRef = useRef<HTMLElement | null>(null)
-  const wasOpen = useRef(false)
-
-  useLayoutEffect(() => {
-    if (!isOpen) {
-      return
-    }
-
-    const dialog = dialogRef.current
-
-    if (!dialog || dialog.open) {
-      return
-    }
-
-    const opener = document.activeElement
-
-    openerRef.current = opener instanceof HTMLElement ? opener : null
-    dialog.showModal()
-
-    return () => {
-      dialog.close()
-      const savedOpener = openerRef.current
-
-      if (savedOpener?.isConnected) {
-        savedOpener.focus({ preventScroll: true })
-      }
-      openerRef.current = null
-    }
-  }, [isOpen])
-
-  useEffect(() => {
-    if (isOpen) {
-      wasOpen.current = true
-      return
-    }
-
-    if (wasOpen.current) {
-      wasOpen.current = false
-      onClosed()
-    }
-  }, [isOpen, onClosed])
+  const { dialogRef, lidRef } = useGrowFrom(isOpen, onClosed)
 
   useEffect(() => {
     if (!isOpen) {
@@ -99,22 +58,16 @@ export const EntryModal: React.FC<EntryModalProps> = ({
         }
       }}
     >
-      <div className={styles.panel}>
-        <div className={styles.top}>
-          <h2 id={titleId} className={styles.title}>
-            {entry.title}
-          </h2>
-          <button
-            className={styles.close}
-            type="button"
-            aria-label={t('common.close')}
-            onClick={onClose}
-          >
-            <X size={24} aria-hidden="true" />
-          </button>
-        </div>
+      <button className={styles.close} type="button" onClick={onClose}>
+        {t('common.close')}
+      </button>
+      <div className={styles.body}>
+        <h2 id={titleId} className={styles.title}>
+          {entry.title}
+        </h2>
         <EntryDetails entry={entry}>{children}</EntryDetails>
       </div>
+      <div ref={lidRef} className={styles.lid} aria-hidden="true" />
     </dialog>
   )
 }
