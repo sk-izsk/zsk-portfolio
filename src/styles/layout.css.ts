@@ -4,7 +4,7 @@ import { style } from '@vanilla-extract/css'
 
 export const BAR_HEIGHT = '60px'
 
-// The Ask AI button. The scroll button on Home lines up with it.
+// The Ask AI button.
 export const TRIGGER_HEIGHT = 54
 export const TRIGGER_OFFSET = 20
 // A ring in the colour of the page keeps the button apart from whatever it floats over.

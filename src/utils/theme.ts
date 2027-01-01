@@ -71,7 +71,7 @@ const createPaper = (
       3: toKind([mid, light]),
       4: toKind([bright, ink]),
     },
-    // What the drawings are printed with. The page colours are too few for a portrait.
+    // Extra inks for the printed drawings.
     inks: dark
       ? { ...dark.dots, light, accent: dark.dots.hot }
       : { ink, light, hot, extra: hot, accent: hot },

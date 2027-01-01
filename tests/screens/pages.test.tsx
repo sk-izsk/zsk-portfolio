@@ -1,5 +1,3 @@
-import { homeEn } from '@components/home/localization/en'
-import { homeFr } from '@components/home/localization/fr'
 import AboutScreen from '@screens/AboutScreen'
 import BlogScreen from '@screens/BlogScreen'
 import ContactScreen from '@screens/ContactScreen'
@@ -57,23 +55,44 @@ describe('Home', () => {
     )
   })
 
-  it('keeps its headline and text, with the opening hidden from assistive technology', () => {
+  it('shows the name, profession, city and links to move on', () => {
     open(<HomeScreen />)
 
     expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
-      'Zeeshan, one dot per day since 2018',
+      portfolioData.en.personalInfo.name,
     )
-    expect(screen.getByText(/Every dot in this picture/)).toBeInTheDocument()
-    const overlay = document.querySelector('[aria-hidden="true"] canvas')?.parentElement
-    expect(overlay).toHaveAttribute('aria-hidden', 'true')
-    expect(overlay).toHaveTextContent('')
+    expect(screen.getByText(portfolioData.en.personalInfo.profession)).toBeInTheDocument()
+    expect(screen.getByText(portfolioData.en.personalInfo.location.city)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'See my projects' })).toHaveAttribute(
+      'href',
+      '/projects',
+    )
+    expect(screen.getByRole('link', { name: 'Say hi' })).toHaveAttribute('href', '/contact')
+    expect(screen.getByRole('link', { name: 'Open my resume' })).toHaveAttribute(
+      'href',
+      portfolioData.en.personalInfo.resume_link,
+    )
   })
 
-  it('starts the Paper title with the name in both languages', () => {
-    for (const home of [homeEn, homeFr]) {
-      expect(home.name).toBe('Zeeshan')
-      expect(home.paper.title.startsWith(home.name)).toBe(true)
-    }
+  it('shows French words on the French home page', async () => {
+    await changeLanguage('fr')
+    open(<HomeScreen />)
+
+    expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
+      portfolioData.fr.personalInfo.name,
+    )
+    expect(screen.getByText(/Disponibilité/)).toBeInTheDocument()
+    expect(screen.getByText(/Temps plein, À distance, Hybride, Sur place/)).toBeInTheDocument()
+    expect(screen.queryByText(/\b(?:Full time|Remote|Hybrid|Onsite)\b/)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Voir mes projets' })).toHaveAttribute(
+      'href',
+      '/projects',
+    )
+    expect(screen.getByRole('link', { name: 'Écrivez-moi' })).toHaveAttribute('href', '/contact')
+    expect(screen.getByRole('link', { name: 'Voir mon CV' })).toHaveAttribute(
+      'href',
+      portfolioData.fr.personalInfo.resume_link,
+    )
   })
 })
 

@@ -25,43 +25,6 @@
         if (location.pathname === '/' && localStorage.getItem('app-language') === 'fr') {
           location.replace(`/fr${location.search}`)
         }
-
-        // Hold the page for the opening on every load of Home, with motion allowed.
-        if (
-          /^\/(fr\/?)?$/.test(location.pathname) &&
-          !location.hash &&
-          !new URLSearchParams(location.search).has('chat') &&
-          matchMedia('(prefers-reduced-motion: no-preference)').matches
-        ) {
-          root.dataset.opening = 'wait'
-
-          // A reload starts at the top, where the opening plays, and not where the visitor had scrolled to.
-          if (performance.getEntriesByType?.('navigation')?.[0]?.type === 'reload') {
-            history.scrollRestoration = 'manual'
-            window.addEventListener('pagehide', () => {
-              history.scrollRestoration = 'auto'
-            })
-          }
-
-          const abort = new AbortController()
-          const skip = () => {
-            delete root.dataset.opening
-            abort.abort()
-          }
-
-          // The page is locked, so a scroll here is the browser going back to an earlier place.
-          for (const type of ['click', 'keydown', 'scroll']) {
-            window.addEventListener(type, skip, { passive: true, signal: abort.signal })
-          }
-
-          setTimeout(() => {
-            if (root.dataset.opening === 'wait') {
-              delete root.dataset.opening
-            }
-
-            abort.abort()
-          }, 3000)
-        }
       } catch {
         // Storage is blocked. The default look applies.
       }

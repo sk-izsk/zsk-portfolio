@@ -8,7 +8,7 @@ import { Link } from 'react-router'
 
 interface Block {
   id: number
-  // The page behind the block, for search engines and for opening it in a new tab.
+  // The page behind the block, for search engines and for a new tab.
   href: string
   title: string
   text?: string

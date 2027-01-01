@@ -23,7 +23,7 @@ const LazyAskAiWidget = lazy(() =>
 
 const AppLayout = ({ children }: PropsWithChildren) => {
   const { t } = useTranslation()
-  const { id: pageId, path } = usePage()
+  const { path } = usePage()
   const isIdle = useIsIdle()
 
   useKeyboardShortcuts()
@@ -46,8 +46,7 @@ const AppLayout = ({ children }: PropsWithChildren) => {
         <PageTitle />
         {children}
       </main>
-      {/* Home ends on its own last word. */}
-      {pageId === 'home' ? null : <Footer />}
+      <Footer />
       {isIdle ? (
         <Suspense fallback={null}>
           <LazyAskAiWidget />

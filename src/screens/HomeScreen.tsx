@@ -1,4 +1,4 @@
-import { HomeStory } from '@components/home/HomeStory'
+import { HomeIntro } from '@components/home/HomeIntro'
 import { Screen } from '@components/Screen'
 import { useTranslation } from '@localization/localize'
 import React from 'react'
@@ -12,9 +12,8 @@ const HomeScreen: React.FC = () => {
       seoTitle={t('home.seoTitle')}
       description={t('home.seoDescription')}
       path="/"
-      className=""
     >
-      <HomeStory />
+      <HomeIntro />
     </Screen>
   )
 }
