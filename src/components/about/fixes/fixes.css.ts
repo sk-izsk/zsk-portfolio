@@ -32,7 +32,8 @@ export const fixSummary = style({
   display: 'flex',
   alignItems: 'center',
   gap: 26,
-  padding: '20px 0',
+  // The frame of the small door is a shadow, which needs room at the edge.
+  padding: '20px 0 20px 5px',
   cursor: 'pointer',
   listStyle: 'none',
   vars: { [doorAngle]: '0deg' },

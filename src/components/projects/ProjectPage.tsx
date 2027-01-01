@@ -6,6 +6,7 @@ import { Screen } from '@components/Screen'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useTranslation } from '@localization/localize'
 import { getProjectPath } from '@routes/paths'
+import { visuallyHidden } from '@styles/layout.css'
 import { formatMonth } from '@utils/dates'
 import { splitTitle } from '@utils/projects'
 import React from 'react'
@@ -39,7 +40,12 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
       heading={
         <>
           <span>{name}</span>
-          <span className={styles.titleText}>{text ? project.title.slice(name.length) : ''}</span>
+          {text ? (
+            <>
+              <span className={visuallyHidden}>: </span>
+              <span className={styles.titleText}>{text}</span>
+            </>
+          ) : null}
         </>
       }
     >

@@ -7,7 +7,7 @@ export const aboutEn = {
   skills: 'Skills',
   education: 'Education',
   improvements: {
-    title: 'And a few more',
+    title: 'What changed after I fixed it',
     problem: 'Problem',
     before: 'Before',
     now: 'Now',
@@ -15,7 +15,7 @@ export const aboutEn = {
   work: {
     period: '{{from}} to {{to}}',
     since: '{{from}} to now',
-    periodWithLength: '{{period}} · {{length}}',
+    periodWithLength: '{{period}}, {{length}}',
   },
   fixes: {
     title: 'Some problems I’ve fixed',

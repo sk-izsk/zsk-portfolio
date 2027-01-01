@@ -47,6 +47,8 @@ export const PostSlots: React.FC<PostSlotsProps> = ({ posts, onOpen }) => {
         onClick={(event) => {
           if (!wantsNewTab(event)) {
             event.preventDefault()
+            // Safari does not focus a clicked link, and the window grows out of the focused one.
+            event.currentTarget.focus()
             onOpen(post.id)
           }
         }}

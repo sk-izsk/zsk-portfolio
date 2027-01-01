@@ -88,7 +88,7 @@ describe('useLift', () => {
     expect(screen.getByText('true:2')).toBeInTheDocument()
 
     act(() => observer.trigger([[second, false]]))
-    expect(screen.getByText('true:null')).toBeInTheDocument()
+    expect(screen.getByText('true:2')).toBeInTheDocument()
   })
 
   it('closes between floors when motion is allowed', () => {
@@ -102,6 +102,6 @@ describe('useLift', () => {
     expect(screen.getByText('true:1')).toBeInTheDocument()
 
     act(() => observer.trigger([[first, false]]))
-    expect(screen.getByText('false:null')).toBeInTheDocument()
+    expect(screen.getByText('false:1')).toBeInTheDocument()
   })
 })

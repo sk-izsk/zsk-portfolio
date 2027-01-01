@@ -127,7 +127,7 @@ export const strapFallback = style({
 export const badge = style({
   position: 'absolute',
   zIndex: 6,
-  left: 'calc(100% - max(190px, 13.5vw) - 94px)',
+  left: 'calc(100% - max(166px, 13.5vw) - 94px)',
   top: 'calc(37% - 10px)',
   width: 188,
   height: 266,
@@ -201,7 +201,7 @@ export const badgeName = style({
   '@media': {
     [PHONE_QUERY]: {
       marginTop: 6,
-      fontSize: 13,
+      fontSize: 11.5,
     },
   },
 })

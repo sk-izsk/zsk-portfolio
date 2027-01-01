@@ -9,6 +9,13 @@ export const contactFr = {
   copied: 'Courriel copié',
   copyFailed: 'Échec de la copie',
   resume: 'Voir mon CV',
+  availability: 'Disponibilité',
+  availabilityValues: {
+    fullTime: 'Temps plein',
+    remote: 'À distance',
+    hybrid: 'Hybride',
+    onsite: 'Sur place',
+  },
   form: {
     label: 'Formulaire de contact',
     name: 'Votre nom',

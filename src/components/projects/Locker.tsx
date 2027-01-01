@@ -34,6 +34,8 @@ export const Locker: React.FC<LockerProps> = ({ project, size, onOpen }) => {
         onClick={(event) => {
           if (!wantsNewTab(event)) {
             event.preventDefault()
+            // Safari does not focus a clicked link, and the window grows out of the focused one.
+            event.currentTarget.focus()
             onOpen(project)
           }
         }}

@@ -285,6 +285,16 @@ describe('Blog', () => {
 })
 
 describe('Contact', () => {
+  it('says in both languages when they are available', async () => {
+    const { unmount } = open(<ContactScreen />)
+    expect(screen.getByText(/Availability: Full time, Remote/)).toBeInTheDocument()
+    unmount()
+
+    await changeLanguage('fr')
+    open(<ContactScreen />)
+    expect(screen.getByText(/Disponibilité: Temps plein, À distance/)).toBeInTheDocument()
+  })
+
   const fillIn = async () => {
     await userEvent.type(screen.getByLabelText('Your name'), 'Ada')
     await userEvent.type(screen.getByLabelText('Your email'), 'ada@example.com')

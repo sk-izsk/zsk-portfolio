@@ -4,21 +4,21 @@ import { useTranslation } from '@localization/localize'
 import React from 'react'
 
 type AvailabilityKey =
-  | 'home.availabilityValues.fullTime'
-  | 'home.availabilityValues.remote'
-  | 'home.availabilityValues.hybrid'
-  | 'home.availabilityValues.onsite'
+  | 'contact.availabilityValues.fullTime'
+  | 'contact.availabilityValues.remote'
+  | 'contact.availabilityValues.hybrid'
+  | 'contact.availabilityValues.onsite'
 
 const getAvailabilityKey = (value: string): AvailabilityKey | null => {
   switch (value) {
     case 'Full time':
-      return 'home.availabilityValues.fullTime'
+      return 'contact.availabilityValues.fullTime'
     case 'Remote':
-      return 'home.availabilityValues.remote'
+      return 'contact.availabilityValues.remote'
     case 'Hybrid':
-      return 'home.availabilityValues.hybrid'
+      return 'contact.availabilityValues.hybrid'
     case 'Onsite':
-      return 'home.availabilityValues.onsite'
+      return 'contact.availabilityValues.onsite'
     default:
       return null
   }
@@ -45,7 +45,7 @@ export const ContactIntro: React.FC = () => {
       <p className={styles.facts}>
         <span>{personalInfo.location.city}</span>
         <span>
-          {t('home.availability')}: {availability}
+          {t('contact.availability')}: {availability}
         </span>
       </p>
     </div>

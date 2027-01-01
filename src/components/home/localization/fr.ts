@@ -10,7 +10,7 @@ export const homeFr = {
     projects: '{{count}} choses que j’ai créées',
     about: 'Emplois, compétences et sept démos en direct',
     blog: 'Un nouvel article chaque lundi',
-    contact: 'Sonnez à la cloche',
+    contact: 'Sonnez à la porte',
   },
   tip: 'Tenez mon badge devant un lecteur, ou ouvrez simplement une porte.',
 } as const

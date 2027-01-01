@@ -48,6 +48,10 @@ export const title = style({
   maxWidth: '11em',
   fontSize: 'clamp(36px, 5.6vw, 80px)',
   overflowWrap: 'anywhere',
+  '@media': {
+    // Keeps the title clear of the close button.
+    [PHONE_QUERY]: { paddingTop: 52 },
+  },
 })
 
 export const close = style({

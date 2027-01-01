@@ -2,7 +2,8 @@ import { BlogBlocks } from '@components/blog/BlogBlocks'
 import { Screen } from '@components/Screen'
 import { useBlogPosts, useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { lead, links } from '@styles/layout.css'
+import { belowTitle, lead, links } from '@styles/layout.css'
+import { cx } from '@utils/cn'
 import React from 'react'
 
 const BlogScreen: React.FC = () => {
@@ -12,7 +13,7 @@ const BlogScreen: React.FC = () => {
 
   return (
     <Screen title={t('blog.title')} description={t('blog.seoDescription')} path="/blog">
-      <p className={lead}>{t('blog.intro')}</p>
+      <p className={cx(lead, belowTitle)}>{t('blog.intro')}</p>
       {blog ? (
         <p className={links}>
           <a href={blog.url} target="_blank" rel="noopener">

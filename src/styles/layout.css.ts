@@ -21,6 +21,8 @@ export const lead = style({
   textWrap: 'pretty',
 })
 
+export const belowTitle = style({ marginTop: 26 })
+
 export const block = style({
   marginTop: 'clamp(80px, 10vw, 150px)',
 })

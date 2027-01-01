@@ -42,7 +42,11 @@ export const useLift = (floorsRef: RefObject<Element | null>) => {
         })
 
         const floorId = inside.values().next().value ?? null
-        setPosition({ isAtFloor: animated ? floorId !== null : true, floorId })
+        // Between two floors the sign keeps the last one.
+        setPosition((last) => ({
+          isAtFloor: animated ? floorId !== null : true,
+          floorId: floorId ?? last.floorId,
+        }))
       },
       { rootMargin: LIFT_BAND },
     )

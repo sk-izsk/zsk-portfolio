@@ -9,6 +9,13 @@ export const contactEn = {
   copied: 'Email copied',
   copyFailed: 'Copy failed',
   resume: 'Open my resume',
+  availability: 'Availability',
+  availabilityValues: {
+    fullTime: 'Full time',
+    remote: 'Remote',
+    hybrid: 'Hybrid',
+    onsite: 'Onsite',
+  },
   form: {
     label: 'Contact form',
     name: 'Your name',

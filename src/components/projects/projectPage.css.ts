@@ -1,4 +1,4 @@
-import { room, vars } from '@styles/theme.css'
+import { light, vars } from '@styles/theme.css'
 import { NARROW_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
@@ -14,9 +14,6 @@ export const titleText = style({
   fontWeight: 400,
   lineHeight: 1.35,
   letterSpacing: 0,
-  selectors: {
-    '&:empty': { display: 'none' },
-  },
 })
 
 export const back = style({
@@ -58,7 +55,7 @@ export const highlights = style({
   gap: 14,
   maxWidth: '40em',
   paddingLeft: 20,
-  borderLeft: `8px solid ${room}`,
+  borderLeft: `8px solid ${light}`,
 })
 
 export const facts = style({
