@@ -1,360 +1,406 @@
-import { heading, scaled } from '@styles/heading'
-import { inFabric, vars } from '@styles/theme.css'
-import { PHONE_QUERY } from '@utils/media'
+import { vars } from '@styles/theme.css'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
-const LINE = `2px solid ${vars.color.line}`
-const PADDING = 20
-const CONTROL_HEIGHT = 50
+const spin = keyframes({
+  to: { transform: 'rotate(360deg)' },
+})
 
 const pulse = keyframes({
-  '0%, 80%, 100%': { opacity: 0.35, transform: 'none' },
-  '40%': { opacity: 1, transform: 'translateY(-3px)' },
+  '0%, 80%, 100%': { opacity: 0.3, transform: 'scale(0.8)' },
+  '40%': { opacity: 1, transform: 'scale(1)' },
 })
-const spin = keyframes({ to: { transform: 'rotate(360deg)' } })
-
-// The three loading dots become a line that runs across and leaves the answer behind it.
-const HANDOFF_MS = 750
-const DOTS_WIDTH = 39
-const run = {
-  '60%': { width: '35%' },
-  to: { left: '100%', width: 0, height: 3, opacity: 1 },
-}
-// On Paper the dots flow together like ink. The gaps close, and the ends stay where they are.
-const inkLine = keyframes({
-  from: {
-    left: 0,
-    width: 9,
-    height: 9,
-    opacity: 1,
-    boxShadow: `15px 0 ${vars.color.hot}, 30px 0 ${vars.color.hot}`,
-  },
-  '30%': {
-    left: 0,
-    width: DOTS_WIDTH,
-    height: 5,
-    boxShadow: `0 0 ${vars.color.hot}, 0 0 ${vars.color.hot}`,
-  },
-  ...run,
-})
-// On Fabric they flatten into three stitches of a thread that is pulled through.
-const threadLine = keyframes({
-  from: { left: 0, width: DOTS_WIDTH, height: 9, opacity: 1 },
-  '30%': { left: 0, width: DOTS_WIDTH, height: 3 },
-  ...run,
-})
-const uncover = keyframes({
-  'from, 30%': { clipPath: 'inset(0 100% 0 0)' },
-  to: { clipPath: 'inset(0)' },
-})
-const caretWait = keyframes({ 'from, to': { visibility: 'hidden' } })
-const caretBlink = keyframes({ to: { opacity: 0 } })
 
 export const shell = style({
-  display: 'grid',
-  gridTemplateRows: 'auto minmax(0, 1fr)',
-  width: '100%',
+  display: 'flex',
+  flexDirection: 'column',
   height: '100%',
+  minHeight: 0,
 })
 
 export const hero = style({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr) auto',
-  gridTemplateAreas: '"title close" "meter meter"',
   alignItems: 'center',
-  gap: '8px 16px',
-  padding: `${PADDING}px ${PADDING}px 14px`,
-  borderBottom: LINE,
+  gap: '6px 12px',
+  padding: '16px 18px',
+  borderBottom: `1px solid ${vars.color.border}`,
+  backgroundColor: vars.color.recessed,
+  flexShrink: 0,
 })
 
 export const heroTitle = style({
-  ...heading,
-  gridArea: 'title',
   fontFamily: vars.font.display,
-  fontSize: scaled('28px'),
+  fontSize: '18px',
+  fontWeight: 700,
+  letterSpacing: '-0.02em',
+  lineHeight: 1.15,
+  color: vars.color.ink,
 })
 
 export const meter = style({
-  gridArea: 'meter',
-  display: 'flex',
+  gridColumn: '1 / -1',
+  display: 'inline-flex',
   flexWrap: 'wrap',
   alignItems: 'center',
-  gap: 6,
-  fontSize: 15,
+  gap: '6px',
+  fontFamily: vars.font.mono,
+  fontSize: '11.5px',
+  color: vars.color.inkMuted,
 })
 
 export const meterSpinner = style({
-  display: 'block',
-  animation: `${spin} 0.9s linear infinite`,
+  animation: `${spin} 1s linear infinite`,
+  display: 'inline-block',
 })
 
 export const chatPanel = style({
   position: 'relative',
   display: 'flex',
   flexDirection: 'column',
+  flex: 1,
   minHeight: 0,
 })
 
 export const messages = style({
   flex: 1,
+  overflowY: 'auto',
+  overscrollBehavior: 'contain',
   display: 'flex',
   flexDirection: 'column',
-  gap: 20,
-  minHeight: 0,
-  padding: PADDING,
-  overflowY: 'auto',
-  overscrollBehaviorY: 'contain',
+  gap: '14px',
+  padding: '16px 18px',
   scrollbarWidth: 'thin',
-  scrollbarColor: `${vars.color.line} transparent`,
+  scrollbarColor: `${vars.color.border} transparent`,
 })
 
-export const promptsLabel = style({ fontWeight: 800 })
+export const promptsLabel = style({
+  marginBottom: '10px',
+  fontSize: '13.5px',
+  lineHeight: 1.5,
+  color: vars.color.inkSecondary,
+})
 
 export const prompts = style({
   display: 'grid',
-  justifyItems: 'start',
-  gap: 8,
-  marginTop: 12,
+  gap: '8px',
 })
 
 export const prompt = style({
-  padding: '11px 14px',
-  border: 0,
-  background: vars.color.soft,
-  color: vars.color.text,
+  width: '100%',
+  padding: '10px 12px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.ground,
+  color: vars.color.ink,
+  fontSize: '13.5px',
+  fontWeight: 500,
+  lineHeight: 1.4,
   textAlign: 'left',
+  transition: `border-color ${vars.motion.fast} ${vars.motion.ease}, background-color ${vars.motion.fast} ${vars.motion.ease}`,
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.hot, color: vars.color.onHot },
-    '&:disabled': { opacity: 0.5, cursor: 'default' },
+    '&:hover:not(:disabled)': {
+      borderColor: vars.color.accent,
+      backgroundColor: vars.color.accentSoft,
+      color: vars.color.accentSoftInk,
+    },
+    '&:disabled': {
+      opacity: 0.45,
+      cursor: 'not-allowed',
+    },
   },
 })
 
 export const message = style({
   display: 'grid',
-  justifyItems: 'start',
-  gap: 6,
+  gap: '6px',
+  padding: '12px 14px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.md,
+  backgroundColor: vars.color.ground,
 })
 
-export const userMessage = style({ justifyItems: 'end' })
+export const userMessage = style({
+  backgroundColor: vars.color.recessed,
+  borderColor: vars.color.border,
+})
 
 export const messageMeta = style({
   display: 'flex',
   alignItems: 'center',
-  gap: 8,
-  fontSize: 15,
+  gap: '8px',
+  fontFamily: vars.font.mono,
+  fontSize: '11px',
+  color: vars.color.inkMuted,
 })
 
-export const messageName = style({ fontWeight: 800 })
+export const messageName = style({
+  fontFamily: vars.font.mono,
+  fontSize: '11px',
+  fontWeight: 600,
+  letterSpacing: '0.06em',
+  textTransform: 'uppercase',
+  color: vars.color.accent,
+})
 
 export const copyButton = style({
-  display: 'grid',
-  placeItems: 'center',
-  width: 28,
-  height: 28,
+  marginLeft: 'auto',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: '3px 6px',
   border: 0,
-  background: 'none',
-  ':hover': { background: vars.color.soft },
+  borderRadius: vars.radius.xs,
+  backgroundColor: 'transparent',
+  color: vars.color.inkMuted,
+  selectors: {
+    '&:hover': {
+      backgroundColor: vars.color.recessed,
+      color: vars.color.ink,
+    },
+  },
 })
 
 export const messageText = style({
-  maxWidth: '100%',
+  fontSize: '14px',
+  lineHeight: 1.55,
+  color: vars.color.ink,
   overflowWrap: 'anywhere',
 })
 
 export const userText = style({
-  maxWidth: '88%',
-  padding: '12px 16px',
-  background: vars.color.ink,
-  color: vars.color.onInk,
+  color: vars.color.ink,
+  fontWeight: 500,
 })
 
 export const streamingText = style({
-  position: 'relative',
-  // Without motion it is never seen.
-  '::before': {
-    content: '',
-    position: 'absolute',
-    // The middle of the first line of text, where the dots were.
-    top: '0.75em',
-    translate: '0 -50%',
-    borderRadius: 9,
-    background: vars.color.hot,
-    opacity: 0,
-    animation: `${inkLine} ${HANDOFF_MS}ms ease-in-out`,
-  },
-  selectors: {
-    [`${inFabric}::before`]: {
-      borderRadius: 0,
-      background: `radial-gradient(circle closest-side, ${vars.color.hot} 96%, transparent) 0 50% / 15px 9px repeat-x`,
-      animationName: threadLine,
-    },
-  },
-  '::after': {
-    content: '',
-    display: 'inline-block',
-    width: '0.5ch',
-    height: '1em',
-    marginLeft: 2,
-    background: 'currentColor',
-    verticalAlign: 'text-bottom',
-    animation: `${caretBlink} 1s steps(2, start) infinite, ${caretWait} ${HANDOFF_MS}ms`,
-  },
+  minHeight: '1.5em',
 })
 
-globalStyle(`${streamingText} > *`, { animation: `${uncover} ${HANDOFF_MS}ms ease-in-out` })
-
-export const plainMessagePreview = style({ whiteSpace: 'pre-wrap' })
-
-export const textButton = style({
-  padding: '4px 0',
-  border: 0,
-  background: 'none',
-  fontWeight: 800,
-  textDecoration: 'underline',
-  textUnderlineOffset: 4,
+export const plainMessagePreview = style({
+  whiteSpace: 'pre-wrap',
 })
-
-export const jumpButton = style([textButton, { padding: `8px ${PADDING}px`, textAlign: 'left' }])
 
 export const markdownContent = style({
   display: 'grid',
-  gap: 10,
+  gap: '8px',
 })
 
-globalStyle(`${markdownContent} > *`, { display: 'grid', gap: 10 })
-globalStyle(`${markdownContent} p`, { display: 'block' })
-globalStyle(`${markdownContent} :is(h1, h2, h3, h4)`, {
-  fontFamily: vars.font.body,
-  fontSize: 18,
-  fontWeight: 800,
-  letterSpacing: 0,
-  lineHeight: 1.3,
+globalStyle(`${markdownContent} p`, {
+  margin: 0,
 })
-globalStyle(`${markdownContent} :is(ul, ol)`, {
+
+globalStyle(`${markdownContent} ul, ${markdownContent} ol`, {
   display: 'grid',
-  gap: 4,
-  paddingLeft: 22,
-  listStyle: 'disc',
+  gap: '4px',
+  paddingLeft: '18px',
+  listStyleType: 'disc',
 })
-globalStyle(`${markdownContent} ol`, { listStyle: 'decimal' })
+
+globalStyle(`${markdownContent} ol`, {
+  listStyleType: 'decimal',
+})
+
 globalStyle(`${markdownContent} code`, {
-  fontFamily: vars.font.code,
-  fontSize: '0.92em',
+  padding: '1px 4px',
+  borderRadius: vars.radius.xs,
+  backgroundColor: vars.color.recessed,
+  fontFamily: vars.font.mono,
+  fontSize: '12.5px',
 })
+
 globalStyle(`${markdownContent} pre`, {
-  padding: 14,
+  padding: '10px',
   overflowX: 'auto',
-  background: vars.color.rig,
-  color: vars.color.onRig,
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.recessed,
 })
-globalStyle(`${markdownContent} blockquote`, {
-  paddingLeft: 14,
-  borderLeft: `4px solid ${vars.color.hot}`,
+
+globalStyle(`${markdownContent} a`, {
+  color: vars.color.accent,
 })
-globalStyle(`${markdownContent} table`, {
-  display: 'block',
-  overflowX: 'auto',
-  borderCollapse: 'collapse',
+
+export const incomplete = style({
+  fontFamily: vars.font.mono,
+  fontSize: '11px',
+  color: vars.color.accent,
 })
-globalStyle(`${markdownContent} :is(th, td)`, {
-  padding: '6px 10px',
-  border: `1px solid ${vars.color.line}`,
-  textAlign: 'left',
+
+export const textButton = style({
+  width: 'fit-content',
+  padding: '4px 10px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.xs,
+  backgroundColor: vars.color.surface,
+  color: vars.color.ink,
+  fontFamily: vars.font.mono,
+  fontSize: '11.5px',
+  fontWeight: 500,
+  selectors: {
+    '&:hover:not(:disabled)': {
+      borderColor: vars.color.accent,
+      color: vars.color.accent,
+    },
+    '&:disabled': {
+      opacity: 0.45,
+      cursor: 'not-allowed',
+    },
+  },
 })
 
 export const sourceSummary = style({
-  fontSize: 15,
-  fontWeight: 800,
   cursor: 'pointer',
+  fontFamily: vars.font.mono,
+  fontSize: '11.5px',
+  fontWeight: 500,
+  color: vars.color.inkMuted,
+  selectors: {
+    '&:hover': {
+      color: vars.color.ink,
+    },
+  },
 })
 
 export const sourceList = style({
-  marginTop: 4,
-  fontSize: 15,
+  marginTop: '6px',
+  fontFamily: vars.font.mono,
+  fontSize: '11.5px',
+  lineHeight: 1.45,
+  color: vars.color.inkSecondary,
 })
 
 export const typing = style({
-  display: 'flex',
-  gap: 6,
-  padding: '8px 0',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+  paddingBlock: '4px',
 })
 
 export const typingDot = style({
-  width: 9,
-  height: 9,
-  borderRadius: '50%',
-  background: vars.color.hot,
-  animation: `${pulse} 1.15s ease-in-out infinite`,
+  width: '7px',
+  height: '7px',
+  borderRadius: vars.radius.pill,
+  backgroundColor: vars.color.accent,
+  animation: `${pulse} 1.2s ease-in-out infinite`,
   selectors: {
-    '&:nth-child(2)': { animationDelay: '0.15s' },
-    '&:nth-child(3)': { animationDelay: '0.3s' },
+    '&:nth-child(2)': { animationDelay: '0.18s' },
+    '&:nth-child(3)': { animationDelay: '0.36s' },
+  },
+})
+
+export const retryNotice = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: '10px',
+  padding: '10px 12px',
+  border: `1px solid ${vars.color.accent}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.accentSoft,
+  color: vars.color.accentSoftInk,
+  fontSize: '13px',
+})
+
+export const jumpButton = style({
+  alignSelf: 'center',
+  marginBottom: '8px',
+  padding: '5px 12px',
+  border: `1px solid ${vars.color.borderStrong}`,
+  borderRadius: vars.radius.pill,
+  backgroundColor: vars.color.surface,
+  color: vars.color.ink,
+  fontFamily: vars.font.mono,
+  fontSize: '11.5px',
+  fontWeight: 500,
+  boxShadow: vars.color.shadowSm,
+  selectors: {
+    '&:hover': {
+      backgroundColor: vars.color.recessed,
+    },
   },
 })
 
 export const composer = style({
   display: 'grid',
-  gridTemplateColumns: `minmax(0, 1fr) ${CONTROL_HEIGHT}px`,
+  gridTemplateColumns: 'minmax(0, 1fr) auto',
   alignItems: 'end',
-  borderTop: LINE,
+  gap: '8px',
+  padding: '12px 16px 8px',
+  borderTop: `1px solid ${vars.color.border}`,
+  backgroundColor: vars.color.recessed,
 })
 
-export const composerInputShell = style({ position: 'relative' })
-
-export const characterCount = style({
-  position: 'absolute',
-  right: 10,
-  bottom: 2,
-  fontSize: 13,
-  pointerEvents: 'none',
+export const composerInputShell = style({
+  position: 'relative',
+  display: 'grid',
 })
 
 export const input = style({
-  display: 'block',
   width: '100%',
-  height: CONTROL_HEIGHT,
-  padding: `13px ${PADDING}px`,
-  border: 0,
-  borderRadius: 0,
-  background: 'none',
-  lineHeight: '24px',
+  minHeight: '50px',
+  maxHeight: '148px',
+  padding: '12px 14px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.surface,
+  color: vars.color.ink,
+  fontSize: '14.5px',
+  lineHeight: 1.45,
   resize: 'none',
-  '::placeholder': { color: 'inherit', opacity: 0.75 },
-  ':disabled': { opacity: 0.6 },
-  // Drawn inside the field, which touches both edges of the window.
-  ':focus-visible': { outlineOffset: -3 },
-  '@media': {
-    [PHONE_QUERY]: { fontSize: 16 },
+  selectors: {
+    '&::placeholder': {
+      color: vars.color.inkMuted,
+    },
+    '&:disabled': {
+      opacity: 0.5,
+      cursor: 'not-allowed',
+    },
+    '&:focus-visible': {
+      borderColor: vars.color.accent,
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: '1px',
+    },
   },
+})
+
+export const characterCount = style({
+  justifySelf: 'end',
+  marginTop: '4px',
+  fontFamily: vars.font.mono,
+  fontSize: '11px',
+  color: vars.color.inkMuted,
 })
 
 export const sendButton = style({
-  display: 'grid',
-  placeItems: 'center',
-  width: CONTROL_HEIGHT,
-  height: CONTROL_HEIGHT,
-  border: 0,
-  background: vars.color.ink,
-  color: vars.color.onInk,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '50px',
+  height: '50px',
+  border: `1px solid ${vars.color.ink}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.ink,
+  color: vars.color.ground,
+  transition: `background-color ${vars.motion.fast} ${vars.motion.ease}, border-color ${vars.motion.fast} ${vars.motion.ease}`,
   selectors: {
-    '&:hover:not(:disabled)': { background: vars.color.hot, color: vars.color.onHot },
-    '&:disabled': { opacity: 0.5, cursor: 'default' },
+    '&:hover:not(:disabled)': {
+      backgroundColor: vars.color.accent,
+      borderColor: vars.color.accent,
+      color: vars.color.onAccent,
+    },
+    '&:disabled': {
+      opacity: 0.4,
+      cursor: 'not-allowed',
+    },
   },
 })
 
-// Takes no room until there is a status to read, and stays mounted so it is still announced.
 export const status = style({
-  fontSize: 15,
-  selectors: {
-    '&:not(:empty)': { padding: `8px ${PADDING}px 12px`, borderTop: LINE },
-  },
-})
-
-export const incomplete = style({ fontSize: 15 })
-
-export const retryNotice = style({
-  display: 'grid',
-  justifyItems: 'start',
-  gap: 6,
-  padding: 14,
-  background: vars.color.soft,
+  minHeight: '22px',
+  padding: '4px 16px 12px',
+  backgroundColor: vars.color.recessed,
+  fontFamily: vars.font.mono,
+  fontSize: '11.5px',
+  color: vars.color.inkMuted,
 })

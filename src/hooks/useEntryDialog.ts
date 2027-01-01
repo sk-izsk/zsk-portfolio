@@ -1,52 +1,40 @@
-import { useThemeStore } from '@stores/themeStore'
-import type { GeniePoint } from '@utils/genie'
-import { playGenie } from '@utils/genieLayer'
-import { playInkDots } from '@utils/inkDots'
-import { canAnimate } from '@utils/media'
-import { useEffectEvent, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 
 /**
- * Shows a dialog as soon as it is rendered. Its panel comes out of a point on the screen, and goes
- * back into it once `isOpen` turns false: printed in dots on Paper, poured like cloth on Fabric.
+ * Manages a native modal dialog drawer: opens on mount, closes cleanly with focus restoration,
+ * and invokes `onClosed` once dismissed.
  */
-export const useEntryDialog = (
-  isOpen: boolean,
-  getOrigin: () => GeniePoint,
-  onClosed: () => void,
-) => {
+export const useEntryDialog = (isOpen: boolean, onClose: () => void, onClosed: () => void) => {
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
+  const hasClosed = useRef(false)
 
-  const play = useEffectEvent(() => {
-    const panel = panelRef.current
-
-    const finish = () => {
-      if (!isOpen) {
-        // It would show once more before React takes it off the page.
-        panel?.style.setProperty('opacity', '0')
-        onClosed()
-      }
-    }
-
-    if (!panel || !canAnimate()) {
-      finish()
+  const finishClose = useCallback(() => {
+    if (hasClosed.current) {
       return
     }
+    hasClosed.current = true
+    dialogRef.current?.close()
+    onClosed()
+    triggerRef.current?.focus({ preventScroll: true })
+  }, [onClosed])
 
-    const playEffect = useThemeStore.getState().look === 'paper' ? playInkDots : playGenie
-
-    return playEffect(panel, getOrigin(), isOpen, finish)
-  })
-
-  useLayoutEffect(() => {
+  useEffect(() => {
+    triggerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
     const dialog = dialogRef.current
-
     dialog?.showModal()
 
-    return () => dialog?.close()
+    return () => {
+      dialog?.close()
+    }
   }, [])
 
-  useLayoutEffect(() => play(), [isOpen])
+  useEffect(() => {
+    if (!isOpen) {
+      finishClose()
+    }
+  }, [isOpen, finishClose])
 
-  return { dialogRef, panelRef }
+  return { dialogRef, requestClose: onClose }
 }

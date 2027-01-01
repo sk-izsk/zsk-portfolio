@@ -6,10 +6,14 @@ import React from 'react'
 
 interface EntryDetailsProps extends PropsWithChildren {
   entry: Project | BlogPost
+  hideActions?: boolean
 }
 
-// Everything about a project or a post except its title. The children are the links at the end.
-export const EntryDetails: React.FC<EntryDetailsProps> = ({ entry, children }) => (
+export const EntryDetails: React.FC<EntryDetailsProps> = ({
+  entry,
+  hideActions = false,
+  children,
+}) => (
   <>
     <p className={styles.excerpt}>{entry.excerpt}</p>
     {entry.shortDescription ? (
@@ -22,7 +26,13 @@ export const EntryDetails: React.FC<EntryDetailsProps> = ({ entry, children }) =
         </li>
       ))}
     </ul>
-    <p className={styles.tags}>{entry.tags.join(', ')}</p>
-    <div className={styles.actions}>{children}</div>
+    <div className={styles.tags}>
+      {entry.tags.map((tag) => (
+        <span key={tag} className={styles.tagItem}>
+          {tag}
+        </span>
+      ))}
+    </div>
+    {!hideActions && children ? <div className={styles.actions}>{children}</div> : null}
   </>
 )

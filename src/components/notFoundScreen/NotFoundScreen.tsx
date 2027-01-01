@@ -1,18 +1,26 @@
+import { Button } from '@components/common/button/Button'
+import * as styles from '@components/notFoundScreen/notFoundScreen.css'
 import { Screen } from '@components/Screen'
 import { useTranslation } from '@localization/localize'
-import { lead, links } from '@styles/layout.css'
 import React from 'react'
-import { Link } from 'react-router'
 
 const NotFoundScreen: React.FC = () => {
   const { t } = useTranslation()
 
   return (
-    <Screen title={t('notFound.title')} description={t('notFound.description')}>
-      <p className={lead}>{t('notFound.description')}</p>
-      <p className={links}>
-        <Link to="/">{t('notFound.goHome')}</Link>
-      </p>
+    <Screen title={t('notFound.title')} description={t('notFound.description')} eyebrow="ERR / 404">
+      <div className={styles.card}>
+        <span className={styles.code}>HTTP 404</span>
+        <p className={styles.message}>{t('notFound.description')}</p>
+        <div className={styles.actions}>
+          <Button as="link" to="/" variant="primary">
+            {t('notFound.goHome')}
+          </Button>
+          <Button as="link" to="/projects" variant="secondary">
+            {t('topBar.nav.projects')}
+          </Button>
+        </div>
+      </div>
     </Screen>
   )
 }

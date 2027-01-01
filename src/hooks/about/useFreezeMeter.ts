@@ -1,4 +1,3 @@
-import { createFrameLoop } from '@utils/canvas'
 import { countRows } from '@utils/countRows'
 import { canAnimate } from '@utils/media'
 import { type RefObject, useEffect, useRef, useState } from 'react'
@@ -45,8 +44,11 @@ export const useFreezeMeter = (ballRef: RefObject<HTMLElement | null>) => {
     }
 
     const isCalm = !canAnimate()
+    let rafId = 0
     let lastNow = 0
-    const loop = createFrameLoop(track, (now) => {
+    let isVisible = true
+
+    const draw = (now: number) => {
       const gap = Math.round(now - (lastNow || now))
       const position = isCalm ? 0.5 : 0.5 - 0.5 * Math.cos(now / 520)
 
@@ -57,10 +59,31 @@ export const useFreezeMeter = (ballRef: RefObject<HTMLElement | null>) => {
         setLongestFreeze((longest) => Math.max(longest, gap))
       }
 
-      return true
+      if (isVisible) {
+        rafId = window.requestAnimationFrame(draw)
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = Boolean(entry?.isIntersecting)
+      if (isVisible && !rafId) {
+        lastNow = 0
+        rafId = window.requestAnimationFrame(draw)
+      } else if (!isVisible && rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
     })
 
-    return () => loop.stop()
+    observer.observe(track)
+    rafId = window.requestAnimationFrame(draw)
+
+    return () => {
+      observer.disconnect()
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
   }, [ballRef])
 
   const read = async (place: 'page' | 'background') => {

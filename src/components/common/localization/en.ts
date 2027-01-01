@@ -3,6 +3,12 @@ export const commonEn = {
   loading: 'Loading…',
   pageLoadError: 'This page could not load. Check your connection and reload it.',
   close: 'Close',
+  footer: {
+    availability: 'Open to full-time remote & Canada roles',
+    pages: 'Pages',
+    connect: 'Connect',
+    resume: 'Resume (PDF)',
+  },
   links: {
     email: 'Email',
     website: 'Website',
@@ -15,7 +21,9 @@ export const commonEn = {
   },
   filters: {
     all: 'All',
-    label: 'Show one kind',
+    label: 'Filter by category',
     empty: 'Nothing matches. Try a shorter word.',
+    clear: 'Clear',
+    results: '{{count}} shown',
   },
 } as const

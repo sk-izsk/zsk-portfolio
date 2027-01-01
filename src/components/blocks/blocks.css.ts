@@ -1,164 +1,304 @@
-import { heading, scaled } from '@styles/heading'
-import { inFabric, vars } from '@styles/theme.css'
-import { GUTTER } from '@utils/gutter'
-import { PHONE_QUERY } from '@utils/media'
-import { keyframes, style } from '@vanilla-extract/css'
+import { vars } from '@styles/theme.css'
+import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
+import { style } from '@vanilla-extract/css'
 
-const sway = keyframes({
-  '20%': { transform: 'skewX(-4deg) scaleY(0.985)' },
-  '45%': { transform: 'skewX(3deg)' },
-  '70%': { transform: 'skewX(-1.6deg)' },
-  '100%': { transform: 'none' },
-})
-
-const CLOTH_SHADOW = '12px 16px 0 rgba(6, 20, 45, 0.2)'
-
-const { plain, 0: first, 1: second, 2: third, 3: fourth, 4: fifth } = vars.kind
-
-export const colours = [plain, first, second, third, fourth, fifth].map(({ background, text }) =>
-  style({ background, color: text }),
-)
-
-export const filter = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'end',
-  gap: '14px 24px',
-  margin: '26px 0',
-})
-
-export const search = style({
-  flex: '1 1 240px',
-  maxWidth: 380,
-  fontWeight: 800,
-})
-
-export const kinds = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-})
-
-export const kind = style({
-  position: 'relative',
-  padding: '13px 16px',
-  border: 0,
-  fontWeight: 800,
-  selectors: {
-    // Above its neighbours, because the line slides over them. See useMarkGlide.ts.
-    '&[aria-pressed="true"], &:hover': { zIndex: 1 },
-    '&[aria-pressed="true"]::after': {
-      content: '',
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: 0,
-      height: 6,
-      background: vars.color.hot,
-    },
-  },
-})
-
-export const allKinds = style({
-  background: vars.color.paper,
-  color: vars.color.text,
-})
-
-export const groupTitle = style({ margin: '44px 0 18px' })
-
-export const empty = style({ padding: '30px 0' })
-
-export const grid = style({
+export const filterBar = style({
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
-  selectors: {
-    // Room for the ropes, which run off both sides of the page.
-    [inFabric]: {
-      gap: '58px 30px',
-      margin: `0 calc(${GUTTER} * -1)`,
-      padding: `26px ${GUTTER} 20px`,
-      overflowX: 'clip',
+  gap: '16px',
+  padding: '18px 20px',
+  marginBottom: '28px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.md,
+  backgroundColor: vars.color.surface,
+  '@media': {
+    [PHONE_QUERY]: {
+      padding: '14px',
     },
   },
 })
 
-export const cell = style({
-  position: 'relative',
-  selectors: {
-    [`${inFabric}::before`]: {
-      content: '',
-      position: 'absolute',
-      top: -9,
-      left: '-100vw',
-      right: '-100vw',
-      height: 4,
-      background: '#fff',
+export const filterTopRow = style({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) auto',
+  gap: '12px',
+  alignItems: 'end',
+  '@media': {
+    [PHONE_QUERY]: {
+      gridTemplateColumns: 'minmax(0, 1fr)',
     },
   },
 })
 
-export const block = style({
+export const searchLabel = style({
+  display: 'grid',
+  gap: '6px',
+  fontFamily: vars.font.mono,
+  fontSize: '11px',
+  fontWeight: 500,
+  letterSpacing: '0.07em',
+  textTransform: 'uppercase',
+  color: vars.color.inkMuted,
+})
+
+export const searchWrap = style({
   position: 'relative',
   display: 'flex',
-  flexDirection: 'column',
-  gap: 8,
+  alignItems: 'center',
+})
+
+export const searchIcon = style({
+  position: 'absolute',
+  left: '12px',
+  color: vars.color.inkMuted,
+  pointerEvents: 'none',
+})
+
+export const searchInput = style({
   width: '100%',
-  height: '100%',
-  minHeight: 230,
-  padding: 22,
-  border: 0,
-  textAlign: 'left',
-  textDecoration: 'none',
-  transition: 'transform 0.18s',
+  minHeight: '42px',
+  padding: '9px 40px 9px 38px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.ground,
+  color: vars.color.ink,
+  fontFamily: vars.font.body,
+  fontSize: '15px',
+  fontWeight: 400,
   selectors: {
-    '&:hover, &:focus-visible': {
-      zIndex: 1,
-      transform: 'translate(-6px, -6px)',
-      boxShadow: `6px 6px 0 ${vars.color.shadow}`,
+    '&::placeholder': {
+      color: vars.color.inkMuted,
     },
-    [inFabric]: {
-      zIndex: 1,
-      paddingTop: 30,
-      transformOrigin: '50% -9px',
-      boxShadow: CLOTH_SHADOW,
+    '&:hover': {
+      borderColor: vars.color.borderStrong,
     },
-    [`${inFabric}:hover, ${inFabric}:focus-visible`]: {
-      transform: 'none',
-      boxShadow: CLOTH_SHADOW,
-      animation: `${sway} 1.5s ease-in-out`,
+    '&:focus-visible': {
+      borderColor: vars.color.accent,
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: '1px',
     },
-    // The two pegs.
-    [`${inFabric}::before, ${inFabric}::after`]: {
-      content: '',
-      position: 'absolute',
-      top: -20,
-      left: '14%',
-      width: 9,
-      height: 32,
-      background: '#d99a4e',
-      boxShadow: 'inset -3px 0 0 #b67a35',
-    },
-    [`${inFabric}::after`]: { left: 'auto', right: '14%' },
   },
   '@media': {
-    [PHONE_QUERY]: { minHeight: 170 },
+    [PHONE_QUERY]: {
+      fontSize: '16px',
+    },
   },
 })
 
-export const blockTitle = style({
-  ...heading,
-  fontSize: scaled('clamp(23px, 2vw, 30px)'),
-  lineHeight: 1.05,
-  overflowWrap: 'anywhere',
+export const clearButton = style({
+  position: 'absolute',
+  right: '6px',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '30px',
+  height: '30px',
+  border: 0,
+  borderRadius: vars.radius.xs,
+  backgroundColor: 'transparent',
+  color: vars.color.inkMuted,
+  selectors: {
+    '&:hover': {
+      backgroundColor: vars.color.recessed,
+      color: vars.color.ink,
+    },
+  },
 })
 
-export const longTitle = style({
-  fontSize: scaled('22px'),
+export const matchCount = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  height: '42px',
+  paddingInline: '12px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.recessed,
+  fontFamily: vars.font.mono,
+  fontSize: '12px',
+  fontWeight: 500,
+  color: vars.color.inkSecondary,
+  whiteSpace: 'nowrap',
+})
+
+export const kindRow = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '8px',
+})
+
+export const kindPill = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '7px',
+  minHeight: '34px',
+  paddingInline: '12px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.ground,
+  color: vars.color.inkSecondary,
+  fontFamily: vars.font.mono,
+  fontSize: '12px',
+  fontWeight: 500,
+  transition: `border-color ${vars.motion.fast} ${vars.motion.ease}, background-color ${vars.motion.fast} ${vars.motion.ease}, color ${vars.motion.fast} ${vars.motion.ease}`,
+  selectors: {
+    '&:hover': {
+      borderColor: vars.color.borderStrong,
+      color: vars.color.ink,
+    },
+    '&[aria-pressed="true"]': {
+      backgroundColor: vars.color.ink,
+      borderColor: vars.color.ink,
+      color: vars.color.ground,
+    },
+  },
+})
+
+export const kindDot = style({
+  width: '7px',
+  height: '7px',
+  borderRadius: vars.radius.pill,
+  flexShrink: 0,
+})
+
+export const kindCount = style({
+  opacity: 0.72,
+  fontSize: '11px',
+})
+
+export const groupHeader = style({
+  display: 'flex',
+  alignItems: 'baseline',
+  justifyContent: 'space-between',
+  gap: '12px',
+  marginTop: '36px',
+  marginBottom: '16px',
+  paddingBottom: '10px',
+  borderBottom: `1px solid ${vars.color.border}`,
+})
+
+export const groupTitle = style({
+  fontFamily: vars.font.display,
+  fontSize: 'clamp(20px, 2vw, 24px)',
+  fontWeight: 600,
   letterSpacing: '-0.02em',
-  lineHeight: 1.14,
+  color: vars.color.ink,
 })
 
-export const blockNote = style({
-  marginTop: 'auto',
-  fontSize: 15,
+export const groupCount = style({
+  fontFamily: vars.font.mono,
+  fontSize: '12px',
+  color: vars.color.inkMuted,
+})
+
+export const empty = style({
+  padding: '32px 24px',
+  border: `1px dashed ${vars.color.border}`,
+  borderRadius: vars.radius.md,
+  backgroundColor: vars.color.surface,
+  fontFamily: vars.font.mono,
+  fontSize: '14px',
+  color: vars.color.inkMuted,
+  textAlign: 'center',
+})
+
+export const projectGrid = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: '16px',
+  '@media': {
+    [NARROW_QUERY]: {
+      gridTemplateColumns: 'minmax(0, 1fr)',
+    },
+  },
+})
+
+export const projectCard = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '12px',
+  height: '100%',
+  padding: '22px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.md,
+  backgroundColor: vars.color.surface,
+  color: vars.color.ink,
+  textDecoration: 'none',
+  boxShadow: vars.color.shadowSm,
+  transition: `border-color ${vars.motion.fast} ${vars.motion.ease}, transform ${vars.motion.fast} ${vars.motion.ease}, box-shadow ${vars.motion.fast} ${vars.motion.ease}`,
+  selectors: {
+    '&:hover': {
+      borderColor: vars.color.borderStrong,
+      transform: 'translateY(-2px)',
+      boxShadow: vars.color.shadowMd,
+    },
+  },
+})
+
+export const cardMeta = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: '8px',
+})
+
+export const cardNote = style({
+  fontFamily: vars.font.mono,
+  fontSize: '11.5px',
+  color: vars.color.inkMuted,
+})
+
+export const cardHeading = style({
+  fontFamily: vars.font.display,
+  fontSize: '20px',
+  fontWeight: 600,
+  letterSpacing: '-0.02em',
+  lineHeight: 1.2,
+  color: vars.color.ink,
+})
+
+export const cardSubtitle = style({
+  marginTop: '3px',
+  fontSize: '14px',
+  fontWeight: 500,
+  color: vars.color.inkMuted,
+})
+
+export const cardExcerpt = style({
+  fontSize: '14.5px',
+  lineHeight: 1.55,
+  color: vars.color.inkSecondary,
+  flex: 1,
+})
+
+export const cardTags = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '6px',
+  paddingTop: '10px',
+  borderTop: `1px solid ${vars.color.border}`,
+})
+
+export const tagChip = style({
+  padding: '2px 7px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.xs,
+  backgroundColor: vars.color.ground,
+  fontFamily: vars.font.mono,
+  fontSize: '11px',
+  color: vars.color.inkSecondary,
+})
+
+export const demoIndicator = style({
+  marginLeft: 'auto',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '4px',
+  padding: '2px 8px',
+  borderRadius: vars.radius.pill,
+  backgroundColor: vars.color.signalSoft,
+  color: vars.color.signalSoftInk,
+  fontFamily: vars.font.mono,
+  fontSize: '10.5px',
+  fontWeight: 500,
 })

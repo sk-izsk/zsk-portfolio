@@ -1,58 +1,44 @@
-import { useThemeStore } from '@stores/themeStore'
-import { colourNames, themes } from '@utils/theme'
+import { THEME_KEY, useThemeStore } from '@stores/themeStore'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const root = document.documentElement
-const start = useThemeStore.getInitialState()
 
-const load = async () => {
+const loadStore = async () => {
   vi.resetModules()
-  const { look, colours } = (await import('@stores/themeStore')).useThemeStore.getState()
-
-  return colours[look]
+  return (await import('@stores/themeStore')).useThemeStore.getState()
 }
 
 describe('themeStore', () => {
   beforeEach(() => {
     localStorage.clear()
-    useThemeStore.setState(start)
+    delete root.dataset.theme
+    useThemeStore.setState({ mode: 'light' })
   })
   afterEach(() => vi.restoreAllMocks())
 
-  it('puts a colour and its look on the page and remembers both', async () => {
-    useThemeStore.getState().setColour('meadow')
+  it('sets data-theme on the root element and persists the choice', async () => {
+    useThemeStore.getState().setMode('dark')
 
-    expect(useThemeStore.getState().look).toBe('fabric')
-    expect(root).toHaveAttribute('data-look', 'fabric')
-    expect(root).toHaveAttribute('data-colour', 'meadow')
-    expect(await load()).toBe('meadow')
+    expect(useThemeStore.getState().mode).toBe('dark')
+    expect(root).toHaveAttribute('data-theme', 'dark')
+    expect(localStorage.getItem(THEME_KEY)).toBe('dark')
+    expect((await loadStore()).mode).toBe('dark')
   })
 
-  it('keeps the colour of the look that is not in use', () => {
-    const { setColour } = useThemeStore.getState()
+  it('toggles cleanly between light and dark modes', () => {
+    useThemeStore.getState().toggleMode()
+    expect(useThemeStore.getState().mode).toBe('dark')
+    expect(root).toHaveAttribute('data-theme', 'dark')
 
-    setColour('marigold')
-    setColour('linen')
-
-    expect(useThemeStore.getState().colours).toEqual({ paper: 'marigold', fabric: 'linen' })
+    useThemeStore.getState().toggleMode()
+    expect(useThemeStore.getState().mode).toBe('light')
+    expect(root).toHaveAttribute('data-theme', 'light')
   })
 
-  it.each(['paper', 'fabric'] as const)(
-    'starts %s with its first colour, on a dark device too',
-    async (look) => {
-      vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
-      localStorage.setItem('portfolio-look', look)
+  it('defaults to light when storage is empty or holds an unknown value', async () => {
+    expect((await loadStore()).mode).toBe('light')
 
-      expect(await load()).toBe(colourNames.find((name) => themes[name].look === look))
-    },
-  )
-
-  it.each(['purple', 'sky', 'toString'])(
-    'ignores a stored colour that is not Paper: %s',
-    async (name) => {
-      localStorage.setItem('portfolio-paper', name)
-
-      expect(await load()).toBe('pink')
-    },
-  )
+    localStorage.setItem(THEME_KEY, 'sepia')
+    expect((await loadStore()).mode).toBe('light')
+  })
 })

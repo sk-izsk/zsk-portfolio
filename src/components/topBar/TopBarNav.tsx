@@ -1,32 +1,23 @@
+import * as styles from '@components/topBar/topBar.css'
 import { usePage } from '@hooks/usePage'
-import { useMarkGlide } from '@hooks/useMarkGlide'
 import { useTranslation } from '@localization/localize'
 import { PAGES } from '@routes/paths'
-import React, { useRef } from 'react'
+import React from 'react'
 import { Link } from 'react-router'
 
 interface TopBarNavProps {
   className: string
   linkClassName: string
-  // The desktop row leaves Home out, because the name beside it already goes there.
-  hasHome: boolean
   onNavigate?: () => void
 }
 
-export const TopBarNav: React.FC<TopBarNavProps> = ({
-  className,
-  linkClassName,
-  hasHome,
-  onNavigate,
-}) => {
+export const TopBarNav: React.FC<TopBarNavProps> = ({ className, linkClassName, onNavigate }) => {
   const { t } = useTranslation()
   const { id: activeId } = usePage()
-  const navRef = useRef<HTMLElement>(null)
-  useMarkGlide(navRef, activeId)
 
   return (
-    <nav ref={navRef} className={className} aria-label={t('topBar.label')}>
-      {PAGES.filter(({ id }) => hasHome || id !== 'home').map(({ id, path }) => (
+    <nav className={className} aria-label={t('topBar.label')}>
+      {PAGES.map(({ id, path }, index) => (
         <Link
           key={id}
           to={path}
@@ -34,7 +25,10 @@ export const TopBarNav: React.FC<TopBarNavProps> = ({
           aria-current={id === activeId ? 'page' : undefined}
           onClick={onNavigate}
         >
-          {t(`topBar.nav.${id}`)}
+          <span className={styles.navIndex} aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span>{t(`topBar.nav.${id}`)}</span>
         </Link>
       ))}
     </nav>

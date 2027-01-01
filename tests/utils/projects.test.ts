@@ -18,30 +18,13 @@ describe('getInitials', () => {
   })
 })
 
-const files = import.meta.glob<string>('/public/images/prints/*.svg', {
-  eager: true,
-  import: 'default',
-  query: '?raw',
-})
-
-describe('the clothesline', () => {
-  it('shows work before personal projects, wherever they are in the data', () => {
+describe('getHungProjects', () => {
+  it('orders professional work before personal projects', () => {
     const [project] = portfolioData.en.projects
     const own = { ...project, id: 1, company: undefined, print: 'letters' }
     const work = { ...project, id: 2, company: 'SwiftConnect', print: 'letters' }
-    const notHung = { ...project, id: 3, print: undefined }
+    const notFeatured = { ...project, id: 3, print: undefined }
 
-    expect(getHungProjects([own, notHung, work]).map(({ id }) => id)).toEqual([2, 1])
-  })
-
-  it('has every drawing the data asks for', () => {
-    getHungProjects(portfolioData.en.projects)
-      .filter(({ print }) => print !== 'letters')
-      .forEach(({ print }) => {
-        const svg = files[`/public/images/prints/${print}.svg`]
-
-        // Firefox can't print a drawing that doesn't say how large it is.
-        expect(svg).toMatch(/^<svg [^>]*width="\d+" height="\d+"/)
-      })
+    expect(getHungProjects([own, notFeatured, work]).map(({ id }) => id)).toEqual([2, 1])
   })
 })

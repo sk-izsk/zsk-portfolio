@@ -1,43 +1,77 @@
 import { createThemeContract } from '@vanilla-extract/css'
 
-const kind = { background: null, text: null }
+const kind = { bg: null, text: null, border: null }
 
 export const vars = createThemeContract({
   color: {
-    // The page and what is written straight onto it.
     ground: null,
+    surface: null,
+    recessed: null,
     ink: null,
-    onInk: null,
-    // Blocks, windows and fields that lie on the page.
-    paper: null,
-    text: null,
-    soft: null,
-    hot: null,
-    onHot: null,
-    line: null,
-    shadow: null,
-    // The box the working demos sit in.
+    inkSecondary: null,
+    inkMuted: null,
+    border: null,
+    borderStrong: null,
+    grid: null,
+    accent: null,
+    accentHover: null,
+    onAccent: null,
+    accentSoft: null,
+    accentSoftInk: null,
+    signal: null,
+    onSignal: null,
+    signalSoft: null,
+    signalSoftInk: null,
+    blueprint: null,
+    onBlueprint: null,
+    invertedBg: null,
+    invertedInk: null,
+    invertedMuted: null,
     rig: null,
     onRig: null,
-    tint: null,
-    deep: null,
-    flash: null,
-    ring: null,
+    rigMuted: null,
+    rigBorder: null,
+    shadowSm: null,
+    shadowMd: null,
+    shadowLg: null,
+    scrim: null,
+    topbarBg: null,
   },
-  // One colour per kind of project or post.
-  kind: { plain: kind, 0: kind, 1: kind, 2: kind, 3: kind, 4: kind },
+  kind: {
+    0: kind,
+    1: kind,
+    2: kind,
+    3: kind,
+    4: kind,
+    5: kind,
+  },
   font: {
-    body: null,
-    // For real code only, such as a code block in an answer from Ask AI.
-    code: null,
     display: null,
-    weight: null,
-    tracking: null,
-    scale: null,
-    leading: null,
+    body: null,
+    mono: null,
+  },
+  radius: {
+    xs: null,
+    sm: null,
+    md: null,
+    pill: null,
+  },
+  space: {
+    1: null,
+    2: null,
+    3: null,
+    4: null,
+    5: null,
+    6: null,
+    8: null,
+    10: null,
+    12: null,
+    16: null,
+  },
+  motion: {
+    ease: null,
+    fast: null,
+    normal: null,
+    slow: null,
   },
 })
-
-// For the parts that change shape between the looks, not only colour.
-export const inFabric = '[data-look="fabric"] &'
-export const inPaper = '[data-look="paper"] &'

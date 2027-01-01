@@ -1,85 +1,173 @@
-import { heading, scaled } from '@styles/heading'
-import { BAR_HEIGHT } from '@styles/layout.css'
-import { inFabric, vars } from '@styles/theme.css'
-import { GUTTER } from '@utils/gutter'
-import { style } from '@vanilla-extract/css'
+import { vars } from '@styles/theme.css'
+import { keyframes, style } from '@vanilla-extract/css'
+
+const slideIn = keyframes({
+  from: { transform: 'translateX(100%)', opacity: 0.9 },
+  to: { transform: 'translateX(0)', opacity: 1 },
+})
+
+const fadeIn = keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+})
 
 export const menu = style({
   position: 'fixed',
-  inset: 0,
-  width: '100%',
-  maxWidth: 'none',
+  inset: '0 0 0 auto',
+  width: 'min(100vw, 380px)',
   height: '100dvh',
-  maxHeight: 'none',
+  maxWidth: '100vw',
+  maxHeight: '100dvh',
+  margin: 0,
+  padding: '20px',
   border: 0,
-  padding: `0 ${GUTTER} 28px`,
+  borderLeft: `1px solid ${vars.color.border}`,
+  backgroundColor: vars.color.ground,
+  color: vars.color.ink,
+  boxShadow: vars.color.shadowLg,
   overflowY: 'auto',
-  background: vars.color.ink,
-  color: vars.color.onInk,
   selectors: {
-    '&[open]': { display: 'flex', flexDirection: 'column' },
-    // The hem of the cloth, with a line of stitches along it.
-    [inFabric]: {
-      background: vars.color.paper,
-      color: vars.color.text,
-      borderBottom: `14px solid ${vars.color.soft}`,
+    '&[open]': {
+      display: 'flex',
+      flexDirection: 'column',
+      animation: `${slideIn} ${vars.motion.normal} ${vars.motion.ease}`,
     },
-    '&::backdrop': { background: 'transparent' },
+    '&::backdrop': {
+      backgroundColor: vars.color.scrim,
+      animation: `${fadeIn} ${vars.motion.fast} ${vars.motion.ease}`,
+    },
   },
 })
 
 export const menuTop = style({
-  flex: 'none',
   display: 'flex',
   alignItems: 'center',
-  height: BAR_HEIGHT,
+  justifyContent: 'space-between',
+  paddingBottom: '16px',
+  borderBottom: `1px solid ${vars.color.border}`,
+})
+
+export const menuTitle = style({
+  fontFamily: vars.font.mono,
+  fontSize: '12px',
+  fontWeight: 500,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+  color: vars.color.inkMuted,
 })
 
 export const closeButton = style({
-  background: vars.color.onInk,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '6px',
+  minHeight: '38px',
+  paddingInline: '12px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.surface,
   color: vars.color.ink,
-  selectors: {
-    [inFabric]: { background: vars.color.text, color: vars.color.paper },
-  },
+  fontFamily: vars.font.mono,
+  fontSize: '12px',
+  fontWeight: 500,
 })
 
 export const menuNav = style({
-  display: 'grid',
-  alignContent: 'center',
-  flex: 1,
-  gap: 6,
-  padding: '20px 0',
+  display: 'flex',
+  flexDirection: 'column',
+  marginTop: '12px',
+  borderBottom: `1px solid ${vars.color.border}`,
+  paddingBottom: '12px',
 })
 
 export const menuLink = style({
-  ...heading,
-  justifySelf: 'start',
-  padding: '6px 0',
-  fontSize: scaled('clamp(38px, 12vw, 68px)'),
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  minHeight: '48px',
+  paddingInline: '8px',
+  borderRadius: vars.radius.sm,
+  fontFamily: vars.font.display,
+  fontSize: '20px',
+  fontWeight: 600,
+  letterSpacing: '-0.02em',
   textDecoration: 'none',
-  textUnderlineOffset: '0.14em',
+  color: vars.color.inkSecondary,
   selectors: {
-    '&[aria-current]': {
-      textDecoration: 'underline',
-      textDecorationColor: vars.color.hot,
-      textDecorationThickness: '0.09em',
+    '&:hover': {
+      backgroundColor: vars.color.recessed,
+      color: vars.color.ink,
     },
-    [inFabric]: {
-      padding: '10px 0',
-      borderBottom: `4px dashed ${vars.color.soft}`,
+    '&[aria-current="page"]': {
+      backgroundColor: vars.color.accentSoft,
+      color: vars.color.accentSoftInk,
     },
   },
 })
 
 export const menuControls = style({
   display: 'grid',
-  gap: 18,
+  gap: '12px',
+  marginTop: '20px',
 })
 
-export const menuControl = style({
-  padding: '13px 16px',
-  border: '2px solid currentColor',
-  fontWeight: 800,
-  textAlign: 'center',
-  textDecoration: 'none',
+export const menuRow = style({
+  display: 'grid',
+  gridTemplateColumns: '1fr 1fr',
+  gap: '10px',
 })
+
+export const menuAction = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '8px',
+  minHeight: '44px',
+  paddingInline: '14px',
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.sm,
+  backgroundColor: vars.color.surface,
+  color: vars.color.ink,
+  fontFamily: vars.font.mono,
+  fontSize: '12px',
+  fontWeight: 500,
+  textDecoration: 'none',
+  selectors: {
+    '&:hover': {
+      borderColor: vars.color.borderStrong,
+      backgroundColor: vars.color.recessed,
+    },
+  },
+})
+
+export const menuPrimaryAction = style([
+  menuAction,
+  {
+    backgroundColor: vars.color.ink,
+    borderColor: vars.color.ink,
+    color: vars.color.ground,
+    selectors: {
+      '&:hover': {
+        backgroundColor: vars.color.accent,
+        borderColor: vars.color.accent,
+        color: vars.color.onAccent,
+      },
+    },
+  },
+])
+
+export const menuAccentAction = style([
+  menuAction,
+  {
+    backgroundColor: vars.color.accentSoft,
+    borderColor: vars.color.accent,
+    color: vars.color.accentSoftInk,
+    selectors: {
+      '&:hover': {
+        backgroundColor: vars.color.accent,
+        borderColor: vars.color.accent,
+        color: vars.color.onAccent,
+      },
+    },
+  },
+])

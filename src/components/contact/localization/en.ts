@@ -1,8 +1,13 @@
 export const contactEn = {
   title: 'Say hi',
+  eyebrow: '05 / CONTACT',
   seoTitle: 'Contact',
   seoDescription:
     'Contact Zeeshan, senior frontend engineer in Montréal: email, a call, LinkedIn, GitHub or a message. Open to remote roles and to moving anywhere in Canada.',
+  directTitle: 'Direct channels',
+  availability: 'Open to full-time roles',
+  profiles: 'Profiles',
+  resume: 'Resume',
   copy: 'Copy email',
   copied: 'Email copied',
   copyFailed: 'Copy failed',

@@ -2,7 +2,7 @@ import { AskAiTeaser } from '@components/askAi/AskAiTeaser'
 import * as styles from '@components/askAi/askAiTrigger.css'
 import { useTranslation } from '@localization/localize'
 import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
-import { X } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import React, { type RefObject } from 'react'
 
 interface AskAiTriggerProps {
@@ -36,19 +36,15 @@ export const AskAiTrigger: React.FC<AskAiTriggerProps> = ({
       <button
         ref={triggerRef}
         className={styles.trigger}
-        // Only while it is a pill. The round close button is just the end of a wider one.
-        data-magnet={isCloseShape ? undefined : ''}
-        data-open={isCloseShape || undefined}
         type="button"
         onClick={onClick}
         aria-expanded={isOpen}
         aria-label={isOpen ? t('askAi.closeChat') : t('askAi.openChat')}
       >
-        <span className={styles.fill} aria-hidden="true" />
-        <span className={styles.triggerLabel} data-magnet-label="">
-          {t('askAi.triggerLabel')}
+        <span className={styles.triggerLabel}>
+          <Sparkles size={15} aria-hidden="true" />
+          <span>{t('askAi.triggerLabel')}</span>
         </span>
-        <X className={styles.triggerClose} size={22} aria-hidden="true" />
       </button>
     </div>
   )

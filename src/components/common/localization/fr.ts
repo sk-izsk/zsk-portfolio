@@ -3,6 +3,12 @@ export const commonFr = {
   loading: 'Chargement…',
   pageLoadError: 'Cette page n’a pas pu se charger. Vérifiez votre connexion et rechargez-la.',
   close: 'Fermer',
+  footer: {
+    availability: 'Disponible à distance et partout au Canada',
+    pages: 'Pages',
+    connect: 'Liens',
+    resume: 'CV (PDF)',
+  },
   links: {
     email: 'Courriel',
     website: 'Site web',
@@ -15,7 +21,9 @@ export const commonFr = {
   },
   filters: {
     all: 'Tout',
-    label: 'Voir une seule catégorie',
+    label: 'Filtrer par catégorie',
     empty: 'Aucun résultat. Essayez un mot plus court.',
+    clear: 'Effacer',
+    results: '{{count}} affichés',
   },
 } as const

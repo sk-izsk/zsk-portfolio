@@ -1,10 +1,9 @@
 import { Button } from '@components/common/button/Button'
-import { progressButton } from '@components/common/button/progressButton.css'
-import { mail } from '@components/contact/contact.css'
+import * as styles from '@components/contact/contact.css'
 import { useCopyText } from '@hooks/useCopyText'
-import { useContactInfo } from '@hooks/usePortfolioData'
+import { useContactInfo, usePersonalInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { links } from '@styles/layout.css'
+import { Calendar, Check, Copy, FileText } from 'lucide-react'
 import React from 'react'
 
 const CALL_URL = 'https://calendly.com/izsk/60min'
@@ -18,6 +17,7 @@ const COPY_LABELS = {
 export const ContactLinks: React.FC = () => {
   const { t } = useTranslation()
   const contact = useContactInfo()
+  const personalInfo = usePersonalInfo()
   const { status, copy } = useCopyText()
 
   if (!contact) {
@@ -25,28 +25,68 @@ export const ContactLinks: React.FC = () => {
   }
 
   return (
-    <>
-      <a className={mail} href={`mailto:${contact.email}`}>
+    <div className={styles.specCard}>
+      <span className={styles.specEyebrow}>{t('contact.directTitle')}</span>
+
+      {personalInfo ? (
+        <span className={styles.availabilityLine}>
+          {personalInfo.location.city}, {personalInfo.location.country} ·{' '}
+          {t('contact.availability')}
+        </span>
+      ) : null}
+
+      <a className={styles.mail} href={`mailto:${contact.email}`}>
         {contact.email}
       </a>
-      <div className={links}>
-        <Button
-          className={progressButton}
-          type="button"
-          data-state={status === 'copied' ? 'done' : undefined}
-          onClick={() => void copy(contact.email)}
-        >
-          {t(COPY_LABELS[status])}
+
+      <div className={styles.actionRow}>
+        <Button type="button" variant="primary" onClick={() => void copy(contact.email)}>
+          {status === 'copied' ? (
+            <Check size={15} aria-hidden="true" />
+          ) : (
+            <Copy size={15} aria-hidden="true" />
+          )}
+          <span>{t(COPY_LABELS[status])}</span>
         </Button>
-        <a href={CALL_URL} target="_blank" rel="noopener">
-          {t('contact.call')}
-        </a>
-        {SOCIALS.map((key) => (
-          <a key={key} href={contact.social[key]?.url} target="_blank" rel="noopener me">
-            {t(`common.links.${key}`)}
-          </a>
-        ))}
+
+        <Button as="a" href={CALL_URL} target="_blank" rel="noopener" variant="secondary">
+          <Calendar size={15} aria-hidden="true" />
+          <span>{t('contact.call')}</span>
+        </Button>
+
+        {personalInfo ? (
+          <Button
+            as="a"
+            href={personalInfo.resume_link}
+            target="_blank"
+            rel="noopener"
+            variant="secondary"
+          >
+            <FileText size={15} aria-hidden="true" />
+            <span>{t('contact.resume')}</span>
+          </Button>
+        ) : null}
       </div>
-    </>
+
+      <div className={styles.socialSection}>
+        <span className={styles.socialLabel}>{t('contact.profiles')}</span>
+        <div className={styles.socialGrid}>
+          {SOCIALS.map((key) =>
+            contact.social[key] ? (
+              <a
+                key={key}
+                href={contact.social[key].url}
+                target="_blank"
+                rel="noopener me"
+                className={styles.socialLink}
+              >
+                <span>{t(`common.links.${key}`)}</span>
+                <span className={styles.socialHandle}>{contact.social[key].label}</span>
+              </a>
+            ) : null,
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
