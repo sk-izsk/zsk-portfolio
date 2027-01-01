@@ -1,4 +1,4 @@
-import { colourNames, themes } from '@utils/theme'
+import { themeModes, themes } from '@utils/theme'
 import { describe, expect, it } from 'vitest'
 import html from '../../index.html?raw'
 
@@ -19,42 +19,47 @@ const getContrast = (first: string, second: string) => {
   return (light + 0.05) / (dark + 0.05)
 }
 
-describe.each(colourNames)('%s', (name) => {
-  const { color, kind, cloths } = themes[name]
+describe.each(themeModes)('%s theme', (mode) => {
+  const { color, kind } = themes[mode]
 
-  it('has text that is easy to read everywhere', () => {
+  it('meets WCAG AA contrast for all text and badge pairs', () => {
     const pairs = {
-      page: [color.ground, color.ink],
-      button: [color.ink, color.onInk],
-      card: [color.paper, color.text],
-      soft: [color.soft, color.text],
-      hover: [color.hot, color.onHot],
-      demo: [color.rig, color.onRig],
-      demoButton: [color.tint, color.deep],
-      demoChip: [color.ring, '#fff'],
+      'ground / ink': [color.ground, color.ink],
+      'ground / inkSecondary': [color.ground, color.inkSecondary],
+      'ground / inkMuted': [color.ground, color.inkMuted],
+      'surface / ink': [color.surface, color.ink],
+      'surface / inkSecondary': [color.surface, color.inkSecondary],
+      'surface / inkMuted': [color.surface, color.inkMuted],
+      'recessed / ink': [color.recessed, color.ink],
+      'recessed / inkMuted': [color.recessed, color.inkMuted],
+      'accent / onAccent': [color.accent, color.onAccent],
+      'accentHover / onAccent': [color.accentHover, color.onAccent],
+      'accentSoft / accentSoftInk': [color.accentSoft, color.accentSoftInk],
+      'signal / onSignal': [color.signal, color.onSignal],
+      'signalSoft / signalSoftInk': [color.signalSoft, color.signalSoftInk],
+      'blueprint / onBlueprint': [color.blueprint, color.onBlueprint],
+      'ground / accent': [color.ground, color.accent],
+      'surface / accent': [color.surface, color.accent],
+      'ground / signal': [color.ground, color.signal],
+      'surface / signal': [color.surface, color.signal],
+      'invertedBg / invertedInk': [color.invertedBg, color.invertedInk],
+      'invertedBg / invertedMuted': [color.invertedBg, color.invertedMuted],
+      'rig / onRig': [color.rig, color.onRig],
+      'rig / rigMuted': [color.rig, color.rigMuted],
       ...Object.fromEntries(
-        Object.entries(kind).map(([id, { background, text }]) => [
-          `kind ${id}`,
-          [background, text],
-        ]),
+        Object.entries(kind).map(([id, palette]) => [`kind ${id}`, [palette.bg, palette.text]]),
       ),
     }
-    const tooWeak = Object.entries(pairs)
-      .map(([part, [background, text]]) => [part, getContrast(background, text)] as const)
-      .filter(([, contrast]) => contrast < 4.5)
+    const failing = Object.entries(pairs)
+      .map(([name, [background, foreground]]) => [name, getContrast(background, foreground)] as const)
+      .filter(([, ratio]) => ratio < 4.5)
 
-    expect(tooWeak).toEqual([])
-  })
-
-  // The names on the cloths are huge, so they need less.
-  it('has names on the clothesline that can be read', () => {
-    const tooWeak = cloths.filter(({ cloth, print }) => getContrast(cloth, print) < 3)
-
-    expect(tooWeak).toEqual([])
+    expect(failing).toEqual([])
   })
 })
 
-it('starts with the same colours before and after the scripts load', () => {
-  expect(html).toContain("paper: 'pink', fabric: 'sky'")
-  expect(html).toContain(`<meta name="theme-color" content="${themes.pink.color.ground}" />`)
+it('uses the same default theme-color and storage key in index.html', () => {
+  expect(html).toContain('portfolio-theme')
+  expect(html).toContain(`<meta name="theme-color" content="${themes.light.color.ground}" />`)
+  expect(html).toContain(themes.dark.color.ground)
 })
