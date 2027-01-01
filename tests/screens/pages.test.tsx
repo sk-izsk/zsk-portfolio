@@ -221,6 +221,23 @@ describe('Blog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
+
+  it('puts the excerpt in the link that opens its slot', () => {
+    open(<BlogScreen />)
+    const post = portfolioData.en.blog[0]
+    const link = screen.getByRole('heading', { name: post.title }).closest('a')!
+
+    expect(within(link).getByText(post.excerpt)).toBeInTheDocument()
+  })
+
+  it('groups the posts under their year when there are more than twelve', () => {
+    open(<BlogScreen />)
+    const years = new Set(portfolioData.en.blog.map(({ publishDate }) => publishDate.slice(0, 4)))
+
+    years.forEach((year) => {
+      expect(screen.getByText(year)).toBeInTheDocument()
+    })
+  })
 })
 
 describe('Contact', () => {
