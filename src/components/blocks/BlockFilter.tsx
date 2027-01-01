@@ -1,11 +1,7 @@
 import type { Kind } from '@app-types/portfolio'
 import * as styles from '@components/blocks/blocks.css'
-import { buttonLabel } from '@components/common/button/button.css'
-import { useMarkGlide } from '@hooks/useMarkGlide'
 import { useTranslation } from '@localization/localize'
-import { field } from '@styles/layout.css'
-import { cx } from '@utils/cn'
-import React, { useRef } from 'react'
+import React from 'react'
 
 interface BlockFilterProps {
   label: string
@@ -27,15 +23,13 @@ export const BlockFilter: React.FC<BlockFilterProps> = ({
   onKind,
 }) => {
   const { t } = useTranslation()
-  const kindsRef = useRef<HTMLDivElement>(null)
-  useMarkGlide(kindsRef, kind)
 
   return (
     <div className={styles.filter}>
       <label className={styles.search}>
         {label}
         <input
-          className={field}
+          className={styles.searchField}
           type="search"
           value={search}
           placeholder={placeholder}
@@ -44,35 +38,24 @@ export const BlockFilter: React.FC<BlockFilterProps> = ({
           onChange={(event) => onSearch(event.target.value)}
         />
       </label>
-      <div
-        ref={kindsRef}
-        className={styles.kinds}
-        role="group"
-        aria-label={t('common.filters.label')}
-      >
+      <div className={styles.kinds} role="group" aria-label={t('common.filters.label')}>
         <button
-          className={cx(styles.kind, styles.allKinds)}
+          className={styles.kind}
           type="button"
-          data-magnet="row"
           aria-pressed={!kind}
           onClick={() => onKind(undefined)}
         >
-          <span className={buttonLabel} data-magnet-label="">
-            {t('common.filters.all')}
-          </span>
+          {t('common.filters.all')}
         </button>
-        {kinds.map(({ id, name, colour }) => (
+        {kinds.map(({ id, name }) => (
           <button
             key={id}
-            className={cx(styles.kind, styles.colours[colour])}
+            className={styles.kind}
             type="button"
-            data-magnet="row"
             aria-pressed={kind === id}
             onClick={() => onKind(id)}
           >
-            <span className={buttonLabel} data-magnet-label="">
-              {name}
-            </span>
+            {name}
           </button>
         ))}
       </div>

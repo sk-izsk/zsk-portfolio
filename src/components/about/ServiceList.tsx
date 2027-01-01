@@ -1,4 +1,4 @@
-import { serviceList, serviceText } from '@components/about/about.css'
+import * as styles from '@components/about/about.css'
 import { useServices } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
 import { block } from '@styles/layout.css'
@@ -11,11 +11,11 @@ export const ServiceList: React.FC = () => {
   return (
     <div className={block}>
       <h2>{t('about.services')}</h2>
-      <div className={serviceList}>
+      <div className={styles.directory}>
         {services?.map(({ id, title, description }) => (
-          <div key={id}>
-            <h3>{title}</h3>
-            <p className={serviceText}>{description}</p>
+          <div key={id} className={styles.directoryRow}>
+            <h3 className={styles.serviceName}>{title}</h3>
+            <p className={styles.serviceText}>{description}</p>
           </div>
         ))}
       </div>

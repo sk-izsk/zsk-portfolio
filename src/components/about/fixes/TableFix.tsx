@@ -1,4 +1,5 @@
 import * as styles from '@components/about/fixes/fixes.css'
+import * as tableStyles from '@components/about/fixes/tables.css'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useTranslation } from '@localization/localize'
 import React, { useState } from 'react'
@@ -26,7 +27,7 @@ export const TableFix: React.FC = () => {
         <b className={styles.readingValue}>{rows.length}</b>
       </p>
       <div
-        className={styles.list}
+        className={tableStyles.list}
         style={{ height: LIST_HEIGHT }}
         role="region"
         aria-label={t('about.fixes.tables.label')}
@@ -37,7 +38,7 @@ export const TableFix: React.FC = () => {
           {rows.map((row) => (
             <div
               key={row}
-              className={styles.listRow}
+              className={tableStyles.listRow}
               style={{ height: ROW_HEIGHT, top: row * ROW_HEIGHT }}
             >
               <span>{t('about.fixes.tables.visit', { number: formatNumber(row + 1) })}</span>

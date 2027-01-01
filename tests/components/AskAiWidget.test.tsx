@@ -1,4 +1,5 @@
 import { AskAiWidget } from '@components/askAi/AskAiWidget'
+import { TopBar } from '@components/topBar/TopBar'
 import { askAiUsageApi } from '@services/api'
 import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
 import { render, screen, within } from '@testing-library/react'
@@ -28,6 +29,7 @@ vi.mock('@services/askAiStream', () => ({
 const renderWidget = () =>
   render(
     <AllProviders>
+      <TopBar />
       <AskAiWidget />
     </AllProviders>,
   )
@@ -36,7 +38,7 @@ afterEach(() => vi.restoreAllMocks())
 
 describe('AskAiWidget', () => {
   beforeEach(() => {
-    useAskAiWidgetStore.setState({ isOpen: false, hasOpened: false, isButtonHidden: false })
+    useAskAiWidgetStore.setState({ isOpen: false })
     vi.mocked(askAiUsageApi).mockReset().mockResolvedValue({
       remaining: 3,
       reset_in_seconds: 0,
@@ -44,8 +46,8 @@ describe('AskAiWidget', () => {
     })
   })
 
-  const openChat = async (user: ReturnType<typeof userEvent.setup>) => {
-    await user.click(screen.getByRole('button', { name: 'Ask AI about me' }))
+  const openPanel = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(screen.getByRole('button', { name: 'Ask AI' }))
     return screen.getByRole('region', { name: 'Ask AI' })
   }
 
@@ -58,11 +60,11 @@ describe('AskAiWidget', () => {
     const user = userEvent.setup()
     renderWidget()
 
-    const panel = await openChat(user)
+    const panel = await openPanel(user)
     expect(await within(panel).findByText('1')).toBeInTheDocument()
 
     await user.keyboard('{Escape}')
-    await openChat(user)
+    await openPanel(user)
 
     expect(askAiUsageApi).toHaveBeenCalledTimes(1)
   })
@@ -76,7 +78,7 @@ describe('AskAiWidget', () => {
     const user = userEvent.setup()
     renderWidget()
 
-    await openChat(user)
+    await openPanel(user)
 
     expect(await screen.findByText(/used all your questions for this hour/i)).toHaveTextContent(
       'Resets in 53m',
@@ -90,7 +92,7 @@ describe('AskAiWidget', () => {
     const user = userEvent.setup()
     renderWidget()
 
-    const panel = await openChat(user)
+    const panel = await openPanel(user)
     expect(await within(panel).findByText('3')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'What AI projects has he built?' }))
 
@@ -107,39 +109,37 @@ describe('AskAiWidget', () => {
     })
     const user = userEvent.setup()
     renderWidget()
-    const panel = await openChat(user)
+    const panel = await openPanel(user)
     expect(await within(panel).findByText('Unlimited')).toBeInTheDocument()
     expect(within(panel).queryByText('Requests left')).not.toBeInTheDocument()
   })
 
-  it('hides its button while the page needs the space', () => {
-    useAskAiWidgetStore.setState({ isButtonHidden: true })
-    renderWidget()
-
-    expect(document.querySelector('[data-hidden]')).toBeInTheDocument()
-  })
-
-  it('opens from the button and closes with Escape', async () => {
+  it('opens from the top bar button, focuses the field, closes with Escape and gives focus back', async () => {
     const user = userEvent.setup()
     renderWidget()
+    const button = screen.getByRole('button', { name: 'Ask AI' })
 
-    await user.click(screen.getByRole('button', { name: 'Ask AI about me' }))
+    await user.click(button)
     expect(useAskAiWidgetStore.getState().isOpen).toBe(true)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(button).toHaveAttribute('aria-controls', 'ask-ai-panel')
+    expect(screen.getByRole('textbox')).toHaveFocus()
 
     await user.keyboard('{Escape}')
     expect(useAskAiWidgetStore.getState().isOpen).toBe(false)
+    expect(button).toHaveFocus()
   })
 
   it('keeps the conversation after closing and opening again', async () => {
     const user = userEvent.setup()
     renderWidget()
 
-    await user.click(screen.getByRole('button', { name: 'Ask AI about me' }))
+    await user.click(screen.getByRole('button', { name: 'Ask AI' }))
     await user.click(screen.getByRole('button', { name: 'What AI projects has he built?' }))
     expect(await screen.findByText('He has built several React applications.')).toBeInTheDocument()
 
     await user.keyboard('{Escape}')
-    await user.click(screen.getByRole('button', { name: 'Ask AI about me' }))
+    await user.click(screen.getByRole('button', { name: 'Ask AI' }))
 
     expect(screen.getAllByText('What AI projects has he built?').length).toBeGreaterThan(0)
     expect(screen.getByText('He has built several React applications.')).toBeInTheDocument()
@@ -149,12 +149,12 @@ describe('AskAiWidget', () => {
     const user = userEvent.setup()
     renderWidget()
 
-    await user.click(screen.getByRole('button', { name: 'Ask AI about me' }))
+    await user.click(screen.getByRole('button', { name: 'Ask AI' }))
     const input = screen.getByRole('textbox')
     await user.type(input, 'Tell me about React')
 
     await user.keyboard('{Escape}')
-    await user.click(screen.getByRole('button', { name: 'Ask AI about me' }))
+    await user.click(screen.getByRole('button', { name: 'Ask AI' }))
 
     expect(screen.getByRole('textbox')).toHaveValue('Tell me about React')
   })

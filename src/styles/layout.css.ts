@@ -1,16 +1,8 @@
 import { vars } from '@styles/theme.css'
-import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
+import { PHONE_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
-export const BAR_HEIGHT = '60px'
-
-// The Ask AI button. The scroll button on Home lines up with it.
-export const TRIGGER_HEIGHT = 54
-export const TRIGGER_OFFSET = 20
-// A ring in the colour of the page keeps the button apart from whatever it floats over.
-export const TRIGGER_RING = 3
-
-const COLUMN_GAP = 'clamp(24px, 5vw, 80px)'
+export const BAR_HEIGHT = '64px'
 
 export const visuallyHidden = style({
   position: 'absolute',
@@ -29,23 +21,15 @@ export const lead = style({
   textWrap: 'pretty',
 })
 
+export const belowTitle = style({ marginTop: 26 })
+
 export const block = style({
-  marginTop: 'clamp(64px, 8vw, 120px)',
+  marginTop: 'clamp(80px, 10vw, 150px)',
 })
 
 export const blockIntro = style({
   marginTop: 12,
   maxWidth: '66ch',
-})
-
-// A narrow column for the name of a thing and a wide one for the thing itself.
-export const columns = style({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)',
-  gap: `20px ${COLUMN_GAP}`,
-  '@media': {
-    [NARROW_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)' },
-  },
 })
 
 export const links = style({
@@ -63,8 +47,8 @@ export const field = style({
   padding: '13px 16px',
   border: 0,
   borderRadius: 0,
-  background: vars.color.paper,
-  color: vars.color.text,
+  background: vars.color.white,
+  color: vars.color.ink,
   fontWeight: 500,
   '::placeholder': { color: 'inherit', opacity: 0.7 },
   '@media': {

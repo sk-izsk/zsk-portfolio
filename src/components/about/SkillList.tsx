@@ -11,11 +11,11 @@ export const SkillList: React.FC = () => {
   return (
     <div className={block}>
       <h2>{t('about.skills')}</h2>
-      <dl className={styles.skills}>
+      <dl className={styles.directory}>
         {skills?.map(({ id, title, items }) => (
-          <div key={id} className={styles.skillGroup}>
-            <dt className={styles.skillTitle}>{title}</dt>
-            <dd className={styles.skillItems}>{items.join(', ')}</dd>
+          <div key={id} className={styles.directoryRow}>
+            <dt className={styles.directoryName}>{title}</dt>
+            <dd className={styles.directoryText}>{items.join(', ')}</dd>
           </div>
         ))}
       </dl>

@@ -4,5 +4,3 @@ export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 export const MOTION_QUERY = '(prefers-reduced-motion: no-preference)'
 
 export const canAnimate = () => window.matchMedia(MOTION_QUERY).matches
-
-export const isPhone = () => window.matchMedia(PHONE_QUERY).matches

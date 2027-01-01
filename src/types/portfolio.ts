@@ -91,7 +91,7 @@ export interface Project extends Entry {
   slug: string
   // Addresses it had before. They lead to the one it has now.
   oldSlugs?: string[]
-  // Hangs it on the clothesline, with this drawing from public/images/prints or its letters.
+  // The drawing in public/images/prints that belongs to this project.
   print?: string
   // Set on professional work, which has no public link.
   company?: string

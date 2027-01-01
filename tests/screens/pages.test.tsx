@@ -1,28 +1,20 @@
-import { homeEn } from '@components/home/localization/en'
-import { homeFr } from '@components/home/localization/fr'
 import AboutScreen from '@screens/AboutScreen'
 import BlogScreen from '@screens/BlogScreen'
 import ContactScreen from '@screens/ContactScreen'
 import HomeScreen from '@screens/HomeScreen'
 import ProjectScreen from '@screens/ProjectScreen'
 import { sendContactMessage } from '@services/contactForm'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AllProviders } from '@tests/helpers/AllProviders'
 import { portfolioData } from '@tests/helpers/portfolioData'
-import { getHungProjects, splitTitle } from '@utils/projects'
+import { splitTitle } from '@utils/projects'
 import type { ReactNode } from 'react'
 import { Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { changeLanguage } from 'zsk-react-i18n'
 
 vi.mock('@services/contactForm', () => ({ sendContactMessage: vi.fn() }))
-// There is no WebGL here, so the line falls back to its buttons.
-vi.mock('@utils/clothesline', () => ({
-  createClothesline: () => {
-    throw new Error('No WebGL')
-  },
-}))
 
 const open = (page: ReactNode, path?: string) =>
   render(<AllProviders path={path}>{page}</AllProviders>)
@@ -35,7 +27,6 @@ const openProjects = (path = '/projects') =>
     path,
   )
 
-// Projects on the line have a button there too, so this looks in the blocks only.
 const getBlock = (title: string) =>
   screen.getByRole('heading', { name: splitTitle(title).name }).closest('a')!
 
@@ -47,33 +38,69 @@ const withLinks = projects.find(({ demo_link, url }) => demo_link && url)!
 afterEach(() => changeLanguage('en'))
 
 describe('Home', () => {
-  it('says who this is in text, not only in the drawing', () => {
-    open(<HomeScreen />)
-
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/senior frontend engineer/i)
-    expect(screen.getByRole('link', { name: /@/ })).toHaveAttribute(
-      'href',
-      `mailto:${portfolioData.en.contact.email}`,
-    )
-  })
-
-  it('keeps its headline and text, with the opening hidden from assistive technology', () => {
-    open(<HomeScreen />)
-
-    expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
-      'Zeeshan, one dot per day since 2018',
-    )
-    expect(screen.getByText(/Every dot in this picture/)).toBeInTheDocument()
-    const overlay = document.querySelector('[aria-hidden="true"] canvas')?.parentElement
-    expect(overlay).toHaveAttribute('aria-hidden', 'true')
-    expect(overlay).toHaveTextContent('')
-  })
-
-  it('starts the Paper title with the name in both languages', () => {
-    for (const home of [homeEn, homeFr]) {
-      expect(home.name).toBe('Zeeshan')
-      expect(home.paper.title.startsWith(home.name)).toBe(true)
+  const checkDoors = (doors: readonly (readonly [string, string])[]) => {
+    for (const [name, path] of doors) {
+      expect(screen.getByRole('link', { name: new RegExp(name) })).toHaveAttribute('href', path)
     }
+  }
+
+  it('states the headline and the paragraph', () => {
+    open(<HomeScreen />)
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Zeeshan builds the software that opens doors',
+    )
+    const paragraph = screen.getByText(/Senior frontend engineer in Montréal/)
+
+    expect(paragraph).toHaveTextContent(
+      'At SwiftConnect I built the web app where companies decide who can open which doors.',
+    )
+    expect(paragraph).toHaveTextContent('Yours could be next.')
+  })
+
+  it('opens the four rooms with the right addresses', () => {
+    open(<HomeScreen />)
+
+    checkDoors([
+      ['Projects', '/projects'],
+      ['About', '/about'],
+      ['Blog', '/blog'],
+      ['Contact', '/contact'],
+    ])
+    expect(
+      screen.getByText(`${portfolioData.en.projects.length} things I built`),
+    ).toBeInTheDocument()
+  })
+
+  it('shows French words and doors on the French home page', async () => {
+    await changeLanguage('fr')
+    open(<HomeScreen />)
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Zeeshan crée les logiciels qui ouvrent les portes',
+    )
+    expect(screen.getByText(/Ingénieur frontend senior à Montréal/)).toHaveTextContent(
+      'La vôtre pourrait être la prochaine.',
+    )
+    checkDoors([
+      ['Projets', '/projects'],
+      ['À propos', '/about'],
+      ['Blogue', '/blog'],
+      ['Contact', '/contact'],
+    ])
+    expect(
+      screen.getByText(`${portfolioData.fr.projects.length} choses que j’ai créées`),
+    ).toBeInTheDocument()
+  })
+
+  it('hides the decorative badge from screen readers', () => {
+    open(<HomeScreen />)
+
+    const name = screen.getByText(portfolioData.en.personalInfo.name)
+    const job = screen.getByText(portfolioData.en.personalInfo.title)
+
+    expect(name.closest('[aria-hidden="true"]')).toBeInTheDocument()
+    expect(job.closest('[aria-hidden="true"]')).toBeInTheDocument()
   })
 })
 
@@ -87,7 +114,36 @@ describe('About', () => {
     portfolioData.en.skills.forEach(({ title }) =>
       expect(screen.getAllByText(title).length).toBeGreaterThan(0),
     )
+    portfolioData.en.improvements.forEach(({ problem }) =>
+      expect(screen.getByText(problem)).toBeInTheDocument(),
+    )
+    portfolioData.en.education.forEach(({ degree }) =>
+      expect(screen.getByRole('heading', { name: degree })).toBeInTheDocument(),
+    )
     expect(document.querySelectorAll('details')).toHaveLength(7)
+  })
+
+  it('shows the length of each job in its period line', () => {
+    open(<AboutScreen />)
+
+    const firstJob = portfolioData.en.experience[0]
+    const floor = document.querySelector(`[data-floor-id="${firstJob.id}"]`)!
+
+    expect(floor).toHaveTextContent(firstJob.company)
+    expect(floor).toHaveTextContent(/years|year|months|month/)
+  })
+
+  it('keeps the improvements as a table for screen readers', () => {
+    open(<AboutScreen />)
+
+    const table = screen.getByRole('table')
+    const problems = portfolioData.en.improvements.map(({ problem }) => problem)
+
+    expect(
+      within(table)
+        .getAllByRole('rowheader')
+        .map((cell) => cell.textContent),
+    ).toEqual(problems)
   })
 
   it('opens the demo a project links to', () => {
@@ -175,7 +231,7 @@ describe('Projects', () => {
     openProjects()
 
     portfolioData.en.projects.forEach(({ title, slug }) => {
-      const heading = screen.getByRole('heading', { level: 4, name: splitTitle(title).name })
+      const heading = screen.getByRole('heading', { level: 3, name: splitTitle(title).name })
 
       expect(heading.closest('a')).toHaveAttribute('href', `/projects/${slug}`)
     })
@@ -195,17 +251,6 @@ describe('Projects', () => {
     expect(countBlocks()).toBe(0)
     expect(screen.getByText(/nothing matches|no .*match/i)).toBeInTheDocument()
   })
-
-  it('works without the 3D line', async () => {
-    openProjects()
-
-    const [, second] = getHungProjects(projects)
-    const { name } = splitTitle(second.title)
-
-    await userEvent.click(await screen.findByRole('button', { name }))
-    expect(screen.getByRole('button', { name: `Open ${name}` })).toBeInTheDocument()
-    await waitFor(() => expect(document.querySelector('canvas')).not.toBeInTheDocument())
-  })
 })
 
 describe('Blog', () => {
@@ -220,9 +265,36 @@ describe('Blog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
+
+  it('puts the excerpt in the link that opens its slot', () => {
+    open(<BlogScreen />)
+    const post = portfolioData.en.blog[0]
+    const link = screen.getByRole('heading', { name: post.title }).closest('a')!
+
+    expect(within(link).getByText(post.excerpt)).toBeInTheDocument()
+  })
+
+  it('groups the posts under their year when there are more than twelve', () => {
+    open(<BlogScreen />)
+    const years = new Set(portfolioData.en.blog.map(({ publishDate }) => publishDate.slice(0, 4)))
+
+    years.forEach((year) => {
+      expect(screen.getByText(year)).toBeInTheDocument()
+    })
+  })
 })
 
 describe('Contact', () => {
+  it('says in both languages when they are available', async () => {
+    const { unmount } = open(<ContactScreen />)
+    expect(screen.getByText(/Availability: Full time, Remote/)).toBeInTheDocument()
+    unmount()
+
+    await changeLanguage('fr')
+    open(<ContactScreen />)
+    expect(screen.getByText(/Disponibilité: Temps plein, À distance/)).toBeInTheDocument()
+  })
+
   const fillIn = async () => {
     await userEvent.type(screen.getByLabelText('Your name'), 'Ada')
     await userEvent.type(screen.getByLabelText('Your email'), 'ada@example.com')
@@ -279,7 +351,7 @@ describe('French', () => {
     ['À propos', AboutScreen],
     ['Projets', ProjectScreen],
     ['Blogue', BlogScreen],
-    ['Écrivez-moi', ContactScreen],
+    ['Sonnez à la porte', ContactScreen],
   ])('shows %s without a missing text', async (title, Page) => {
     await changeLanguage('fr')
     open(<Page />)

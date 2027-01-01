@@ -15,20 +15,17 @@ export const AskAiSuggestionCards: React.FC<AskAiSuggestionCardsProps> = ({
   disabled,
   onSubmit,
 }) => (
-  <div>
-    <p className={styles.promptsLabel}>{label}</p>
-    <div className={styles.prompts}>
-      {prompts.map((prompt) => (
-        <button
-          key={prompt}
-          className={styles.prompt}
-          type="button"
-          disabled={disabled}
-          onClick={() => void onSubmit(prompt)}
-        >
-          {prompt}
-        </button>
-      ))}
-    </div>
+  <div className={styles.prompts} role="group" aria-label={label}>
+    {prompts.map((prompt) => (
+      <button
+        key={prompt}
+        className={styles.prompt}
+        type="button"
+        disabled={disabled}
+        onClick={() => void onSubmit(prompt)}
+      >
+        {prompt}
+      </button>
+    ))}
   </div>
 )

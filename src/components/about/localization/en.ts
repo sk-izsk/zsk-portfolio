@@ -2,22 +2,20 @@ export const aboutEn = {
   title: 'About',
   seoDescription:
     'The work of Zeeshan, senior frontend engineer: seven problems fixed at SwiftConnect that you can try yourself, work history since 2017, skills and education.',
-  resume: 'Open my resume',
+  invite: 'Take the lift down to where it started.',
   services: 'What I do',
   skills: 'Skills',
   education: 'Education',
   improvements: {
-    title: 'And a few more',
+    title: 'What changed after I fixed it',
     problem: 'Problem',
     before: 'Before',
     now: 'Now',
   },
   work: {
-    title: 'Where I’ve worked',
-    intro: 'Each dot is a month. Each row is a year.',
-    months: '{{count}} months',
     period: '{{from}} to {{to}}',
     since: '{{from}} to now',
+    periodWithLength: '{{period}}, {{length}}',
   },
   fixes: {
     title: 'Some problems I’ve fixed',
@@ -43,16 +41,16 @@ export const aboutEn = {
       },
     },
     library: {
-      title: 'Three copies of every button',
+      title: '3 copies of every button',
       result: 'One library, about two thirds less duplicate code',
       problem:
-        'Three web apps each kept their own copy of the same UI, so every change was made three times. I built one shared library from scratch.',
+        '3 web apps each kept their own copy of the same UI, so every change was made 3 times. I built one shared library from scratch.',
       more: 'A fourth app used it from its first day. The two thirds is my estimate.',
-      copies: 'Three copies',
+      copies: '3 copies',
       one: 'One library',
       pick: 'Pick a button colour',
       colours: { green: 'Green', purple: 'Purple', orange: 'Orange' },
-      apps: { one: 'App one', two: 'App two', three: 'App three' },
+      apps: { app1: 'App 1', app2: 'App 2', app3: 'App 3' },
       save: 'Save',
       updated: {
         0: 'Nothing changed yet.',

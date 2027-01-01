@@ -1,21 +1,27 @@
 export const contactEn = {
-  title: 'Say hi',
+  title: 'Ring the bell',
   seoTitle: 'Contact',
   seoDescription:
-    'Contact Zeeshan, senior frontend engineer in Montréal: email, a call, LinkedIn, GitHub or a message. Open to remote roles and to moving anywhere in Canada.',
+    'Contact Zeeshan, senior frontend engineer in Montréal: email, LinkedIn, GitHub, his blog or a message. Open to remote roles and to moving anywhere in Canada.',
+  intro:
+    'I’m looking for a senior frontend, full-stack or AI engineering role. I can work remotely for teams in Canada, the US or anywhere else, or move to any city in Canada.',
   copy: 'Copy email',
   copied: 'Email copied',
   copyFailed: 'Copy failed',
-  call: 'Book a call',
+  resume: 'Open my resume',
+  availability: 'Availability',
+  availabilityValues: {
+    fullTime: 'Full time',
+    remote: 'Remote',
+    hybrid: 'Hybrid',
+    onsite: 'Onsite',
+  },
   form: {
-    title: 'Or write here',
-    intro:
-      'I’m looking for a senior frontend, full-stack or AI engineering role. I can work remotely for teams in Canada, the US or anywhere else, or move to any city in Canada.',
+    label: 'Contact form',
     name: 'Your name',
     email: 'Your email',
     message: 'Message',
     send: 'Send message',
-    sent: 'Message sent',
     errors: {
       name: 'Please enter your name.',
       email: 'Please enter a full email address, like name@example.com.',

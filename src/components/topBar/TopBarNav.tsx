@@ -1,39 +1,44 @@
+import * as styles from '@components/topBar/topBar.css'
 import { usePage } from '@hooks/usePage'
-import { useMarkGlide } from '@hooks/useMarkGlide'
+import { useWalkTo } from '@hooks/useWalkTo'
 import { useTranslation } from '@localization/localize'
 import { PAGES } from '@routes/paths'
-import React, { useRef } from 'react'
+import { rooms } from '@styles/rooms.css'
+import { cx } from '@utils/cn'
+import React from 'react'
 import { Link } from 'react-router'
 
-interface TopBarNavProps {
-  className: string
-  linkClassName: string
-  // The desktop row leaves Home out, because the name beside it already goes there.
-  hasHome: boolean
-  onNavigate?: () => void
-}
+// The order a visitor walks past the rooms, left to right.
+const NAV_IDS = ['projects', 'about', 'blog', 'contact'] as const
 
-export const TopBarNav: React.FC<TopBarNavProps> = ({
-  className,
-  linkClassName,
-  hasHome,
-  onNavigate,
-}) => {
+const pagePaths = new Map(PAGES.map((page) => [page.id, page.path]))
+
+export const NAV_PAGES = NAV_IDS.map((id) => ({
+  id,
+  path: pagePaths.get(id) ?? '/',
+}))
+
+export const TopBarNav: React.FC = () => {
   const { t } = useTranslation()
   const { id: activeId } = usePage()
-  const navRef = useRef<HTMLElement>(null)
-  useMarkGlide(navRef, activeId)
+  const walkTo = useWalkTo()
 
   return (
-    <nav ref={navRef} className={className} aria-label={t('topBar.label')}>
-      {PAGES.filter(({ id }) => hasHome || id !== 'home').map(({ id, path }) => (
+    <nav className={styles.nav} aria-label={t('topBar.label')}>
+      {NAV_PAGES.map(({ id, path }) => (
         <Link
           key={id}
           to={path}
-          className={linkClassName}
+          className={cx(styles.mini, rooms[id])}
           aria-current={id === activeId ? 'page' : undefined}
-          onClick={onNavigate}
+          onClick={(event) => {
+            const element =
+              event.currentTarget.querySelector<HTMLElement>('[data-mini-door]') ??
+              event.currentTarget
+            walkTo(event, { path, room: id, element })
+          }}
         >
+          <span className={styles.miniDoor} data-mini-door="" aria-hidden="true" />
           {t(`topBar.nav.${id}`)}
         </Link>
       ))}

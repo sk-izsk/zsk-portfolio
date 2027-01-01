@@ -48,8 +48,11 @@ export const Fixes: React.FC = () => {
             ref={id === linkedId ? openLinkedFix : undefined}
           >
             <summary className={styles.fixSummary}>
-              <span className={styles.fixTitle}>{t(`about.fixes.${id}.title`)}</span>
-              <span className={styles.fixResult}>{t(`about.fixes.${id}.result`)}</span>
+              <span className={styles.fixDoor} aria-hidden="true" />
+              <span className={styles.fixHeading}>
+                <h3 className={styles.fixTitle}>{t(`about.fixes.${id}.title`)}</h3>
+                <span className={styles.fixResult}>{t(`about.fixes.${id}.result`)}</span>
+              </span>
             </summary>
             <div className={styles.fixBody}>
               <div className={styles.fixText}>

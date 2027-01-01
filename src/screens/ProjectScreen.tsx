@@ -1,8 +1,7 @@
 import type { Project } from '@app-types/portfolio'
 import { EntryModal } from '@components/blocks/EntryModal'
 import NotFoundScreen from '@components/notFoundScreen/NotFoundScreen'
-import { ProjectBlocks } from '@components/projects/ProjectBlocks'
-import { ProjectLine } from '@components/projects/ProjectLine'
+import { LockerWall } from '@components/projects/LockerWall'
 import { ProjectLinks } from '@components/projects/ProjectLinks'
 import { ProjectPage } from '@components/projects/ProjectPage'
 import { Screen } from '@components/Screen'
@@ -19,7 +18,7 @@ const ProjectScreen: React.FC = () => {
   const projects = useProjects()
   const { opened, open, close, forget } = useProjectWindow()
   const project: Project | undefined = projects?.find((item) => item.slug === slug)
-  const isOpen = Boolean(slug) && opened?.project.slug === slug
+  const isOpen = Boolean(slug) && opened?.slug === slug
 
   if (slug && projects && !project) {
     return <NotFoundScreen />
@@ -37,21 +36,10 @@ const ProjectScreen: React.FC = () => {
       description={project?.excerpt ?? t('projects.seoDescription')}
       path={project ? getProjectPath(project) : '/projects'}
     >
-      {projects ? (
-        <>
-          <ProjectLine projects={projects} onOpen={open} />
-          <ProjectBlocks projects={projects} onOpen={open} />
-        </>
-      ) : null}
+      {projects ? <LockerWall projects={projects} onOpen={open} /> : null}
       {opened ? (
-        <EntryModal
-          entry={opened.project}
-          isOpen={isOpen}
-          getOrigin={opened.getOrigin}
-          onClose={close}
-          onClosed={forget}
-        >
-          <ProjectLinks project={opened.project} />
+        <EntryModal entry={opened} isOpen={isOpen} onClose={close} onClosed={forget}>
+          <ProjectLinks project={opened} />
         </EntryModal>
       ) : null}
     </Screen>

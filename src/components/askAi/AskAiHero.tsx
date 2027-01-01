@@ -22,9 +22,11 @@ export const AskAiHero: React.FC<AskAiHeroProps> = ({
   const { t } = useTranslation()
 
   return (
-    <header className={styles.hero}>
-      <h2 className={styles.heroTitle}>{t('askAi.heroTitle')}</h2>
-      {children}
+    <header className={styles.header}>
+      <div className={styles.headerRow}>
+        <h2 className={styles.heroTitle}>{t('askAi.heroTitle')}</h2>
+        {children}
+      </div>
       <span className={styles.meter} aria-live="polite">
         {rateLimitEnabled === false ? (
           t('askAi.unlimited')

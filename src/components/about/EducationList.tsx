@@ -14,14 +14,19 @@ export const EducationList: React.FC = () => {
   return (
     <div className={block}>
       <h2>{t('about.education')}</h2>
-      <div className={styles.entries}>
+      <div className={styles.directory}>
         {education?.map((entry) => {
           const years = getYears(entry)
 
           return (
-            <div key={entry.id} className={styles.entry}>
-              <p>{years.from === years.to ? years.from : t('about.work.period', years)}</p>
-              <h3>{entry.degree}</h3>
+            <div key={entry.id} className={styles.directoryRow}>
+              <h3 className={styles.directoryName}>{entry.degree}</h3>
+              <div className={styles.educationDetail}>
+                <p className={styles.educationPeriod}>
+                  {years.from === years.to ? years.from : t('about.work.period', years)}
+                </p>
+                <p className={styles.directoryText}>{entry.description}</p>
+              </div>
             </div>
           )
         })}

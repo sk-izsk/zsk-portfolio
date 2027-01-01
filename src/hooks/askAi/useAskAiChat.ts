@@ -118,6 +118,7 @@ export const useAskAiChat = (copy: AskAiChatCopy) => {
       }
       const { answer, sources, cached, provider } = completed
       buffer = answer
+      showMore()
       setStatus('')
       saveUsage(completed.remaining, completed.reset_in_seconds, completed.rate_limit_enabled)
       // Stop shows the rest at once, because the whole answer is already here.

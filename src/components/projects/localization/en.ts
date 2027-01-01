@@ -9,18 +9,4 @@ export const projectsEn = {
   code: 'See the code',
   aboutDemo: 'Try a small copy on my About page',
   private: 'This is private work at {{company}}, so there’s no link.',
-  groups: {
-    work: 'At work',
-    own: 'My own projects',
-  },
-  line: {
-    previous: 'Previous project',
-    next: 'Next project',
-    drag: 'Drag',
-    open: 'Open',
-    openProject: 'Open {{name}}',
-    atCompany: '{{text}}, at {{company}}',
-    help: 'Drag the line sideways, or click a sheet to open it.',
-    helpPaper: 'Drag the strip sideways, or click a sheet to open it.',
-  },
 } as const

@@ -1,4 +1,5 @@
 import * as styles from '@components/about/fixes/fixes.css'
+import * as formStyles from '@components/about/fixes/forms.css'
 import { useIsVisible } from '@hooks/useIsVisible'
 import { useTranslation } from '@localization/localize'
 import { cx } from '@utils/cn'
@@ -53,8 +54,8 @@ export const FormFix: React.FC = () => {
   }, [isVisible, isTouched, typedLength])
 
   const forms = [
-    { id: 'before', redrawn: keystrokes * FIELDS.length, flash: styles.flash },
-    { id: 'after', redrawn: keystrokes, flash: styles.softFlash },
+    { id: 'before', redrawn: keystrokes * FIELDS.length, flash: formStyles.flash },
+    { id: 'after', redrawn: keystrokes, flash: formStyles.softFlash },
   ] as const
 
   return (
@@ -65,14 +66,14 @@ export const FormFix: React.FC = () => {
             <span>{t(`about.fixes.forms.${form.id}`)}</span>
             <b className={styles.readingValue}>{form.redrawn}</b>
           </p>
-          <div className={styles.fields}>
+          <div className={formStyles.fields}>
             {FIELDS.map((field, index) => (
-              <label key={field.id} className={styles.field}>
-                <span className={styles.fieldLabel}>
+              <label key={field.id} className={formStyles.field}>
+                <span className={formStyles.fieldLabel}>
                   {t(`about.fixes.forms.fields.${field.id}`)}
                 </span>
                 <input
-                  className={styles.fieldInput}
+                  className={formStyles.fieldInput}
                   value={values[index]}
                   autoComplete="off"
                   onChange={(event) => {

@@ -1,12 +1,11 @@
 import { AskAiChatPanel } from '@components/askAi/AskAiChatPanel'
 import { AskAiHero } from '@components/askAi/AskAiHero'
 import * as styles from '@components/askAi/askAi.css'
-import { closeButton } from '@components/askAi/askAiWidget.css'
+import { Button } from '@components/common/button/Button'
 import { useAskAiChat } from '@hooks/askAi/useAskAiChat'
 import { useAskAiUsage } from '@hooks/askAi/useAskAiUsage'
 import { useTranslation } from '@localization/localize'
 import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
-import { X } from 'lucide-react'
 import React from 'react'
 
 interface AskAiContentProps {
@@ -43,14 +42,9 @@ export const AskAiContent: React.FC<AskAiContentProps> = ({ onClose }) => {
         resetInSeconds={resetInSeconds}
         isLoading={usage.isLoading}
       >
-        <button
-          className={closeButton}
-          type="button"
-          onClick={onClose}
-          aria-label={t('askAi.closeChat')}
-        >
-          <X size={18} aria-hidden="true" />
-        </button>
+        <Button type="button" onClick={onClose}>
+          {t('askAi.close')}
+        </Button>
       </AskAiHero>
       <AskAiChatPanel
         prompts={prompts}

@@ -1,23 +1,30 @@
-import { LanguageLink } from '@components/topBar/LanguageLink'
-import { ThemePicker } from '@components/topBar/ThemePicker'
+import { Door } from '@components/door/Door'
 import * as styles from '@components/topBar/topBarMenu.css'
-import { barItem, menuButton } from '@components/topBar/topBar.css'
-import { TopBarNav } from '@components/topBar/TopBarNav'
+import { NAV_PAGES } from '@components/topBar/TopBarNav'
+import { usePersonalInfo } from '@hooks/usePortfolioData'
 import { useTopBarMenuDialog } from '@hooks/topBar/useTopBarMenuDialog'
 import { useTranslation } from '@localization/localize'
-import { cx } from '@utils/cn'
-import React, { type RefObject } from 'react'
+import React, { type RefObject, useEffect, useRef } from 'react'
+import { Link, useLocation } from 'react-router'
 
 interface TopBarMenuProps {
   buttonRef: RefObject<HTMLButtonElement | null>
   onClosed: () => void
 }
 
-// The phone and tablet menu. On Paper the button's dot grows until it fills the screen. On Fabric
-// a cloth drops from the top with the pages sewn on.
+// The phone menu: the hallway again, with four tall doors and plain links below them.
 export const TopBarMenu: React.FC<TopBarMenuProps> = ({ buttonRef, onClosed }) => {
   const { t } = useTranslation()
+  const personalInfo = usePersonalInfo()
+  const { pathname } = useLocation()
+  const pathAtOpen = useRef(pathname)
   const { dialogRef, close } = useTopBarMenuDialog(buttonRef, onClosed)
+
+  useEffect(() => {
+    if (pathname !== pathAtOpen.current) {
+      close()
+    }
+  }, [pathname, close])
 
   return (
     <dialog
@@ -28,22 +35,36 @@ export const TopBarMenu: React.FC<TopBarMenuProps> = ({ buttonRef, onClosed }) =
         event.preventDefault()
         close()
       }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          close()
+        }
+      }}
     >
-      <div className={styles.menuTop}>
-        <span className={barItem}>Zeeshan</span>
-        <button className={cx(menuButton, styles.closeButton)} type="button" onClick={close}>
-          {t('topBar.close')}
-        </button>
+      <button className={styles.closeButton} type="button" onClick={close}>
+        {t('topBar.close')}
+      </button>
+      <div className={styles.doors}>
+        {NAV_PAGES.map(({ id, path }) => (
+          <Door key={id} to={path} room={id} title={t(`topBar.nav.${id}`)} />
+        ))}
       </div>
-      <TopBarNav
-        className={styles.menuNav}
-        linkClassName={styles.menuLink}
-        hasHome
-        onNavigate={close}
-      />
-      <div className={styles.menuControls}>
-        <ThemePicker />
-        <LanguageLink className={styles.menuControl} />
+      <div className={styles.menuLinks}>
+        <Link className={styles.menuLink} to="/" onClick={close}>
+          {t('topBar.nav.home')}
+        </Link>
+        {personalInfo ? (
+          <a
+            className={styles.menuLink}
+            href={personalInfo.resume_link}
+            target="_blank"
+            rel="noopener"
+            onClick={close}
+          >
+            {t('topBar.resume')}
+          </a>
+        ) : null}
       </div>
     </dialog>
   )

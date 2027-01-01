@@ -2,7 +2,6 @@ import type { AskAiSubmitHandler } from '@app-types/askAi'
 import { AskAiComposerTextarea } from '@components/askAi/AskAiComposerTextarea'
 import * as styles from '@components/askAi/askAi.css'
 import { useTranslation } from '@localization/localize'
-import { Send, Square } from 'lucide-react'
 import React from 'react'
 
 interface AskAiComposerProps {
@@ -53,7 +52,7 @@ export const AskAiComposer: React.FC<AskAiComposerProps> = ({
         disabled={!isSending && (disabled || !message.trim())}
         aria-label={t(isSending ? 'askAi.stop' : 'askAi.send')}
       >
-        {isSending ? <Square size={19} aria-hidden /> : <Send size={19} aria-hidden />}
+        {t(isSending ? 'askAi.stop' : 'askAi.send')}
       </button>
     </form>
   )

@@ -1,30 +1,33 @@
-import { links } from '@styles/layout.css'
+import { room } from '@styles/theme.css'
 import { style } from '@vanilla-extract/css'
 
 export const excerpt = style({
-  marginTop: 18,
-  fontSize: 'clamp(18px, 1.7vw, 21px)',
-  fontWeight: 800,
-  lineHeight: 1.4,
+  maxWidth: '32em',
+  fontSize: 'clamp(18px, 1.9vw, 26px)',
+  lineHeight: 1.35,
 })
 
 export const description = style({
   display: 'grid',
   gap: 12,
-  marginTop: 14,
 })
 
 export const highlights = style({
   display: 'grid',
-  gap: 8,
-  marginTop: 18,
+  gap: 14,
+  maxWidth: '40em',
   paddingLeft: 20,
-  listStyle: 'disc',
+  borderLeft: `8px solid ${room}`,
 })
 
 export const tags = style({
-  marginTop: 20,
-  fontWeight: 800,
+  overflowWrap: 'anywhere',
 })
 
-export const actions = style([links])
+export const actions = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: 10,
+  marginTop: 8,
+})

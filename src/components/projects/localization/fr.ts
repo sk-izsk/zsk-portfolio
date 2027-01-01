@@ -9,18 +9,4 @@ export const projectsFr = {
   code: 'Voir le code',
   aboutDemo: 'Essayer une petite copie sur ma page À propos',
   private: 'C’est un travail privé chez {{company}}, donc il n’y a pas de lien.',
-  groups: {
-    work: 'Au travail',
-    own: 'Mes projets personnels',
-  },
-  line: {
-    previous: 'Projet précédent',
-    next: 'Projet suivant',
-    drag: 'Tirer',
-    open: 'Ouvrir',
-    openProject: 'Ouvrir {{name}}',
-    atCompany: '{{text}}, chez {{company}}',
-    help: 'Tirez la corde de côté, ou cliquez sur un drap pour l’ouvrir.',
-    helpPaper: 'Tirez la bande de côté, ou cliquez sur une feuille pour l’ouvrir.',
-  },
 } as const

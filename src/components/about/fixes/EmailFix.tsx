@@ -1,3 +1,4 @@
+import * as emailStyles from '@components/about/fixes/emails.css'
 import * as styles from '@components/about/fixes/fixes.css'
 import { useTranslation } from '@localization/localize'
 import { cx } from '@utils/cn'
@@ -15,22 +16,22 @@ const EmailList: React.FC<EmailListProps> = ({ title, isEditable }) => {
   const [emails, setEmails] = useState(EMAILS)
 
   return (
-    <div className={styles.emails}>
-      <p className={styles.emailsTitle}>{title}</p>
+    <div className={emailStyles.emails}>
+      <p className={emailStyles.emailsTitle}>{title}</p>
       {emails.map((email) => (
-        <div key={email} className={styles.email}>
+        <div key={email} className={emailStyles.email}>
           {isEditable ? (
             <input
-              className={styles.emailText}
+              className={emailStyles.emailText}
               type="email"
               defaultValue={email}
               aria-label={t('about.fixes.emails.email')}
             />
           ) : (
-            <span className={styles.emailText}>{email}</span>
+            <span className={emailStyles.emailText}>{email}</span>
           )}
           <button
-            className={styles.emailDelete}
+            className={emailStyles.emailDelete}
             type="button"
             onClick={() => setEmails((current) => current.filter((other) => other !== email))}
           >

@@ -1,5 +1,7 @@
 import { ContactForm } from '@components/contact/ContactForm'
+import { ContactIntro } from '@components/contact/ContactIntro'
 import { ContactLinks } from '@components/contact/ContactLinks'
+import * as styles from '@components/contact/contact.css'
 import { Screen } from '@components/Screen'
 import { useTranslation } from '@localization/localize'
 import React from 'react'
@@ -14,8 +16,11 @@ const ContactScreen: React.FC = () => {
       description={t('contact.seoDescription')}
       path="/contact"
     >
-      <ContactLinks />
-      <ContactForm />
+      <div className={styles.bell}>
+        <ContactIntro />
+        <ContactForm />
+        <ContactLinks />
+      </div>
     </Screen>
   )
 }
