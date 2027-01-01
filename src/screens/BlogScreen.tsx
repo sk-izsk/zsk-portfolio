@@ -1,8 +1,9 @@
+import * as styles from '@components/blog/blog.css'
 import { BlogBlocks } from '@components/blog/BlogBlocks'
 import { Screen } from '@components/Screen'
 import { useBlogPosts, useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { lead, links } from '@styles/layout.css'
+import { ExternalLink } from 'lucide-react'
 import React from 'react'
 
 const BlogScreen: React.FC = () => {
@@ -11,15 +12,21 @@ const BlogScreen: React.FC = () => {
   const blog = useContactInfo()?.social.blog
 
   return (
-    <Screen title={t('blog.title')} description={t('blog.seoDescription')} path="/blog">
-      <p className={lead}>{t('blog.intro')}</p>
-      {blog ? (
-        <p className={links}>
-          <a href={blog.url} target="_blank" rel="noopener">
-            {t('blog.all', { site: blog.label })}
+    <Screen
+      title={t('blog.title')}
+      eyebrow={t('blog.eyebrow')}
+      description={t('blog.seoDescription')}
+      path="/blog"
+    >
+      <div className={styles.introBar}>
+        <p className={styles.introText}>{t('blog.intro')}</p>
+        {blog ? (
+          <a href={blog.url} target="_blank" rel="noopener" className={styles.externalLink}>
+            <span>{t('blog.all', { site: blog.label })}</span>
+            <ExternalLink size={14} aria-hidden="true" />
           </a>
-        </p>
-      ) : null}
+        ) : null}
+      </div>
       {posts ? <BlogBlocks posts={posts} /> : null}
     </Screen>
   )
