@@ -104,6 +104,8 @@ export const WalkThrough: React.FC = () => {
       }
 
       run.phase = 'covering'
+      // The phone menu is a modal dialog, and only the top layer can cover one.
+      panel.parentElement?.showPopover?.()
       const width = Math.max(window.innerWidth, 1)
       const height = Math.max(window.innerHeight, 1)
       const { left, top } = walk.from
@@ -278,10 +280,12 @@ export const WalkThrough: React.FC = () => {
   }, [pathname, finish])
 
   return (
-    <div className={styles.walk} aria-hidden="true" data-walk="">
+    <>
       {walk && walk !== hiddenWalk ? (
-        <div ref={panelRef} className={cx(styles.panel, rooms[walk.room])} data-walk-panel="" />
+        <div className={styles.walk} popover="manual" aria-hidden="true">
+          <div ref={panelRef} className={cx(styles.panel, rooms[walk.room])} data-walk-panel="" />
+        </div>
       ) : null}
-    </div>
+    </>
   )
 }

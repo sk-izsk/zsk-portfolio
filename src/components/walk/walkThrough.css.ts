@@ -4,7 +4,11 @@ import { style } from '@vanilla-extract/css'
 export const walk = style({
   position: 'fixed',
   inset: 0,
-  zIndex: 60,
+  width: '100%',
+  height: '100%',
+  border: 0,
+  background: 'transparent',
+  overflow: 'hidden',
   pointerEvents: 'none',
 })
 
