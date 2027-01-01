@@ -2,7 +2,7 @@ import { walkToFrom } from '@hooks/useWalkTo'
 import { PAGES } from '@routes/paths'
 import { createRope } from '@utils/badge/rope'
 import { createFrameLoop } from '@utils/canvas'
-import { canAnimate, PHONE_QUERY } from '@utils/media'
+import { canAnimate, NARROW_QUERY } from '@utils/media'
 import { type RefObject, useLayoutEffect, useState } from 'react'
 
 const ROPE_SEGMENTS = 14
@@ -90,7 +90,7 @@ export const useBadge = ({ hostRef, badgeRef, strapRef }: UseBadgeOptions) => {
 
     const measure = () => {
       const hallRect = hall.getBoundingClientRect()
-      const phone = window.matchMedia(PHONE_QUERY).matches
+      const phone = window.matchMedia(NARROW_QUERY).matches
       const width = hall.clientWidth
       const height = hall.clientHeight
       const badgeHeight = badge.offsetHeight

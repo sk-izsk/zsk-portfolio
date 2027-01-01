@@ -1,7 +1,7 @@
 import { BAR_HEIGHT } from '@styles/layout.css'
 import { vars } from '@styles/theme.css'
 import { GUTTER } from '@utils/gutter'
-import { PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
+import { NARROW_QUERY, PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
 export const hall = style({
@@ -9,6 +9,10 @@ export const hall = style({
   height: `calc(100svh - ${BAR_HEIGHT})`,
   minHeight: `calc(640px - ${BAR_HEIGHT})`,
   overflow: 'hidden',
+  '@media': {
+    // On a short phone the page scrolls a little, so the badge has room between text and doors.
+    [NARROW_QUERY]: { minHeight: `calc(760px - ${BAR_HEIGHT})` },
+  },
   background: `linear-gradient(${vars.color.wall} 0 84%, ${vars.color.floor} 84%)`,
   selectors: {
     '&::after': {
@@ -31,10 +35,10 @@ export const sayTitle = style({
   letterSpacing: '-0.035em',
   lineHeight: 1,
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       margin: `calc(82px - ${BAR_HEIGHT}) ${GUTTER} 0`,
       maxWidth: 'none',
-      fontSize: 'clamp(34px, 11vw, 43px)',
+      fontSize: 'clamp(34px, 11vw, 68px)',
     },
   },
 })
@@ -43,7 +47,7 @@ export const say = style({
   position: 'static',
   padding: `clamp(10px, 2vh, 20px) ${GUTTER} 0`,
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       position: 'relative',
       padding: `10px ${GUTTER} 0`,
     },
@@ -57,7 +61,7 @@ export const sayText = style({
   fontSize: 'clamp(16px, 1.25vw, 21px)',
   lineHeight: 1.4,
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       maxWidth: 'none',
       fontSize: 16,
     },
@@ -66,7 +70,7 @@ export const sayText = style({
 
 export const more = style({
   '@media': {
-    [PHONE_QUERY]: { display: 'none' },
+    [NARROW_QUERY]: { display: 'none' },
   },
 })
 
@@ -80,13 +84,14 @@ export const doors = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
   gap: 'clamp(12px, 5vw, 84px)',
-  paddingRight: 'clamp(0px, 21vw, 340px)',
+  paddingRight: 'clamp(262px, 21vw, 340px)',
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       paddingRight: 0,
       gap: 16,
-      height: 'min(27vh, 225px)',
+      height: '34vh',
     },
+    [PHONE_QUERY]: { height: 'min(27vh, 225px)' },
   },
 })
 
@@ -110,13 +115,13 @@ export const strapFallback = style({
   position: 'absolute',
   zIndex: 5,
   top: 0,
-  left: 'calc(100% - max(190px, 13.5vw) - 4.5px)',
+  left: 'calc(100% - max(166px, 13.5vw) - 4.5px)',
   width: 9,
   height: 'calc(37% + 6px)',
   background: vars.color.ink,
   pointerEvents: 'none',
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       top: 'calc(100% + 10px)',
       left: 'calc(68% - 4.5px)',
       height: 34,
@@ -155,7 +160,7 @@ export const badge = style({
     },
   },
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       left: 'calc(68% - 48px)',
       top: 'calc(100% + 28px)',
       width: 96,
@@ -187,7 +192,7 @@ export const badgeImage = style({
   borderRadius: 6,
   pointerEvents: 'none',
   '@media': {
-    [PHONE_QUERY]: { height: 54 },
+    [NARROW_QUERY]: { height: 54 },
   },
 })
 
@@ -199,7 +204,7 @@ export const badgeName = style({
   letterSpacing: '-0.02em',
   lineHeight: 1.1,
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       marginTop: 6,
       fontSize: 11.5,
     },
@@ -212,7 +217,7 @@ export const badgeJob = style({
   fontSize: 14,
   lineHeight: 1.3,
   '@media': {
-    [PHONE_QUERY]: { display: 'none' },
+    [NARROW_QUERY]: { display: 'none' },
   },
 })
 
@@ -225,7 +230,7 @@ export const tip = style({
   textAlign: 'right',
   fontSize: 15,
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       left: GUTTER,
       right: 'auto',
       textAlign: 'left',

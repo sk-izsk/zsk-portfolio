@@ -1,5 +1,5 @@
 import { focusRing, light, room, vars } from '@styles/theme.css'
-import { PHONE_QUERY } from '@utils/media'
+import { NARROW_QUERY } from '@utils/media'
 import { createVar, style } from '@vanilla-extract/css'
 
 const open = createVar()
@@ -24,7 +24,7 @@ export const door = style({
     '&[data-state="open"]': { vars: { [open]: '1' } },
   },
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       boxShadow: `0 0 0 5px ${vars.color.ink}`,
     },
   },
@@ -53,7 +53,7 @@ export const leaf = style({
     [`${door}[data-state="open"] &`]: { filter: 'brightness(.9)' },
   },
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       padding: '12px 7px',
       selectors: {
         '&::after': { right: 7, width: 8, height: 30 },
@@ -69,7 +69,7 @@ export const leafTitle = style({
   letterSpacing: '-0.035em',
   lineHeight: 1,
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       writingMode: 'vertical-rl',
       fontSize: 30,
     },
@@ -82,7 +82,7 @@ export const leafNote = style({
   fontSize: 15,
   lineHeight: 1.3,
   '@media': {
-    [PHONE_QUERY]: { display: 'none' },
+    [NARROW_QUERY]: { display: 'none' },
   },
 })
 
@@ -130,7 +130,7 @@ export const reader = style({
     },
   },
   '@media': {
-    [PHONE_QUERY]: {
+    [NARROW_QUERY]: {
       left: 'auto',
       right: 3,
       top: -50,

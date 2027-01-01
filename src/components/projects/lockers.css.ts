@@ -41,13 +41,13 @@ export const inside = style({
   justifyContent: 'flex-end',
   gap: 8,
   overflow: 'hidden',
-  padding: '16px 16px 16px 34%',
+  padding: '16px 16px 16px 43%',
   background: vars.light.projects,
   color: vars.color.ink,
   fontSize: 15,
   lineHeight: 1.35,
   selectors: {
-    [`${locker}[data-size="big"] &`]: { padding: '24px 24px 24px 34%', fontSize: 19 },
+    [`${locker}[data-size="big"] &`]: { padding: '24px 24px 24px 43%', fontSize: 19 },
   },
 })
 

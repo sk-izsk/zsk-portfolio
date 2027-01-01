@@ -1,7 +1,7 @@
 import { BAR_HEIGHT } from '@styles/layout.css'
 import { room, vars } from '@styles/theme.css'
 import { GUTTER } from '@utils/gutter'
-import { PHONE_QUERY } from '@utils/media'
+import { NARROW_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
 export const bar = style({
@@ -19,7 +19,7 @@ export const bar = style({
   color: vars.color.ink,
   '@media': {
     // At 360px the four items only fit without the extra gap between them.
-    [PHONE_QUERY]: { gap: 0 },
+    [NARROW_QUERY]: { gap: 0 },
   },
 })
 
@@ -29,7 +29,7 @@ export const name = style({
   textDecoration: 'none',
   whiteSpace: 'nowrap',
   '@media': {
-    [PHONE_QUERY]: { marginRight: 'auto' },
+    [NARROW_QUERY]: { marginRight: 'auto' },
   },
 })
 
@@ -38,7 +38,7 @@ export const nav = style({
   gap: 4,
   margin: '0 auto 0 28px',
   '@media': {
-    [PHONE_QUERY]: { display: 'none' },
+    [NARROW_QUERY]: { display: 'none' },
   },
 })
 
@@ -81,13 +81,13 @@ export const side = style({
   textDecoration: 'none',
   whiteSpace: 'nowrap',
   '@media': {
-    [PHONE_QUERY]: { padding: '10px 10px' },
+    [NARROW_QUERY]: { padding: '10px 10px' },
   },
 })
 
 export const cv = style({
   '@media': {
-    [PHONE_QUERY]: { display: 'none' },
+    [NARROW_QUERY]: { display: 'none' },
   },
 })
 
@@ -100,7 +100,7 @@ export const menu = style({
   fontWeight: 600,
   whiteSpace: 'nowrap',
   '@media': {
-    [PHONE_QUERY]: { display: 'block', padding: '11px 10px' },
+    [NARROW_QUERY]: { display: 'block', padding: '11px 10px' },
   },
 })
 
@@ -113,6 +113,6 @@ export const desk = style({
   fontWeight: 500,
   whiteSpace: 'nowrap',
   '@media': {
-    [PHONE_QUERY]: { padding: '11px 16px' },
+    [NARROW_QUERY]: { padding: '11px 16px' },
   },
 })

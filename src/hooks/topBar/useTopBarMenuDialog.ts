@@ -1,4 +1,4 @@
-import { canAnimate, PHONE_QUERY } from '@utils/media'
+import { canAnimate, NARROW_QUERY } from '@utils/media'
 import { useEffect, useRef, type RefObject } from 'react'
 
 const SWING_MS = 600
@@ -67,7 +67,7 @@ export const useTopBarMenuDialog = (
 
   // The menu only exists where the row of links doesn't fit, so it can't outlive a wider window.
   useEffect(() => {
-    const phone = window.matchMedia(PHONE_QUERY)
+    const phone = window.matchMedia(NARROW_QUERY)
     const closeWhenWide = () => {
       if (!phone.matches) {
         closeRef.current()
