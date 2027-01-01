@@ -2,6 +2,8 @@ export const topBarFr = {
   label: 'Principal',
   menu: 'Menu',
   close: 'Fermer',
+  dossierLabel: 'Navigation',
+  resume: 'Ouvrir mon CV',
   nav: {
     home: 'Accueil',
     about: 'À propos',
@@ -9,28 +11,13 @@ export const topBarFr = {
     blog: 'Blogue',
     contact: 'Contact',
   },
-  theme: 'Thème',
-  look: {
-    paper: 'Papier',
-    fabric: 'Tissu',
+  themeMode: {
+    light: 'Clair',
+    dark: 'Sombre',
   },
-  colour: {
-    pink: 'Rose',
-    marigold: 'Safran',
-    tangerine: 'Mandarine',
-    mint: 'Menthe',
-    lilac: 'Lilas',
-    stone: 'Pierre',
-    cherry: 'Cerise',
-    forest: 'Forêt',
-    sky: 'Ciel',
-    meadow: 'Prairie',
-    lavender: 'Lavande',
-    apricot: 'Abricot',
-    sunshine: 'Soleil',
-    linen: 'Lin',
-    navy: 'Marine',
-    charcoal: 'Charbon',
+  themeSwitch: {
+    toLight: 'Passer au thème clair',
+    toDark: 'Passer au thème sombre',
   },
   language: {
     en: 'English',

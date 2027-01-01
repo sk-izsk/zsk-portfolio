@@ -2,6 +2,8 @@ export const topBarEn = {
   label: 'Main',
   menu: 'Menu',
   close: 'Close',
+  dossierLabel: 'Navigation',
+  resume: 'Open resume',
   nav: {
     home: 'Home',
     about: 'About',
@@ -9,28 +11,13 @@ export const topBarEn = {
     blog: 'Blog',
     contact: 'Contact',
   },
-  theme: 'Theme',
-  look: {
-    paper: 'Paper',
-    fabric: 'Fabric',
+  themeMode: {
+    light: 'Light',
+    dark: 'Dark',
   },
-  colour: {
-    pink: 'Pink',
-    marigold: 'Marigold',
-    tangerine: 'Tangerine',
-    mint: 'Mint',
-    lilac: 'Lilac',
-    stone: 'Stone',
-    cherry: 'Cherry',
-    forest: 'Forest',
-    sky: 'Sky',
-    meadow: 'Meadow',
-    lavender: 'Lavender',
-    apricot: 'Apricot',
-    sunshine: 'Sunshine',
-    linen: 'Linen',
-    navy: 'Navy',
-    charcoal: 'Charcoal',
+  themeSwitch: {
+    toLight: 'Switch to light theme',
+    toDark: 'Switch to dark theme',
   },
   language: {
     en: 'English',

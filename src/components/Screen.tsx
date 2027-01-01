@@ -1,8 +1,7 @@
-import { screen, screenState } from '@components/screen.css'
+import * as styles from '@components/screen.css'
 import { SeoHead } from '@components/seo/SeoHead'
 import { usePortfolioStatus } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { visuallyHidden } from '@styles/layout.css'
 import type { PropsWithChildren } from 'react'
 import React, { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
@@ -14,9 +13,12 @@ interface ScreenProps extends PropsWithChildren {
   description: string
   // Without the language. A page without a path stays out of search results.
   path?: string
+  // Optional monospace dossier index shown above the visible h1.
+  eyebrow?: string
   className?: string
-  // The heading is hidden where the page draws its title on a canvas.
   headingClassName?: string
+  // When true, the screen renders its own visible h1 inside children (e.g., Home hero).
+  customHeading?: boolean
 }
 
 export const Screen: React.FC<ScreenProps> = ({
@@ -24,17 +26,17 @@ export const Screen: React.FC<ScreenProps> = ({
   seoTitle = title,
   description,
   path,
-  className = screen,
-  headingClassName = visuallyHidden,
+  eyebrow,
+  className = styles.screen,
+  headingClassName = styles.pageHeading,
+  customHeading = false,
   children,
 }) => {
   const { t } = useTranslation()
   const status = usePortfolioStatus()
   const headingRef = useRef<HTMLHeadingElement>(null)
-  // The router gives the first page of a visit this key. There, focus belongs to the browser.
   const { key, hash } = useLocation()
   const isFirstPage = useRef(key === 'default')
-  // A link to a part of the page scrolls there itself.
   const hasTarget = useRef(Boolean(hash))
 
   useLayoutEffect(() => {
@@ -43,24 +45,32 @@ export const Screen: React.FC<ScreenProps> = ({
     }
   }, [])
 
-  // Tells screen reader users that the page changed.
+  // Moves focus on client-side route transitions so screen readers announce the new page.
   useEffect(() => {
     if (!isFirstPage.current) {
-      headingRef.current?.focus({ preventScroll: true })
+      if (headingRef.current) {
+        headingRef.current.focus({ preventScroll: true })
+      } else {
+        document.querySelector('h1')?.focus({ preventScroll: true })
+      }
     }
   }, [])
 
   return (
     <section className={className}>
       <SeoHead title={seoTitle} description={description} path={path} />
-      {/* The visible title is drawn on a canvas, which only people who see it can read. */}
-      <h1 ref={headingRef} className={headingClassName} tabIndex={-1}>
-        {title}
-      </h1>
+      {customHeading ? null : (
+        <header className={styles.pageHeader}>
+          {eyebrow ? <p className={styles.pageEyebrow}>{eyebrow}</p> : null}
+          <h1 ref={headingRef} className={headingClassName} tabIndex={-1}>
+            {title}
+          </h1>
+        </header>
+      )}
       {status === 'success' ? (
         children
       ) : (
-        <p className={screenState} role="status">
+        <p className={styles.screenState} role="status">
           {t(status === 'error' ? 'common.pageLoadError' : 'common.loading')}
         </p>
       )}
