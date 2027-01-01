@@ -114,7 +114,10 @@ export const doorPrint = style({
   minHeight: 440,
   transform: 'translate(var(--pointer-x), var(--pointer-y))',
   transition: 'transform 300ms ease-out',
-  '@media': { [REDUCED_MOTION_QUERY]: { transition: 'none' }, [PHONE_QUERY]: { minHeight: 0 } },
+  '@media': {
+    [REDUCED_MOTION_QUERY]: { transition: 'none', transform: 'none' },
+    [PHONE_QUERY]: { minHeight: 0 },
+  },
 })
 export const frameBack = style({
   transformOrigin: '337px 300px',
