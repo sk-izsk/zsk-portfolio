@@ -1,19 +1,26 @@
 import { Button } from '@components/common/button/Button'
-import { errorDetails, errorScreen } from '@components/errorBoundary/errorBoundary.css'
-import { getLanguageFromPath } from '@routes/paths'
+import { BrokenDoor } from '@components/door/BrokenDoor'
+import {
+  errorAdvice,
+  errorCopy,
+  errorDoor,
+  errorInner,
+  errorScreen,
+  errorTitle,
+} from '@components/errorBoundary/errorBoundary.css'
 import type { PropsWithChildren } from 'react'
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import { ErrorBoundary as ZskErrorBoundary } from 'zsk-react-error'
 
-// Translations may be what broke, so this screen brings its own words.
+// Translations, data and the router may be what broke, so this screen brings its own words.
 const TEXTS = {
   en: {
-    title: 'This page stopped working',
+    title: 'Something jammed',
     advice: 'Reload to get the newest version. If it happens again, email me and I’ll fix it.',
     reload: 'Reload the page',
   },
   fr: {
-    title: 'Cette page ne fonctionne plus',
+    title: 'Quelque chose s’est bloqué',
     advice:
       'Rechargez pour obtenir la dernière version. Si ça se reproduit, écrivez-moi et je vais régler ça.',
     reload: 'Recharger la page',
@@ -22,6 +29,16 @@ const TEXTS = {
 
 const CHUNK_RELOAD_GUARD = 'zsk-chunk-reload-attempted'
 
+const getLanguage = (): 'en' | 'fr' => {
+  if (typeof window === 'undefined') {
+    return 'en'
+  }
+
+  const { pathname } = window.location
+
+  return pathname === '/fr' || pathname.startsWith('/fr/') ? 'fr' : 'en'
+}
+
 const buildCacheBustedUrl = () => {
   const url = new URL(window.location.href)
   url.searchParams.set('_reboot', Date.now().toString())
@@ -29,7 +46,7 @@ const buildCacheBustedUrl = () => {
 }
 
 const isChunkLoadError = (error: unknown) => {
-  const message = (error as Error | undefined)?.message ?? String(error)
+  const message = error instanceof Error ? error.message : String(error)
 
   return (
     message.includes('Failed to fetch dynamically imported module') ||
@@ -43,8 +60,8 @@ interface ErrorFallbackProps {
 }
 
 const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error }) => {
-  const text = TEXTS[getLanguageFromPath(window.location.pathname)]
-  const chunkLoadError = useMemo(() => isChunkLoadError(error), [error])
+  const text = TEXTS[getLanguage()]
+  const chunkLoadError = isChunkLoadError(error)
 
   useEffect(() => {
     if (!chunkLoadError) {
@@ -83,12 +100,16 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error }) => {
 
   return (
     <div className={errorScreen}>
-      <h1>{text.title}</h1>
-      <p>{text.advice}</p>
-      <pre className={errorDetails}>{(error as Error)?.message ?? String(error)}</pre>
-      <Button type="button" onClick={() => void handleRecover()}>
-        {text.reload}
-      </Button>
+      <div className={errorInner}>
+        <div className={errorCopy}>
+          <h1 className={errorTitle}>{text.title}</h1>
+          <p className={errorAdvice}>{text.advice}</p>
+          <Button type="button" onClick={() => void handleRecover()}>
+            {text.reload}
+          </Button>
+        </div>
+        <BrokenDoor className={errorDoor} />
+      </div>
     </div>
   )
 }

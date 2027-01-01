@@ -8,9 +8,10 @@ import { projectsFr } from '@components/projects/localization/fr'
 import { topBarFr } from '@components/topBar/localization/fr'
 
 const notFoundFr = {
-  title: 'Page introuvable',
-  description: 'Cette page n’existe pas, ou elle a été déplacée.',
+  title: 'Cette porte ne s’ouvre pas',
+  description: 'La page derrière a déménagé, ou l’adresse contient une faute de frappe.',
   goHome: 'Aller à l’accueil',
+  goProjects: 'Voir les projets',
 }
 
 export const fr = {
