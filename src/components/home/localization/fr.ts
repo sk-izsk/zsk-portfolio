@@ -1,5 +1,21 @@
 export const homeFr = {
-  name: 'Zeeshan',
+  name: 'Shaikh Zeeshan Murshed',
+  coverLabel: 'Présentation et projets choisis',
+  role: 'Ingénieur frontend senior',
+  intro:
+    'Je crée des produits fiables et clairs avec React et TypeScript. Chez SwiftConnect, je travaille sur des logiciels de contrôle d’accès, des SDK et des composants partagés.',
+  workLink: 'Projets choisis',
+  contactLink: 'Me contacter',
+  selectedWork: 'Projets choisis',
+  allWork: 'Tous les projets',
+  experience: 'Parcours',
+  aboutLink: 'À propos',
+  demoInvite: 'Découvrez les petits outils et interfaces que je construis.',
+  artTitle: 'Études d’accès, impression 01',
+  artDescription:
+    'Des cadres de porte bleus et ivoire se succèdent vers une ouverture jaune acide, au-dessus d’une longue ombre noire.',
+  city: 'Montréal, Canada',
+  plate: 'ÉTUDES D’ACCÈS / 01',
   title: 'Shaikh Zeeshan Murshed, ingénieur frontend senior',
   seoTitle: 'Shaikh Zeeshan Murshed, ingénieur frontend senior à Montréal',
   seoDescription:

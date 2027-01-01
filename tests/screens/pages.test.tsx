@@ -6,11 +6,11 @@ import ContactScreen from '@screens/ContactScreen'
 import HomeScreen from '@screens/HomeScreen'
 import ProjectScreen from '@screens/ProjectScreen'
 import { sendContactMessage } from '@services/contactForm'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AllProviders } from '@tests/helpers/AllProviders'
 import { portfolioData } from '@tests/helpers/portfolioData'
-import { getHungProjects, splitTitle } from '@utils/projects'
+import { splitTitle } from '@utils/projects'
 import type { ReactNode } from 'react'
 import { Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -123,26 +123,18 @@ describe('About', () => {
 })
 
 describe('Projects', () => {
-  it('names the company of professional work and links to its demo', async () => {
-    openProjects()
+  it('shows professional work details and links to its demo', () => {
+    openProjects(`/projects/${withDemoOnAbout.slug}`)
 
-    await userEvent.click(getBlock(withDemoOnAbout.title))
-    const dialog = screen.getByRole('dialog')
-
-    expect(dialog).toHaveTextContent(`private work at ${withDemoOnAbout.company}`)
-    expect(within(dialog).getByRole('link')).toHaveAttribute(
+    expect(screen.getByText(`private work at ${withDemoOnAbout.company}`)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /small copy on my About page/i })).toHaveAttribute(
       'href',
       `/about#${withDemoOnAbout.about_demo}`,
     )
-
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('links every personal project to its code', async () => {
-    openProjects()
-
-    await userEvent.click(getBlock(withLinks.title))
+  it('links personal project pages to their live site and code', () => {
+    openProjects(`/projects/${withLinks.slug}`)
 
     expect(screen.getByRole('link', { name: 'See it live' })).toHaveAttribute(
       'href',
@@ -171,7 +163,7 @@ describe('Projects', () => {
     expect(screen.getByRole('link', { name: /home/i })).toBeInTheDocument()
   })
 
-  it('has a heading and a real address on every block', () => {
+  it('has a heading and a real address on every project row', () => {
     openProjects()
 
     portfolioData.en.projects.forEach(({ title, slug }) => {
@@ -196,15 +188,13 @@ describe('Projects', () => {
     expect(screen.getByText(/nothing matches|no .*match/i)).toBeInTheDocument()
   })
 
-  it('works without the 3D line', async () => {
+  it('shows the index as readable linked rows without a canvas', () => {
     openProjects()
 
-    const [, second] = getHungProjects(projects)
-    const { name } = splitTitle(second.title)
-
-    await userEvent.click(await screen.findByRole('button', { name }))
-    expect(screen.getByRole('button', { name: `Open ${name}` })).toBeInTheDocument()
-    await waitFor(() => expect(document.querySelector('canvas')).not.toBeInTheDocument())
+    expect(screen.getByRole('heading', { level: 1, name: 'Projects' })).toBeInTheDocument()
+    expect(screen.getByText(`${projects.length} projects`)).toBeInTheDocument()
+    expect(document.querySelector('canvas')).not.toBeInTheDocument()
+    expect(document.querySelectorAll('li > a')).toHaveLength(projects.length)
   })
 })
 

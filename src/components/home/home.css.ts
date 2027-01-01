@@ -1,211 +1,249 @@
 import { heading, scaled } from '@styles/heading'
-import { BAR_HEIGHT, TRIGGER_HEIGHT, TRIGGER_OFFSET, TRIGGER_RING } from '@styles/layout.css'
-import { inFabric, vars } from '@styles/theme.css'
-import { GUTTER } from '@utils/gutter'
+import { vars } from '@styles/theme.css'
 import { MOTION_QUERY, PHONE_QUERY } from '@utils/media'
-import { keyframes, style } from '@vanilla-extract/css'
+import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
-const fall = keyframes({ from: { top: -8 }, to: { top: 22 } })
-
-// Tall on purpose: scrolling through it is what moves the picture.
-export const track = style({
-  position: 'relative',
-  height: '620vh',
+const settle = keyframes({
+  from: { opacity: 0, transform: 'translate3d(24px, 18px, 0)' },
+  to: { opacity: 1, transform: 'translate3d(0, 0, 0)' },
 })
 
-export const stage = style({
-  position: 'sticky',
-  top: BAR_HEIGHT,
-  // The tallest the screen gets, so no gap opens below when a phone hides its address bar.
-  height: `calc(100lvh - ${BAR_HEIGHT})`,
-  overflow: 'hidden',
-  selectors: {
-    // The hem at the top of the cloth.
-    [`${inFabric}::after`]: {
-      content: '',
-      position: 'absolute',
-      inset: '8px 0 auto',
-      height: 4,
-      background: 'repeating-linear-gradient(90deg, #fff 0 13px, transparent 13px 22px)',
-      opacity: 0.8,
+export const screen = style({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, .88fr) minmax(0, 1.12fr)',
+  columnGap: 'clamp(30px, 5vw, 76px)',
+  alignItems: 'start',
+  paddingTop: 'clamp(36px, 5vw, 76px)',
+  '@media': { [PHONE_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)', columnGap: 0 } },
+})
+export const pageTitle = style({
+  ...heading,
+  display: 'block',
+  maxWidth: '100%',
+  fontSize: scaled('clamp(54px, 8vw, 116px)'),
+  lineHeight: 0.86,
+  letterSpacing: '-0.075em',
+  color: vars.color.ink,
+  marginBottom: 0,
+  gridColumn: '1',
+  gridRow: '1',
+  alignSelf: 'end',
+  '@media': {
+    [PHONE_QUERY]: {
+      gridColumn: '1',
+      gridRow: '1',
+      fontSize: scaled('clamp(48px, 12vw, 72px)'),
+      marginBottom: 22,
     },
   },
 })
-
-export const canvas = style({
-  position: 'absolute',
-  inset: 0,
-  width: '100%',
-  height: '100%',
-  touchAction: 'pan-y',
-  selectors: {
-    // Its label stays in the page for screen readers while the opening covers it.
-    ':root[data-opening]:not([data-opening="reveal"]) &': { opacity: 0 },
-  },
+export const home = style({ display: 'contents' })
+export const cover = style({ display: 'contents' })
+export const intro = style({
+  gridColumn: '1',
+  gridRow: '2',
+  alignSelf: 'center',
+  padding: 'clamp(24px, 3vw, 42px) 0 28px',
+  '@media': { [PHONE_QUERY]: { gridColumn: '1', gridRow: '2', padding: '18px 0 26px' } },
 })
-
-export const text = style({
-  position: 'absolute',
-  left: GUTTER,
-  top: '50%',
-  width: 'min(430px, calc(100vw - 40px))',
-  transform: 'translateY(-50%)',
-  opacity: 0,
-  pointerEvents: 'none',
-  transition: 'opacity 0.35s',
-  '@media': {
-    [PHONE_QUERY]: { top: 'auto', bottom: 'calc(84px + 100lvh - 100svh)', transform: 'none' },
-  },
-})
-
-export const textShown = style({
-  opacity: 1,
-  pointerEvents: 'auto',
-})
-
-export const title = style({
-  ...heading,
-  fontSize: scaled('clamp(34px, 4.2vw, 62px)'),
-  '@media': {
-    [PHONE_QUERY]: { fontSize: scaled('32px') },
-  },
-})
-
-export const mainTitle = style({
-  ...heading,
-  fontSize: scaled('clamp(40px, 5.4vw, 82px)'),
-  '@media': {
-    [PHONE_QUERY]: { fontSize: scaled('37px') },
-  },
-})
-
-export const body = style({
-  marginTop: 18,
-  maxWidth: '40ch',
-  '@media': {
-    [PHONE_QUERY]: { marginTop: 10, lineHeight: 1.4 },
-  },
-})
-
-export const key = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: '6px 20px',
-  marginTop: 18,
-  fontWeight: 800,
-  '@media': {
-    [PHONE_QUERY]: { marginTop: 10 },
-  },
-})
-
-export const keyItem = style({ display: 'flex', alignItems: 'center', gap: 8 })
-
-export const keyMark = style({
-  width: 14,
-  height: 14,
-  borderRadius: '50%',
-  selectors: {
-    '&[data-activity="quiet"]': { width: 4, height: 4 },
-    // A cross-stitch.
-    [`${inFabric}:not([data-activity="quiet"])`]: {
-      borderRadius: 0,
-      clipPath:
-        'polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%)',
-    },
-  },
-})
-
-const button = {
-  background: vars.color.ink,
-  color: vars.color.onInk,
-  fontWeight: 800,
-  ':hover': { background: vars.color.hot, color: vars.color.onHot },
-} as const
-
-export const email = style({
-  ...button,
-  display: 'inline-block',
-  marginTop: 24,
-  padding: '14px 22px',
-  textDecoration: 'none',
-  '@media': {
-    [PHONE_QUERY]: { marginTop: 14 },
-  },
-})
-
-export const cue = style({
-  ...button,
-  // Fixed like the Ask AI button, so both follow a phone's address bar together.
-  position: 'fixed',
-  left: GUTTER,
-  bottom: TRIGGER_OFFSET + TRIGGER_RING,
-  height: TRIGGER_HEIGHT - 2 * TRIGGER_RING,
+export const location = style({
   display: 'flex',
   alignItems: 'center',
-  gap: 12,
-  padding: '0 20px',
-  border: 0,
-  fontSize: 16,
-  '@media': {
-    [PHONE_QUERY]: { padding: '0 14px', fontSize: 15 },
-  },
+  gap: 10,
+  margin: '0 0 34px',
+  fontFamily: vars.font.code,
+  fontSize: 13,
+  letterSpacing: '.04em',
 })
-
-export const cueDot = style({
+export const locationMark = style({ width: 10, height: 10, background: vars.color.deep })
+export const role = style({
+  ...heading,
+  fontSize: scaled('clamp(25px, 3vw, 42px)'),
+  maxWidth: '14ch',
+  margin: 0,
+})
+export const summary = style({
+  maxWidth: '44ch',
+  marginTop: 20,
+  lineHeight: 1.55,
+  fontSize: scaled('clamp(16px, 1.3vw, 19px)'),
+})
+export const actions = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '14px 24px',
+  marginTop: 30,
+})
+export const primaryAction = style({
+  display: 'inline-flex',
+  gap: 24,
+  alignItems: 'center',
+  padding: '15px 18px',
+  background: vars.color.ink,
+  color: vars.color.onInk,
+  textDecoration: 'none',
+  fontWeight: 700,
+  ':hover': { background: vars.color.deep },
+})
+export const textAction = style({
+  color: vars.color.ink,
+  textUnderlineOffset: 5,
+  textDecorationThickness: 1,
+})
+export const print = style({
+  gridColumn: '2',
+  gridRow: '1 / span 2',
   position: 'relative',
-  width: 8,
-  height: 22,
+  minHeight: 440,
   overflow: 'hidden',
-  '::before': {
-    content: '',
-    position: 'absolute',
-    left: 0,
-    top: 7,
-    width: 8,
-    height: 8,
-    borderRadius: '50%',
-    background: 'currentColor',
-  },
+  background: '#203bdc',
+  vars: { '--pointer-x': '0px', '--pointer-y': '0px' },
   '@media': {
-    [MOTION_QUERY]: {
-      '::before': { animation: `${fall} 1.3s cubic-bezier(0.5, 0, 0.8, 0.6) infinite` },
-    },
+    [PHONE_QUERY]: { gridColumn: '1', gridRow: '3', minHeight: 0, aspectRatio: '1 / 1' },
   },
 })
-
-export const cueLong = style({
+export const doorPrint = style({
+  display: 'block',
+  width: '100%',
+  height: '100%',
+  minHeight: 440,
+  transform: 'translate(var(--pointer-x), var(--pointer-y))',
+  transition: 'transform 300ms ease-out',
+  '@media': { [PHONE_QUERY]: { minHeight: 0 } },
+})
+export const frameBack = style({
+  transformOrigin: '337px 300px',
+  '@media': { [MOTION_QUERY]: { animation: `${settle} 600ms cubic-bezier(.2,.7,.2,1) both` } },
+})
+export const frameMid = style({
+  transformOrigin: '337px 300px',
   '@media': {
-    [PHONE_QUERY]: { display: 'none' },
+    [MOTION_QUERY]: { animation: `${settle} 600ms 100ms cubic-bezier(.2,.7,.2,1) both` },
   },
 })
-
-export const cueShort = style({
-  display: 'none',
-  '@media': {
-    [PHONE_QUERY]: { display: 'inline' },
-  },
+export const section = style({ gridColumn: '1 / -1', marginTop: 'clamp(76px, 11vw, 154px)' })
+export const sectionHeading = style({
+  display: 'grid',
+  gridTemplateColumns: '72px minmax(0, 1fr) auto',
+  alignItems: 'baseline',
+  gap: 16,
+  paddingBottom: 15,
+  borderBottom: `1px solid ${vars.color.line}`,
+  fontFamily: vars.font.code,
+  fontSize: 13,
+  '@media': { [PHONE_QUERY]: { gridTemplateColumns: '48px minmax(0,1fr)', gap: 9 } },
+})
+export const projectList = style({
+  listStyle: 'none',
+  padding: 0,
+  margin: 0,
+})
+export const number = style({ fontFamily: vars.font.code, fontSize: 12, color: vars.color.deep })
+export const projectTitle = style({ ...heading, fontSize: scaled('clamp(18px, 2.3vw, 30px)') })
+export const projectKind = style({
+  fontFamily: vars.font.code,
+  fontSize: 12,
+  color: vars.color.soft,
+  '@media': { [PHONE_QUERY]: { display: 'none' } },
+})
+export const arrow = style({ justifySelf: 'end', transition: 'transform 180ms' })
+export const jobs = style({
+  listStyle: 'none',
+  padding: 0,
+  margin: 0,
+})
+export const jobDates = style({ fontFamily: vars.font.code, fontSize: 12, color: vars.color.soft })
+export const jobRole = style({ ...heading, fontSize: scaled('clamp(18px, 2vw, 27px)') })
+export const jobCompany = style({
+  justifySelf: 'end',
+  fontFamily: vars.font.code,
+  fontSize: 13,
+  '@media': { [PHONE_QUERY]: { gridColumn: '2', gridRow: '1' } },
+})
+export const demoInvite = style({
+  display: 'grid',
+  gridTemplateColumns: '72px minmax(0, 1fr) 24px',
+  gap: 16,
+  alignItems: 'center',
+  marginTop: 'clamp(72px, 10vw, 140px)',
+  padding: '25px 0',
+  color: vars.color.ink,
+  textDecoration: 'none',
+  borderTop: `1px solid ${vars.color.line}`,
+  borderBottom: `1px solid ${vars.color.line}`,
+  gridColumn: '1 / -1',
+  '@media': { [PHONE_QUERY]: { gridTemplateColumns: '42px minmax(0,1fr) 20px', gap: 10 } },
 })
 
-export const label = style({
-  position: 'absolute',
-  fontSize: 14,
-  lineHeight: 1.2,
-  whiteSpace: 'nowrap',
-  pointerEvents: 'none',
-  transition: 'opacity 0.3s',
-  '@media': {
-    [PHONE_QUERY]: { fontSize: 13 },
-  },
+globalStyle(`${primaryAction} > span, ${textAction} > span`, {
+  display: 'inline-block',
+  transition: 'transform 180ms',
+})
+globalStyle(`${primaryAction}:hover > span, ${textAction}:hover > span`, {
+  transform: 'translate(4px, -4px)',
+})
+globalStyle(`${textAction} > span`, { marginLeft: 6 })
+globalStyle(`${sectionHeading} > span, ${demoInvite} > span:first-child`, {
+  color: vars.color.deep,
+})
+globalStyle(`${sectionHeading} > h2`, {
+  ...heading,
+  fontSize: scaled('clamp(26px, 3vw, 42px)'),
+  margin: 0,
+})
+globalStyle(`${sectionHeading} > a`, { color: vars.color.ink, textDecoration: 'none' })
+globalStyle(`${projectList} > li`, { borderBottom: `1px solid ${vars.color.line}` })
+globalStyle(`${projectList} > li > a`, {
+  display: 'grid',
+  gridTemplateColumns: '72px minmax(0, 1fr) minmax(110px, .35fr) 24px',
+  alignItems: 'center',
+  gap: 16,
+  minHeight: 76,
+  color: vars.color.ink,
+  textDecoration: 'none',
+  transition: 'color 180ms',
+})
+globalStyle(`${projectList} > li > a:hover`, { color: vars.color.deep })
+globalStyle(
+  `${projectList} > li > a:hover > span:last-child, ${demoInvite}:hover > span:last-child`,
+  { transform: 'translate(4px, -4px)' },
+)
+globalStyle(`${jobs} > li`, {
+  display: 'grid',
+  gridTemplateColumns: 'minmax(130px, .7fr) minmax(0, 1.2fr) minmax(100px, .7fr)',
+  gap: 18,
+  padding: '20px 0',
+  borderBottom: `1px solid ${vars.color.line}`,
+  alignItems: 'baseline',
+})
+globalStyle(`${demoInvite} > strong`, { ...heading, fontSize: scaled('clamp(24px, 4vw, 54px)') })
+globalStyle(`${demoInvite} > span:last-child`, {
+  justifySelf: 'end',
+  transition: 'transform 180ms',
 })
 
-export const labelEnd = style({ transform: 'translateX(-100%)' })
+globalStyle(`@media ${PHONE_QUERY} { ${projectList} > li > a }`, {
+  gridTemplateColumns: '42px minmax(0,1fr) 24px',
+  gap: 10,
+  minHeight: 72,
+})
+globalStyle(`@media ${PHONE_QUERY} { ${jobs} > li }`, {
+  gridTemplateColumns: '1fr auto',
+  gap: '5px 12px',
+})
 
+export const key = style({ display: 'flex', gap: 8 })
+export const keyItem = style({ display: 'inline-flex', alignItems: 'center', gap: 5 })
+export const keyMark = style({
+  display: 'inline-block',
+  width: 10,
+  height: 10,
+  background: vars.color.deep,
+})
 export const tip = style({
-  position: 'absolute',
   padding: '6px 10px',
   background: vars.color.ink,
   color: vars.color.onInk,
   fontSize: 14,
-  whiteSpace: 'nowrap',
-  pointerEvents: 'none',
 })

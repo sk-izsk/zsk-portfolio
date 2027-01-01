@@ -1,3 +1,4 @@
+import * as homeStyles from '@components/home/home.css'
 import { HomeStory } from '@components/home/HomeStory'
 import { Screen } from '@components/Screen'
 import { useTranslation } from '@localization/localize'
@@ -8,11 +9,12 @@ const HomeScreen: React.FC = () => {
 
   return (
     <Screen
-      title={t('home.title')}
+      title={t('home.name')}
       seoTitle={t('home.seoTitle')}
       description={t('home.seoDescription')}
       path="/"
-      className=""
+      className={homeStyles.screen}
+      headingClassName={homeStyles.pageTitle}
     >
       <HomeStory />
     </Screen>
