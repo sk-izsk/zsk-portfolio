@@ -51,7 +51,9 @@ describe.each(themeModes)('%s theme', (mode) => {
       ),
     }
     const failing = Object.entries(pairs)
-      .map(([name, [background, foreground]]) => [name, getContrast(background, foreground)] as const)
+      .map(
+        ([name, [background, foreground]]) => [name, getContrast(background, foreground)] as const,
+      )
       .filter(([, ratio]) => ratio < 4.5)
 
     expect(failing).toEqual([])

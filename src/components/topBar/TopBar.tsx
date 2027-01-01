@@ -11,9 +11,29 @@ import { Link } from 'react-router'
 
 const BrandMark = () => (
   <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-    <rect x="0.75" y="0.75" width="24.5" height="24.5" rx="3" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M5.5 8.5H11.5L5.5 17.5H11.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" strokeLinejoin="miter" />
-    <path d="M14.5 17.5V8.5L17.5 13.5L20.5 8.5V17.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" strokeLinejoin="miter" />
+    <rect
+      x="0.75"
+      y="0.75"
+      width="24.5"
+      height="24.5"
+      rx="3"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    />
+    <path
+      d="M5.5 8.5H11.5L5.5 17.5H11.5"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+    />
+    <path
+      d="M14.5 17.5V8.5L17.5 13.5L20.5 8.5V17.5"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+    />
   </svg>
 )
 

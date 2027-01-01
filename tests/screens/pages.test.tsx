@@ -1,5 +1,3 @@
-import { homeEn } from '@components/home/localization/en'
-import { homeFr } from '@components/home/localization/fr'
 import AboutScreen from '@screens/AboutScreen'
 import BlogScreen from '@screens/BlogScreen'
 import ContactScreen from '@screens/ContactScreen'
@@ -47,33 +45,54 @@ const withLinks = projects.find(({ demo_link, url }) => demo_link && url)!
 afterEach(() => changeLanguage('en'))
 
 describe('Home', () => {
-  it('says who this is in text, not only in the drawing', () => {
+  it('presents identity, resume, ask AI trigger, and direct email above the fold', () => {
     open(<HomeScreen />)
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/senior frontend engineer/i)
-    expect(screen.getByRole('link', { name: /@/ })).toHaveAttribute(
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading).toHaveTextContent(portfolioData.en.personalInfo.name)
+    expect(heading).toHaveTextContent(/senior frontend engineer/i)
+    expect(screen.getAllByRole('link', { name: /open resume/i })[0]).toHaveAttribute(
+      'href',
+      portfolioData.en.personalInfo.resume_link,
+    )
+    expect(screen.getByRole('link', { name: portfolioData.en.contact.email })).toHaveAttribute(
       'href',
       `mailto:${portfolioData.en.contact.email}`,
     )
   })
 
-  it('keeps its headline and text, with the opening hidden from assistive technology', () => {
+  it('switches the interactive architecture schematic layer readout', async () => {
     open(<HomeScreen />)
 
-    expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
-      'Zeeshan, one dot per day since 2018',
+    const aiLayer = screen.getByRole('button', { name: /Applied AI/i })
+    await userEvent.click(aiLayer)
+    expect(aiLayer).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('link', { name: 'Tubewise' })).toHaveAttribute(
+      'href',
+      '/projects/tubewise',
     )
-    expect(screen.getByText(/Every dot in this picture/)).toBeInTheDocument()
-    const overlay = document.querySelector('[aria-hidden="true"] canvas')?.parentElement
-    expect(overlay).toHaveAttribute('aria-hidden', 'true')
-    expect(overlay).toHaveTextContent('')
   })
 
-  it('starts the Paper title with the name in both languages', () => {
-    for (const home of [homeEn, homeFr]) {
-      expect(home.name).toBe('Zeeshan')
-      expect(home.paper.title.startsWith(home.name)).toBe(true)
+  it('links to featured projects and all seven live demos on About', () => {
+    open(<HomeScreen />)
+
+    expect(screen.getByRole('link', { name: /View all \d+ projects/i })).toHaveAttribute(
+      'href',
+      '/projects',
+    )
+    for (const demo of ['forms', 'library', 'uploads', 'tables', 'sessions', 'emails', 'errors']) {
+      expect(document.querySelector(`a[href="/about#${demo}"]`)).toBeInTheDocument()
     }
+  })
+
+  it('renders the French home page without missing keys', async () => {
+    await changeLanguage('fr')
+    open(<HomeScreen />)
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      /ingénieur frontend senior/i,
+    )
+    expect(document.body.textContent).not.toMatch(/\bhome\.[a-zA-Z]+/)
   })
 })
 
