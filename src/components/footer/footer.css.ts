@@ -27,7 +27,8 @@ export const footerInner = style({
     },
     [PHONE_QUERY]: {
       paddingInline: '20px',
-      paddingBlock: '36px',
+      paddingTop: '36px',
+      paddingBottom: '92px',
     },
   },
 })

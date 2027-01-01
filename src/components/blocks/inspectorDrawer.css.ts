@@ -20,6 +20,7 @@ const backdropFade = keyframes({
 export const drawer = style({
   position: 'fixed',
   inset: '0 0 0 auto',
+  zIndex: 70,
   width: 'min(100vw, 620px)',
   height: '100dvh',
   maxWidth: '100vw',
@@ -47,7 +48,7 @@ export const drawer = style({
     [PHONE_QUERY]: {
       inset: 'auto 0 0 0',
       width: '100vw',
-      height: '92dvh',
+      height: '94dvh',
       borderLeft: 0,
       borderTop: `1px solid ${vars.color.borderStrong}`,
       borderTopLeftRadius: vars.radius.md,
@@ -70,6 +71,11 @@ export const header = style({
   borderBottom: `1px solid ${vars.color.border}`,
   backgroundColor: vars.color.recessed,
   flexShrink: 0,
+  '@media': {
+    [PHONE_QUERY]: {
+      padding: '16px 18px',
+    },
+  },
 })
 
 export const eyebrow = style({
@@ -118,6 +124,11 @@ export const body = style({
   overflowY: 'auto',
   padding: '24px',
   overscrollBehavior: 'contain',
+  '@media': {
+    [PHONE_QUERY]: {
+      padding: '16px 18px',
+    },
+  },
 })
 
 export const footer = style({
@@ -129,4 +140,9 @@ export const footer = style({
   borderTop: `1px solid ${vars.color.border}`,
   backgroundColor: vars.color.ground,
   flexShrink: 0,
+  '@media': {
+    [PHONE_QUERY]: {
+      padding: '14px 18px',
+    },
+  },
 })

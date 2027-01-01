@@ -32,8 +32,8 @@ export const triggerWrap = style({
   },
   '@media': {
     [PHONE_QUERY]: {
-      right: '16px',
-      bottom: '16px',
+      right: '14px',
+      bottom: '14px',
     },
   },
 })
@@ -90,6 +90,13 @@ export const trigger = style({
     },
     '&:active': {
       transform: 'translateY(0)',
+    },
+  },
+  '@media': {
+    [PHONE_QUERY]: {
+      minHeight: '40px',
+      paddingInline: '14px',
+      fontSize: '12px',
     },
   },
 })

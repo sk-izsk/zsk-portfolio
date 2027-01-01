@@ -89,7 +89,7 @@ export const themes: Record<ThemeMode, ThemeTokens> = {
       shadowMd: '0 8px 24px rgba(20, 23, 26, 0.08)',
       shadowLg: '0 20px 48px rgba(20, 23, 26, 0.14)',
       scrim: 'rgba(20, 23, 26, 0.45)',
-      topbarBg: 'rgba(244, 242, 236, 0.88)',
+      topbarBg: 'rgba(244, 242, 236, 0.97)',
     },
     kind: {
       0: { bg: '#E6EEFC', text: '#173E9E', border: '#B9CEF5' },
@@ -134,7 +134,7 @@ export const themes: Record<ThemeMode, ThemeTokens> = {
       shadowMd: '0 8px 24px rgba(0, 0, 0, 0.45)',
       shadowLg: '0 20px 48px rgba(0, 0, 0, 0.6)',
       scrim: 'rgba(0, 0, 0, 0.68)',
-      topbarBg: 'rgba(17, 19, 22, 0.88)',
+      topbarBg: 'rgba(17, 19, 22, 0.97)',
     },
     kind: {
       0: { bg: '#18243D', text: '#93BCFF', border: '#2A4170' },
