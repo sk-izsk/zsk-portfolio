@@ -11,6 +11,8 @@ export const rooms = styleVariants({
 })
 
 export const page = style({
-  background: room,
+  display: 'flex',
+  flexDirection: 'column',
   minHeight: '100vh',
+  background: room,
 })

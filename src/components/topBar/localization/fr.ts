@@ -2,6 +2,8 @@ export const topBarFr = {
   label: 'Principal',
   menu: 'Menu',
   close: 'Fermer',
+  resume: 'Mon CV',
+  askAi: 'IA',
   nav: {
     home: 'Accueil',
     about: 'À propos',

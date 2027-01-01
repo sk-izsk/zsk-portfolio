@@ -1,36 +1,36 @@
+import * as styles from '@components/topBar/topBar.css'
 import { usePage } from '@hooks/usePage'
 import { useTranslation } from '@localization/localize'
 import { PAGES } from '@routes/paths'
+import { rooms } from '@styles/rooms.css'
+import { cx } from '@utils/cn'
 import React from 'react'
 import { Link } from 'react-router'
 
-interface TopBarNavProps {
-  className: string
-  linkClassName: string
-  // The desktop row leaves Home out, because the name beside it already goes there.
-  hasHome: boolean
-  onNavigate?: () => void
-}
+// The order a visitor walks past the rooms, left to right.
+const NAV_IDS = ['projects', 'about', 'blog', 'contact'] as const
 
-export const TopBarNav: React.FC<TopBarNavProps> = ({
-  className,
-  linkClassName,
-  hasHome,
-  onNavigate,
-}) => {
+const pagePaths = new Map(PAGES.map((page) => [page.id, page.path]))
+
+export const NAV_PAGES = NAV_IDS.map((id) => ({
+  id,
+  path: pagePaths.get(id) ?? '/',
+}))
+
+export const TopBarNav: React.FC = () => {
   const { t } = useTranslation()
   const { id: activeId } = usePage()
 
   return (
-    <nav className={className} aria-label={t('topBar.label')}>
-      {PAGES.filter(({ id }) => hasHome || id !== 'home').map(({ id, path }) => (
+    <nav className={styles.nav} aria-label={t('topBar.label')}>
+      {NAV_PAGES.map(({ id, path }) => (
         <Link
           key={id}
           to={path}
-          className={linkClassName}
+          className={cx(styles.mini, rooms[id])}
           aria-current={id === activeId ? 'page' : undefined}
-          onClick={onNavigate}
         >
+          <span className={styles.miniDoor} aria-hidden="true" />
           {t(`topBar.nav.${id}`)}
         </Link>
       ))}

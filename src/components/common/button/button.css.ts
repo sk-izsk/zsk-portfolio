@@ -3,11 +3,11 @@ import { style } from '@vanilla-extract/css'
 
 export const button = style({
   display: 'inline-block',
-  padding: '14px 20px',
+  padding: '15px 20px',
   border: 0,
   background: vars.color.ink,
   color: vars.color.white,
-  fontWeight: 800,
+  fontWeight: 600,
   textDecoration: 'none',
   selectors: {
     '&:hover:not(:disabled)': { background: vars.color.ink, color: vars.color.white },

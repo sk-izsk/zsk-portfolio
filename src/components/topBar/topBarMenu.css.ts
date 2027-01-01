@@ -1,74 +1,73 @@
-import { BAR_HEIGHT } from '@styles/layout.css'
-import { focusRing, vars } from '@styles/theme.css'
+import * as doorStyles from '@components/door/door.css'
+import { vars } from '@styles/theme.css'
 import { GUTTER } from '@utils/gutter'
-import { style } from '@vanilla-extract/css'
+import { globalStyle, style } from '@vanilla-extract/css'
 
 export const menu = style({
-  vars: { [focusRing]: vars.color.white },
   position: 'fixed',
   inset: 0,
   width: '100%',
   maxWidth: 'none',
-  height: '100dvh',
+  height: '100%',
   maxHeight: 'none',
+  margin: 0,
   border: 0,
-  padding: `0 ${GUTTER} 28px`,
+  padding: `76px ${GUTTER} 90px`,
   overflowY: 'auto',
-  background: vars.color.ink,
-  color: vars.color.white,
+  background: vars.color.wall,
+  color: vars.color.ink,
   selectors: {
-    '&[open]': { display: 'flex', flexDirection: 'column' },
+    '&[open]': {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 12,
+    },
     '&::backdrop': { background: 'transparent' },
   },
 })
 
-export const menuTop = style({
-  flex: 'none',
-  display: 'flex',
-  alignItems: 'center',
-  height: BAR_HEIGHT,
+globalStyle(`${menu} ${doorStyles.door}`, {
+  height: '100%',
+  boxShadow: `0 0 0 5px ${vars.color.ink}`,
 })
+globalStyle(`${menu} ${doorStyles.leafTitle}`, {
+  writingMode: 'vertical-rl',
+  fontSize: 44,
+})
+globalStyle(`${menu} ${doorStyles.leafNote}`, { display: 'none' })
+globalStyle(`${menu} ${doorStyles.reader}`, { display: 'none' })
+globalStyle(`${menu} ${doorStyles.spill}`, { display: 'none' })
 
 export const closeButton = style({
-  background: vars.color.white,
-  color: vars.color.ink,
+  position: 'absolute',
+  right: GUTTER,
+  top: 14,
+  padding: '11px 14px',
+  border: 0,
+  background: vars.color.ink,
+  color: vars.color.white,
+  fontWeight: 600,
 })
 
-export const menuNav = style({
-  display: 'grid',
-  alignContent: 'center',
+export const doors = style({
   flex: 1,
-  gap: 6,
-  padding: '20px 0',
+  minHeight: 0,
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+  gridTemplateRows: 'minmax(0, 1fr)',
+  gap: 12,
+})
+
+export const menuLinks = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '0 24px',
 })
 
 export const menuLink = style({
-  justifySelf: 'start',
-  padding: '6px 0',
-  fontSize: 'clamp(38px, 12vw, 68px)',
-  fontWeight: 500,
-  letterSpacing: '-0.035em',
-  lineHeight: 1,
-  textDecoration: 'none',
-  textUnderlineOffset: '0.14em',
-  selectors: {
-    '&[aria-current]': {
-      textDecoration: 'underline',
-      textDecorationColor: vars.color.white,
-      textDecorationThickness: '0.09em',
-    },
-  },
-})
-
-export const menuControls = style({
-  display: 'grid',
-  gap: 18,
-})
-
-export const menuControl = style({
-  padding: '13px 16px',
-  border: '2px solid currentColor',
-  fontWeight: 800,
-  textAlign: 'center',
-  textDecoration: 'none',
+  display: 'inline-flex',
+  alignItems: 'center',
+  minHeight: 44,
+  fontWeight: 600,
 })

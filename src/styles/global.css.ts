@@ -1,9 +1,14 @@
+import { BAR_HEIGHT } from '@styles/layout.css'
 import { focusRing, vars } from '@styles/theme.css'
 import { REDUCED_MOTION_QUERY } from '@utils/media'
 import { fallbackVar, globalStyle } from '@vanilla-extract/css'
 
-// Keeps the footer down on a short page.
-globalStyle('main', { minHeight: 'calc(100vh - 225px)' })
+globalStyle('html', { scrollPaddingTop: `calc(${BAR_HEIGHT} + 16px)` })
+
+globalStyle('main', {
+  flex: 1,
+  paddingTop: BAR_HEIGHT,
+})
 
 globalStyle('*, ::before, ::after', {
   margin: 0,
@@ -36,7 +41,7 @@ globalStyle('h1', {
   fontSize: 'clamp(52px, 9.5vw, 152px)',
   letterSpacing: '-0.055em',
 })
-globalStyle('h2', { fontSize: 'clamp(32px, 4.2vw, 60px)' })
+globalStyle('h2', { fontSize: 'clamp(36px, 5.6vw, 84px)' })
 globalStyle('h3', { fontSize: 'clamp(22px, 2.1vw, 30px)' })
 
 globalStyle('a', {

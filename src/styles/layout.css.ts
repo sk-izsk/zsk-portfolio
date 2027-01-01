@@ -2,7 +2,7 @@ import { vars } from '@styles/theme.css'
 import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
-export const BAR_HEIGHT = '60px'
+export const BAR_HEIGHT = '64px'
 
 // The Ask AI button.
 export const TRIGGER_HEIGHT = 54
@@ -29,7 +29,7 @@ export const lead = style({
 })
 
 export const block = style({
-  marginTop: 'clamp(64px, 8vw, 120px)',
+  marginTop: 'clamp(80px, 10vw, 150px)',
 })
 
 export const blockIntro = style({
