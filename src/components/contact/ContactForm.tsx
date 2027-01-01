@@ -1,13 +1,11 @@
 import * as styles from '@components/contact/contact.css'
 import { ContactField } from '@components/contact/ContactField'
 import { useContactForm } from '@hooks/contact/useContactForm'
-import { useIsVisible } from '@hooks/useIsVisible'
 import { useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
 import { visuallyHidden } from '@styles/layout.css'
 import { cx } from '@utils/cn'
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 
 const STATUS_TEXTS = {
   pending: 'contact.form.status.sending',
@@ -19,18 +17,9 @@ export const ContactForm: React.FC = () => {
   const { t } = useTranslation()
   const email = useContactInfo()?.email
   const formRef = useRef<HTMLFormElement>(null)
-  const isVisible = useIsVisible(formRef)
-  const setIsButtonHidden = useAskAiWidgetStore((state) => state.setIsButtonHidden)
   const { errors, status, send, clearError } = useContactForm(formRef)
   const isSuccess = status === 'success'
   const isError = status === 'error'
-
-  // On a phone the Ask AI button would sit on top of the bell.
-  useEffect(() => {
-    setIsButtonHidden(isVisible)
-
-    return () => setIsButtonHidden(false)
-  }, [isVisible, setIsButtonHidden])
 
   return (
     <form

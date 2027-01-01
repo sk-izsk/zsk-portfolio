@@ -6,6 +6,8 @@ import { usePersonalInfo } from '@hooks/usePortfolioData'
 import { useWalkTo } from '@hooks/useWalkTo'
 import { useTranslation } from '@localization/localize'
 import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
+import { trackGaEvent } from '@utils/analytics'
+import { ASK_AI_BUTTON_ID, ASK_AI_PANEL_ID } from '@utils/askAi'
 import { cx } from '@utils/cn'
 import React, { useRef, useState } from 'react'
 import { Link } from 'react-router'
@@ -13,10 +15,19 @@ import { Link } from 'react-router'
 export const TopBar: React.FC = () => {
   const { t } = useTranslation()
   const personalInfo = usePersonalInfo()
-  const openAskAi = useAskAiWidgetStore((state) => state.open)
+  const isAskAiOpen = useAskAiWidgetStore((state) => state.isOpen)
+  const toggleAskAi = useAskAiWidgetStore((state) => state.toggle)
   const walkTo = useWalkTo()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  const handleAskAiClick = () => {
+    if (!isAskAiOpen) {
+      trackGaEvent('AskAi', 'chat_open_click', 'Open chat')
+    }
+
+    toggleAskAi()
+  }
 
   return (
     <header className={styles.bar}>
@@ -51,7 +62,14 @@ export const TopBar: React.FC = () => {
       >
         {t('topBar.menu')}
       </button>
-      <button className={styles.desk} type="button" onClick={openAskAi}>
+      <button
+        id={ASK_AI_BUTTON_ID}
+        className={styles.desk}
+        type="button"
+        onClick={handleAskAiClick}
+        aria-expanded={isAskAiOpen}
+        aria-controls={ASK_AI_PANEL_ID}
+      >
         {t('topBar.askAi')}
       </button>
       {isMenuOpen ? (

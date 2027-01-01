@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react'
 
 const ASK_AI_MESSAGE_MAX_LENGTH = 10_000
 const ASK_AI_COUNTER_THRESHOLD = 8_000
+const COMPOSER_HEIGHT = 54
 
 interface AskAiComposerTextareaProps {
   message: string
@@ -28,7 +29,7 @@ export const AskAiComposerTextarea: React.FC<AskAiComposerTextareaProps> = ({
       return
     }
 
-    input.style.height = '50px'
+    input.style.height = `${COMPOSER_HEIGHT}px`
     if (!message) {
       return
     }

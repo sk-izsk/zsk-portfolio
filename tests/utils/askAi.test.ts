@@ -1,5 +1,10 @@
 import type { ChatMessage } from '@app-types/askAi'
-import { formatResetTime, getAskAiSuggestions } from '@utils/askAi'
+import {
+  formatResetTime,
+  getAskAiSourcePath,
+  getAskAiSuggestions,
+  isExternalAskAiSource,
+} from '@utils/askAi'
 import { describe, expect, it } from 'vitest'
 
 const assistantMessage: ChatMessage = {
@@ -15,6 +20,17 @@ describe('askAi utils', () => {
     expect(formatResetTime(1)).toBe('1m')
     expect(formatResetTime(3600)).toBe('1h')
     expect(formatResetTime(3661)).toBe('1h 2m')
+  })
+
+  it('links a source to the page it came from', () => {
+    expect(getAskAiSourcePath('skills')).toBe('/about')
+    expect(getAskAiSourcePath('projects')).toBe('/projects')
+    expect(getAskAiSourcePath('blog')).toBe('/blog')
+    expect(getAskAiSourcePath('contact')).toBe('/contact')
+    expect(getAskAiSourcePath('identity')).toBe('/')
+    expect(getAskAiSourcePath('/projects/tubewise')).toBe('/projects/tubewise')
+    expect(isExternalAskAiSource('https://example.com')).toBe(true)
+    expect(isExternalAskAiSource('skills')).toBe(false)
   })
 
   it('shows suggestions only after the latest assistant message', () => {

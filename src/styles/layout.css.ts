@@ -1,15 +1,8 @@
 import { vars } from '@styles/theme.css'
-import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
+import { PHONE_QUERY } from '@utils/media'
 import { style } from '@vanilla-extract/css'
 
 export const BAR_HEIGHT = '64px'
-
-// The Ask AI button.
-export const TRIGGER_HEIGHT = 54
-export const TRIGGER_OFFSET = 20
-export const TRIGGER_RING = 3
-
-const COLUMN_GAP = 'clamp(24px, 5vw, 80px)'
 
 export const visuallyHidden = style({
   position: 'absolute',
@@ -35,16 +28,6 @@ export const block = style({
 export const blockIntro = style({
   marginTop: 12,
   maxWidth: '66ch',
-})
-
-// A narrow column for the name of a thing and a wide one for the thing itself.
-export const columns = style({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)',
-  gap: `20px ${COLUMN_GAP}`,
-  '@media': {
-    [NARROW_QUERY]: { gridTemplateColumns: 'minmax(0, 1fr)' },
-  },
 })
 
 export const links = style({

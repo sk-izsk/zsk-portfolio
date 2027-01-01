@@ -1,9 +1,7 @@
 export const askAiFr = {
   title: 'Demander à l’IA',
-  triggerLabel: 'Demander à l’IA',
-  openChat: 'Interroger l’IA à mon sujet',
-  closeChat: 'Fermer le chat',
-  heroTitle: 'Questions sur mon travail',
+  close: 'Fermer',
+  heroTitle: 'Réception',
   inputPlaceholder: 'Votre question',
   stop: 'Arrêter',
   retry: 'Réessayer',
@@ -15,10 +13,7 @@ export const askAiFr = {
   incomplete: 'Réponse incomplète',
   send: 'Envoyer',
   typing: 'Réponse en cours',
-  assistantName: 'Zeeshan IA',
-  userName: 'Vous',
-  emptyBody:
-    'Il répond à partir de mes projets, emplois, compétences et articles. Essayez une de ces questions, ou écrivez la vôtre.',
+  emptyBody: 'Posez une question sur mes projets, emplois, compétences ou articles.',
   unlimited: 'Illimité',
   usageUnavailable: 'Quota indisponible',
   remaining: 'Questions restantes cette heure :',

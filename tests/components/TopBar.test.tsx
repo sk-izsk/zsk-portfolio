@@ -14,7 +14,7 @@ const openBar = (path = '/about') =>
   )
 
 afterEach(() => {
-  useAskAiWidgetStore.setState({ isOpen: false, hasOpened: false, isButtonHidden: false })
+  useAskAiWidgetStore.setState({ isOpen: false })
 })
 
 describe('TopBar', () => {
@@ -75,10 +75,12 @@ describe('TopBar', () => {
 
   it('opens Ask AI from the bar', async () => {
     openBar()
+    const button = screen.getByRole('button', { name: 'Ask AI' })
 
-    await userEvent.click(screen.getByRole('button', { name: 'Ask AI' }))
+    await userEvent.click(button)
 
     expect(useAskAiWidgetStore.getState().isOpen).toBe(true)
-    expect(useAskAiWidgetStore.getState().hasOpened).toBe(true)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(button).toHaveAttribute('aria-controls', 'ask-ai-panel')
   })
 })
