@@ -7,7 +7,7 @@ import { useIsVisible } from '@hooks/useIsVisible'
 import { useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
 import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
-import { block, columns, visuallyHidden } from '@styles/layout.css'
+import { block, visuallyHidden } from '@styles/layout.css'
 import { cx } from '@utils/cn'
 import React, { useEffect, useRef } from 'react'
 
@@ -41,9 +41,9 @@ export const ContactForm: React.FC = () => {
   }, [isVisible, setIsButtonHidden])
 
   return (
-    <div className={cx(block, columns)}>
+    <div className={cx(block, styles.formBlock)}>
       <div>
-        <h2>{t('contact.form.title')}</h2>
+        <h2 className={styles.formTitle}>{t('contact.form.title')}</h2>
         <p className={styles.formIntro}>{t('contact.form.intro')}</p>
       </div>
       {/* The browser's own messages are in its language, not in the one of the page. */}

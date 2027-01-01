@@ -1,7 +1,7 @@
 export const askAiFr = {
   title: 'Demander à l’IA',
   triggerLabel: 'Demander à l’IA',
-  openChat: 'Interroger l’IA à mon sujet',
+  openChat: 'Demander à l’IA',
   closeChat: 'Fermer le chat',
   heroTitle: 'Questions sur mon travail',
   inputPlaceholder: 'Votre question',

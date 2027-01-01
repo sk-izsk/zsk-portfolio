@@ -1,5 +1,10 @@
 import * as styles from '@components/home/home.css'
-import { useContactInfo, useExperience, useProjects } from '@hooks/usePortfolioData'
+import {
+  useContactInfo,
+  useExperience,
+  useProjectKinds,
+  useProjects,
+} from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
 import { getProjectPath } from '@routes/paths'
 import { formatMonth } from '@utils/dates'
@@ -12,11 +17,14 @@ export const HomeStory: React.FC = () => {
   const { currentLanguage } = useLanguageSwitch()
   const contact = useContactInfo()
   const projects = useProjects()?.slice(0, 3) ?? []
+  const projectKinds = useProjectKinds() ?? []
   const experience = useExperience() ?? []
   const artRef = useRef<HTMLDivElement>(null)
 
   const moveArt = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'touch' || !artRef.current) return
+    if (event.pointerType === 'touch' || !artRef.current) {
+      return
+    }
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = (event.clientX - bounds.left) / bounds.width - 0.5
     const y = (event.clientY - bounds.top) / bounds.height - 0.5
@@ -104,7 +112,9 @@ export const HomeStory: React.FC = () => {
               <Link to={getProjectPath(project)}>
                 <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
                 <span className={styles.projectTitle}>{project.title}</span>
-                <span className={styles.projectKind}>{project.category}</span>
+                <span className={styles.projectKind}>
+                  {projectKinds.find(({ id }) => id === project.kind)?.name ?? project.category}
+                </span>
                 <span className={styles.arrow} aria-hidden="true">
                   ↗
                 </span>

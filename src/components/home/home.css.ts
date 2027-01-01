@@ -1,6 +1,6 @@
 import { heading, scaled } from '@styles/heading'
 import { vars } from '@styles/theme.css'
-import { MOTION_QUERY, PHONE_QUERY } from '@utils/media'
+import { MOTION_QUERY, PHONE_QUERY, REDUCED_MOTION_QUERY } from '@utils/media'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
 const settle = keyframes({
@@ -9,6 +9,10 @@ const settle = keyframes({
 })
 
 export const screen = style({
+  width: 'calc(100% - clamp(40px, 10vw, 160px))',
+  maxWidth: 1320,
+  marginInline: 'auto',
+  paddingBottom: 'clamp(64px, 9vw, 120px)',
   display: 'grid',
   gridTemplateColumns: 'minmax(0, .88fr) minmax(0, 1.12fr)',
   columnGap: 'clamp(30px, 5vw, 76px)',
@@ -22,7 +26,7 @@ export const pageTitle = style({
   maxWidth: '100%',
   fontSize: scaled('clamp(54px, 8vw, 116px)'),
   lineHeight: 0.86,
-  letterSpacing: '-0.075em',
+  letterSpacing: '-0.055em',
   color: vars.color.ink,
   marginBottom: 0,
   gridColumn: '1',
@@ -55,7 +59,7 @@ export const location = style({
   fontSize: 13,
   letterSpacing: '.04em',
 })
-export const locationMark = style({ width: 10, height: 10, background: vars.color.deep })
+export const locationMark = style({ width: 10, height: 10, background: vars.color.ring })
 export const role = style({
   ...heading,
   fontSize: scaled('clamp(25px, 3vw, 42px)'),
@@ -84,7 +88,7 @@ export const primaryAction = style({
   color: vars.color.onInk,
   textDecoration: 'none',
   fontWeight: 700,
-  ':hover': { background: vars.color.deep },
+  ':hover': { background: vars.color.ring },
 })
 export const textAction = style({
   color: vars.color.ink,
@@ -110,7 +114,7 @@ export const doorPrint = style({
   minHeight: 440,
   transform: 'translate(var(--pointer-x), var(--pointer-y))',
   transition: 'transform 300ms ease-out',
-  '@media': { [PHONE_QUERY]: { minHeight: 0 } },
+  '@media': { [REDUCED_MOTION_QUERY]: { transition: 'none' }, [PHONE_QUERY]: { minHeight: 0 } },
 })
 export const frameBack = style({
   transformOrigin: '337px 300px',
@@ -139,13 +143,12 @@ export const projectList = style({
   padding: 0,
   margin: 0,
 })
-export const number = style({ fontFamily: vars.font.code, fontSize: 12, color: vars.color.deep })
+export const number = style({ fontFamily: vars.font.code, fontSize: 12, color: vars.color.ring })
 export const projectTitle = style({ ...heading, fontSize: scaled('clamp(18px, 2.3vw, 30px)') })
 export const projectKind = style({
   fontFamily: vars.font.code,
   fontSize: 12,
-  color: vars.color.soft,
-  '@media': { [PHONE_QUERY]: { display: 'none' } },
+  color: '#44443f',
 })
 export const arrow = style({ justifySelf: 'end', transition: 'transform 180ms' })
 export const jobs = style({
@@ -153,7 +156,7 @@ export const jobs = style({
   padding: 0,
   margin: 0,
 })
-export const jobDates = style({ fontFamily: vars.font.code, fontSize: 12, color: vars.color.soft })
+export const jobDates = style({ fontFamily: vars.font.code, fontSize: 12, color: '#44443f' })
 export const jobRole = style({ ...heading, fontSize: scaled('clamp(18px, 2vw, 27px)') })
 export const jobCompany = style({
   justifySelf: 'end',
@@ -185,7 +188,7 @@ globalStyle(`${primaryAction}:hover > span, ${textAction}:hover > span`, {
 })
 globalStyle(`${textAction} > span`, { marginLeft: 6 })
 globalStyle(`${sectionHeading} > span, ${demoInvite} > span:first-child`, {
-  color: vars.color.deep,
+  color: vars.color.ring,
 })
 globalStyle(`${sectionHeading} > h2`, {
   ...heading,
@@ -204,7 +207,7 @@ globalStyle(`${projectList} > li > a`, {
   textDecoration: 'none',
   transition: 'color 180ms',
 })
-globalStyle(`${projectList} > li > a:hover`, { color: vars.color.deep })
+globalStyle(`${projectList} > li > a:hover`, { color: vars.color.ring })
 globalStyle(
   `${projectList} > li > a:hover > span:last-child, ${demoInvite}:hover > span:last-child`,
   { transform: 'translate(4px, -4px)' },
@@ -223,27 +226,27 @@ globalStyle(`${demoInvite} > span:last-child`, {
   transition: 'transform 180ms',
 })
 
-globalStyle(`@media ${PHONE_QUERY} { ${projectList} > li > a }`, {
-  gridTemplateColumns: '42px minmax(0,1fr) 24px',
-  gap: 10,
-  minHeight: 72,
+globalStyle(`${projectList} > li > a`, {
+  '@media': {
+    [PHONE_QUERY]: {
+      gridTemplateColumns: '42px minmax(0,1fr) 24px',
+      gap: '4px 10px',
+      minHeight: 72,
+    },
+  },
 })
-globalStyle(`@media ${PHONE_QUERY} { ${jobs} > li }`, {
-  gridTemplateColumns: '1fr auto',
-  gap: '5px 12px',
+globalStyle(`${projectList} > li > a > ${number}`, {
+  '@media': { [PHONE_QUERY]: { gridColumn: '1', gridRow: '1 / span 2' } },
 })
-
-export const key = style({ display: 'flex', gap: 8 })
-export const keyItem = style({ display: 'inline-flex', alignItems: 'center', gap: 5 })
-export const keyMark = style({
-  display: 'inline-block',
-  width: 10,
-  height: 10,
-  background: vars.color.deep,
+globalStyle(`${projectList} > li > a > ${projectTitle}`, {
+  '@media': { [PHONE_QUERY]: { gridColumn: '2', gridRow: '1', minWidth: 0 } },
 })
-export const tip = style({
-  padding: '6px 10px',
-  background: vars.color.ink,
-  color: vars.color.onInk,
-  fontSize: 14,
+globalStyle(`${projectList} > li > a > ${projectKind}`, {
+  '@media': { [PHONE_QUERY]: { display: 'block', gridColumn: '2', gridRow: '2' } },
+})
+globalStyle(`${projectList} > li > a > ${arrow}`, {
+  '@media': { [PHONE_QUERY]: { gridColumn: '3', gridRow: '1' } },
+})
+globalStyle(`${jobs} > li`, {
+  '@media': { [PHONE_QUERY]: { gridTemplateColumns: '1fr auto', gap: '5px 12px' } },
 })

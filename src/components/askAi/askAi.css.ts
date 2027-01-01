@@ -1,5 +1,5 @@
 import { heading, scaled } from '@styles/heading'
-import { inFabric, vars } from '@styles/theme.css'
+import { vars } from '@styles/theme.css'
 import { PHONE_QUERY } from '@utils/media'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
@@ -35,12 +35,6 @@ const inkLine = keyframes({
     height: 5,
     boxShadow: `0 0 ${vars.color.hot}, 0 0 ${vars.color.hot}`,
   },
-  ...run,
-})
-// On Fabric they flatten into three stitches of a thread that is pulled through.
-const threadLine = keyframes({
-  from: { left: 0, width: DOTS_WIDTH, height: 9, opacity: 1 },
-  '30%': { left: 0, width: DOTS_WIDTH, height: 3 },
   ...run,
 })
 const uncover = keyframes({
@@ -181,13 +175,6 @@ export const streamingText = style({
     background: vars.color.hot,
     opacity: 0,
     animation: `${inkLine} ${HANDOFF_MS}ms ease-in-out`,
-  },
-  selectors: {
-    [`${inFabric}::before`]: {
-      borderRadius: 0,
-      background: `radial-gradient(circle closest-side, ${vars.color.hot} 96%, transparent) 0 50% / 15px 9px repeat-x`,
-      animationName: threadLine,
-    },
   },
   '::after': {
     content: '',

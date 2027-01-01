@@ -1,7 +1,6 @@
 import type { BlogPost } from '@app-types/portfolio'
+import * as styles from '@components/blog/blog.css'
 import { BlockFilter } from '@components/blocks/BlockFilter'
-import { BlockGrid } from '@components/blocks/BlockGrid'
-import { empty } from '@components/blocks/blocks.css'
 import { EntryModal } from '@components/blocks/EntryModal'
 import { Button } from '@components/common/button/Button'
 import { useBlockFilter } from '@hooks/useBlockFilter'
@@ -10,8 +9,9 @@ import { useBlogKinds } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
 import { formatMonth } from '@utils/dates'
 import type { GeniePoint } from '@utils/genie'
-import { getKindColour } from '@utils/projects'
+import { getCenter } from '@utils/genieLayer'
 import React, { useState } from 'react'
+import { Link } from 'react-router'
 
 interface OpenPost {
   post: BlogPost
@@ -41,22 +41,37 @@ export const BlogBlocks: React.FC<BlogBlocksProps> = ({ posts }) => {
         kind={kind}
         onKind={setKind}
       />
-      {found.length ? null : <p className={empty}>{t('common.filters.empty')}</p>}
-      <BlockGrid
-        heading="h2"
-        hasLongTitles
-        blocks={found.map((post) => ({
-          id: post.id,
-          href: post.url,
-          title: post.title,
-          note: formatMonth(post.publishDate, currentLanguage),
-          colour: getKindColour(kinds, post.kind),
-        }))}
-        onOpen={(id, getOrigin) => {
-          const post = posts.find((item) => item.id === id)
-          setOpened(post ? { post, getOrigin, isOpen: true } : null)
-        }}
-      />
+      {found.length ? (
+        <ol className={styles.list}>
+          {found.map((post) => (
+            <li key={post.id}>
+              <Link
+                className={styles.row}
+                to={post.url}
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                    return
+                  }
+                  event.preventDefault()
+                  const origin = getCenter(event.currentTarget)
+                  setOpened({ post, getOrigin: () => origin, isOpen: true })
+                }}
+              >
+                <span className={styles.date}>
+                  {formatMonth(post.publishDate, currentLanguage)}
+                </span>
+                <h2 className={styles.title}>{post.title}</h2>
+                <span className={styles.rowArrow} aria-hidden="true">
+                  ↗
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className={styles.empty}>{t('common.filters.empty')}</p>
+      )}
       {opened ? (
         <EntryModal
           entry={opened.post}
