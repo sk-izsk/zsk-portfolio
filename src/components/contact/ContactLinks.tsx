@@ -1,10 +1,9 @@
 import { Button } from '@components/common/button/Button'
 import { progressButton } from '@components/common/button/progressButton.css'
-import { mail } from '@components/contact/contact.css'
+import { links as linkStyle, mail } from '@components/contact/contact.css'
 import { useCopyText } from '@hooks/useCopyText'
 import { useContactInfo } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
-import { links } from '@styles/layout.css'
 import React from 'react'
 
 const CALL_URL = 'https://calendly.com/izsk/60min'
@@ -29,7 +28,7 @@ export const ContactLinks: React.FC = () => {
       <a className={mail} href={`mailto:${contact.email}`}>
         {contact.email}
       </a>
-      <div className={links}>
+      <div className={linkStyle}>
         <Button
           className={progressButton}
           type="button"

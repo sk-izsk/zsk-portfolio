@@ -3,6 +3,7 @@ export const aboutFr = {
   seoDescription:
     'Le travail de Zeeshan, ingénieur frontend senior : sept problèmes réglés chez SwiftConnect à essayer vous-même, son parcours depuis 2017, ses compétences et sa formation.',
   resume: 'Voir mon CV',
+  readMore: 'En savoir plus sur moi',
   services: 'Ce que je fais',
   skills: 'Compétences',
   education: 'Formation',
@@ -14,12 +15,13 @@ export const aboutFr = {
   },
   work: {
     title: 'Où j’ai travaillé',
-    intro: 'Chaque point est un mois. Chaque rangée est une année.',
+    intro: 'Les rôles et leur portée, avec les dates de chaque étape.',
     months: '{{count}} mois',
     period: '{{from}} à {{to}}',
     since: 'depuis {{from}}',
   },
   fixes: {
+    contents: 'Ouvrir une démo',
     title: 'Quelques problèmes que j’ai réglés',
     intro:
       'Ils viennent de mes années chez SwiftConnect. Chacun est une petite copie qui fonctionne, alors ouvrez-la et essayez-la.',

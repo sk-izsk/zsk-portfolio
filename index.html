@@ -3,91 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f3a9bb" />
+    <meta name="theme-color" content="#f8f7f2" />
     <link rel="icon" type="image/png" sizes="48x48" href="/images/icon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <script>
-      // Runs before the first paint, so a visitor who chose another theme or colour never
-      // sees a flash of the default. Keep the keys and names the same as in
-      // src/stores/themeStore.ts and src/hooks/useLanguageSwitch.ts. It is
-      // above the stylesheets, because a script waits for those.
+      // Keep a visitor's French preference on the plain address.
       try {
-        const root = document.documentElement
-
-        const look = localStorage.getItem('portfolio-look') === 'fabric' ? 'fabric' : 'paper'
-        const start = { paper: 'pink', fabric: 'sky' }
-
-        root.dataset.look = look
-        root.dataset.colour = localStorage.getItem(`portfolio-${look}`) || start[look]
-
-        // Someone who read the site in French before gets French on the plain address too.
         if (location.pathname === '/' && localStorage.getItem('app-language') === 'fr') {
           location.replace(`/fr${location.search}`)
         }
-
-        // Hold the page for the opening on every load of Home, with motion allowed.
-        if (
-          /^\/(fr\/?)?$/.test(location.pathname) &&
-          !location.hash &&
-          !new URLSearchParams(location.search).has('chat') &&
-          matchMedia('(prefers-reduced-motion: no-preference)').matches
-        ) {
-          root.dataset.opening = 'wait'
-
-          // A reload starts at the top, where the opening plays, and not where the visitor had scrolled to.
-          if (performance.getEntriesByType?.('navigation')?.[0]?.type === 'reload') {
-            history.scrollRestoration = 'manual'
-            window.addEventListener('pagehide', () => {
-              history.scrollRestoration = 'auto'
-            })
-          }
-
-          const abort = new AbortController()
-          const skip = () => {
-            delete root.dataset.opening
-            abort.abort()
-          }
-
-          // The page is locked, so a scroll here is the browser going back to an earlier place.
-          for (const type of ['click', 'keydown', 'scroll']) {
-            window.addEventListener(type, skip, { passive: true, signal: abort.signal })
-          }
-
-          setTimeout(() => {
-            if (root.dataset.opening === 'wait') {
-              delete root.dataset.opening
-            }
-
-            abort.abort()
-          }, 3000)
-        }
       } catch {
-        // Storage is blocked. The default look applies.
+        // Storage can be unavailable; the English page still loads.
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;800&family=JetBrains+Mono:wght@500&family=Schibsted+Grotesk:wght@500;800;900&display=swap"
-      rel="stylesheet"
-    />
     <!-- scripts/build-site.mjs puts the title and the search details of each page here. -->
     <title>Zeeshan, senior frontend engineer</title>
-    <noscript>
-      <style>
-        /* The titles are drawn by a script. Without one, the real headings show instead. */
-        h1 {
-          position: static !important;
-          width: auto !important;
-          height: auto !important;
-          clip-path: none !important;
-        }
-        canvas {
-          display: none !important;
-        }
-      </style>
-    </noscript>
   </head>
   <body>
     <div id="root"></div>

@@ -3,6 +3,9 @@ import { vars } from '@styles/theme.css'
 import { NARROW_QUERY, PHONE_QUERY } from '@utils/media'
 import { globalStyle, keyframes, style } from '@vanilla-extract/css'
 
+const BLUE = '#203bdc'
+const INK = '#171714'
+
 const fade = keyframes({ from: { opacity: 0.95 }, to: { opacity: 0 } })
 const GAP = 'clamp(24px, 5vw, 80px)'
 const PLUS_BAR = 'linear-gradient(currentColor, currentColor) center'
@@ -10,15 +13,33 @@ const PLUS_BAR = 'linear-gradient(currentColor, currentColor) center'
 // The demos copy screens from work, so they stay white in every theme.
 const sheet = { background: '#fff', color: vars.color.deep } as const
 
+export const contents = style({
+  marginTop: 32,
+  borderTop: `2px solid ${vars.color.line}`,
+  borderBottom: `2px solid ${vars.color.line}`,
+})
+
+export const contentNumber = style({
+  color: '#44443f',
+  fontFamily: vars.font.code,
+  fontSize: 13,
+  fontVariantNumeric: 'tabular-nums',
+})
+
+export const contentArrow = style({
+  color: BLUE,
+  fontSize: 20,
+  transition: 'transform 180ms ease',
+})
+
 export const fixes = style({
-  marginTop: 26,
+  marginTop: 36,
   borderBottom: `2px solid ${vars.color.line}`,
 })
 
 export const fix = style({
   borderTop: `2px solid ${vars.color.line}`,
-  // Room for the sticky bar when a link jumps here.
-  scrollMarginTop: 80,
+  scrollMarginTop: 90,
 })
 
 export const fixSummary = style({
@@ -37,6 +58,7 @@ export const fixSummary = style({
   },
   selectors: {
     '&::-webkit-details-marker': { display: 'none' },
+    '&:focus-visible': { outline: `3px solid ${BLUE}`, outlineOffset: 4 },
     [`${fix}[open] > &::after`]: { backgroundSize: '100% 4px, 0 0' },
   },
   '@media': {
@@ -50,7 +72,7 @@ export const fixTitle = style({
   lineHeight: 1.1,
   selectors: {
     [`${fixSummary}:hover &`]: {
-      textDecoration: `underline 3px ${vars.color.hot}`,
+      textDecoration: `underline 3px ${BLUE}`,
       textUnderlineOffset: 6,
     },
   },
@@ -68,6 +90,13 @@ export const fixResult = style({
       },
     },
   },
+})
+
+export const demoFrame = style({
+  minWidth: 0,
+  border: `3px solid ${BLUE}`,
+  padding: 'clamp(12px, 1.8vw, 24px)',
+  background: '#f8f7f2',
 })
 
 export const fixBody = style({
@@ -395,3 +424,19 @@ export const errorTitle = style({
 globalStyle(`${rig} :focus-visible`, {
   outlineColor: vars.color.flash,
 })
+
+globalStyle(`${contents} ol`, { margin: 0, padding: 0, listStyle: 'none' })
+globalStyle(`${contents} li + li`, { borderTop: `1px solid ${vars.color.line}` })
+globalStyle(`${contents} a`, {
+  display: 'grid',
+  gridTemplateColumns: '36px minmax(0, 1fr) 24px',
+  alignItems: 'center',
+  gap: 12,
+  padding: '13px 4px',
+  color: INK,
+  textDecoration: 'none',
+  fontWeight: 700,
+})
+globalStyle(`${contents} a:hover`, { color: BLUE })
+globalStyle(`${contents} a:hover ${contentArrow}`, { transform: 'translate(4px, -4px)' })
+globalStyle(`${contents} a:focus-visible`, { outline: `3px solid ${BLUE}`, outlineOffset: 2 })

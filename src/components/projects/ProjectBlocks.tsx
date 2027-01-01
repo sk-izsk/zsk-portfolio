@@ -1,78 +1,76 @@
 import type { Project } from '@app-types/portfolio'
 import { BlockFilter } from '@components/blocks/BlockFilter'
-import { BlockGrid } from '@components/blocks/BlockGrid'
-import { empty, groupTitle } from '@components/blocks/blocks.css'
+import { empty } from '@components/blocks/blocks.css'
+import * as styles from '@components/projects/projectsIndex.css'
 import { useBlockFilter } from '@hooks/useBlockFilter'
 import { useLanguageSwitch } from '@hooks/useLanguageSwitch'
 import { useProjectKinds } from '@hooks/usePortfolioData'
 import { useTranslation } from '@localization/localize'
 import { getProjectPath } from '@routes/paths'
-import { block } from '@styles/layout.css'
 import { formatMonth } from '@utils/dates'
-import type { GeniePoint } from '@utils/genie'
-import { getKindColour, splitTitle } from '@utils/projects'
+import { splitTitle } from '@utils/projects'
 import React from 'react'
+import { Link } from 'react-router'
 
 interface ProjectBlocksProps {
   projects: Project[]
-  onOpen: (project: Project, getOrigin: () => GeniePoint) => void
 }
 
-export const ProjectBlocks: React.FC<ProjectBlocksProps> = ({ projects, onOpen }) => {
+export const ProjectBlocks: React.FC<ProjectBlocksProps> = ({ projects }) => {
   const { t } = useTranslation()
   const { currentLanguage } = useLanguageSwitch()
   const kinds = useProjectKinds() ?? []
   const { search, kind, found, setSearch, setKind } = useBlockFilter(projects)
-  const groups = [
-    { id: 'work', projects: found.filter((project) => project.kind === 'work') },
-    { id: 'own', projects: found.filter((project) => project.kind !== 'work') },
-  ] as const
-
-  const openById = (id: number, getOrigin: () => GeniePoint) => {
-    const project = projects.find((item) => item.id === id)
-
-    if (project) {
-      onOpen(project, getOrigin)
-    }
-  }
 
   return (
-    <div className={block}>
-      <h2>{t('projects.all')}</h2>
-      <BlockFilter
-        label={t('projects.search')}
-        placeholder="React Native"
-        search={search}
-        onSearch={setSearch}
-        kinds={kinds}
-        kind={kind}
-        onKind={setKind}
-      />
-      {found.length ? null : <p className={empty}>{t('common.filters.empty')}</p>}
-      {groups.map((group) =>
-        group.projects.length ? (
-          <React.Fragment key={group.id}>
-            <h3 className={groupTitle}>{t(`projects.groups.${group.id}`)}</h3>
-            <BlockGrid
-              heading="h4"
-              blocks={group.projects.map((project) => {
-                const { name, text } = splitTitle(project.title)
+    <div className={styles.index}>
+      <div className={styles.toolbar}>
+        <BlockFilter
+          label={t('projects.search')}
+          placeholder="React Native"
+          search={search}
+          onSearch={setSearch}
+          kinds={kinds}
+          kind={kind}
+          onKind={setKind}
+        />
+      </div>
+      <p className={styles.count} aria-live="polite">
+        {t('projects.count', { count: found.length })}
+      </p>
+      {found.length ? (
+        <ol className={styles.rows}>
+          {found.map((project, index) => {
+            const { name, text } = splitTitle(project.title)
+            const category = kinds.find(({ id }) => id === project.kind)?.name
+            const note =
+              project.company ??
+              (project.publishDate ? formatMonth(project.publishDate, currentLanguage) : '')
 
-                return {
-                  id: project.id,
-                  href: getProjectPath(project),
-                  title: name,
-                  text,
-                  note:
-                    project.company ??
-                    (project.publishDate ? formatMonth(project.publishDate, currentLanguage) : ''),
-                  colour: getKindColour(kinds, project.kind),
-                }
-              })}
-              onOpen={openById}
-            />
-          </React.Fragment>
-        ) : null,
+            return (
+              <li className={styles.row} key={project.id}>
+                <Link className={styles.projectLink} to={getProjectPath(project)}>
+                  <span className={styles.number} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className={styles.projectCopy}>
+                    <h2 className={styles.projectName}>{name}</h2>
+                    {text ? <span className={styles.projectText}>{text}</span> : null}
+                  </span>
+                  <span className={styles.projectMeta}>
+                    {category ? <span>{category}</span> : null}
+                    {note ? <span>{note}</span> : null}
+                  </span>
+                  <span className={styles.arrow} aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ol>
+      ) : (
+        <p className={empty}>{t('common.filters.empty')}</p>
       )}
     </div>
   )

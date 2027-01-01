@@ -14,6 +14,7 @@ export const panel = style({
   height: 'min(680px, calc(100dvh - 128px))',
   background: vars.color.paper,
   color: vars.color.text,
+  borderTop: `4px solid ${vars.color.ring}`,
   boxShadow: `10px 10px 0 ${vars.color.shadow}`,
   outline: 'none',
   visibility: 'hidden',

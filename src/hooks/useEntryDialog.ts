@@ -1,13 +1,10 @@
-import { useThemeStore } from '@stores/themeStore'
 import type { GeniePoint } from '@utils/genie'
-import { playGenie } from '@utils/genieLayer'
 import { playInkDots } from '@utils/inkDots'
 import { canAnimate } from '@utils/media'
 import { useEffectEvent, useLayoutEffect, useRef } from 'react'
 
 /**
- * Shows a dialog as soon as it is rendered. Its panel comes out of a point on the screen, and goes
- * back into it once `isOpen` turns false: printed in dots on Paper, poured like cloth on Fabric.
+ * Shows a dialog as soon as it is rendered, with a short ink dot transition.
  */
 export const useEntryDialog = (
   isOpen: boolean,
@@ -33,9 +30,7 @@ export const useEntryDialog = (
       return
     }
 
-    const playEffect = useThemeStore.getState().look === 'paper' ? playInkDots : playGenie
-
-    return playEffect(panel, getOrigin(), isOpen, finish)
+    return playInkDots(panel, getOrigin(), isOpen, finish)
   })
 
   useLayoutEffect(() => {

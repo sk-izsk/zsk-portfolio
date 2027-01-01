@@ -82,7 +82,7 @@ export const fill = style({
   inset: TRIGGER_RING,
   zIndex: -1,
   borderRadius: 99,
-  background: vars.color.ink,
+  background: vars.color.ring,
   selectors: {
     '[data-open] > &': { left: `calc(100% - ${TRIGGER_HEIGHT - TRIGGER_RING}px)` },
     [`${trigger}:hover &`]: { background: vars.color.hot },

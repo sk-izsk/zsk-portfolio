@@ -13,12 +13,15 @@ const notFoundEn = {
   goHome: 'Go to the home page',
 }
 
+const footerEn = { invitation: 'Have a project in mind?' }
+
 export const en = {
   about: aboutEn,
   askAi: askAiEn,
   blog: blogEn,
   common: commonEn,
   contact: contactEn,
+  footer: footerEn,
   home: homeEn,
   notFound: notFoundEn,
   projects: projectsEn,

@@ -85,8 +85,8 @@ export default defineConfig(({ isSsrBuild }) => ({
         name: 'Shaikh Zeeshan Murshed',
         short_name: 'Zeeshan',
         description: 'Senior frontend engineer in Montréal',
-        theme_color: '#f3a9bb',
-        background_color: '#f3a9bb',
+        theme_color: '#f8f7f2',
+        background_color: '#f8f7f2',
         display: 'standalone',
         icons: [
           { src: '/images/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -96,7 +96,6 @@ export default defineConfig(({ isSsrBuild }) => ({
       workbox: {
         globPatterns: ['**/*.{js,css}'],
         // Three.js is large and only the projects page needs it.
-        globIgnores: ['**/clothesline-*.js'],
         cleanupOutdatedCaches: true,
         // Every page has its own HTML, so none of them can stand in for the others.
         navigateFallback: null,

@@ -16,8 +16,8 @@ const AboutScreen: React.FC = () => {
     <Screen title={t('about.title')} description={t('about.seoDescription')} path="/about">
       <AboutIntro />
       <Fixes />
-      <ImprovementsTable />
       <WorkHistory />
+      <ImprovementsTable />
       <ServiceList />
       <SkillList />
       <EducationList />

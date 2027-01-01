@@ -1,75 +1,120 @@
-import { BAR_HEIGHT } from '@styles/layout.css'
-import { vars } from '@styles/theme.css'
-import { NARROW_QUERY } from '@utils/media'
-import { GUTTER } from '@utils/gutter'
+import { PHONE_QUERY } from '@utils/media'
+import { PALETTE } from '@utils/palette'
 import { style } from '@vanilla-extract/css'
 
 export const bar = style({
-  position: 'sticky',
-  top: 0,
-  zIndex: 5,
-  display: 'flex',
-  alignItems: 'center',
-  gap: 26,
-  height: BAR_HEIGHT,
-  padding: `0 ${GUTTER}`,
-  background: vars.color.ground,
-})
-
-export const barItem = style({
-  padding: '6px 0',
-  border: 0,
-  borderBottom: '4px solid transparent',
-  background: 'none',
-  fontWeight: 800,
-  textDecoration: 'none',
-  whiteSpace: 'nowrap',
   position: 'relative',
-  selectors: {
-    '&:hover': { borderColor: vars.color.soft },
-    '&[aria-current]': { borderColor: 'transparent' },
-    // Not the border itself, because the line slides between the pages. See useMarkGlide.ts.
-    '&[aria-current]::after': {
-      content: '',
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: -4,
-      height: 4,
-      background: vars.color.hot,
+  zIndex: 5,
+  display: 'grid',
+  gridTemplateColumns: '1fr auto 1fr',
+  alignItems: 'center',
+  gap: 28,
+  minHeight: 78,
+  padding: '14px 5vw',
+  borderBottom: '1px solid #d7d5cd',
+  background: PALETTE.bone,
+  '@media': {
+    [PHONE_QUERY]: {
+      gridTemplateColumns: '1fr auto',
+      gap: '10px 20px',
+      padding: '14px 20px 0',
     },
   },
 })
 
-export const wideOnly = style({
-  display: 'flex',
-  flex: 1,
-  gap: 26,
-  '@media': {
-    [NARROW_QUERY]: { display: 'none' },
-  },
+export const brand = style({
+  display: 'inline-flex',
+  width: 'fit-content',
+  alignItems: 'center',
+  gap: 9,
+  color: PALETTE.ink,
+  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontSize: 15,
+  fontWeight: 800,
+  letterSpacing: '-0.04em',
+  textDecoration: 'none',
 })
+
+export const mark = style({ width: 26, height: 26, color: PALETTE.blue })
 
 export const nav = style({
   display: 'flex',
-  gap: 26,
+  alignItems: 'center',
+  gap: 'clamp(14px, 2.5vw, 36px)',
+  '@media': {
+    [PHONE_QUERY]: {
+      gridColumn: '1 / -1',
+      gridRow: 2,
+      width: '100%',
+      justifyContent: 'space-between',
+      gap: 12,
+      overflowX: 'auto',
+      scrollbarWidth: 'none',
+      paddingBottom: 11,
+    },
+  },
 })
 
+const link = {
+  position: 'relative' as const,
+  display: 'inline-flex',
+  alignItems: 'center',
+  minHeight: 32,
+  color: PALETTE.ink,
+  fontSize: 14,
+  fontWeight: 650,
+  textDecoration: 'none',
+  whiteSpace: 'nowrap' as const,
+  selectors: {
+    '&::after': {
+      content: '""',
+      position: 'absolute',
+      right: 0,
+      bottom: 1,
+      left: 0,
+      height: 2,
+      background: PALETTE.blue,
+      transform: 'scaleX(0)',
+      transformOrigin: 'left center',
+      transition: 'transform 180ms ease',
+    },
+    '&:hover::after, &[aria-current="page"]::after': { transform: 'scaleX(1)' },
+    '&:focus-visible': { outline: `3px solid ${PALETTE.blue}`, outlineOffset: 4 },
+  },
+} as const
+
+export const navLink = style(link)
+export const language = style({
+  ...link,
+  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+})
 export const controls = style({
   display: 'flex',
+  justifyContent: 'flex-end',
+  alignItems: 'center',
   gap: 22,
-  marginLeft: 'auto',
+  '@media': { [PHONE_QUERY]: { gridColumn: 2, gridRow: 1, gap: 16 } },
 })
 
-export const menuButton = style({
-  display: 'none',
-  marginLeft: 'auto',
-  padding: '9px 16px',
-  border: 0,
-  background: vars.color.ink,
-  color: vars.color.onInk,
-  fontWeight: 800,
-  '@media': {
-    [NARROW_QUERY]: { display: 'block' },
+export const resume = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 10,
+  minHeight: 40,
+  padding: '0 14px',
+  background: PALETTE.ink,
+  color: PALETTE.bone,
+  fontSize: 13,
+  fontWeight: 700,
+  textDecoration: 'none',
+  whiteSpace: 'nowrap',
+  selectors: {
+    '&:focus-visible': { outline: `3px solid ${PALETTE.blue}`, outlineOffset: 3 },
   },
+})
+
+export const resumeArrow = style({
+  display: 'inline-block',
+  transition: 'transform 180ms ease',
+  selectors: { [`${resume}:hover &`]: { transform: 'translate(4px, -4px)' } },
 })

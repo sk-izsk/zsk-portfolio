@@ -3,6 +3,7 @@ export const aboutEn = {
   seoDescription:
     'The work of Zeeshan, senior frontend engineer: seven problems fixed at SwiftConnect that you can try yourself, work history since 2017, skills and education.',
   resume: 'Open my resume',
+  readMore: 'More about me',
   services: 'What I do',
   skills: 'Skills',
   education: 'Education',
@@ -14,12 +15,13 @@ export const aboutEn = {
   },
   work: {
     title: 'Where I’ve worked',
-    intro: 'Each dot is a month. Each row is a year.',
+    intro: 'Roles and impact, with dates for each chapter.',
     months: '{{count}} months',
     period: '{{from}} to {{to}}',
     since: '{{from}} to now',
   },
   fixes: {
+    contents: 'Open an exhibit',
     title: 'Some problems I’ve fixed',
     intro:
       'These come from my years at SwiftConnect. Each one is a small working copy, so open it and try it.',

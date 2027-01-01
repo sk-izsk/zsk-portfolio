@@ -1,20 +1,20 @@
-# Zeeshan's portfolio
+# Shaikh Zeeshan Murshed — Portfolio
 
 [izsk.dev](https://izsk.dev) in English and [izsk.dev/fr](https://izsk.dev/fr) in French.
 
-![A portrait made of one dot per day since 2018](public/images/share.jpg)
+Portfolio and work archive for Shaikh Zeeshan Murshed, in English and French.
 
 Built with React 19, TypeScript, Vite 8 and Vanilla Extract.
 
 ## What is on it
 
-- **Home** draws one mark for every day since January 2018, from my GitHub history. Scrolling sorts the same marks into a portrait, a calendar, my jobs and a greeting.
-- **About** has seven problems I fixed at work, each as a small working copy.
-- **Projects** shows eight of them in 3D, on a clothesline (Fabric) or a folded paper strip (Paper) you can pull, with every project in blocks below.
-- **Blog** and **Contact**. The form goes through the API, which emails the message.
+- **Home** introduces Zeeshan and selected work through the Access Studies visual system.
+- **About** describes his work and seven problems he fixed, with interactive examples.
+- **Projects** is a searchable, filterable index with a detail page for each project.
+- **Blog** and **Contact**. The contact form goes through the API, which emails the message.
 - **Ask AI** answers questions about my work. Its API is a [separate project](#ask-ai-streaming).
 
-There are two themes, Paper and Fabric, each in eight colours.
+The interface uses a fixed palette of warm bone, ink, ultramarine and acid yellow.
 
 ## Run it
 
@@ -54,8 +54,8 @@ To change a project, job or post, see [PORTFOLIO_DATA_GUIDE.md](PORTFOLIO_DATA_G
 - **Every page is finished HTML.** `scripts/build-site.mjs` renders each page in both languages, with its title, description, links between languages and structured data, so search engines, link previews and `curl` get all of the text. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`. The browser then takes over the same HTML.
 - **A new page** goes in `src/routes/paths.ts` and `AppRoutes.tsx`. The build picks it up from there.
 - **The language is in the address**, so each language can be found and shared.
-- **Drawings stop when nobody sees them**, and show finished pictures to people who prefer reduced motion. Three.js only loads on Projects.
-- **Colours are in one place**, `src/utils/theme.ts`, because both the styles and the drawings need them. A new colour is one more entry in `themes` there, plus its name in `src/components/topBar/localization/`. `tests/utils/theme.test.ts` checks that its text can be read.
+- **Motion respects reduced motion preferences** and does not delay page content.
+- **Colours are in one place**, `src/utils/palette.ts`, and `tests/utils/theme.test.ts` checks contrast for the active pairs.
 
 Three small packages of mine are used here: [zsk-react-error](https://github.com/sk-izsk/zsk-react-error), [zsk-react-i18n](https://github.com/sk-izsk/zsk-react-i18n) and [zsk-use-sound](https://github.com/sk-izsk/zsk-use-sound).
 
