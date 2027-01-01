@@ -1,8 +1,26 @@
 export const aboutFr = {
   title: 'À propos',
+  eyebrow: '02 / DOSSIER',
   seoDescription:
-    'Le travail de Zeeshan, ingénieur frontend senior : sept problèmes réglés chez SwiftConnect à essayer vous-même, son parcours depuis 2017, ses compétences et sa formation.',
+    'Le travail de Zeeshan, ingénieur frontend senior\u00A0: sept problèmes réglés chez SwiftConnect à essayer vous-même, son parcours depuis 2017, ses compétences et sa formation.',
   resume: 'Voir mon CV',
+  jumpLabel: 'Sections',
+  jump: {
+    fixes: '01 Correctifs',
+    impact: '02 Impact',
+    experience: '03 Parcours',
+    services: '04 Domaines',
+    skills: '05 Compétences',
+    education: '06 Formation',
+  },
+  sections: {
+    fixes: '01 / BANC D’INGÉNIERIE',
+    impact: '02 / CHANGEMENTS MESURÉS',
+    experience: '03 / PARCOURS',
+    services: '04 / DOMAINES',
+    skills: '05 / STACK TECHNIQUE',
+    education: '06 / FORMATION',
+  },
   services: 'Ce que je fais',
   skills: 'Compétences',
   education: 'Formation',
@@ -18,6 +36,8 @@ export const aboutFr = {
     months: '{{count}} mois',
     period: '{{from}} à {{to}}',
     since: 'depuis {{from}}',
+    showDetails: 'Voir les {{count}} détails',
+    hideDetails: 'Masquer les détails',
   },
   fixes: {
     title: 'Quelques problèmes que j’ai réglés',
@@ -101,7 +121,7 @@ export const aboutFr = {
       more: 'Ne bougez plus pour la voir expirer. Ici, quinze minutes durent quinze secondes.',
       signedIn: 'Connecté',
       signedOut: 'Déconnecté en sécurité',
-      renewals: 'Renouvellements : {{count}}',
+      renewals: 'Renouvellements\u00A0: {{count}}',
       signIn: 'Se reconnecter',
     },
     emails: {

@@ -13,7 +13,12 @@ const AboutScreen: React.FC = () => {
   const { t } = useTranslation()
 
   return (
-    <Screen title={t('about.title')} description={t('about.seoDescription')} path="/about">
+    <Screen
+      title={t('about.title')}
+      description={t('about.seoDescription')}
+      path="/about"
+      eyebrow={t('about.eyebrow')}
+    >
       <AboutIntro />
       <Fixes />
       <ImprovementsTable />
