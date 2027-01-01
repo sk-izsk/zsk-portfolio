@@ -1,8 +1,6 @@
 import type { Kind } from '@app-types/portfolio'
 import * as styles from '@components/blocks/blocks.css'
 import { useTranslation } from '@localization/localize'
-import { field } from '@styles/layout.css'
-import { cx } from '@utils/cn'
 import React from 'react'
 
 interface BlockFilterProps {
@@ -31,7 +29,7 @@ export const BlockFilter: React.FC<BlockFilterProps> = ({
       <label className={styles.search}>
         {label}
         <input
-          className={field}
+          className={styles.searchField}
           type="search"
           value={search}
           placeholder={placeholder}
@@ -42,7 +40,7 @@ export const BlockFilter: React.FC<BlockFilterProps> = ({
       </label>
       <div className={styles.kinds} role="group" aria-label={t('common.filters.label')}>
         <button
-          className={cx(styles.kind, styles.allKinds)}
+          className={styles.kind}
           type="button"
           aria-pressed={!kind}
           onClick={() => onKind(undefined)}

@@ -187,7 +187,7 @@ describe('Projects', () => {
     openProjects()
 
     portfolioData.en.projects.forEach(({ title, slug }) => {
-      const heading = screen.getByRole('heading', { level: 4, name: splitTitle(title).name })
+      const heading = screen.getByRole('heading', { level: 3, name: splitTitle(title).name })
 
       expect(heading.closest('a')).toHaveAttribute('href', `/projects/${slug}`)
     })
