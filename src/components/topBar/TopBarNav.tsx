@@ -1,5 +1,6 @@
 import * as styles from '@components/topBar/topBar.css'
 import { usePage } from '@hooks/usePage'
+import { useWalkTo } from '@hooks/useWalkTo'
 import { useTranslation } from '@localization/localize'
 import { PAGES } from '@routes/paths'
 import { rooms } from '@styles/rooms.css'
@@ -20,6 +21,7 @@ export const NAV_PAGES = NAV_IDS.map((id) => ({
 export const TopBarNav: React.FC = () => {
   const { t } = useTranslation()
   const { id: activeId } = usePage()
+  const walkTo = useWalkTo()
 
   return (
     <nav className={styles.nav} aria-label={t('topBar.label')}>
@@ -29,8 +31,14 @@ export const TopBarNav: React.FC = () => {
           to={path}
           className={cx(styles.mini, rooms[id])}
           aria-current={id === activeId ? 'page' : undefined}
+          onClick={(event) => {
+            const element =
+              event.currentTarget.querySelector<HTMLElement>('[data-mini-door]') ??
+              event.currentTarget
+            walkTo(event, { path, room: id, element })
+          }}
         >
-          <span className={styles.miniDoor} aria-hidden="true" />
+          <span className={styles.miniDoor} data-mini-door="" aria-hidden="true" />
           {t(`topBar.nav.${id}`)}
         </Link>
       ))}

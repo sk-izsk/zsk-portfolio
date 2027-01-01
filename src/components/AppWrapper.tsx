@@ -2,6 +2,7 @@ import { ErrorBoundary } from '@components/errorBoundary/ErrorBoundary'
 import { Footer } from '@components/footer/Footer'
 import { skipLink } from '@components/skipLink.css'
 import { TopBar } from '@components/topBar/TopBar'
+import { WalkThrough } from '@components/walk/WalkThrough'
 import { useIsIdle } from '@hooks/useIsIdle'
 import { usePage } from '@hooks/usePage'
 import { localizeConfig, useTranslation } from '@localization/localize'
@@ -39,6 +40,7 @@ const AppLayout = ({ children }: PropsWithChildren) => {
         {children}
       </main>
       <Footer />
+      <WalkThrough />
       {isIdle ? (
         <Suspense fallback={null}>
           <LazyAskAiWidget />

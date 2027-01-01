@@ -1,4 +1,6 @@
 import * as styles from '@components/door/door.css'
+import { useWalkTo } from '@hooks/useWalkTo'
+import { useWalkStore } from '@stores/walkStore'
 import { rooms } from '@styles/rooms.css'
 import { cx } from '@utils/cn'
 import React, { type MouseEventHandler, type Ref } from 'react'
@@ -29,13 +31,19 @@ export const Door: React.FC<DoorProps> = ({
   onClick,
   ref,
 }) => {
+  const walkTo = useWalkTo()
+  const isWalking = useWalkStore((store) => store.walk?.path === to)
+
   return (
     <Link
       ref={ref}
       to={to}
       className={cx(styles.door, rooms[room])}
-      data-state={state}
-      onClick={onClick}
+      data-state={isWalking ? 'open' : state}
+      onClick={(event) => {
+        onClick?.(event)
+        walkTo(event, { path: to, room, element: event.currentTarget })
+      }}
     >
       <span className={styles.spill} aria-hidden="true" />
       <span className={styles.leaf} data-door-leaf="">

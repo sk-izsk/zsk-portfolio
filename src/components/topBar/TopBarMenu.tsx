@@ -4,8 +4,8 @@ import { NAV_PAGES } from '@components/topBar/TopBarNav'
 import { usePersonalInfo } from '@hooks/usePortfolioData'
 import { useTopBarMenuDialog } from '@hooks/topBar/useTopBarMenuDialog'
 import { useTranslation } from '@localization/localize'
-import React, { type RefObject } from 'react'
-import { Link } from 'react-router'
+import React, { type RefObject, useEffect, useRef } from 'react'
+import { Link, useLocation } from 'react-router'
 
 interface TopBarMenuProps {
   buttonRef: RefObject<HTMLButtonElement | null>
@@ -16,7 +16,15 @@ interface TopBarMenuProps {
 export const TopBarMenu: React.FC<TopBarMenuProps> = ({ buttonRef, onClosed }) => {
   const { t } = useTranslation()
   const personalInfo = usePersonalInfo()
+  const { pathname } = useLocation()
+  const pathAtOpen = useRef(pathname)
   const { dialogRef, close } = useTopBarMenuDialog(buttonRef, onClosed)
+
+  useEffect(() => {
+    if (pathname !== pathAtOpen.current) {
+      close()
+    }
+  }, [pathname, close])
 
   return (
     <dialog
@@ -39,7 +47,7 @@ export const TopBarMenu: React.FC<TopBarMenuProps> = ({ buttonRef, onClosed }) =
       </button>
       <div className={styles.doors}>
         {NAV_PAGES.map(({ id, path }) => (
-          <Door key={id} to={path} room={id} title={t(`topBar.nav.${id}`)} onClick={close} />
+          <Door key={id} to={path} room={id} title={t(`topBar.nav.${id}`)} />
         ))}
       </div>
       <div className={styles.menuLinks}>

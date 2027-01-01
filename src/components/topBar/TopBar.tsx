@@ -3,6 +3,7 @@ import * as styles from '@components/topBar/topBar.css'
 import { TopBarMenu } from '@components/topBar/TopBarMenu'
 import { TopBarNav } from '@components/topBar/TopBarNav'
 import { usePersonalInfo } from '@hooks/usePortfolioData'
+import { useWalkTo } from '@hooks/useWalkTo'
 import { useTranslation } from '@localization/localize'
 import { useAskAiWidgetStore } from '@stores/askAiWidgetStore'
 import { cx } from '@utils/cn'
@@ -13,12 +14,19 @@ export const TopBar: React.FC = () => {
   const { t } = useTranslation()
   const personalInfo = usePersonalInfo()
   const openAskAi = useAskAiWidgetStore((state) => state.open)
+  const walkTo = useWalkTo()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   return (
     <header className={styles.bar}>
-      <Link to="/" className={styles.name}>
+      <Link
+        to="/"
+        className={styles.name}
+        onClick={(event) =>
+          walkTo(event, { path: '/', room: 'home', element: event.currentTarget })
+        }
+      >
         Zeeshan
       </Link>
       <TopBarNav />

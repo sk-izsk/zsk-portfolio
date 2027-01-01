@@ -98,3 +98,27 @@ HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogEleme
 HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
   this.open = false
 }
+
+// jsdom has no Web Animations. The finished promise settles after the requested duration.
+Element.prototype.animate = function animate(
+  this: Element,
+  _keyframes: Keyframe[] | PropertyIndexedKeyframes | null,
+  options?: number | KeyframeAnimationOptions,
+) {
+  const duration =
+    typeof options === 'number'
+      ? options
+      : typeof options?.duration === 'number'
+        ? options.duration
+        : 0
+  let cancel: () => void = () => undefined
+  const finished = new Promise<Animation>((resolve, reject) => {
+    const timer = window.setTimeout(() => resolve({} as Animation), duration)
+    cancel = () => {
+      window.clearTimeout(timer)
+      reject(new DOMException('The animation was cancelled.', 'AbortError'))
+    }
+  })
+
+  return { finished, cancel } as Animation
+}
