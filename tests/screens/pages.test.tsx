@@ -35,10 +35,6 @@ const openProjects = (path = '/projects') =>
     path,
   )
 
-// Projects on the line have a button there too, so this looks in the blocks only.
-const getBlock = (title: string) =>
-  screen.getByRole('heading', { name: splitTitle(title).name }).closest('a')!
-
 // These look projects up by what they have, so editing the data doesn't break the tests.
 const { projects } = portfolioData.en
 const withDemoOnAbout = projects.find(({ company, about_demo }) => company && about_demo)!
@@ -47,32 +43,30 @@ const withLinks = projects.find(({ demo_link, url }) => demo_link && url)!
 afterEach(() => changeLanguage('en'))
 
 describe('Home', () => {
-  it('says who this is in text, not only in the drawing', () => {
+  it('shows the name as a visible h1 and gives a direct contact link', () => {
     open(<HomeScreen />)
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/senior frontend engineer/i)
-    expect(screen.getByRole('link', { name: /@/ })).toHaveAttribute(
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Shaikh Zeeshan Murshed')
+    expect(screen.getByRole('link', { name: /get in touch/i })).toHaveAttribute(
       'href',
       `mailto:${portfolioData.en.contact.email}`,
     )
   })
 
-  it('keeps its headline and text, with the opening hidden from assistive technology', () => {
+  it('shows the localized introduction, selected work, career and accessible door print', () => {
     open(<HomeScreen />)
 
-    expect(screen.getByRole('heading', { level: 2, name: /Zeeshan/ })).toHaveTextContent(
-      'Zeeshan, one dot per day since 2018',
-    )
-    expect(screen.getByText(/Every dot in this picture/)).toBeInTheDocument()
-    const overlay = document.querySelector('[aria-hidden="true"] canvas')?.parentElement
-    expect(overlay).toHaveAttribute('aria-hidden', 'true')
-    expect(overlay).toHaveTextContent('')
+    expect(screen.getByText(homeEn.intro)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Selected work' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Career' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Access Studies, print 01/ })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /one dot per day/i })).not.toBeInTheDocument()
   })
 
-  it('starts the Paper title with the name in both languages', () => {
+  it('keeps the full name in both home language bundles', () => {
     for (const home of [homeEn, homeFr]) {
-      expect(home.name).toBe('Zeeshan')
-      expect(home.paper.title.startsWith(home.name)).toBe(true)
+      expect(home.name).toBe('Shaikh Zeeshan Murshed')
+      expect(home.intro).toMatch(/React/)
     }
   })
 })
@@ -87,7 +81,25 @@ describe('About', () => {
     portfolioData.en.skills.forEach(({ title }) =>
       expect(screen.getAllByText(title).length).toBeGreaterThan(0),
     )
-    expect(document.querySelectorAll('details')).toHaveLength(7)
+    expect(document.querySelectorAll('details[id]')).toHaveLength(7)
+    expect(screen.getByText('More about me')).toBeInTheDocument()
+  })
+
+  it('lists seven keyboard-accessible exhibits and opens them from the contents', async () => {
+    open(<AboutScreen />)
+    const nav = screen.getByRole('navigation', { name: 'Open an exhibit' })
+    const links = within(nav).getAllByRole('link')
+
+    expect(links).toHaveLength(7)
+    links.forEach((link, index) => {
+      expect(link).toHaveAttribute(
+        'href',
+        `#${['forms', 'library', 'uploads', 'tables', 'sessions', 'emails', 'errors'][index]}`,
+      )
+    })
+    links[1].focus()
+    await userEvent.keyboard('{Enter}')
+    expect(document.getElementById('library')).toHaveAttribute('open')
   })
 
   it('opens the demo a project links to', () => {
@@ -126,7 +138,9 @@ describe('Projects', () => {
   it('shows professional work details and links to its demo', () => {
     openProjects(`/projects/${withDemoOnAbout.slug}`)
 
-    expect(screen.getByText(`private work at ${withDemoOnAbout.company}`)).toBeInTheDocument()
+    expect(
+      screen.getByText(`This is private work at ${withDemoOnAbout.company}, so there’s no link.`),
+    ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /small copy on my About page/i })).toHaveAttribute(
       'href',
       `/about#${withDemoOnAbout.about_demo}`,
@@ -167,7 +181,7 @@ describe('Projects', () => {
     openProjects()
 
     portfolioData.en.projects.forEach(({ title, slug }) => {
-      const heading = screen.getByRole('heading', { level: 4, name: splitTitle(title).name })
+      const heading = screen.getByRole('heading', { level: 2, name: splitTitle(title).name })
 
       expect(heading.closest('a')).toHaveAttribute('href', `/projects/${slug}`)
     })
